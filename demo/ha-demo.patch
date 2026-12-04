@@ -1,0 +1,174 @@
+diff --git a/demo/src/configs/demo-configs.ts b/demo/src/configs/demo-configs.ts
+--- a/demo/src/configs/demo-configs.ts
++++ b/demo/src/configs/demo-configs.ts
+@@ -10,6 +10,7 @@
+ import { setDemoFloors } from "../stubs/floor_registry";
+ import { getDemoTheme } from "../stubs/frontend";
+ import type { EntityInput } from "../../../src/fake_data/entities/types";
++import { wireQuanyu } from "./quanyu/runtime";
+ import type { DemoAutomation, DemoConfig, DemoTheme } from "./types";
+ 
+ export const applyDemoTheme = (hass: MockHomeAssistant, theme: DemoTheme) => {
+@@ -110,6 +111,7 @@
+   );
+ 
+ export const demoConfigs: Record<string, () => Promise<DemoConfig>> = {
++  quanyu: () => import("./quanyu").then((mod) => mod.demoQuanyu),
+   sections: () => import("./sections").then((mod) => mod.demoSections),
+   home: () => import("./home").then((mod) => mod.demoHome),
+   arsaboo: () => import("./arsaboo").then((mod) => mod.demoArsaboo),
+@@ -123,7 +125,7 @@
+ 
+ const initialDemo = () => {
+   const slug = new URLSearchParams(window.location.search).get("demo");
+-  return slug && demos.includes(slug) ? slug : demos[0];
++  return slug && demos.includes(slug) ? slug : "quanyu";
+ };
+ 
+ // eslint-disable-next-line import-x/no-mutable-exports
+@@ -147,6 +149,7 @@
+   setDemoAreas(hass, config.areas);
+   hass.addEntities(demoConfigEntities(demo, config, hass.localize), true);
+   registerDemoAutomations(hass, demo, config);
++  if (demo === "quanyu") wireQuanyu(hass);
+   hass.addEntities(energyEntities());
+   // Replaced the whole state map above, so the entities that do not belong to a
+   // demo config have to be added back.
+diff --git a/demo/src/ha-demo.ts b/demo/src/ha-demo.ts
+--- a/demo/src/ha-demo.ts
++++ b/demo/src/ha-demo.ts
+@@ -13,6 +13,9 @@
+   selectedDemo,
+   selectedDemoConfig,
+ } from "./configs/demo-configs";
++import { quanyuDashboard } from "./configs/quanyu/lovelace";
++import { demoDevicesQuanyu, entityRegistryQuanyu } from "./configs/quanyu/registry";
++import { mockQuanyuActivity, wireQuanyu } from "./configs/quanyu/runtime";
+ import { mockAreaRegistry, setDemoAreas } from "./stubs/area_registry";
+ import {
+   connectivityCommands,
+@@ -112,6 +115,7 @@
+             "backup",
+             "webhook",
+             "usage_prediction",
++            "logbook",
+             "assist_pipeline",
+             "hassio",
+             "hardware",
+@@ -123,6 +127,14 @@
+       },
+       panels: {
+         ...hass.panels,
++        [quanyuDashboard.url_path]: {
++          component_name: "lovelace",
++          icon: quanyuDashboard.icon,
++          title: quanyuDashboard.title,
++          config: { mode: quanyuDashboard.mode },
++          url_path: quanyuDashboard.url_path,
++          require_admin: false,
++        },
+         // Opened from the settings page, not listed in the sidebar
+         marketplace: {
+           component_name: "marketplace",
+@@ -170,7 +182,8 @@
+         import("./stubs/config-panel").then((mod) => mod.mockConfigPanel(hass))
+     );
+     mockAreaRegistry(hass);
+-    mockDeviceRegistry(hass, demoDevices);
++    mockDeviceRegistry(hass, [...demoDevices, ...demoDevicesQuanyu]);
++    mockQuanyuActivity(hass);
+     mockFloorRegistry(hass);
+     mockLabelRegistry(hass);
+     mockUsagePrediction(hass);
+@@ -218,6 +231,7 @@
+         created_at: 0,
+         modified_at: 0,
+       },
++      ...entityRegistryQuanyu,
+       ...connectivityEntityRegistryEntries,
+       ...zoneRegistryEntries,
+     ]);
+@@ -232,6 +246,7 @@
+         setDemoAreas(hass, conf.areas);
+         hass.addEntities(demoConfigEntities(selectedDemo, conf, localize));
+         registerDemoAutomations(hass, selectedDemo, conf);
++        if (selectedDemo === "quanyu") wireQuanyu(hass);
+         applyDemoTheme(hass, conf.theme);
+       }
+     );
+diff --git a/demo/src/stubs/config_entries.ts b/demo/src/stubs/config_entries.ts
+--- a/demo/src/stubs/config_entries.ts
++++ b/demo/src/stubs/config_entries.ts
+@@ -6,6 +6,8 @@
+ import type { IntegrationType } from "../../../src/data/integration";
+ import type { MockHomeAssistant } from "../../../src/fake_data/provide_hass";
+ import { connectivityConfigEntries } from "./connectivity/fixtures";
++
++import { configEntryId } from "../configs/quanyu/registry";
+ 
+ const baseEntry = {
+   source: "user",
+@@ -101,6 +103,17 @@
+     },
+   },
+   ...connectivityConfigEntries,
++  {
++    type: "hub",
++    entry: {
++      ...baseEntry,
++      entry_id: configEntryId,
++      domain: "quanyu_zhilian",
++      title: "全域智联（模拟）",
++      supports_unload: false,
++      supports_reconfigure: false,
++    },
++  },
+ ];
+ 
+ const filterEntries = (filters?: {
+diff --git a/demo/src/stubs/integration.ts b/demo/src/stubs/integration.ts
+--- a/demo/src/stubs/integration.ts
++++ b/demo/src/stubs/integration.ts
+@@ -51,6 +51,12 @@
+     iot_class: "local_polling",
+   }),
+   ...connectivityManifests,
++  manifest("quanyu_zhilian", "全域智联", {
++    is_built_in: false,
++    config_flow: false,
++    integration_type: "hub",
++    documentation: "https://github.com/MTJJ-z/ha-quanyu-zhilian",
++  }),
+ ];
+ 
+ export const mockIntegration = (hass: MockHomeAssistant) => {
+diff --git a/demo/src/stubs/lovelace.ts b/demo/src/stubs/lovelace.ts
+--- a/demo/src/stubs/lovelace.ts
++++ b/demo/src/stubs/lovelace.ts
+@@ -6,6 +6,7 @@
+   selectedDemoConfig,
+   setDemoConfig,
+ } from "../configs/demo-configs";
++import { demoLovelaceQuanyu, quanyuDashboard } from "../configs/quanyu/lovelace";
+ import "../custom-cards/cast-demo-row";
+ import "../custom-cards/ha-demo-card";
+ import "../custom-cards/ha-demo-next-card";
+@@ -15,7 +16,9 @@
+   hass: MockHomeAssistant,
+   localizePromise: Promise<LocalizeFunc>
+ ) => {
++
+   hass.mockWS("lovelace/config", ({ url_path }) => {
++    if (url_path === quanyuDashboard.url_path) return Promise.all([selectedDemoConfig, localizePromise]).then(([_, localize]) => demoLovelaceQuanyu(localize));
+     if (url_path === "map") {
+       mockMap(hass);
+       return {
+@@ -34,7 +37,7 @@
+   );
+   hass.mockWS("lovelace/config/save", () => Promise.resolve());
+   hass.mockWS("lovelace/resources", () => Promise.resolve([]));
+-  hass.mockWS("lovelace/dashboards/list", () => Promise.resolve([]));
++  hass.mockWS("lovelace/dashboards/list", () => Promise.resolve([quanyuDashboard]));
+ };
+ 
+ customElements.whenDefined("hui-root").then(() => {
