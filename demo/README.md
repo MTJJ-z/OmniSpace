@@ -4,7 +4,9 @@
 
 ## 预览
 
-1. 在 Windows 中完整解压 ZIP，保留 `site` 文件夹和两个启动文件在同一级目录。
+**使用演示 ZIP 时**按下面的步骤启动。刚克隆仓库或下载 GitHub 源码 ZIP 时，请先[从源码构建](#从源码构建)。
+
+1. 在 Windows 中完整解压 ZIP，保留根目录下的 `start-demo.cmd`、`scripts/serve-static.ps1` 和 `site/`。
 2. 双击 `start-demo.cmd`，保持启动窗口开启。脚本会用默认浏览器打开「空间与实体」页面。请使用新版 Edge、Chrome 或 Firefox。
 3. 演示结束后关闭启动窗口，或在窗口里按 `Ctrl+C`。
 
@@ -21,6 +23,24 @@
 
 场景验证中的外网状态、设备控制、网关回执和人工确认均在浏览器内模拟。当前实物原型与目标架构请以产品资料和 CYD 设计基线为准。演示的调度链路只执行预设的实体动作范围，原生自动化编辑器可查看和修改示例规则。
 
-## 修改后重建
+## 从源码构建
 
-`run.ps1 -BuildOnly` 使用固定版本的 HA 前端和本目录的扩展，生成并更新 `site`。构建端需要 Git、Node.js 和 Python。运行 `start-demo.cmd` 时只读取构建好的页面。
+在 Windows 安装 Git、Node.js 24 和 Python 3，确认命令行可用 `git`、`node`、`npx` 和 `python`。从主仓库根目录打开 PowerShell。
+
+```powershell
+cd demo
+.\scripts\run.ps1 -BuildOnly
+.\start-demo.cmd
+```
+
+首次执行会下载固定版本的 HA 前端到 `.frontend/` 并安装依赖。脚本把 `patches/ha-demo.patch`、`overlay/` 和 `static/quanyu/` 应用到该副本，生成 `site/`。修改后重新构建。省略 `-BuildOnly` 可以构建后直接启动服务，使用 `-Port 4181` 可以指定其他端口。
+
+## 打包离线演示
+
+构建成功后，在 `demo/` 中运行以下命令。请保留目录层级，启动脚本会从 `scripts/` 的上一级寻找 `site/`。
+
+```powershell
+tar.exe -a -cf OmniSpace-demo.zip start-demo.cmd scripts/serve-static.ps1 site
+```
+
+将压缩包解压到新目录，按[预览](#预览)步骤验证。无需分发 `.frontend/`、Node.js 或 Python。静态资源中的 Three.js 和许可证一并保留。

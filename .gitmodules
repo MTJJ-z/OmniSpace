@@ -1,4 +1,4 @@
 [submodule "ha-quanyu-zhilian"]
-	path = ha-quanyu-zhilian
+	path = integrations/ha-quanyu-zhilian
 	url = https://github.com/MTJJ-z/ha-quanyu-zhilian.git
 	branch = main

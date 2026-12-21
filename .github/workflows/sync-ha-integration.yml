@@ -22,15 +22,17 @@ jobs:
           submodules: true
       - name: Update the integration submodule
         shell: bash
+        env:
+          INTEGRATION: integrations/ha-quanyu-zhilian
         run: |
-          git submodule update --remote --checkout -- ha-quanyu-zhilian
-          git add -- ha-quanyu-zhilian
-          if git diff --cached --quiet -- ha-quanyu-zhilian; then
+          git submodule update --remote --checkout -- "$INTEGRATION"
+          git add -- "$INTEGRATION"
+          if git diff --cached --quiet -- "$INTEGRATION"; then
             echo "Integration is already current."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          version=$(git -C ha-quanyu-zhilian rev-parse --short HEAD)
+          version=$(git -C "$INTEGRATION" rev-parse --short HEAD)
           git commit -m "Update Home Assistant integration to $version"
           git push origin HEAD:main
