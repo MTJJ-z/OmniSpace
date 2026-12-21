@@ -23,7 +23,7 @@
 
 ## 提交前验证
 
-从主仓库根目录运行与改动相关的检查。[持续集成](.github/workflows/checks.yml)在拉取请求、推送到 `main` 或 `tong` 以及手动触发时运行。
+从主仓库根目录运行与改动相关的检查。本地运行不消耗 GitHub Actions 额度。
 
 | 范围 | 本地命令 |
 | --- | --- |
@@ -32,6 +32,8 @@
 | 固件本机测试，先编译网关以准备依赖 | `python firmware/cyd/test/run.py` |
 | Windows 演示构建 | `.\demo\scripts\run.ps1 -BuildOnly` |
 | 离线 ZIP 解压和本地 HTTP 检查 | `.\.github\scripts\test-demo.ps1` |
+
+[Repository checks](.github/workflows/checks.yml) 仅手动运行，推送和拉取请求都不会触发。默认分支收录此工作流后，有写入权限的协作者可以在 GitHub 的 **Actions → Repository checks → Run workflow** 中选择分支与检查项。默认的 `docs` 只检查文档，`firmware` 编译两套固件并运行本机测试，`demo` 在 Windows 上构建并验证演示包，`all` 运行全部三项。手动运行也会消耗仓库所有者的 Actions 额度。
 
 演示包检查在构建成功后运行。界面改动另按[演示路线](demo/README.md#演示路线)复核交互。实物行为按[联调指南](docs/guides/hardware-setup.md)记录，注明使用的固件和集成版本。
 
