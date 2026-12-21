@@ -1,0 +1,1534 @@
+{
+  "sha256": {
+    "examples/first_room/air.yaml": "67d3c9a9ef76c538c73d0b19aebba8c2b9c6c4b2c017d02e051af6b68f367a0d",
+    "examples/first_room/air_model.json": "c7deb4d170f9234e9c3039f563af5ea054cd605fde6c363e1e978837aecccb9a",
+    "examples/first_room/air_lab.py": "6303175c019b936aeb5aca888b6d1c30ef8dc31c9ad5034749bfcca459783822",
+    "examples/first_room/air_sim.py": "8dd1fe7ba2fd5eedc7625d7b5ad44d21dcb7e6d53bb2a39b7d1d9e9fc1823eb9",
+    "tests/air_browser.cjs": "e34c6746a8fffee5954100eb8dff7616a2069dbab7d7ebf54038aa1152543829"
+  },
+  "integration_sha256": {
+    "__init__.py": "da1e5e45545d7ad69b665f8f7c105d675674538384d3bd0a6be21dd1392a45b0",
+    "binary_sensor.py": "f9de6032f6251ba9325451c7fa6028e24212ac4fd6b4ec7466349191fcdf9b69",
+    "button.py": "908e823940fd92f2a7ae3d02df45f09a9183fd6c0e55a27ad56793b53930314e",
+    "config_flow.py": "799ebe49a71c522fb9d858374d7132fdb472d68088b9d6c8c9b38568e0b67095",
+    "const.py": "3188ce58872689801de4c57c25d0e3a396573c274c4b49fecc80917d810b8e04",
+    "coordinator.py": "eda5d4fde5af582f65accda462160c40ea399a16e22262c49d1a8753aad4ba1f",
+    "diagnostics.py": "935f7fe68219e61ed23fcd3298e42c079e051bfa43fd4eba175f4c60af16be67",
+    "entity.py": "b3981d0e1302782c322e30ff093027ed01f360a4db73549ac23f1aebdeeba7d4",
+    "frontend/panel.js": "694370b6b713cde996d029884b38067bb75c4ccc49c060087f6c87f897f85f50",
+    "frontend/spatial/BufferGeometryUtils.js": "a63879ed77f912f89cef6fe833e833b4ba6dd1fd6ec6489a8e4bff22f2abac47",
+    "frontend/spatial/GLTFLoader.js": "aa40e0c336f11e6e3abf2ece849ad277a2bb05a706ee9d96a8c346ebfb595c0e",
+    "frontend/spatial/devices.css": "69a7e267f34158ed0af2479592a5056c89710fb309e405bd438f4dcefd46bf01",
+    "frontend/spatial/devices.js": "65f163ab7c533f59ad0c40b141db5134d1be9b95bf7b2b7d55ee89d6182135ae",
+    "frontend/spatial/house-view.js": "7088526b09c12dcbc80c0d18297b053f0894ff8cddbc114e9b798f5eeaa59fbd",
+    "frontend/spatial/mercado-scene.js": "9707fbe21eb66ed9b8460814a2138db4a0381c136ceb069332e9c8dfd3d14857",
+    "frontend/spatial/objects.js": "8e3dc2c85634d9f37b1fa427cdec5201d541a26bc42e51dfe6319672bbbc239a",
+    "frontend/spatial/residential-structure.js": "e4d61967934a59c3457cce85e60442bcb878268502a58d03709476579bbe4a81",
+    "frontend/spatial/space-twin-view.css": "e4a40d8655ff0423a786085dbc78760ee0a602aee55d07b8e6d1520d0e4557f2",
+    "frontend/spatial/space-twin-view.js": "0debcc5f59cef513c53f3342cdbc05d6642b1d61d8167049c13797af8134b968",
+    "frontend/spatial/three.module.js": "450d60513f2a2148c9648d89418c5507908455458b191747be2492262791693c",
+    "frontend/spatial/twin-scene.js": "6854fc51eb780e228ace7a6366e4fb30fabcf784fa0ecf4450dce5e0127f199c",
+    "house.py": "f56a9d8fbea3b06b0280516c447da1e05e42957842d13b2412775f9d2c66d44e",
+    "ir_library.py": "9adcae3dd302814950044ffe3015043cf67a73ad2a4334ac5391602dc9607371",
+    "ir_services.py": "706441b4b15bf2459a3e3fd521c3956c4397a5a3159c35796fb570d73773c2a4",
+    "panel.py": "da802fa399f466fc17cb4dcb3f8a972db2ef6eece384e58de7ec902e3b78475a",
+    "protocol.py": "cf9686ad3c540672875f7c799360618e8b7545dd8af3a4dc131fd971b1e12f0a",
+    "reference.py": "706777bc5fa819785a974c960f33957da0084e5d766e0b88156e4f9ad5b362ce",
+    "relation.py": "e2342d5bab80a2c03fb3a5987f2dca183183f751e6a88b27e8aa1ddde2bf8718",
+    "select.py": "389497289ea8d66f26926132f73053e96ed986458336c72c9d5059bc2134b168",
+    "sensor.py": "fb3c706bc9324e3bcbb8cd3950211ee93806ca3717594c5b275677d113b911f6",
+    "spatial_model.py": "f56b19e4033463d8e9441d7be65425326fcf9590b1ddd8187f0295b3d2550f01",
+    "switch.py": "07517fba030ecc30b1a308433d945c774ad32dfb0fa47b3d6499268ed5836e0c"
+  },
+  "core": "2026.12.2",
+  "first": {
+    "pid": 450,
+    "ids": {
+      "light.qyzl_desk": "401435bb29167c6b5c55dc9b2e368aea",
+      "sensor.air_temperature": "f474a7e7be83255458fafe2fbf3acbfe",
+      "sensor.air_humidity": "f474a7e7be83255458fafe2fbf3acbfe",
+      "sensor.spare_humidity": "2d53af1c4db2531adaf8dd02ed2d1735",
+      "switch.air_mist": "04e27f4145ebf4ae8dcfc261116d8289"
+    },
+    "positions": {
+      "sensor.air_humidity": [
+        -1.55,
+        0.85,
+        -1.25
+      ],
+      "switch.air_mist": [
+        1.35,
+        0,
+        0.45
+      ],
+      "light.qyzl_desk": [
+        -1.2,
+        0.65,
+        0.8
+      ]
+    },
+    "room": {
+      "humidity_entity_id": "sensor.air_humidity",
+      "area_id": "living",
+      "name": "Living",
+      "floor_id": "main",
+      "temperature_entity_id": "sensor.air_temperature",
+      "selected_temperature_entity_id": "sensor.air_temperature",
+      "device_ids": [
+        "04e27f4145ebf4ae8dcfc261116d8289",
+        "401435bb29167c6b5c55dc9b2e368aea",
+        "f474a7e7be83255458fafe2fbf3acbfe"
+      ],
+      "entity_ids": [
+        "light.qyzl_desk",
+        "sensor.air_humidity",
+        "sensor.air_mist_power",
+        "sensor.air_temperature",
+        "sensor.qyzl_desk_power",
+        "switch.air_mist"
+      ],
+      "item_ids": [
+        "console",
+        "table"
+      ]
+    },
+    "model": {
+      "schema_version": "quanyu.spatial-model/v1",
+      "model_id": "quanyu.air",
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      },
+      "metadata": {
+        "name": "模拟客厅",
+        "origin": "demo_fixture",
+        "updated_at": "2026-12-21T00:00:00Z",
+        "air_demo": true,
+        "scene_rule": "automation.qyzl_air",
+        "device_models": {
+          "f474a7e7be83255458fafe2fbf3acbfe": "sensor",
+          "04e27f4145ebf4ae8dcfc261116d8289": "humidifier",
+          "401435bb29167c6b5c55dc9b2e368aea": "lamp"
+        }
+      },
+      "spaces": [
+        {
+          "id": "floor:main",
+          "type": "floor",
+          "key": "main",
+          "name": "一层",
+          "parent_id": null,
+          "ha": {},
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "room:living",
+          "type": "room",
+          "key": "living",
+          "name": "客厅",
+          "parent_id": "floor:main",
+          "ha": {
+            "area_id": "living"
+          },
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [],
+      "resources": [],
+      "items": [
+        {
+          "id": "console",
+          "space_id": "room:living",
+          "name": "边柜",
+          "position": [
+            -1.55,
+            0,
+            -1.25
+          ],
+          "size": [
+            1.3,
+            0.85,
+            0.55
+          ]
+        },
+        {
+          "id": "table",
+          "space_id": "room:living",
+          "name": "茶几",
+          "position": [
+            -1.2,
+            0,
+            0.8
+          ],
+          "size": [
+            1.4,
+            0.65,
+            0.85
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "device_id": "f474a7e7be83255458fafe2fbf3acbfe",
+          "on_item_id": "console",
+          "offset_xz": [
+            0,
+            0
+          ]
+        },
+        {
+          "device_id": "04e27f4145ebf4ae8dcfc261116d8289",
+          "position": [
+            1.35,
+            0,
+            0.45
+          ]
+        },
+        {
+          "device_id": "401435bb29167c6b5c55dc9b2e368aea",
+          "on_item_id": "table",
+          "offset_xz": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "query": {
+      "paths": {
+        "room:living": [
+          "room:living"
+        ]
+      },
+      "nodes": {
+        "room:living": {
+          "id": "room:living",
+          "type": "room",
+          "name": "Living",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "living"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "console",
+            "table",
+            "ha/04e27f4145ebf4ae8dcfc261116d8289",
+            "ha/401435bb29167c6b5c55dc9b2e368aea",
+            "ha/f474a7e7be83255458fafe2fbf3acbfe"
+          ],
+          "temperature_entity_id": "sensor.air_temperature",
+          "humidity_entity_id": "sensor.air_humidity"
+        },
+        "console": {
+          "id": "console",
+          "type": "item",
+          "kind": null,
+          "name": "边柜",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0,
+            -1.25
+          ],
+          "size": [
+            1.3,
+            0.85,
+            0.55
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "table": {
+          "id": "table",
+          "type": "item",
+          "kind": null,
+          "name": "茶几",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0,
+            0.8
+          ],
+          "size": [
+            1.4,
+            0.65,
+            0.85
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "ha/04e27f4145ebf4ae8dcfc261116d8289": {
+          "id": "ha/04e27f4145ebf4ae8dcfc261116d8289",
+          "type": "ha_device",
+          "name": "客厅加湿器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            1.35,
+            0,
+            0.45
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": true,
+          "ha": {
+            "device_id": "04e27f4145ebf4ae8dcfc261116d8289",
+            "entity_ids": [
+              "sensor.air_mist_power",
+              "switch.air_mist"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/401435bb29167c6b5c55dc9b2e368aea": {
+          "id": "ha/401435bb29167c6b5c55dc9b2e368aea",
+          "type": "ha_device",
+          "name": "客厅台灯",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0.65,
+            0.8
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "table",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "401435bb29167c6b5c55dc9b2e368aea",
+            "entity_ids": [
+              "light.qyzl_desk",
+              "sensor.qyzl_desk_power"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/f474a7e7be83255458fafe2fbf3acbfe": {
+          "id": "ha/f474a7e7be83255458fafe2fbf3acbfe",
+          "type": "ha_device",
+          "name": "客厅温湿度传感器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0.85,
+            -1.25
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "console",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "f474a7e7be83255458fafe2fbf3acbfe",
+            "entity_ids": [
+              "sensor.air_humidity",
+              "sensor.air_temperature"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [
+            "sensor.air_temperature"
+          ],
+          "humidity_entity_ids": [
+            "sensor.air_humidity"
+          ]
+        }
+      },
+      "observations": {
+        "sensor.air_temperature": {
+          "entity_id": "sensor.air_temperature",
+          "value": 24.0,
+          "unit": "°C",
+          "available": true,
+          "last_updated": "2026-12-21T10:09:00.628179+00:00",
+          "last_reported": "2026-12-21T10:09:00.628179+00:00",
+          "context_id": "01MAC16W6MRZR6HWJQ290EWB7Y"
+        },
+        "sensor.air_humidity": {
+          "entity_id": "sensor.air_humidity",
+          "value": 48.0,
+          "unit": "%",
+          "available": true,
+          "last_updated": "2026-12-21T10:09:00.628810+00:00",
+          "last_reported": "2026-12-21T10:09:00.628810+00:00",
+          "context_id": "01MAC16W6MNMCZJZV9VSN38K0P"
+        }
+      }
+    },
+    "browser_commands": [
+      {
+        "topic": "lab/lamp/set",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:17.197966+00:00"
+      },
+      {
+        "topic": "lab/lamp/set",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:18.031175+00:00"
+      },
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:24.063752+00:00"
+      },
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:34.167819+00:00"
+      },
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:47.163770+00:00"
+      },
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:57.871691+00:00"
+      }
+    ],
+    "browser_feedback": [
+      {
+        "topic": "lab/qyzl_desk",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:17.198739+00:00"
+      },
+      {
+        "topic": "lab/qyzl_desk",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:18.031896+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:21.014305+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:25.065498+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:35.169468+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:36.286844+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:41.896816+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:44.113874+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "ON",
+        "time": "2026-12-21T10:09:53.165754+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:09:54.821524+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:10:01.978845+00:00"
+      }
+    ]
+  },
+  "closed": {
+    "samples": [
+      {
+        "state": [
+          48.0,
+          "off",
+          "drying"
+        ],
+        "humidity_at": "2026-12-21T10:10:01.979909+00:00",
+        "switch_at": "2026-12-21T10:09:54.821795+00:00",
+        "context": "01MAC18R3VJK21GNWFDRF7PZX9"
+      },
+      {
+        "state": [
+          45.0,
+          "off",
+          "drying"
+        ],
+        "humidity_at": "2026-12-21T10:10:05.475469+00:00",
+        "switch_at": "2026-12-21T10:09:54.821795+00:00",
+        "context": "01MAC18VH3D6P24CN73WBFCP5K"
+      },
+      {
+        "state": [
+          42.0,
+          "off",
+          "drying"
+        ],
+        "humidity_at": "2026-12-21T10:10:06.477067+00:00",
+        "switch_at": "2026-12-21T10:09:54.821795+00:00",
+        "context": "01MAC18WGD2GBHD189ZG9PXQQ5"
+      },
+      {
+        "state": [
+          39.0,
+          "off",
+          "waiting"
+        ],
+        "humidity_at": "2026-12-21T10:10:07.478848+00:00",
+        "switch_at": "2026-12-21T10:09:54.821795+00:00",
+        "context": "01MAC18XFPENC7K0M6HBDY4VY5"
+      },
+      {
+        "state": [
+          39.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:07.478848+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC18XFPENC7K0M6HBDY4VY5"
+      },
+      {
+        "state": [
+          41.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:09.569764+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC18ZH1S3CHZPJF8Q4JB5JQ"
+      },
+      {
+        "state": [
+          43.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:10.571189+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC190GBJKN82Q73DP41N1DP"
+      },
+      {
+        "state": [
+          45.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:11.573031+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC191FNQHKR0P6ZV0AESQ2W"
+      },
+      {
+        "state": [
+          47.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:12.574898+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC192EYHH2DD6EBZQTXD7YZ"
+      },
+      {
+        "state": [
+          49.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:13.576272+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC193E8PVZM97KKF5GD8GR3"
+      },
+      {
+        "state": [
+          51.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:14.578170+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC194DJB7PE2D5XKHQPFGG7"
+      },
+      {
+        "state": [
+          53.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:15.579753+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC195CV7T3PF1VCHNR89TQR"
+      },
+      {
+        "state": [
+          55.0,
+          "on",
+          "running"
+        ],
+        "humidity_at": "2026-12-21T10:10:16.581496+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC196C55ME66VVP50AGTWW5"
+      },
+      {
+        "state": [
+          57.0,
+          "on",
+          "stopping"
+        ],
+        "humidity_at": "2026-12-21T10:10:17.582853+00:00",
+        "switch_at": "2026-12-21T10:10:08.525861+00:00",
+        "context": "01MAC197BEXS55J6078XP8TTMT"
+      },
+      {
+        "state": [
+          57.0,
+          "off",
+          "done"
+        ],
+        "humidity_at": "2026-12-21T10:10:17.582853+00:00",
+        "switch_at": "2026-12-21T10:10:18.625770+00:00",
+        "context": "01MAC197BEXS55J6078XP8TTMT"
+      }
+    ],
+    "traces": [
+      {
+        "run_id": "f85890b56d754af11748d37d018271dd",
+        "context": {
+          "id": "01MAC18XFQ4WQ9CMFGW1AAEAMX",
+          "parent_id": "01MAC18XFPENC7K0M6HBDY4VY5",
+          "user_id": null
+        },
+        "timestamp": {
+          "start": "2026-12-21T10:10:07.479139+00:00",
+          "finish": "2026-12-21T10:10:07.480182+00:00"
+        },
+        "last_step": "action/0",
+        "trace": {
+          "trigger/0": [
+            {
+              "path": "trigger/0",
+              "timestamp": "2026-12-21T10:10:07.479168+00:00",
+              "changed_variables": {
+                "this": {
+                  "entity_id": "automation.qyzl_air",
+                  "state": "on",
+                  "attributes": {
+                    "id": "qyzl_air",
+                    "last_triggered": "2026-12-21T10:09:57.827626+00:00",
+                    "mode": "single",
+                    "current": 0,
+                    "friendly_name": "QYZL Air"
+                  },
+                  "last_changed": "2026-12-21T10:08:58.820370+00:00",
+                  "last_reported": "2026-12-21T10:09:57.828890+00:00",
+                  "last_updated": "2026-12-21T10:09:57.828890+00:00",
+                  "context": {
+                    "id": "01MAC18M23YVZGKHZC6YB1PFG3",
+                    "parent_id": "01MAC18M2354ZQRY6RGESC6E1E",
+                    "user_id": null
+                  }
+                },
+                "trigger": {
+                  "id": "0",
+                  "idx": "0",
+                  "alias": null,
+                  "platform": "event",
+                  "event": {
+                    "event_type": "quanyu_zhilian_room_humidity",
+                    "data": {
+                      "area_id": "living",
+                      "observation": {
+                        "entity_id": "sensor.air_humidity",
+                        "value": 39.0,
+                        "unit": "%",
+                        "available": true,
+                        "last_updated": "2026-12-21T10:10:07.478848+00:00",
+                        "last_reported": "2026-12-21T10:10:07.478848+00:00",
+                        "context_id": "01MAC18XFPENC7K0M6HBDY4VY5"
+                      },
+                      "previous_percent": 42.0
+                    },
+                    "origin": "LOCAL",
+                    "time_fired": "2026-12-21T10:10:07.479027+00:00",
+                    "context": {
+                      "id": "01MAC18XFPENC7K0M6HBDY4VY5",
+                      "parent_id": null,
+                      "user_id": null
+                    }
+                  },
+                  "description": "event 'quanyu_zhilian_room_humidity'"
+                }
+              }
+            }
+          ],
+          "condition/0": [
+            {
+              "path": "condition/0",
+              "timestamp": "2026-12-21T10:10:07.479198+00:00",
+              "result": {
+                "result": true,
+                "entities": [
+                  "switch.air_mist"
+                ]
+              }
+            }
+          ],
+          "action/0": [
+            {
+              "path": "action/0",
+              "timestamp": "2026-12-21T10:10:07.479443+00:00",
+              "changed_variables": {
+                "context": {
+                  "id": "01MAC18XFQ4WQ9CMFGW1AAEAMX",
+                  "parent_id": "01MAC18XFPENC7K0M6HBDY4VY5",
+                  "user_id": null
+                }
+              },
+              "result": {
+                "params": {
+                  "domain": "switch",
+                  "service": "turn_on",
+                  "service_data": {},
+                  "target": {
+                    "entity_id": [
+                      "switch.air_mist"
+                    ]
+                  }
+                },
+                "running_script": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run_id": "fefed3c18ac13c8956f86d5e5326b9c7",
+        "context": {
+          "id": "01MAC197BFAC36ARJXRXPZY1NG",
+          "parent_id": "01MAC197BEXS55J6078XP8TTMT",
+          "user_id": null
+        },
+        "timestamp": {
+          "start": "2026-12-21T10:10:17.583024+00:00",
+          "finish": "2026-12-21T10:10:17.584159+00:00"
+        },
+        "last_step": "action/0",
+        "trace": {
+          "trigger/0": [
+            {
+              "path": "trigger/0",
+              "timestamp": "2026-12-21T10:10:17.583045+00:00",
+              "changed_variables": {
+                "this": {
+                  "entity_id": "automation.qyzl_air",
+                  "state": "on",
+                  "attributes": {
+                    "id": "qyzl_air",
+                    "last_triggered": "2026-12-21T10:10:07.479340+00:00",
+                    "mode": "single",
+                    "current": 0,
+                    "friendly_name": "QYZL Air"
+                  },
+                  "last_changed": "2026-12-21T10:08:58.820370+00:00",
+                  "last_reported": "2026-12-21T10:10:07.480156+00:00",
+                  "last_updated": "2026-12-21T10:10:07.480156+00:00",
+                  "context": {
+                    "id": "01MAC18XFQ4WQ9CMFGW1AAEAMX",
+                    "parent_id": "01MAC18XFPENC7K0M6HBDY4VY5",
+                    "user_id": null
+                  }
+                },
+                "trigger": {
+                  "id": "0",
+                  "idx": "0",
+                  "alias": null,
+                  "platform": "event",
+                  "event": {
+                    "event_type": "quanyu_zhilian_room_humidity",
+                    "data": {
+                      "area_id": "living",
+                      "observation": {
+                        "entity_id": "sensor.air_humidity",
+                        "value": 57.0,
+                        "unit": "%",
+                        "available": true,
+                        "last_updated": "2026-12-21T10:10:17.582853+00:00",
+                        "last_reported": "2026-12-21T10:10:17.582853+00:00",
+                        "context_id": "01MAC197BEXS55J6078XP8TTMT"
+                      },
+                      "previous_percent": 55.0
+                    },
+                    "origin": "LOCAL",
+                    "time_fired": "2026-12-21T10:10:17.582939+00:00",
+                    "context": {
+                      "id": "01MAC197BEXS55J6078XP8TTMT",
+                      "parent_id": null,
+                      "user_id": null
+                    }
+                  },
+                  "description": "event 'quanyu_zhilian_room_humidity'"
+                }
+              }
+            }
+          ],
+          "condition/0": [
+            {
+              "path": "condition/0",
+              "timestamp": "2026-12-21T10:10:17.583062+00:00",
+              "result": {
+                "result": true,
+                "entities": [
+                  "switch.air_mist"
+                ]
+              }
+            }
+          ],
+          "action/0": [
+            {
+              "path": "action/0",
+              "timestamp": "2026-12-21T10:10:17.583256+00:00",
+              "changed_variables": {
+                "context": {
+                  "id": "01MAC197BFAC36ARJXRXPZY1NG",
+                  "parent_id": "01MAC197BEXS55J6078XP8TTMT",
+                  "user_id": null
+                }
+              },
+              "result": {
+                "params": {
+                  "domain": "switch",
+                  "service": "turn_off",
+                  "service_data": {},
+                  "target": {
+                    "entity_id": [
+                      "switch.air_mist"
+                    ]
+                  }
+                },
+                "running_script": false
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "commands": [
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "ON",
+        "time": "2026-12-21T10:10:07.523776+00:00"
+      },
+      {
+        "topic": "lab/air_mist/set",
+        "payload": "OFF",
+        "time": "2026-12-21T10:10:17.623807+00:00"
+      }
+    ],
+    "feedback": [
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:10:04.472950+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "ON",
+        "time": "2026-12-21T10:10:08.525565+00:00"
+      },
+      {
+        "topic": "lab/air_mist",
+        "payload": "OFF",
+        "time": "2026-12-21T10:10:18.625449+00:00"
+      }
+    ],
+    "history": [
+      "0 分 · 开始变干 · 48%，每秒模拟 1 分钟",
+      "1 分 · 湿度 45%",
+      "2 分 · 湿度 42%",
+      "3 分 · 湿度 39% < 40%，等待 HA 启动指令",
+      "3 分 · 收到启动指令，等待设备回报（模拟 1 分钟）",
+      "4 分 · 加湿器回报运行，开始增湿",
+      "5 分 · 湿度 41%",
+      "6 分 · 湿度 43%",
+      "7 分 · 湿度 45%",
+      "8 分 · 湿度 47%",
+      "9 分 · 湿度 49%",
+      "10 分 · 湿度 51%",
+      "11 分 · 湿度 53%",
+      "12 分 · 湿度 55%",
+      "13 分 · 湿度 57% > 55%，等待 HA 停机指令",
+      "13 分 · 收到停止指令，等待设备回报（模拟 1 分钟）",
+      "14 分 · 加湿器回报停机，湿度 57%"
+    ],
+    "query": {
+      "paths": {
+        "room:living": [
+          "room:living"
+        ]
+      },
+      "nodes": {
+        "room:living": {
+          "id": "room:living",
+          "type": "room",
+          "name": "Living",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "living"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "console",
+            "table",
+            "ha/04e27f4145ebf4ae8dcfc261116d8289",
+            "ha/401435bb29167c6b5c55dc9b2e368aea",
+            "ha/f474a7e7be83255458fafe2fbf3acbfe"
+          ],
+          "temperature_entity_id": "sensor.air_temperature",
+          "humidity_entity_id": "sensor.air_humidity"
+        },
+        "console": {
+          "id": "console",
+          "type": "item",
+          "kind": null,
+          "name": "边柜",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0,
+            -1.25
+          ],
+          "size": [
+            1.3,
+            0.85,
+            0.55
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "table": {
+          "id": "table",
+          "type": "item",
+          "kind": null,
+          "name": "茶几",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0,
+            0.8
+          ],
+          "size": [
+            1.4,
+            0.65,
+            0.85
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "ha/04e27f4145ebf4ae8dcfc261116d8289": {
+          "id": "ha/04e27f4145ebf4ae8dcfc261116d8289",
+          "type": "ha_device",
+          "name": "客厅加湿器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            1.35,
+            0,
+            0.45
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": true,
+          "ha": {
+            "device_id": "04e27f4145ebf4ae8dcfc261116d8289",
+            "entity_ids": [
+              "sensor.air_mist_power",
+              "switch.air_mist"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/401435bb29167c6b5c55dc9b2e368aea": {
+          "id": "ha/401435bb29167c6b5c55dc9b2e368aea",
+          "type": "ha_device",
+          "name": "客厅台灯",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0.65,
+            0.8
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "table",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "401435bb29167c6b5c55dc9b2e368aea",
+            "entity_ids": [
+              "light.qyzl_desk",
+              "sensor.qyzl_desk_power"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/f474a7e7be83255458fafe2fbf3acbfe": {
+          "id": "ha/f474a7e7be83255458fafe2fbf3acbfe",
+          "type": "ha_device",
+          "name": "客厅温湿度传感器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0.85,
+            -1.25
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "console",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "f474a7e7be83255458fafe2fbf3acbfe",
+            "entity_ids": [
+              "sensor.air_humidity",
+              "sensor.air_temperature"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [
+            "sensor.air_temperature"
+          ],
+          "humidity_entity_ids": [
+            "sensor.air_humidity"
+          ]
+        }
+      },
+      "observations": {
+        "sensor.air_temperature": {
+          "entity_id": "sensor.air_temperature",
+          "value": 24.0,
+          "unit": "°C",
+          "available": true,
+          "last_updated": "2026-12-21T10:09:00.628179+00:00",
+          "last_reported": "2026-12-21T10:09:00.628179+00:00",
+          "context_id": "01MAC16W6MRZR6HWJQ290EWB7Y"
+        },
+        "sensor.air_humidity": {
+          "entity_id": "sensor.air_humidity",
+          "value": 57.0,
+          "unit": "%",
+          "available": true,
+          "last_updated": "2026-12-21T10:10:17.582853+00:00",
+          "last_reported": "2026-12-21T10:10:17.582853+00:00",
+          "context_id": "01MAC197BEXS55J6078XP8TTMT"
+        }
+      }
+    }
+  },
+  "restart": {
+    "pid": 512,
+    "ids": {
+      "light.qyzl_desk": "401435bb29167c6b5c55dc9b2e368aea",
+      "sensor.air_temperature": "f474a7e7be83255458fafe2fbf3acbfe",
+      "sensor.air_humidity": "f474a7e7be83255458fafe2fbf3acbfe",
+      "sensor.spare_humidity": "2d53af1c4db2531adaf8dd02ed2d1735",
+      "switch.air_mist": "04e27f4145ebf4ae8dcfc261116d8289"
+    },
+    "positions": {
+      "sensor.air_humidity": [
+        -1.55,
+        0.85,
+        -1.25
+      ],
+      "switch.air_mist": [
+        1.35,
+        0,
+        0.45
+      ],
+      "light.qyzl_desk": [
+        -1.2,
+        0.65,
+        0.8
+      ]
+    },
+    "room": {
+      "humidity_entity_id": "sensor.air_humidity",
+      "area_id": "living",
+      "name": "Living",
+      "floor_id": "main",
+      "temperature_entity_id": "sensor.air_temperature",
+      "selected_temperature_entity_id": "sensor.air_temperature",
+      "device_ids": [
+        "04e27f4145ebf4ae8dcfc261116d8289",
+        "401435bb29167c6b5c55dc9b2e368aea",
+        "f474a7e7be83255458fafe2fbf3acbfe"
+      ],
+      "entity_ids": [
+        "light.qyzl_desk",
+        "sensor.air_humidity",
+        "sensor.air_mist_power",
+        "sensor.air_temperature",
+        "sensor.qyzl_desk_power",
+        "switch.air_mist"
+      ],
+      "item_ids": [
+        "console",
+        "table"
+      ]
+    },
+    "model": {
+      "schema_version": "quanyu.spatial-model/v1",
+      "model_id": "quanyu.air",
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      },
+      "metadata": {
+        "name": "模拟客厅",
+        "origin": "demo_fixture",
+        "updated_at": "2026-12-21T00:00:00Z",
+        "air_demo": true,
+        "scene_rule": "automation.qyzl_air",
+        "device_models": {
+          "f474a7e7be83255458fafe2fbf3acbfe": "sensor",
+          "04e27f4145ebf4ae8dcfc261116d8289": "humidifier",
+          "401435bb29167c6b5c55dc9b2e368aea": "lamp"
+        }
+      },
+      "spaces": [
+        {
+          "id": "floor:main",
+          "type": "floor",
+          "key": "main",
+          "name": "一层",
+          "parent_id": null,
+          "ha": {},
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "room:living",
+          "type": "room",
+          "key": "living",
+          "name": "客厅",
+          "parent_id": "floor:main",
+          "ha": {
+            "area_id": "living"
+          },
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [],
+      "resources": [],
+      "items": [
+        {
+          "id": "console",
+          "space_id": "room:living",
+          "name": "边柜",
+          "position": [
+            -1.55,
+            0,
+            -1.25
+          ],
+          "size": [
+            1.3,
+            0.85,
+            0.55
+          ]
+        },
+        {
+          "id": "table",
+          "space_id": "room:living",
+          "name": "茶几",
+          "position": [
+            -1.2,
+            0,
+            0.8
+          ],
+          "size": [
+            1.4,
+            0.65,
+            0.85
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "device_id": "f474a7e7be83255458fafe2fbf3acbfe",
+          "on_item_id": "console",
+          "offset_xz": [
+            0,
+            0
+          ]
+        },
+        {
+          "device_id": "04e27f4145ebf4ae8dcfc261116d8289",
+          "position": [
+            1.35,
+            0,
+            0.45
+          ]
+        },
+        {
+          "device_id": "401435bb29167c6b5c55dc9b2e368aea",
+          "on_item_id": "table",
+          "offset_xz": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "query": {
+      "paths": {
+        "room:living": [
+          "room:living"
+        ]
+      },
+      "nodes": {
+        "room:living": {
+          "id": "room:living",
+          "type": "room",
+          "name": "Living",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "living"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "console",
+            "table",
+            "ha/04e27f4145ebf4ae8dcfc261116d8289",
+            "ha/401435bb29167c6b5c55dc9b2e368aea",
+            "ha/f474a7e7be83255458fafe2fbf3acbfe"
+          ],
+          "temperature_entity_id": "sensor.air_temperature",
+          "humidity_entity_id": "sensor.air_humidity"
+        },
+        "console": {
+          "id": "console",
+          "type": "item",
+          "kind": null,
+          "name": "边柜",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0,
+            -1.25
+          ],
+          "size": [
+            1.3,
+            0.85,
+            0.55
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "table": {
+          "id": "table",
+          "type": "item",
+          "kind": null,
+          "name": "茶几",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0,
+            0.8
+          ],
+          "size": [
+            1.4,
+            0.65,
+            0.85
+          ],
+          "yaw": null,
+          "ha": null
+        },
+        "ha/04e27f4145ebf4ae8dcfc261116d8289": {
+          "id": "ha/04e27f4145ebf4ae8dcfc261116d8289",
+          "type": "ha_device",
+          "name": "客厅加湿器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            1.35,
+            0,
+            0.45
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": true,
+          "ha": {
+            "device_id": "04e27f4145ebf4ae8dcfc261116d8289",
+            "entity_ids": [
+              "sensor.air_mist_power",
+              "switch.air_mist"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/401435bb29167c6b5c55dc9b2e368aea": {
+          "id": "ha/401435bb29167c6b5c55dc9b2e368aea",
+          "type": "ha_device",
+          "name": "客厅台灯",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.2,
+            0.65,
+            0.8
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "table",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "401435bb29167c6b5c55dc9b2e368aea",
+            "entity_ids": [
+              "light.qyzl_desk",
+              "sensor.qyzl_desk_power"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/f474a7e7be83255458fafe2fbf3acbfe": {
+          "id": "ha/f474a7e7be83255458fafe2fbf3acbfe",
+          "type": "ha_device",
+          "name": "客厅温湿度传感器",
+          "room_ids": [
+            "room:living"
+          ],
+          "frame": "room:living",
+          "position": [
+            -1.55,
+            0.85,
+            -1.25
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "console",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "f474a7e7be83255458fafe2fbf3acbfe",
+            "entity_ids": [
+              "sensor.air_humidity",
+              "sensor.air_temperature"
+            ],
+            "area_id": "living"
+          },
+          "temperature_entity_ids": [
+            "sensor.air_temperature"
+          ],
+          "humidity_entity_ids": [
+            "sensor.air_humidity"
+          ]
+        }
+      },
+      "observations": {
+        "sensor.air_temperature": {
+          "entity_id": "sensor.air_temperature",
+          "value": 24.0,
+          "unit": "°C",
+          "available": true,
+          "last_updated": "2026-12-21T10:10:24.215415+00:00",
+          "last_reported": "2026-12-21T10:10:24.215415+00:00",
+          "context_id": "01MAC19DTQVD5MWD3W079VDCW8"
+        },
+        "sensor.air_humidity": {
+          "entity_id": "sensor.air_humidity",
+          "value": 57.0,
+          "unit": "%",
+          "available": true,
+          "last_updated": "2026-12-21T10:10:24.215728+00:00",
+          "last_reported": "2026-12-21T10:10:24.215728+00:00",
+          "context_id": "01MAC19DTQNBYN06WFXK8TRER1"
+        }
+      }
+    },
+    "browser_commands": [],
+    "browser_feedback": []
+  }
+}

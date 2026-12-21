@@ -5,7 +5,7 @@ import { demoEntitiesQuanyu } from "./entities";
 import { DEVICE_LINKS, linkedDeviceId } from "./device-links";
 
 export const configEntryId = "qyzl-demo-integration";
-export const demoDevicesQuanyu: DeviceRegistryEntry[] = demoAreasQuanyu.map(({area_id, name}, index) => {
+export const demoDevicesQuanyu: DeviceRegistryEntry[] = demoAreasQuanyu.slice(0, 4).map(({area_id, name}, index) => {
   const suffix = `0${index + 1}`;
   const id = `qyzl-cyd-${suffix}`;
   return {

@@ -1,0 +1,24 @@
+A OK
+B OK
+C OK
+D OK
+E OK
+F-J OK
+UI OK
+OBS OK
+2026-12-16 23:44:48.030+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:44:48.032+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:44:51.747+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9ZRE78D2S6XZN0S41D3RF16' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-16 23:44:53.674+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:44:53.676+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:44:57.251+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139949584602656] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:44:57.252+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139949584602656] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:44:57.252+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139949584602656] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:44:57.502+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9ZRE78D2S6XZN0S41D3RF16' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-16 23:44:59.664+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:44:59.666+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:45:02.429+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139685941384736] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:45:02.430+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139685941384736] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:45:02.431+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139685941384736] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:45:14.057+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:45:14.059+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant

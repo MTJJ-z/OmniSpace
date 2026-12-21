@@ -26,9 +26,30 @@ try {
             } catch { Start-Sleep -Milliseconds 250 }
         }
         if (!$page -or $page.Content -notmatch '/quanyu/space-card.js') { throw 'Missing demo entry point.' }
-        foreach ($asset in 'frontend_latest/main.js', 'quanyu/space-card.js', 'quanyu/vendor/three.module.js', 'quanyu/vendor/LICENSE') {
+        if ($page.Content -notmatch '/quanyu/spatial/space-twin-view.js') { throw 'Missing spatial view entry point.' }
+        $assets = @(
+            'frontend_latest/main.js', 'quanyu/space-card.js', 'quanyu/vendor/three.module.js', 'quanyu/vendor/LICENSE',
+            'quanyu/spatial/space-twin-view.js', 'quanyu/spatial/space-twin-view.css', 'quanyu/spatial/twin-scene.js',
+            'quanyu/spatial/three.module.js', 'quanyu/spatial/GLTFLoader.js', 'quanyu/spatial/BufferGeometryUtils.js',
+            'quanyu/residential-reference/floorplan-type-a-original.png', 'quanyu/residential-reference/whole-home.png',
+            'quanyu/residential-reference/public-zone.png', 'quanyu/residential-reference/bedrooms.png',
+            'quanyu/residential-reference/service-rooms.png'
+        )
+        foreach ($fixture in 'spatial-model', 'residential-approval') {
+            $model = Invoke-RestMethod "$url/quanyu/$fixture.fixture.json" -TimeoutSec 10
+            $resources = @($model.resources | Where-Object { $_.kind -eq 'gltf' })
+            if (!$resources.Count) { throw "Missing model in $fixture" }
+            foreach ($resource in $resources) {
+                if ($resource.uri -notmatch '^\./assets/[\w.-]+\.glb$') { throw "Unexpected model URI in $fixture" }
+                $assets += 'quanyu/spatial/' + $resource.uri.Substring(2)
+            }
+        }
+        foreach ($asset in $assets) {
             $response = Invoke-WebRequest "$url/$asset" -Method Head -UseBasicParsing
             if ([long](@($response.Headers['Content-Length'])[0]) -le 0) { throw "Empty asset: $asset" }
+            if ($asset.EndsWith('.glb') -and @($response.Headers['Content-Type'])[0] -ne 'model/gltf-binary') {
+                throw "Incorrect model content type: $asset"
+            }
         }
         Write-Host 'Verified offline demo package and HTTP assets.'
     } finally {

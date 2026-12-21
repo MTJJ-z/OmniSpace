@@ -17,8 +17,9 @@
 ## 修改放在哪里
 
 - **主仓库**维护文档、演示与固件。新目录使用小写英文，单词用连字符分隔。解释产品行为的文档以中文为主，技术名称和协议字段保留原文。
-- **HA 集成**在[独立仓库](https://github.com/MTJJ-z/ha-quanyu-zhilian)开发和发布。子模块通常检出固定提交。修改集成时先在独立仓库切换到开发分支，提交并发布后再更新主仓库引用。日常同步由[定时工作流](.github/workflows/sync-ha-integration.yml)完成。
-- **Demo**只修改 `demo/overlay/`、`demo/static/`、补丁和源脚本。`.frontend/` 和 `site/` 都能重新生成。保留第三方许可证，发布包不加入 Git。
+- **公开 HA 集成**在[独立仓库](https://github.com/MTJJ-z/ha-quanyu-zhilian)开发和发布。子模块通常检出固定提交。修改集成时先在独立仓库切换到开发分支，提交并发布后再更新主仓库引用。日常同步由[定时工作流](.github/workflows/sync-ha-integration.yml)完成。
+- **私有 HA 快照**保存在 [ha-dev/](ha-dev/)，随主仓库手动更新。更改空间视图、模型或住宅数据时，同时验证隔离 HA 与浏览器 Demo。公开集成的同步流程不发布私有快照。
+- **Demo**的界面定制在 `demo/overlay/` 和 `demo/static/`，户型参考图在 `demo/residential-reference/`。[构建脚本](demo/scripts/apply-overlay.py)将私有快照中的空间资源打入离线包。`.frontend/` 和 `site/` 都能重新生成。保留第三方许可证，发布包不加入 Git。
 - **固件**用 PlatformIO 打开 `firmware/cyd/`。两个环境共用 [main.cpp](firmware/cyd/src/main.cpp)，网关由 `gateway/` 启动，硬件自检由 `diagnostics/` 启动。按[固件模块索引](firmware/cyd/README.md#源码导航)定位实现。改协议时一起核对[消息格式](docs/architecture/mqtt-protocol.md)和集成兼容性。
 
 ## 提交前验证

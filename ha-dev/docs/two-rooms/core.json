@@ -1,0 +1,2438 @@
+{
+  "environment": {
+    "core": "2026.12.2",
+    "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "pid": 568,
+    "rule_sha256": "7ca90bedc90017c0d02d27789ef30f2221288f023f21a239a7f0adee93408c3e",
+    "integration": {
+      "__init__.py": "a233f1292ef667111da22f2c821586a5c451642f2a1379efb250c1189bd3b9c4",
+      "binary_sensor.py": "f9de6032f6251ba9325451c7fa6028e24212ac4fd6b4ec7466349191fcdf9b69",
+      "button.py": "908e823940fd92f2a7ae3d02df45f09a9183fd6c0e55a27ad56793b53930314e",
+      "config_flow.py": "799ebe49a71c522fb9d858374d7132fdb472d68088b9d6c8c9b38568e0b67095",
+      "const.py": "3188ce58872689801de4c57c25d0e3a396573c274c4b49fecc80917d810b8e04",
+      "coordinator.py": "eda5d4fde5af582f65accda462160c40ea399a16e22262c49d1a8753aad4ba1f",
+      "diagnostics.py": "935f7fe68219e61ed23fcd3298e42c079e051bfa43fd4eba175f4c60af16be67",
+      "entity.py": "b3981d0e1302782c322e30ff093027ed01f360a4db73549ac23f1aebdeeba7d4",
+      "house.py": "2f76a839f94c47ba607104ccb139b167706dcc1dfc2b9dbe9a4f2a9026f44a34",
+      "ir_library.py": "9adcae3dd302814950044ffe3015043cf67a73ad2a4334ac5391602dc9607371",
+      "ir_services.py": "706441b4b15bf2459a3e3fd521c3956c4397a5a3159c35796fb570d73773c2a4",
+      "panel.py": "f18e324e8ad77f6eee3825b02942943b58f026e924947b517915437492189632",
+      "protocol.py": "cf9686ad3c540672875f7c799360618e8b7545dd8af3a4dc131fd971b1e12f0a",
+      "select.py": "389497289ea8d66f26926132f73053e96ed986458336c72c9d5059bc2134b168",
+      "sensor.py": "fb3c706bc9324e3bcbb8cd3950211ee93806ca3717594c5b275677d113b911f6",
+      "spatial_model.py": "aa3c4571a1a02fde75472503a76de12af7728ffd4ae7b5660778ca3ca50722fa",
+      "switch.py": "07517fba030ecc30b1a308433d945c774ad32dfb0fa47b3d6499268ed5836e0c"
+    }
+  },
+  "A": {
+    "model": {
+      "schema_version": "quanyu.spatial-model/v1",
+      "model_id": "quanyu.first-room",
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      },
+      "metadata": {
+        "name": "首房隔离样例",
+        "origin": "demo_fixture",
+        "updated_at": "2026-12-14T08:00:00Z"
+      },
+      "spaces": [
+        {
+          "id": "floor:main",
+          "type": "floor",
+          "key": "main",
+          "name": "一层",
+          "parent_id": null,
+          "ha": {},
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "room:study",
+          "type": "room",
+          "key": "study",
+          "name": "书房",
+          "parent_id": "floor:main",
+          "ha": {
+            "area_id": "study"
+          },
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [],
+      "resources": [],
+      "items": [
+        {
+          "id": "desk",
+          "space_id": "room:study",
+          "name": "书桌",
+          "position": [
+            -1,
+            0,
+            0
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+          "on_item_id": "desk",
+          "offset_xz": [
+            0.5,
+            -0.2
+          ]
+        }
+      ]
+    },
+    "house": {
+      "nodes": {
+        "room:study": {
+          "id": "room:study",
+          "type": "room",
+          "name": "Study",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "study"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "desk",
+            "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+            "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+          ],
+          "temperature_entity_id": "sensor.qyzl_a"
+        },
+        "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+          "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+          "type": "ha_device",
+          "name": "qyzl_a",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "entity_ids": [
+              "sensor.qyzl_a"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ]
+        },
+        "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+          "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+          "type": "ha_device",
+          "name": "qyzl_desk",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            -0.5,
+            0.75,
+            -0.2
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "desk",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+            "entity_ids": [
+              "light.qyzl_desk"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": []
+        },
+        "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+          "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+          "type": "ha_device",
+          "name": "qyzl_b",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+            "entity_ids": [
+              "sensor.qyzl_b"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ]
+        },
+        "desk": {
+          "id": "desk",
+          "type": "item",
+          "kind": null,
+          "name": "书桌",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            -1,
+            0,
+            0
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ],
+          "yaw": null,
+          "ha": null
+        }
+      },
+      "rooms": {
+        "room:study": {
+          "area_id": "study",
+          "name": "Study",
+          "floor_id": "main",
+          "temperature_entity_id": "sensor.qyzl_a",
+          "selected_temperature_entity_id": "sensor.qyzl_a",
+          "device_ids": [
+            "35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "dbe1e3e7d578ef944b33080ae2423c2a",
+            "ebc2b5b45b96dc40be0e061fc0d9cb20"
+          ],
+          "entity_ids": [
+            "light.qyzl_desk",
+            "sensor.qyzl_a",
+            "sensor.qyzl_b"
+          ],
+          "item_ids": [
+            "desk"
+          ]
+        }
+      },
+      "devices": {
+        "dbe1e3e7d578ef944b33080ae2423c2a": {
+          "name": "qyzl_desk",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "temperature_entity_ids": []
+        },
+        "35288c2b446ffc51a33f7ca8d4bb7a7a": {
+          "name": "qyzl_a",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ]
+        },
+        "ebc2b5b45b96dc40be0e061fc0d9cb20": {
+          "name": "qyzl_b",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ]
+        }
+      },
+      "observations": {
+        "sensor.qyzl_a": {
+          "entity_id": "sensor.qyzl_a",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-15T14:15:05.536556+00:00",
+          "last_reported": "2026-12-15T14:15:05.536653+00:00",
+          "context_id": "01M9X0X520YBVSQQ67YQE42BCX"
+        },
+        "sensor.qyzl_b": {
+          "entity_id": "sensor.qyzl_b",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-15T14:15:05.537150+00:00",
+          "last_reported": "2026-12-15T14:15:05.537228+00:00",
+          "context_id": "01M9X0X5214T1XNRG5RGQ1W1KP"
+        }
+      },
+      "placements": {
+        "dbe1e3e7d578ef944b33080ae2423c2a": {
+          "valid": true,
+          "room_position": [
+            -0.5,
+            0.75,
+            -0.2
+          ]
+        }
+      }
+    }
+  },
+  "B": {
+    "invalid": [
+      {
+        "code": "invalid_model",
+        "message": "placement needs an existing support item"
+      },
+      {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      },
+      {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      }
+    ],
+    "cross_area_lamp": {
+      "valid": false,
+      "room_position": null
+    },
+    "store_sha256": "597aee3174463a3b31cf0a32d2e437e53393d04918465e10a6fc30d124773d03",
+    "pid": 611,
+    "model": {
+      "schema_version": "quanyu.spatial-model/v1",
+      "model_id": "quanyu.first-room",
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      },
+      "metadata": {
+        "name": "首房隔离样例",
+        "origin": "demo_fixture",
+        "updated_at": "2026-12-14T08:00:00Z"
+      },
+      "spaces": [
+        {
+          "id": "floor:main",
+          "type": "floor",
+          "key": "main",
+          "name": "一层",
+          "parent_id": null,
+          "ha": {},
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "room:study",
+          "type": "room",
+          "key": "study",
+          "name": "书房",
+          "parent_id": "floor:main",
+          "ha": {
+            "area_id": "study"
+          },
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [],
+      "resources": [],
+      "items": [
+        {
+          "id": "desk",
+          "space_id": "room:study",
+          "name": "New desk",
+          "position": [
+            0.5,
+            0,
+            0.5
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+          "on_item_id": "desk",
+          "offset_xz": [
+            0.5,
+            -0.2
+          ]
+        }
+      ]
+    },
+    "house": {
+      "nodes": {
+        "room:study": {
+          "id": "room:study",
+          "type": "room",
+          "name": "Study",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "study"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "desk",
+            "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+            "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+          ],
+          "temperature_entity_id": "sensor.qyzl_a"
+        },
+        "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+          "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+          "type": "ha_device",
+          "name": "qyzl_a",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "entity_ids": [
+              "sensor.qyzl_a"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ]
+        },
+        "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+          "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+          "type": "ha_device",
+          "name": "New lamp",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            1.0,
+            0.75,
+            0.3
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "desk",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+            "entity_ids": [
+              "light.qyzl_desk"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": []
+        },
+        "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+          "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+          "type": "ha_device",
+          "name": "qyzl_b",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+            "entity_ids": [
+              "sensor.qyzl_b"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ]
+        },
+        "desk": {
+          "id": "desk",
+          "type": "item",
+          "kind": null,
+          "name": "New desk",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            0.5,
+            0,
+            0.5
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ],
+          "yaw": null,
+          "ha": null
+        }
+      },
+      "rooms": {
+        "room:study": {
+          "area_id": "study",
+          "name": "Study",
+          "floor_id": "main",
+          "temperature_entity_id": "sensor.qyzl_a",
+          "selected_temperature_entity_id": "sensor.qyzl_a",
+          "device_ids": [
+            "35288c2b446ffc51a33f7ca8d4bb7a7a",
+            "dbe1e3e7d578ef944b33080ae2423c2a",
+            "ebc2b5b45b96dc40be0e061fc0d9cb20"
+          ],
+          "entity_ids": [
+            "light.qyzl_desk",
+            "sensor.qyzl_a",
+            "sensor.qyzl_b"
+          ],
+          "item_ids": [
+            "desk"
+          ]
+        }
+      },
+      "devices": {
+        "dbe1e3e7d578ef944b33080ae2423c2a": {
+          "name": "New lamp",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "temperature_entity_ids": []
+        },
+        "35288c2b446ffc51a33f7ca8d4bb7a7a": {
+          "name": "qyzl_a",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ]
+        },
+        "ebc2b5b45b96dc40be0e061fc0d9cb20": {
+          "name": "qyzl_b",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ]
+        }
+      },
+      "observations": {
+        "sensor.qyzl_a": {
+          "entity_id": "sensor.qyzl_a",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-15T14:15:10.080650+00:00",
+          "last_reported": "2026-12-15T14:15:10.080650+00:00",
+          "context_id": "01M9X0X9G0Z2193D33WCGHBETJ"
+        },
+        "sensor.qyzl_b": {
+          "entity_id": "sensor.qyzl_b",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-15T14:15:10.080854+00:00",
+          "last_reported": "2026-12-15T14:15:10.080854+00:00",
+          "context_id": "01M9X0X9G08J7DD450PYSM1BVH"
+        }
+      },
+      "placements": {
+        "dbe1e3e7d578ef944b33080ae2423c2a": {
+          "valid": true,
+          "room_position": [
+            1.0,
+            0.75,
+            0.3
+          ]
+        }
+      }
+    }
+  },
+  "C": {
+    "source": {
+      "entity_id": "sensor.qyzl_a",
+      "value": 28.0,
+      "unit": "°C",
+      "available": true,
+      "last_updated": "2026-12-15T14:15:10.102442+00:00",
+      "last_reported": "2026-12-15T14:15:10.102442+00:00",
+      "context_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ"
+    },
+    "trace": {
+      "run_id": "b50dcde30515917fbb45c2868fc1b9d7",
+      "context": {
+        "id": "01M9X0X9GPDJXBW2QA4CHNF8WB",
+        "parent_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+        "user_id": null
+      },
+      "timestamp": {
+        "start": "2026-12-15T14:15:10.102620+00:00",
+        "finish": "2026-12-15T14:15:10.103824+00:00"
+      },
+      "last_step": "action/0",
+      "trace": {
+        "trigger/0": [
+          {
+            "path": "trigger/0",
+            "timestamp": "2026-12-15T14:15:10.102657+00:00",
+            "changed_variables": {
+              "this": {
+                "entity_id": "automation.qyzl_study_warm",
+                "state": "on",
+                "attributes": {
+                  "id": "qyzl_study_warm",
+                  "last_triggered": null,
+                  "mode": "single",
+                  "current": 0,
+                  "friendly_name": "QYZL Study Warm"
+                },
+                "last_changed": "2026-12-15T14:15:05.410937+00:00",
+                "last_reported": "2026-12-15T14:15:05.410937+00:00",
+                "last_updated": "2026-12-15T14:15:05.410937+00:00",
+                "context": {
+                  "id": "01M9X0X4Y28FWGQ7HVVD6B5QQ4",
+                  "parent_id": null,
+                  "user_id": null
+                }
+              },
+              "trigger": {
+                "id": "0",
+                "idx": "0",
+                "alias": null,
+                "platform": "event",
+                "event": {
+                  "event_type": "quanyu_zhilian_room_temperature",
+                  "data": {
+                    "area_id": "study",
+                    "observation": {
+                      "entity_id": "sensor.qyzl_a",
+                      "value": 28.0,
+                      "unit": "°C",
+                      "available": true,
+                      "last_updated": "2026-12-15T14:15:10.102442+00:00",
+                      "last_reported": "2026-12-15T14:15:10.102442+00:00",
+                      "context_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ"
+                    },
+                    "previous_c": 24.0,
+                    "current_c": 28.0
+                  },
+                  "origin": "LOCAL",
+                  "time_fired": "2026-12-15T14:15:10.102521+00:00",
+                  "context": {
+                    "id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+                    "parent_id": null,
+                    "user_id": null
+                  }
+                },
+                "description": "event 'quanyu_zhilian_room_temperature'"
+              }
+            }
+          }
+        ],
+        "condition/0": [
+          {
+            "path": "condition/0",
+            "timestamp": "2026-12-15T14:15:10.102684+00:00",
+            "result": {
+              "result": true,
+              "entities": []
+            }
+          }
+        ],
+        "action/0": [
+          {
+            "path": "action/0",
+            "timestamp": "2026-12-15T14:15:10.103134+00:00",
+            "changed_variables": {
+              "context": {
+                "id": "01M9X0X9GPDJXBW2QA4CHNF8WB",
+                "parent_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+                "user_id": null
+              }
+            },
+            "result": {
+              "params": {
+                "domain": "light",
+                "service": "turn_on",
+                "service_data": {},
+                "target": {
+                  "entity_id": [
+                    "light.qyzl_desk"
+                  ]
+                }
+              },
+              "running_script": false
+            }
+          }
+        ]
+      }
+    },
+    "mqtt_command": {
+      "payload": "ON",
+      "time": "2026-12-15T14:15:10.142751+00:00"
+    },
+    "before_feedback": {
+      "entity_id": "light.qyzl_desk",
+      "state": "off",
+      "attributes": {
+        "supported_color_modes": [
+          "onoff"
+        ],
+        "color_mode": null,
+        "friendly_name": "New lamp qyzl_desk",
+        "supported_features": 0
+      },
+      "last_changed": "2026-12-15T14:15:10.080419+00:00",
+      "last_reported": "2026-12-15T14:15:10.080419+00:00",
+      "last_updated": "2026-12-15T14:15:10.080419+00:00",
+      "context": {
+        "id": "01M9X0X9G0GNG9DF8DHRAK54YB",
+        "parent_id": null,
+        "user_id": null
+      }
+    },
+    "feedback": {
+      "entity_id": "light.qyzl_desk",
+      "state": "on",
+      "attributes": {
+        "supported_color_modes": [
+          "onoff"
+        ],
+        "color_mode": "onoff",
+        "friendly_name": "New lamp qyzl_desk",
+        "supported_features": 0
+      },
+      "last_changed": "2026-12-15T14:15:10.206319+00:00",
+      "last_reported": "2026-12-15T14:15:10.206319+00:00",
+      "last_updated": "2026-12-15T14:15:10.206319+00:00",
+      "context": {
+        "id": "01M9X0X9GPDJXBW2QA4CHNF8WB",
+        "parent_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+        "user_id": null
+      }
+    }
+  },
+  "D": {
+    "offline": {
+      "entity_id": "sensor.qyzl_a",
+      "value": null,
+      "unit": "°C",
+      "available": false,
+      "last_updated": "2026-12-15T14:15:10.318220+00:00",
+      "last_reported": "2026-12-15T14:15:10.318220+00:00",
+      "context_id": "01M9X0X9QEWH391JRJNA698XKG"
+    },
+    "recovered": {
+      "entity_id": "sensor.qyzl_a",
+      "value": 30.0,
+      "unit": "°C",
+      "available": true,
+      "last_updated": "2026-12-15T14:15:10.323313+00:00",
+      "last_reported": "2026-12-15T14:15:10.323313+00:00",
+      "context_id": "01M9X0X9QKXP5VV06988B14XRJ"
+    },
+    "selected_above_threshold": {
+      "entity_id": "sensor.qyzl_b",
+      "value": 29.0,
+      "unit": "°C",
+      "available": true,
+      "last_updated": "2026-12-15T14:15:10.328809+00:00",
+      "last_reported": "2026-12-15T14:15:10.328809+00:00",
+      "context_id": "01M9X0X9QRC08AY7NWK0QFT71A"
+    },
+    "after_switch": {
+      "entity_id": "sensor.qyzl_b",
+      "value": 21.0,
+      "unit": "°C",
+      "available": true,
+      "last_updated": "2026-12-15T14:15:10.331923+00:00",
+      "last_reported": "2026-12-15T14:15:10.331923+00:00",
+      "context_id": "01M9X0X9QVCTYJ7ZBVD1QN0ZW2"
+    },
+    "old_source": {
+      "entity_id": "sensor.qyzl_a",
+      "value": 31.0,
+      "unit": "°C",
+      "available": true,
+      "last_updated": "2026-12-15T14:15:10.372660+00:00",
+      "last_reported": "2026-12-15T14:15:10.372660+00:00",
+      "context_id": "01M9X0X9S4W9DH733TYEYP84RD"
+    },
+    "commands_during_fault_and_switch": 0,
+    "new_crossing": {
+      "source": {
+        "entity_id": "sensor.qyzl_b",
+        "value": 28.0,
+        "unit": "°C",
+        "available": true,
+        "last_updated": "2026-12-15T14:15:10.884599+00:00",
+        "last_reported": "2026-12-15T14:15:10.884599+00:00",
+        "context_id": "01M9X0XA94QAHJKAH32AG6TNZ4"
+      },
+      "trace": {
+        "run_id": "3924a72bc1eb1936d18577c08c6b4763",
+        "context": {
+          "id": "01M9X0XA945Q80HS8XN6T2T6FB",
+          "parent_id": "01M9X0XA94QAHJKAH32AG6TNZ4",
+          "user_id": null
+        },
+        "timestamp": {
+          "start": "2026-12-15T14:15:10.884750+00:00",
+          "finish": "2026-12-15T14:15:10.885821+00:00"
+        },
+        "last_step": "action/0",
+        "trace": {
+          "trigger/0": [
+            {
+              "path": "trigger/0",
+              "timestamp": "2026-12-15T14:15:10.884776+00:00",
+              "changed_variables": {
+                "this": {
+                  "entity_id": "automation.qyzl_study_warm",
+                  "state": "on",
+                  "attributes": {
+                    "id": "qyzl_study_warm",
+                    "last_triggered": "2026-12-15T14:15:10.103060+00:00",
+                    "mode": "single",
+                    "current": 0,
+                    "friendly_name": "QYZL Study Warm"
+                  },
+                  "last_changed": "2026-12-15T14:15:05.410937+00:00",
+                  "last_reported": "2026-12-15T14:15:10.103790+00:00",
+                  "last_updated": "2026-12-15T14:15:10.103790+00:00",
+                  "context": {
+                    "id": "01M9X0X9GPDJXBW2QA4CHNF8WB",
+                    "parent_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+                    "user_id": null
+                  }
+                },
+                "trigger": {
+                  "id": "0",
+                  "idx": "0",
+                  "alias": null,
+                  "platform": "event",
+                  "event": {
+                    "event_type": "quanyu_zhilian_room_temperature",
+                    "data": {
+                      "area_id": "study",
+                      "observation": {
+                        "entity_id": "sensor.qyzl_b",
+                        "value": 28.0,
+                        "unit": "°C",
+                        "available": true,
+                        "last_updated": "2026-12-15T14:15:10.884599+00:00",
+                        "last_reported": "2026-12-15T14:15:10.884599+00:00",
+                        "context_id": "01M9X0XA94QAHJKAH32AG6TNZ4"
+                      },
+                      "previous_c": 24.0,
+                      "current_c": 28.0
+                    },
+                    "origin": "LOCAL",
+                    "time_fired": "2026-12-15T14:15:10.884681+00:00",
+                    "context": {
+                      "id": "01M9X0XA94QAHJKAH32AG6TNZ4",
+                      "parent_id": null,
+                      "user_id": null
+                    }
+                  },
+                  "description": "event 'quanyu_zhilian_room_temperature'"
+                }
+              }
+            }
+          ],
+          "condition/0": [
+            {
+              "path": "condition/0",
+              "timestamp": "2026-12-15T14:15:10.884794+00:00",
+              "result": {
+                "result": true,
+                "entities": []
+              }
+            }
+          ],
+          "action/0": [
+            {
+              "path": "action/0",
+              "timestamp": "2026-12-15T14:15:10.885016+00:00",
+              "changed_variables": {
+                "context": {
+                  "id": "01M9X0XA945Q80HS8XN6T2T6FB",
+                  "parent_id": "01M9X0XA94QAHJKAH32AG6TNZ4",
+                  "user_id": null
+                }
+              },
+              "result": {
+                "params": {
+                  "domain": "light",
+                  "service": "turn_on",
+                  "service_data": {},
+                  "target": {
+                    "entity_id": [
+                      "light.qyzl_desk"
+                    ]
+                  }
+                },
+                "running_script": false
+              }
+            }
+          ]
+        }
+      },
+      "mqtt_command": {
+        "payload": "ON",
+        "time": "2026-12-15T14:15:10.926688+00:00"
+      },
+      "before_feedback": {
+        "entity_id": "light.qyzl_desk",
+        "state": "off",
+        "attributes": {
+          "supported_color_modes": [
+            "onoff"
+          ],
+          "color_mode": null,
+          "friendly_name": "New lamp qyzl_desk",
+          "supported_features": 0
+        },
+        "last_changed": "2026-12-15T14:15:10.246805+00:00",
+        "last_reported": "2026-12-15T14:15:10.246805+00:00",
+        "last_updated": "2026-12-15T14:15:10.246805+00:00",
+        "context": {
+          "id": "01M9X0X9GPDJXBW2QA4CHNF8WB",
+          "parent_id": "01M9X0X9GPEQTJ5Z20PXCYZ9YQ",
+          "user_id": null
+        }
+      },
+      "feedback": {
+        "entity_id": "light.qyzl_desk",
+        "state": "on",
+        "attributes": {
+          "supported_color_modes": [
+            "onoff"
+          ],
+          "color_mode": "onoff",
+          "friendly_name": "New lamp qyzl_desk",
+          "supported_features": 0
+        },
+        "last_changed": "2026-12-15T14:15:10.988760+00:00",
+        "last_reported": "2026-12-15T14:15:10.988760+00:00",
+        "last_updated": "2026-12-15T14:15:10.988760+00:00",
+        "context": {
+          "id": "01M9X0XA945Q80HS8XN6T2T6FB",
+          "parent_id": "01M9X0XA94QAHJKAH32AG6TNZ4",
+          "user_id": null
+        }
+      }
+    },
+    "all_commands": [
+      {
+        "payload": "ON",
+        "time": "2026-12-15T14:15:10.142751+00:00"
+      },
+      {
+        "payload": "ON",
+        "time": "2026-12-15T14:15:10.926688+00:00"
+      }
+    ]
+  },
+  "E": {
+    "guest_get_set": [
+      "unauthorized",
+      "unauthorized"
+    ],
+    "spatial-model.fixture.json": {
+      "objects": 22,
+      "spaces": 6,
+      "source_sha256": "b30fcf699c5e6fb84c7eb9a0201b4b76794eaa6fcceb76e176fe5f868b712a66",
+      "invalid": {
+        "code": "invalid_model",
+        "message": "unsupported schema_version: 'unsupported'"
+      },
+      "store_sha256": "75a532321ded5f36b5929d707ee23e52a47c2db41f53df8ff46b0aff73f86dc7"
+    },
+    "residential-approval.fixture.json": {
+      "objects": 0,
+      "spaces": 10,
+      "source_sha256": "323587b231c29970ec2f3cd826d53a1a48cd0e245a6f2bece273be11a6bc140c",
+      "invalid": {
+        "code": "invalid_model",
+        "message": "unsupported schema_version: 'unsupported'"
+      },
+      "store_sha256": "dc811cc8874cae4254e5e7fd4f3ba6524c6a30bb5853efc9539f5f95e0da01cd"
+    },
+    "native_light": {
+      "command": {
+        "payload": "OFF",
+        "time": "2026-12-15T14:15:11.509621+00:00"
+      },
+      "feedback": {
+        "entity_id": "light.qyzl_desk",
+        "state": "off",
+        "attributes": {
+          "supported_color_modes": [
+            "onoff"
+          ],
+          "color_mode": null,
+          "friendly_name": "New lamp qyzl_desk",
+          "supported_features": 0
+        },
+        "last_changed": "2026-12-15T14:15:11.510824+00:00",
+        "last_reported": "2026-12-15T14:15:11.510824+00:00",
+        "last_updated": "2026-12-15T14:15:11.510824+00:00",
+        "context": {
+          "id": "01M9X0XAWMM4YJQ39N7W1D36XV",
+          "parent_id": null,
+          "user_id": "a1560a9b56db40d8bc26a969925547a5"
+        }
+      }
+    }
+  },
+  "F": {
+    "common": {
+      "id": "common",
+      "name": "共墙",
+      "room_ids": [
+        "room:study",
+        "room:hall"
+      ],
+      "side": "+x",
+      "thickness": 0.12,
+      "type": "wall",
+      "frame": "floor:main",
+      "position": [
+        0.0,
+        0,
+        0
+      ],
+      "size": [
+        4,
+        2.8,
+        0.12
+      ],
+      "yaw": -1.5707963267948966,
+      "opening_ids": [
+        "door"
+      ],
+      "ha": null
+    },
+    "outer": {
+      "id": "outer",
+      "name": "外墙",
+      "room_ids": [
+        "room:hall"
+      ],
+      "side": "-z",
+      "thickness": 0.15,
+      "type": "wall",
+      "frame": "floor:main",
+      "position": [
+        2.5,
+        0,
+        -2.0
+      ],
+      "size": [
+        5,
+        2.8,
+        0.15
+      ],
+      "yaw": 0,
+      "opening_ids": [
+        "window"
+      ],
+      "ha": null
+    },
+    "door": {
+      "id": "door",
+      "name": "连通门",
+      "type": "door",
+      "wall_id": "common",
+      "width": 0.9,
+      "height": 2.1,
+      "offset": 0,
+      "sill": 0,
+      "frame": "floor:main",
+      "room_ids": [
+        "room:study",
+        "room:hall"
+      ],
+      "position": [
+        0.0,
+        0,
+        0
+      ],
+      "size": [
+        0.9,
+        2.1,
+        0.12
+      ],
+      "yaw": -1.5707963267948966,
+      "ha": null
+    },
+    "window": {
+      "id": "window",
+      "name": "外窗",
+      "type": "window",
+      "wall_id": "outer",
+      "width": 1.5,
+      "height": 1.2,
+      "offset": 0,
+      "sill": 0.9,
+      "frame": "floor:main",
+      "room_ids": [
+        "room:hall"
+      ],
+      "position": [
+        2.5,
+        0.9,
+        -2.0
+      ],
+      "size": [
+        1.5,
+        1.2,
+        0.15
+      ],
+      "yaw": 0,
+      "ha": null
+    },
+    "room:study": {
+      "id": "room:study",
+      "type": "room",
+      "name": "Study",
+      "frame": "floor:main",
+      "size": [
+        5,
+        2.8,
+        4
+      ],
+      "position": [
+        -2.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "ha": {
+        "area_id": "study"
+      },
+      "adjacent": [
+        "room:hall"
+      ],
+      "connected": [
+        "room:hall"
+      ],
+      "members": [
+        "common",
+        "door",
+        "desk",
+        "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+        "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+      ],
+      "temperature_entity_id": "sensor.qyzl_b"
+    },
+    "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+      "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+      "type": "ha_device",
+      "name": "New lamp",
+      "room_ids": [
+        "room:study"
+      ],
+      "frame": "room:study",
+      "position": [
+        -0.5,
+        0.75,
+        -0.2
+      ],
+      "size": [
+        0.15,
+        0.35,
+        0.15
+      ],
+      "yaw": 0,
+      "on_item_id": "desk",
+      "placement_valid": true,
+      "ha": {
+        "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+        "entity_ids": [
+          "light.qyzl_desk"
+        ],
+        "area_id": "study"
+      },
+      "temperature_entity_ids": []
+    },
+    "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+      "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+      "type": "ha_device",
+      "name": "qyzl_b",
+      "room_ids": [
+        "room:study"
+      ],
+      "frame": "room:study",
+      "position": [
+        -2,
+        1,
+        1
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "yaw": 0,
+      "on_item_id": null,
+      "placement_valid": true,
+      "ha": {
+        "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+        "entity_ids": [
+          "sensor.qyzl_b"
+        ],
+        "area_id": "study"
+      },
+      "temperature_entity_ids": [
+        "sensor.qyzl_b"
+      ]
+    },
+    "room:hall": {
+      "id": "room:hall",
+      "type": "room",
+      "name": "Hall",
+      "frame": "floor:main",
+      "size": [
+        5,
+        2.8,
+        4
+      ],
+      "position": [
+        2.5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "ha": {
+        "area_id": "hall"
+      },
+      "adjacent": [
+        "room:study"
+      ],
+      "connected": [
+        "room:study"
+      ],
+      "members": [
+        "common",
+        "outer",
+        "door",
+        "window",
+        "chair",
+        "ha/35288c2b446ffc51a33f7ca8d4bb7a7a"
+      ],
+      "temperature_entity_id": null
+    },
+    "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+      "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+      "type": "ha_device",
+      "name": "qyzl_a",
+      "room_ids": [
+        "room:hall"
+      ],
+      "frame": "room:hall",
+      "position": null,
+      "size": null,
+      "yaw": null,
+      "on_item_id": null,
+      "placement_valid": null,
+      "ha": {
+        "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+        "entity_ids": [
+          "sensor.qyzl_a"
+        ],
+        "area_id": "hall"
+      },
+      "temperature_entity_ids": [
+        "sensor.qyzl_a"
+      ]
+    },
+    "desk": {
+      "id": "desk",
+      "type": "item",
+      "kind": "desk",
+      "name": "书桌",
+      "room_ids": [
+        "room:study"
+      ],
+      "frame": "room:study",
+      "position": [
+        -1,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.75,
+        0.7
+      ],
+      "yaw": 0,
+      "ha": null
+    },
+    "chair": {
+      "id": "chair",
+      "type": "item",
+      "kind": "chair",
+      "name": "椅子",
+      "room_ids": [
+        "room:hall"
+      ],
+      "frame": "room:hall",
+      "position": null,
+      "size": null,
+      "yaw": null,
+      "ha": null
+    }
+  },
+  "G": {
+    "without_door": {
+      "common": {
+        "id": "common",
+        "name": "共墙",
+        "room_ids": [
+          "room:study",
+          "room:hall"
+        ],
+        "side": "+x",
+        "thickness": 0.12,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          0.0,
+          0,
+          0
+        ],
+        "size": [
+          4,
+          2.8,
+          0.12
+        ],
+        "yaw": -1.5707963267948966,
+        "opening_ids": [],
+        "ha": null
+      },
+      "outer": {
+        "id": "outer",
+        "name": "外墙",
+        "room_ids": [
+          "room:hall"
+        ],
+        "side": "-z",
+        "thickness": 0.15,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          2.5,
+          0,
+          -2.0
+        ],
+        "size": [
+          5,
+          2.8,
+          0.15
+        ],
+        "yaw": 0,
+        "opening_ids": [
+          "window"
+        ],
+        "ha": null
+      },
+      "window": {
+        "id": "window",
+        "name": "外窗",
+        "type": "window",
+        "wall_id": "outer",
+        "width": 1.5,
+        "height": 1.2,
+        "offset": 0,
+        "sill": 0.9,
+        "frame": "floor:main",
+        "room_ids": [
+          "room:hall"
+        ],
+        "position": [
+          2.5,
+          0.9,
+          -2.0
+        ],
+        "size": [
+          1.5,
+          1.2,
+          0.15
+        ],
+        "yaw": 0,
+        "ha": null
+      },
+      "room:study": {
+        "id": "room:study",
+        "type": "room",
+        "name": "Study",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          -2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "study"
+        },
+        "adjacent": [
+          "room:hall"
+        ],
+        "connected": [],
+        "members": [
+          "common",
+          "desk",
+          "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+          "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+        ],
+        "temperature_entity_id": "sensor.qyzl_b"
+      },
+      "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+        "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+        "type": "ha_device",
+        "name": "New lamp",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          -0.5,
+          0.75,
+          -0.2
+        ],
+        "size": [
+          0.15,
+          0.35,
+          0.15
+        ],
+        "yaw": 0,
+        "on_item_id": "desk",
+        "placement_valid": true,
+        "ha": {
+          "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": []
+      },
+      "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+        "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+        "type": "ha_device",
+        "name": "qyzl_b",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          -2,
+          1,
+          1
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "yaw": 0,
+        "on_item_id": null,
+        "placement_valid": true,
+        "ha": {
+          "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_b"
+        ]
+      },
+      "room:hall": {
+        "id": "room:hall",
+        "type": "room",
+        "name": "Hall",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "hall"
+        },
+        "adjacent": [
+          "room:study"
+        ],
+        "connected": [],
+        "members": [
+          "common",
+          "outer",
+          "window",
+          "chair",
+          "ha/35288c2b446ffc51a33f7ca8d4bb7a7a"
+        ],
+        "temperature_entity_id": null
+      },
+      "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+        "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+        "type": "ha_device",
+        "name": "qyzl_a",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "on_item_id": null,
+        "placement_valid": null,
+        "ha": {
+          "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "area_id": "hall"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_a"
+        ]
+      },
+      "desk": {
+        "id": "desk",
+        "type": "item",
+        "kind": "desk",
+        "name": "书桌",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          -1,
+          0,
+          0
+        ],
+        "size": [
+          1.4,
+          0.75,
+          0.7
+        ],
+        "yaw": 0,
+        "ha": null
+      },
+      "chair": {
+        "id": "chair",
+        "type": "item",
+        "kind": "chair",
+        "name": "椅子",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "ha": null
+      }
+    }
+  },
+  "H": {
+    "expected": [
+      0.8,
+      0.75,
+      0
+    ],
+    "actual": [
+      0.8,
+      0.75,
+      -1.2246467991473533e-17
+    ],
+    "edited": {
+      "common": {
+        "id": "common",
+        "name": "共墙",
+        "room_ids": [
+          "room:study",
+          "room:hall"
+        ],
+        "side": "+x",
+        "thickness": 0.12,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          0.0,
+          0,
+          0
+        ],
+        "size": [
+          4,
+          2.8,
+          0.12
+        ],
+        "yaw": -1.5707963267948966,
+        "opening_ids": [
+          "door"
+        ],
+        "ha": null
+      },
+      "outer": {
+        "id": "outer",
+        "name": "外墙",
+        "room_ids": [
+          "room:hall"
+        ],
+        "side": "-z",
+        "thickness": 0.15,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          2.5,
+          0,
+          -2.0
+        ],
+        "size": [
+          5,
+          2.8,
+          0.15
+        ],
+        "yaw": 0,
+        "opening_ids": [
+          "window"
+        ],
+        "ha": null
+      },
+      "door": {
+        "id": "door",
+        "name": "书房门",
+        "type": "door",
+        "wall_id": "common",
+        "width": 0.9,
+        "height": 2.1,
+        "offset": 0.6,
+        "sill": 0,
+        "frame": "floor:main",
+        "room_ids": [
+          "room:study",
+          "room:hall"
+        ],
+        "position": [
+          0.0,
+          0,
+          0.6
+        ],
+        "size": [
+          0.9,
+          2.1,
+          0.12
+        ],
+        "yaw": -1.5707963267948966,
+        "ha": null
+      },
+      "window": {
+        "id": "window",
+        "name": "外窗",
+        "type": "window",
+        "wall_id": "outer",
+        "width": 1.5,
+        "height": 1.2,
+        "offset": 0,
+        "sill": 0.9,
+        "frame": "floor:main",
+        "room_ids": [
+          "room:hall"
+        ],
+        "position": [
+          2.5,
+          0.9,
+          -2.0
+        ],
+        "size": [
+          1.5,
+          1.2,
+          0.15
+        ],
+        "yaw": 0,
+        "ha": null
+      },
+      "room:study": {
+        "id": "room:study",
+        "type": "room",
+        "name": "Study",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          -2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "study"
+        },
+        "adjacent": [
+          "room:hall"
+        ],
+        "connected": [
+          "room:hall"
+        ],
+        "members": [
+          "common",
+          "door",
+          "desk",
+          "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+          "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+        ],
+        "temperature_entity_id": "sensor.qyzl_b"
+      },
+      "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+        "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+        "type": "ha_device",
+        "name": "New lamp",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          0.8,
+          0.75,
+          -1.2246467991473533e-17
+        ],
+        "size": [
+          0.15,
+          0.35,
+          0.15
+        ],
+        "yaw": 1.5707963267948966,
+        "on_item_id": "desk",
+        "placement_valid": true,
+        "ha": {
+          "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": []
+      },
+      "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+        "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+        "type": "ha_device",
+        "name": "qyzl_b",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          -1,
+          1,
+          1
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "yaw": 0.4,
+        "on_item_id": null,
+        "placement_valid": true,
+        "ha": {
+          "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_b"
+        ]
+      },
+      "room:hall": {
+        "id": "room:hall",
+        "type": "room",
+        "name": "Hall",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "hall"
+        },
+        "adjacent": [
+          "room:study"
+        ],
+        "connected": [
+          "room:study"
+        ],
+        "members": [
+          "common",
+          "outer",
+          "door",
+          "window",
+          "chair",
+          "ha/35288c2b446ffc51a33f7ca8d4bb7a7a"
+        ],
+        "temperature_entity_id": null
+      },
+      "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+        "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+        "type": "ha_device",
+        "name": "qyzl_a",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "on_item_id": null,
+        "placement_valid": null,
+        "ha": {
+          "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "area_id": "hall"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_a"
+        ]
+      },
+      "desk": {
+        "id": "desk",
+        "type": "item",
+        "kind": "desk",
+        "name": "转角桌",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          1,
+          0,
+          0.5
+        ],
+        "size": [
+          1.4,
+          0.75,
+          0.7
+        ],
+        "yaw": 1.5707963267948966,
+        "ha": null
+      },
+      "chair": {
+        "id": "chair",
+        "type": "item",
+        "kind": "chair",
+        "name": "椅子",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "ha": null
+      }
+    },
+    "restart_pid": 650,
+    "reloaded": {
+      "common": {
+        "id": "common",
+        "name": "共墙",
+        "room_ids": [
+          "room:study",
+          "room:hall"
+        ],
+        "side": "+x",
+        "thickness": 0.12,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          0.0,
+          0,
+          0
+        ],
+        "size": [
+          4,
+          2.8,
+          0.12
+        ],
+        "yaw": -1.5707963267948966,
+        "opening_ids": [
+          "door"
+        ],
+        "ha": null
+      },
+      "outer": {
+        "id": "outer",
+        "name": "外墙",
+        "room_ids": [
+          "room:hall"
+        ],
+        "side": "-z",
+        "thickness": 0.15,
+        "type": "wall",
+        "frame": "floor:main",
+        "position": [
+          2.5,
+          0,
+          -2.0
+        ],
+        "size": [
+          5,
+          2.8,
+          0.15
+        ],
+        "yaw": 0,
+        "opening_ids": [
+          "window"
+        ],
+        "ha": null
+      },
+      "door": {
+        "id": "door",
+        "name": "书房门",
+        "type": "door",
+        "wall_id": "common",
+        "width": 0.9,
+        "height": 2.1,
+        "offset": 0.6,
+        "sill": 0,
+        "frame": "floor:main",
+        "room_ids": [
+          "room:study",
+          "room:hall"
+        ],
+        "position": [
+          0.0,
+          0,
+          0.6
+        ],
+        "size": [
+          0.9,
+          2.1,
+          0.12
+        ],
+        "yaw": -1.5707963267948966,
+        "ha": null
+      },
+      "window": {
+        "id": "window",
+        "name": "外窗",
+        "type": "window",
+        "wall_id": "outer",
+        "width": 1.5,
+        "height": 1.2,
+        "offset": 0,
+        "sill": 0.9,
+        "frame": "floor:main",
+        "room_ids": [
+          "room:hall"
+        ],
+        "position": [
+          2.5,
+          0.9,
+          -2.0
+        ],
+        "size": [
+          1.5,
+          1.2,
+          0.15
+        ],
+        "yaw": 0,
+        "ha": null
+      },
+      "room:study": {
+        "id": "room:study",
+        "type": "room",
+        "name": "Study",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          -2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "study"
+        },
+        "adjacent": [
+          "room:hall"
+        ],
+        "connected": [
+          "room:hall"
+        ],
+        "members": [
+          "common",
+          "door",
+          "desk",
+          "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+          "ha/ebc2b5b45b96dc40be0e061fc0d9cb20"
+        ],
+        "temperature_entity_id": "sensor.qyzl_b"
+      },
+      "ha/dbe1e3e7d578ef944b33080ae2423c2a": {
+        "id": "ha/dbe1e3e7d578ef944b33080ae2423c2a",
+        "type": "ha_device",
+        "name": "New lamp",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          0.8,
+          0.75,
+          -1.2246467991473533e-17
+        ],
+        "size": [
+          0.15,
+          0.35,
+          0.15
+        ],
+        "yaw": 1.5707963267948966,
+        "on_item_id": "desk",
+        "placement_valid": true,
+        "ha": {
+          "device_id": "dbe1e3e7d578ef944b33080ae2423c2a",
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": []
+      },
+      "ha/ebc2b5b45b96dc40be0e061fc0d9cb20": {
+        "id": "ha/ebc2b5b45b96dc40be0e061fc0d9cb20",
+        "type": "ha_device",
+        "name": "qyzl_b",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          -1,
+          1,
+          1
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "yaw": 0.4,
+        "on_item_id": null,
+        "placement_valid": true,
+        "ha": {
+          "device_id": "ebc2b5b45b96dc40be0e061fc0d9cb20",
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "area_id": "study"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_b"
+        ]
+      },
+      "room:hall": {
+        "id": "room:hall",
+        "type": "room",
+        "name": "Hall",
+        "frame": "floor:main",
+        "size": [
+          5,
+          2.8,
+          4
+        ],
+        "position": [
+          2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "yaw": 0,
+        "ha": {
+          "area_id": "hall"
+        },
+        "adjacent": [
+          "room:study"
+        ],
+        "connected": [
+          "room:study"
+        ],
+        "members": [
+          "common",
+          "outer",
+          "door",
+          "window",
+          "chair",
+          "ha/35288c2b446ffc51a33f7ca8d4bb7a7a"
+        ],
+        "temperature_entity_id": null
+      },
+      "ha/35288c2b446ffc51a33f7ca8d4bb7a7a": {
+        "id": "ha/35288c2b446ffc51a33f7ca8d4bb7a7a",
+        "type": "ha_device",
+        "name": "qyzl_a",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "on_item_id": null,
+        "placement_valid": null,
+        "ha": {
+          "device_id": "35288c2b446ffc51a33f7ca8d4bb7a7a",
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "area_id": "hall"
+        },
+        "temperature_entity_ids": [
+          "sensor.qyzl_a"
+        ]
+      },
+      "desk": {
+        "id": "desk",
+        "type": "item",
+        "kind": "desk",
+        "name": "转角桌",
+        "room_ids": [
+          "room:study"
+        ],
+        "frame": "room:study",
+        "position": [
+          1,
+          0,
+          0.5
+        ],
+        "size": [
+          1.4,
+          0.75,
+          0.7
+        ],
+        "yaw": 1.5707963267948966,
+        "ha": null
+      },
+      "chair": {
+        "id": "chair",
+        "type": "item",
+        "kind": "chair",
+        "name": "椅子",
+        "room_ids": [
+          "room:hall"
+        ],
+        "frame": "room:hall",
+        "position": null,
+        "size": null,
+        "yaw": null,
+        "ha": null
+      }
+    }
+  },
+  "I": {
+    "rejected": {
+      "duplicate": {
+        "code": "invalid_model",
+        "message": "duplicate or invalid structure id"
+      },
+      "dangling": {
+        "code": "invalid_model",
+        "message": "opening needs wall"
+      },
+      "cycle": {
+        "code": "invalid_model",
+        "message": "space hierarchy cycle at room:study"
+      },
+      "outside": {
+        "code": "invalid_model",
+        "message": "geometry outside room"
+      },
+      "outside_window": {
+        "code": "invalid_model",
+        "message": "opening outside wall"
+      },
+      "outside_device": {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      },
+      "cross": {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      },
+      "identity": {
+        "code": "invalid_model",
+        "message": "each placed device needs one unique HA device_id"
+      },
+      "wrong_edge": {
+        "code": "invalid_model",
+        "message": "wall must coincide with both room edges"
+      },
+      "moved": {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      }
+    },
+    "offline": {
+      "entity_id": "sensor.qyzl_b",
+      "value": null,
+      "unit": "°C",
+      "available": false,
+      "last_updated": "2026-12-15T14:15:11.622018+00:00",
+      "last_reported": "2026-12-15T14:15:11.622018+00:00",
+      "context_id": "01M9X0XB06NE3MAPAFAEPMEQQG"
+    },
+    "moved": {
+      "area_id": "study",
+      "name": "Study",
+      "floor_id": "main",
+      "temperature_entity_id": null,
+      "selected_temperature_entity_id": "sensor.qyzl_b",
+      "device_ids": [
+        "dbe1e3e7d578ef944b33080ae2423c2a"
+      ],
+      "entity_ids": [
+        "light.qyzl_desk"
+      ],
+      "item_ids": [
+        "desk"
+      ]
+    },
+    "before": "55a650d0c8cb31530ea868ef78fa0bcdccab5766b19aa2fb1626b1bfdfa655dc",
+    "after": "55a650d0c8cb31530ea868ef78fa0bcdccab5766b19aa2fb1626b1bfdfa655dc"
+  },
+  "J": {
+    "guest_get_set": [
+      "unauthorized",
+      "unauthorized"
+    ],
+    "commands": [
+      {
+        "payload": "ON",
+        "time": "2026-12-15T14:15:10.142751+00:00"
+      },
+      {
+        "payload": "ON",
+        "time": "2026-12-15T14:15:10.926688+00:00"
+      },
+      {
+        "payload": "OFF",
+        "time": "2026-12-15T14:15:11.509621+00:00"
+      }
+    ]
+  }
+}

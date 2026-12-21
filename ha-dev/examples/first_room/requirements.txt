@@ -1,0 +1,20 @@
+# Linux, Python 3.14.11. Install Mosquitto, FFmpeg and libturbojpeg separately.
+homeassistant==2026.12.2
+home-assistant-frontend==20261125.5
+aiohasupervisor==0.11.0
+paho-mqtt==2.1.0
+websocket-client==1.9.2
+requests==2.34.2
+jsonschema==4.26.0
+gazetteer-matcher==1.1.0
+hassil==3.13.1
+home-assistant-intents==2026.12.1
+mutagen==1.48.1
+pymicro-vad==1.0.1
+pyspeex-noise==1.0.2
+ha-ffmpeg==3.2.2
+numpy==2.3.2
+PyTurboJPEG==1.8.3
+rf-protocols==4.3.0
+infrared-protocols==10.9.0
+isal==1.9.1

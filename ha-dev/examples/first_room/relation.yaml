@@ -1,0 +1,23 @@
+- id: qyzl_table_warm
+  alias: QYZL Living table warm
+  triggers:
+    - trigger: event
+      event_type: quanyu_zhilian_room_temperature
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.previous_c <= 26 < trigger.event.data.current_c }}"
+  actions:
+    - action: quanyu_zhilian.resolve_support_light
+      data:
+        room_id: room:living
+        item_id: furniture:living-table
+        area_id: "{{ trigger.event.data.area_id }}"
+        source: "{{ trigger.event.data.observation.entity_id }}"
+        observation_context: "{{ trigger.event.data.observation.context_id }}"
+      response_variable: match
+    - condition: template
+      value_template: "{{ match.reason == 'unique' }}"
+    - action: light.turn_on
+      target:
+        entity_id: "{{ match.entity_id }}"
+  mode: queued

@@ -23,7 +23,11 @@ const empty = (state) => !state || ["unknown", "unavailable"].includes(state.sta
 class QuanyuSpaceCard extends HTMLElement {
   setConfig(config) {
     this.deviceLinks = config.device_links ?? [];
-    if (this.shadowRoot) this.refresh();
+    this.spacePreview = config.space_preview === true;
+    if (this.shadowRoot) {
+      this.renderMode();
+      this.refresh();
+    }
   }
 
   getCardSize() { return 8; }
@@ -56,13 +60,13 @@ class QuanyuSpaceCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="${new URL("./space-card.css", import.meta.url)}">
-      <ha-card>
+      <ha-card class="${this.spacePreview ? "preview" : ""}">
         <header>
           <div>
-            <h2>全域智联 · 空间控制</h2>
-            <p>在 Home Assistant 里查看房间、控制设备、追踪 CYD 网关执行结果。</p>
+            <h2>${this.spacePreview ? "空间模型预览" : "全域智联 · 空间控制"}</h2>
+            <p>${this.spacePreview ? "独立浏览房间几何与空间布局。" : "在 Home Assistant 里查看房间、控制设备、追踪 CYD 网关执行结果。"}</p>
           </div>
-          <span class="badge">浏览器模拟</span>
+          <span class="badge">${this.spacePreview ? "演示模型 · 模拟数据" : "浏览器模拟"}</span>
         </header>
         <div class="workspace">
           <div class="visual">
@@ -74,14 +78,14 @@ class QuanyuSpaceCard extends HTMLElement {
                 <div class="fallback" hidden>${roomButtons("data-select")}</div>
               </div>
               <div class="stage-tools">
-                <span class="stage-network"><b>HA 本地控制</b><span id="scene-wan"></span></span>
+                <span class="stage-network"><b>${this.spacePreview ? "空间模型" : "HA 本地控制"}</b><span id="scene-wan">${this.spacePreview ? "演示几何 · 模拟位置" : ""}</span></span>
                 <div class="stage-actions" aria-label="视角">
                   <button type="button" data-view="perspective" aria-pressed="true">立体</button>
                   <button type="button" data-view="top" aria-pressed="false">俯视</button>
                   <button type="button" data-view="room" aria-pressed="false">房间特写</button>
                 </div>
               </div>
-              <footer class="stage-footer"><span>拖动旋转 · 点房间移动蓝色小人</span><span class="legend"><i></i> 在线 <i class="warm"></i> 调度 <i class="lost"></i> 离线</span></footer>
+              <footer class="stage-footer"><span>${this.spacePreview ? "拖动旋转 · 选择房间 · 切换视角" : "拖动旋转 · 点房间移动蓝色小人"}</span><span class="legend"><i></i> 在线 <i class="warm"></i> 调度 <i class="lost"></i> 离线</span></footer>
             </div>
             <nav class="room-picker" aria-label="选择房间">${roomButtons("data-select")}</nav>
             <small class="avatar-status"><i></i><span id="avatar-location" role="status">用户在玄关</span></small>
@@ -94,6 +98,8 @@ class QuanyuSpaceCard extends HTMLElement {
             <p class="inspector-hint">点设备名打开 HA 实体详情。房间特写中的编号对应设备列表。</p>
           </aside>
         </div>
+        <p class="preview-note" hidden>当前房间几何、家具和设备锚点均为演示数据；此视图不代表已接入持久空间孪生模型、真实测绘几何或现场定位。</p>
+        <a class="preview-back" href="/lovelace/spaces" hidden>返回空间与实体 ↗</a>
         <section class="dispatch" aria-labelledby="dispatch-heading">
           <div class="dispatch-head"><h3 id="dispatch-heading">场景验证</h3></div>
           <nav class="scenarios" aria-label="选择演示场景">
@@ -123,7 +129,22 @@ class QuanyuSpaceCard extends HTMLElement {
           <div class="native-links"><a href="/config/automation/edit/qyzl_arrive_home">编辑回家规则 ↗</a><a href="/lovelace/automations">HA 联动与活动 ↗</a></div>
         </section>
       </ha-card>`;
+    this.renderMode();
     this.shadowRoot.addEventListener("click", (event) => this.onClick(event));
+  }
+
+  renderMode() {
+    if (!this.shadowRoot) return;
+    const preview = this.spacePreview === true;
+    this.$("ha-card").classList.toggle("preview", preview);
+    this.$("h2").textContent = preview ? "空间模型预览" : "全域智联 · 空间控制";
+    this.$("header p").textContent = preview ? "独立浏览房间几何与空间布局。" : "在 Home Assistant 里查看房间、控制设备、追踪 CYD 网关执行结果。";
+    this.$("header .badge").textContent = preview ? "演示模型 · 模拟数据" : "浏览器模拟";
+    this.$(".stage-network b").textContent = preview ? "空间模型" : "HA 本地控制";
+    this.$("#scene-wan").textContent = preview ? "演示几何 · 模拟位置" : "";
+    this.$(".stage-footer > span").textContent = preview ? "拖动旋转 · 选择房间 · 切换视角" : "拖动旋转 · 点房间移动蓝色小人";
+    this.$(".preview-note").hidden = !preview;
+    this.$(".preview-back").hidden = !preview;
   }
 
   async loadScene() {
@@ -341,8 +362,10 @@ class QuanyuSpaceCard extends HTMLElement {
     const scenarioMessage = this.$("#scenario-copy");
     const message = scenarioCopy[this.scenario] ?? "";
     if (scenarioMessage.textContent !== message) scenarioMessage.textContent = message;
-    this.$("#scene-wan").textContent = wanOnline ? "外网在线" : "外网断开";
-    this.$("#scene-wan").dataset.online = String(wanOnline);
+    if (!this.spacePreview) {
+      this.$("#scene-wan").textContent = wanOnline ? "外网在线" : "外网断开";
+      this.$("#scene-wan").dataset.online = String(wanOnline);
+    }
     this.$('[data-action="door"]').textContent = open ? "模拟关门" : "模拟开门";
     this.$('[data-action="wan"]').textContent = wanOnline ? "模拟断开外网" : "恢复外网";
     this.$('[data-action="gateway"]').textContent = gatewayOnline ? "模拟客厅网关掉线" : "恢复客厅网关";
@@ -436,3 +459,9 @@ class QuanyuSpaceCard extends HTMLElement {
 }
 
 customElements.define("qyzl-space-card", QuanyuSpaceCard);
+class QuanyuSpacePreviewCard extends QuanyuSpaceCard {
+  setConfig(config) {
+    super.setConfig({ ...config, space_preview: true });
+  }
+}
+customElements.define("qyzl-space-preview-card", QuanyuSpacePreviewCard);

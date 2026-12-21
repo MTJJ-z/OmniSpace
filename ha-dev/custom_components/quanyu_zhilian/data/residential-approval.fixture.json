@@ -1,0 +1,2886 @@
+{
+  "schema_version": "quanyu.spatial-model/v1",
+  "model_id": "quanyu.real-floorplan.mercado-type-a.v1",
+  "coordinate_system": {
+    "handedness": "right",
+    "up_axis": "Y",
+    "length_unit": "m",
+    "angle_unit": "rad",
+    "rotation_order": "XYZ",
+    "transform_space": "parent-local"
+  },
+  "spaces": [
+    {
+      "id": "floor:mercado",
+      "key": "all",
+      "type": "floor",
+      "name": "整屋 · 40' × 30'",
+      "parent_id": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        12.192,
+        2.8,
+        9.144
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:living",
+      "key": "living",
+      "type": "room",
+      "name": "客厅",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          -4.25441,
+          0,
+          -1.526845
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        3.68318,
+        2.8,
+        6.090310000000001
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:bed3",
+      "key": "bed3",
+      "type": "room",
+      "name": "卧室 3",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          -1.040155,
+          0,
+          -2.273205
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.5066100000000002,
+        2.8,
+        4.59759
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:bed2",
+      "key": "bed2",
+      "type": "room",
+      "name": "卧室 2",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          1.5730250000000001,
+          0,
+          -2.264675
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.48103,
+        2.8,
+        4.61465
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:master",
+      "key": "master",
+      "type": "room",
+      "name": "主卧",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          4.407875000000001,
+          0,
+          -0.460615
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.9499500000000003,
+        2.8,
+        5.254390000000001
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:kitchen",
+      "key": "kitchen",
+      "type": "room",
+      "name": "厨房",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          -4.258675,
+          0,
+          2.9427950000000003
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        3.67465,
+        2.8,
+        2.84897
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:hall",
+      "key": "hall",
+      "type": "room",
+      "name": "过道 / 玄关",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          0.2003600000000001,
+          0,
+          1.1813850000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        5.22636,
+        2.8,
+        2.08981
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:bath1",
+      "key": "bath1",
+      "type": "room",
+      "name": "卫生间 1",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          -1.00179,
+          0,
+          3.356495
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.58334,
+        2.8,
+        2.02157
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:bath2",
+      "key": "bath2",
+      "type": "room",
+      "name": "卫生间 2",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          4.45903,
+          0,
+          3.356495
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.84764,
+        2.8,
+        2.02157
+      ],
+      "resource_id": null,
+      "ha": {}
+    },
+    {
+      "id": "room:balcony",
+      "key": "balcony",
+      "type": "room",
+      "name": "阳台",
+      "parent_id": "floor:mercado",
+      "transform": {
+        "position": [
+          4.407875000000001,
+          0,
+          -3.962115
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.9499500000000003,
+        2.8,
+        1.5268499999999996
+      ],
+      "ha": {},
+      "resource_id": null
+    }
+  ],
+  "objects": [],
+  "resources": [
+    {
+      "id": "residential:refined-furniture",
+      "kind": "gltf",
+      "uri": "./assets/mercado-type-a-p1-r4.glb",
+      "media_type": "model/gltf-binary"
+    }
+  ],
+  "metadata": {
+    "name": "Mercado 项目 Three Bedroom Type A 审批样例",
+    "origin": "demo_fixture",
+    "description": "A5.4 Type A 图纸复描、分层墙洞、12 个门洞、3 个窗洞、阳台和 Blender 家具。",
+    "updated_at": "2026-12-14T00:00:00+08:00",
+    "plan_geometry": {
+      "revision": "mercado-type-a-p1-r4",
+      "wall_height_m": 2.7,
+      "section_height_m": 1.18,
+      "outer_boundary_world_xz": [
+        [
+          -6.30062,
+          4.572
+        ],
+        [
+          6.08747,
+          4.572
+        ],
+        [
+          6.08747,
+          -3.14751
+        ],
+        [
+          2.9329,
+          -3.14751
+        ],
+        [
+          2.9329,
+          -4.76819
+        ],
+        [
+          -6.30062,
+          -4.76819
+        ]
+      ],
+      "room_polygons": {
+        "room:living": [
+          [
+            -6.096,
+            1.51831
+          ],
+          [
+            -2.41282,
+            1.51831
+          ],
+          [
+            -2.41282,
+            -4.572
+          ],
+          [
+            -6.096,
+            -4.572
+          ]
+        ],
+        "room:kitchen": [
+          [
+            -6.096,
+            4.36728
+          ],
+          [
+            -2.42135,
+            4.36728
+          ],
+          [
+            -2.42135,
+            1.51831
+          ],
+          [
+            -6.096,
+            1.51831
+          ]
+        ],
+        "room:bed3": [
+          [
+            -2.29346,
+            0.02559
+          ],
+          [
+            -0.80996,
+            0.02559
+          ],
+          [
+            -0.80996,
+            -0.73357
+          ],
+          [
+            0.21315,
+            -0.73357
+          ],
+          [
+            0.21315,
+            -4.572
+          ],
+          [
+            -2.29346,
+            -4.572
+          ]
+        ],
+        "room:bed2": [
+          [
+            0.33251,
+            0.02559
+          ],
+          [
+            1.73928,
+            0.02559
+          ],
+          [
+            1.73928,
+            0.04265
+          ],
+          [
+            2.81354,
+            0.04265
+          ],
+          [
+            2.81354,
+            -4.572
+          ],
+          [
+            0.33251,
+            -4.572
+          ]
+        ],
+        "room:master": [
+          [
+            2.9329,
+            2.16658
+          ],
+          [
+            5.25194,
+            2.16658
+          ],
+          [
+            5.25194,
+            0.40943
+          ],
+          [
+            5.88285,
+            0.40943
+          ],
+          [
+            5.88285,
+            -3.08781
+          ],
+          [
+            2.9329,
+            -3.08781
+          ]
+        ],
+        "room:bath1": [
+          [
+            -2.29346,
+            4.36728
+          ],
+          [
+            0.28988,
+            4.36728
+          ],
+          [
+            0.28988,
+            2.34571
+          ],
+          [
+            -2.29346,
+            2.34571
+          ]
+        ],
+        "room:bath2": [
+          [
+            3.03521,
+            4.36728
+          ],
+          [
+            5.88285,
+            4.36728
+          ],
+          [
+            5.88285,
+            2.34571
+          ],
+          [
+            3.03521,
+            2.34571
+          ]
+        ],
+        "room:hall": [
+          [
+            -2.41282,
+            1.34772
+          ],
+          [
+            -1.42382,
+            1.34772
+          ],
+          [
+            -1.42382,
+            2.22629
+          ],
+          [
+            2.81354,
+            2.22629
+          ],
+          [
+            2.81354,
+            0.89563
+          ],
+          [
+            1.61992,
+            0.89563
+          ],
+          [
+            1.61992,
+            0.13648
+          ],
+          [
+            -2.41282,
+            0.13648
+          ]
+        ]
+      },
+      "room_annexes": {
+        "room:hall": [
+          [
+            [
+              0.40924,
+              4.36728
+            ],
+            [
+              2.92437,
+              4.36728
+            ],
+            [
+              2.92437,
+              2.34571
+            ],
+            [
+              0.40924,
+              2.34571
+            ]
+          ],
+          [
+            [
+              -2.29346,
+              2.22629
+            ],
+            [
+              -1.54318,
+              2.22629
+            ],
+            [
+              -1.54318,
+              1.4586
+            ],
+            [
+              -2.29346,
+              1.4586
+            ]
+          ]
+        ],
+        "room:bed3": [
+          [
+            [
+              -0.68207,
+              0.02559
+            ],
+            [
+              0.21315,
+              0.02559
+            ],
+            [
+              0.21315,
+              -0.67386
+            ],
+            [
+              -0.68207,
+              -0.67386
+            ]
+          ]
+        ],
+        "room:bed2": [
+          [
+            [
+              1.73928,
+              0.78475
+            ],
+            [
+              2.81354,
+              0.78475
+            ],
+            [
+              2.81354,
+              0.13648
+            ],
+            [
+              1.73928,
+              0.13648
+            ]
+          ]
+        ],
+        "room:master": [
+          [
+            [
+              5.3713,
+              2.22629
+            ],
+            [
+              5.88285,
+              2.22629
+            ],
+            [
+              5.88285,
+              0.52885
+            ],
+            [
+              5.3713,
+              0.52885
+            ]
+          ]
+        ]
+      },
+      "walls": [
+        {
+          "id": "north",
+          "start": [
+            -6.19831,
+            4.46964
+          ],
+          "end": [
+            5.98516,
+            4.46964
+          ],
+          "thickness_m": 0.20472,
+          "kind": "exterior",
+          "space_ids": [
+            "room:kitchen",
+            "room:bath1",
+            "room:hall",
+            "room:bath2"
+          ],
+          "apertures": [
+            "D1"
+          ],
+          "source_px": [
+            [
+              117,
+              95
+            ],
+            [
+              1546,
+              95
+            ]
+          ]
+        },
+        {
+          "id": "west",
+          "start": [
+            -6.19831,
+            4.572
+          ],
+          "end": [
+            -6.19831,
+            -4.76819
+          ],
+          "thickness_m": 0.20472,
+          "kind": "exterior",
+          "space_ids": [
+            "room:living",
+            "room:kitchen"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              117,
+              83
+            ],
+            [
+              117,
+              1178
+            ]
+          ]
+        },
+        {
+          "id": "east",
+          "start": [
+            5.98516,
+            4.572
+          ],
+          "end": [
+            5.98516,
+            -4.76819
+          ],
+          "thickness_m": 0.20472,
+          "kind": "exterior",
+          "space_ids": [
+            "room:bath2",
+            "room:master",
+            "room:balcony"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              1546,
+              83
+            ],
+            [
+              1546,
+              1178
+            ]
+          ]
+        },
+        {
+          "id": "south",
+          "start": [
+            -6.19831,
+            -4.66583
+          ],
+          "end": [
+            2.87322,
+            -4.66583
+          ],
+          "thickness_m": 0.20472,
+          "kind": "exterior",
+          "space_ids": [
+            "room:living",
+            "room:bed3",
+            "room:bed2"
+          ],
+          "apertures": [
+            "W1",
+            "W2-3",
+            "W2-2"
+          ],
+          "source_px": [
+            [
+              117,
+              1166
+            ],
+            [
+              1181,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "balcony-head",
+          "start": [
+            2.87322,
+            -3.14751
+          ],
+          "end": [
+            5.98516,
+            -3.14751
+          ],
+          "thickness_m": 0.11089,
+          "kind": "exterior",
+          "space_ids": [
+            "room:master",
+            "room:balcony"
+          ],
+          "apertures": [
+            "D6"
+          ],
+          "source_px": [
+            [
+              1181,
+              988
+            ],
+            [
+              1546,
+              988
+            ]
+          ]
+        },
+        {
+          "id": "bed3-west",
+          "start": [
+            -2.35314,
+            0.07677
+          ],
+          "end": [
+            -2.35314,
+            -4.66583
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:living",
+            "room:bed3"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              568,
+              610
+            ],
+            [
+              568,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "bed3-north",
+          "start": [
+            -2.35314,
+            0.07677
+          ],
+          "end": [
+            0.27283,
+            0.07677
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bed3"
+          ],
+          "apertures": [
+            "D2-bed3"
+          ],
+          "source_px": [
+            [
+              568,
+              610
+            ],
+            [
+              876,
+              610
+            ]
+          ]
+        },
+        {
+          "id": "bed2-west",
+          "start": [
+            0.27283,
+            0.07677
+          ],
+          "end": [
+            0.27283,
+            -4.66583
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:bed3",
+            "room:bed2"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              876,
+              610
+            ],
+            [
+              876,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "bed2-north",
+          "start": [
+            0.27283,
+            0.07677
+          ],
+          "end": [
+            1.6796,
+            0.07677
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bed2"
+          ],
+          "apertures": [
+            "D2-bed2"
+          ],
+          "source_px": [
+            [
+              876,
+              610
+            ],
+            [
+              1041,
+              610
+            ]
+          ]
+        },
+        {
+          "id": "bed2-step",
+          "start": [
+            1.6796,
+            0.83593
+          ],
+          "end": [
+            1.6796,
+            0.07677
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bed2"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              1041,
+              521
+            ],
+            [
+              1041,
+              610
+            ]
+          ]
+        },
+        {
+          "id": "bed2-closet-back",
+          "start": [
+            1.6796,
+            0.83593
+          ],
+          "end": [
+            2.87322,
+            0.83593
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bed2"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              1041,
+              521
+            ],
+            [
+              1181,
+              521
+            ]
+          ]
+        },
+        {
+          "id": "bed2-closet-front",
+          "start": [
+            1.6796,
+            0.07677
+          ],
+          "end": [
+            2.87322,
+            0.07677
+          ],
+          "thickness_m": 0.09383,
+          "kind": "partition",
+          "space_ids": [
+            "room:bed2"
+          ],
+          "apertures": [
+            "D4-bed2"
+          ],
+          "source_px": [
+            [
+              1041,
+              610
+            ],
+            [
+              1181,
+              610
+            ]
+          ]
+        },
+        {
+          "id": "bed3-closet-return",
+          "start": [
+            -0.75028,
+            0.07677
+          ],
+          "end": [
+            -0.75028,
+            -0.69092
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:bed3"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              756,
+              610
+            ],
+            [
+              756,
+              700
+            ]
+          ]
+        },
+        {
+          "id": "bed3-closet-front",
+          "start": [
+            -0.75028,
+            -0.69092
+          ],
+          "end": [
+            0.27283,
+            -0.69092
+          ],
+          "thickness_m": 0.09383,
+          "kind": "partition",
+          "space_ids": [
+            "room:bed3"
+          ],
+          "apertures": [
+            "D4-bed3"
+          ],
+          "source_px": [
+            [
+              756,
+              700
+            ],
+            [
+              876,
+              700
+            ]
+          ]
+        },
+        {
+          "id": "master-west",
+          "start": [
+            2.87322,
+            2.20923
+          ],
+          "end": [
+            2.87322,
+            -4.66583
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bed2",
+            "room:master",
+            "room:balcony"
+          ],
+          "apertures": [
+            "D2-master"
+          ],
+          "source_px": [
+            [
+              1181,
+              360
+            ],
+            [
+              1181,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "master-closet-front",
+          "start": [
+            5.31162,
+            2.286
+          ],
+          "end": [
+            5.31162,
+            0.46914
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:master"
+          ],
+          "apertures": [
+            "D4-master"
+          ],
+          "source_px": [
+            [
+              1467,
+              351
+            ],
+            [
+              1467,
+              564
+            ]
+          ]
+        },
+        {
+          "id": "master-closet-return",
+          "start": [
+            5.31162,
+            0.46914
+          ],
+          "end": [
+            5.98516,
+            0.46914
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:master"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              1467,
+              564
+            ],
+            [
+              1546,
+              564
+            ]
+          ]
+        },
+        {
+          "id": "bath2-west",
+          "start": [
+            2.97553,
+            4.46964
+          ],
+          "end": [
+            2.97553,
+            2.286
+          ],
+          "thickness_m": 0.11089,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bath2"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              1193,
+              95
+            ],
+            [
+              1193,
+              351
+            ]
+          ]
+        },
+        {
+          "id": "bath2-south",
+          "start": [
+            2.87322,
+            2.286
+          ],
+          "end": [
+            5.98516,
+            2.286
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:master",
+            "room:bath2"
+          ],
+          "apertures": [
+            "D2-bath2"
+          ],
+          "source_px": [
+            [
+              1181,
+              351
+            ],
+            [
+              1546,
+              351
+            ]
+          ]
+        },
+        {
+          "id": "store-south",
+          "start": [
+            0.34956,
+            2.286
+          ],
+          "end": [
+            2.87322,
+            2.286
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall"
+          ],
+          "apertures": [
+            "D2-store"
+          ],
+          "source_px": [
+            [
+              885,
+              351
+            ],
+            [
+              1181,
+              351
+            ]
+          ]
+        },
+        {
+          "id": "bath1-east",
+          "start": [
+            0.34956,
+            4.46964
+          ],
+          "end": [
+            0.34956,
+            2.286
+          ],
+          "thickness_m": 0.11089,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bath1"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              885,
+              95
+            ],
+            [
+              885,
+              351
+            ]
+          ]
+        },
+        {
+          "id": "bath1-west",
+          "start": [
+            -2.35314,
+            4.46964
+          ],
+          "end": [
+            -2.35314,
+            1.40743
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:kitchen",
+            "room:bath1",
+            "room:hall"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              568,
+              95
+            ],
+            [
+              568,
+              454
+            ]
+          ]
+        },
+        {
+          "id": "bath1-south",
+          "start": [
+            -2.35314,
+            2.286
+          ],
+          "end": [
+            0.34956,
+            2.286
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall",
+            "room:bath1"
+          ],
+          "apertures": [
+            "D2-bath1"
+          ],
+          "source_px": [
+            [
+              568,
+              351
+            ],
+            [
+              885,
+              351
+            ]
+          ]
+        },
+        {
+          "id": "utility-south",
+          "start": [
+            -2.35314,
+            1.40743
+          ],
+          "end": [
+            -1.47498,
+            1.40743
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall"
+          ],
+          "apertures": [],
+          "source_px": [
+            [
+              568,
+              454
+            ],
+            [
+              671,
+              454
+            ]
+          ]
+        },
+        {
+          "id": "utility-front",
+          "start": [
+            -1.47498,
+            2.286
+          ],
+          "end": [
+            -1.47498,
+            1.40743
+          ],
+          "thickness_m": 0.11942,
+          "kind": "partition",
+          "space_ids": [
+            "room:hall"
+          ],
+          "apertures": [
+            "D3"
+          ],
+          "source_px": [
+            [
+              671,
+              351
+            ],
+            [
+              671,
+              454
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "id": "D1",
+          "wall": "north",
+          "endpoints": [
+            [
+              -5.92548,
+              0,
+              4.46964
+            ],
+            [
+              -5.01321,
+              0,
+              4.46964
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.91227,
+          "from": "exterior",
+          "to": "room:kitchen",
+          "hinge": [
+            -5.92548,
+            0,
+            4.36728
+          ],
+          "leaf_end": [
+            -5.92548,
+            0,
+            3.45459
+          ],
+          "swing_direction": "south",
+          "source_px": [
+            [
+              149,
+              95
+            ],
+            [
+              256,
+              95
+            ],
+            [
+              149,
+              107
+            ],
+            [
+              149,
+              214
+            ]
+          ]
+        },
+        {
+          "id": "D2-bed3",
+          "wall": "bed3-north",
+          "endpoints": [
+            [
+              -2.1741,
+              0,
+              0.07677
+            ],
+            [
+              -1.26183,
+              0,
+              0.07677
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.91227,
+          "from": "room:hall",
+          "to": "room:bed3",
+          "hinge": [
+            -2.1741,
+            0,
+            0.01706
+          ],
+          "leaf_end": [
+            -2.1741,
+            0,
+            -0.89563
+          ],
+          "swing_direction": "south",
+          "source_px": [
+            [
+              589,
+              610
+            ],
+            [
+              696,
+              610
+            ],
+            [
+              589,
+              617
+            ],
+            [
+              589,
+              724
+            ]
+          ]
+        },
+        {
+          "id": "D2-bed2",
+          "wall": "bed2-north",
+          "endpoints": [
+            [
+              0.40072,
+              0,
+              0.07677
+            ],
+            [
+              1.32151,
+              0,
+              0.07677
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.92079,
+          "from": "room:hall",
+          "to": "room:bed2",
+          "hinge": [
+            0.40072,
+            0,
+            0.01706
+          ],
+          "leaf_end": [
+            0.40072,
+            0,
+            -0.89563
+          ],
+          "swing_direction": "south",
+          "source_px": [
+            [
+              891,
+              610
+            ],
+            [
+              999,
+              610
+            ],
+            [
+              891,
+              617
+            ],
+            [
+              891,
+              724
+            ]
+          ]
+        },
+        {
+          "id": "D2-master",
+          "wall": "master-west",
+          "endpoints": [
+            [
+              2.87322,
+              0,
+              2.14952
+            ],
+            [
+              2.87322,
+              0,
+              1.2283
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.92122,
+          "from": "room:hall",
+          "to": "room:master",
+          "hinge": [
+            2.9329,
+            0,
+            2.14952
+          ],
+          "leaf_end": [
+            3.84517,
+            0,
+            2.14952
+          ],
+          "swing_direction": "east",
+          "source_px": [
+            [
+              1181,
+              367
+            ],
+            [
+              1181,
+              475
+            ],
+            [
+              1188,
+              367
+            ],
+            [
+              1295,
+              367
+            ]
+          ]
+        },
+        {
+          "id": "D2-bath1",
+          "wall": "bath1-south",
+          "endpoints": [
+            [
+              -0.69912,
+              0,
+              2.286
+            ],
+            [
+              0.22167,
+              0,
+              2.286
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.92079,
+          "from": "room:hall",
+          "to": "room:bath1",
+          "hinge": [
+            0.22167,
+            0,
+            2.34571
+          ],
+          "leaf_end": [
+            0.22167,
+            0,
+            3.2584
+          ],
+          "swing_direction": "north",
+          "source_px": [
+            [
+              762,
+              351
+            ],
+            [
+              870,
+              351
+            ],
+            [
+              870,
+              344
+            ],
+            [
+              870,
+              237
+            ]
+          ]
+        },
+        {
+          "id": "D2-bath2",
+          "wall": "bath2-south",
+          "endpoints": [
+            [
+              3.87927,
+              0,
+              2.286
+            ],
+            [
+              4.79154,
+              0,
+              2.286
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.91227,
+          "from": "room:master",
+          "to": "room:bath2",
+          "hinge": [
+            3.87927,
+            0,
+            2.34571
+          ],
+          "leaf_end": [
+            3.87927,
+            0,
+            3.2584
+          ],
+          "swing_direction": "north",
+          "source_px": [
+            [
+              1299,
+              351
+            ],
+            [
+              1406,
+              351
+            ],
+            [
+              1299,
+              344
+            ],
+            [
+              1299,
+              237
+            ]
+          ]
+        },
+        {
+          "id": "D2-store",
+          "wall": "store-south",
+          "endpoints": [
+            [
+              0.48597,
+              0,
+              2.286
+            ],
+            [
+              1.39824,
+              0,
+              2.286
+            ]
+          ],
+          "kind": "swing",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.91227,
+          "from": "room:hall",
+          "to": "room:hall",
+          "hinge": [
+            0.48597,
+            0,
+            2.34571
+          ],
+          "leaf_end": [
+            0.48597,
+            0,
+            3.2584
+          ],
+          "swing_direction": "north",
+          "source_px": [
+            [
+              901,
+              351
+            ],
+            [
+              1008,
+              351
+            ],
+            [
+              901,
+              344
+            ],
+            [
+              901,
+              237
+            ]
+          ]
+        },
+        {
+          "id": "D3",
+          "wall": "utility-front",
+          "endpoints": [
+            [
+              -1.47498,
+              0,
+              2.14952
+            ],
+            [
+              -1.47498,
+              0,
+              1.62067
+            ]
+          ],
+          "kind": "fold",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.52885,
+          "from": "room:hall",
+          "to": "room:hall",
+          "hinge": [
+            -1.42382,
+            0,
+            2.14952
+          ],
+          "leaf_end": [
+            -1.07426,
+            0,
+            1.7998
+          ],
+          "swing_direction": "south",
+          "source_px": [
+            [
+              671,
+              367
+            ],
+            [
+              671,
+              429
+            ],
+            [
+              677,
+              367
+            ],
+            [
+              718,
+              408
+            ]
+          ]
+        },
+        {
+          "id": "D4-bed3",
+          "wall": "bed3-closet-front",
+          "endpoints": [
+            [
+              -0.68207,
+              0,
+              -0.69092
+            ],
+            [
+              0.21315,
+              0,
+              -0.69092
+            ]
+          ],
+          "kind": "slide",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 0.89522,
+          "from": "room:bed3",
+          "to": "room:bed3",
+          "hinge": null,
+          "leaf_end": null,
+          "swing_direction": null,
+          "source_px": [
+            [
+              764,
+              700
+            ],
+            [
+              869,
+              700
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "id": "D4-bed2",
+          "wall": "bed2-closet-front",
+          "endpoints": [
+            [
+              1.73928,
+              0,
+              0.07677
+            ],
+            [
+              2.81354,
+              0,
+              0.07677
+            ]
+          ],
+          "kind": "slide",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 1.07426,
+          "from": "room:bed2",
+          "to": "room:bed2",
+          "hinge": null,
+          "leaf_end": null,
+          "swing_direction": null,
+          "source_px": [
+            [
+              1048,
+              610
+            ],
+            [
+              1174,
+              610
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "id": "D4-master",
+          "wall": "master-closet-front",
+          "endpoints": [
+            [
+              5.31162,
+              0,
+              2.14952
+            ],
+            [
+              5.31162,
+              0,
+              0.52885
+            ]
+          ],
+          "kind": "slide",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 1.62067,
+          "from": "room:master",
+          "to": "room:master",
+          "hinge": null,
+          "leaf_end": null,
+          "swing_direction": null,
+          "source_px": [
+            [
+              1467,
+              367
+            ],
+            [
+              1467,
+              557
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "id": "D6",
+          "wall": "balcony-head",
+          "endpoints": [
+            [
+              3.31657,
+              0,
+              -3.14751
+            ],
+            [
+              5.49919,
+              0,
+              -3.14751
+            ]
+          ],
+          "kind": "glazed-slide",
+          "bottom_m": 0,
+          "top_m": 2.1,
+          "width_m": 2.18262,
+          "from": "room:master",
+          "to": "room:balcony",
+          "hinge": null,
+          "leaf_end": null,
+          "swing_direction": null,
+          "source_px": [
+            [
+              1233,
+              988
+            ],
+            [
+              1489,
+              988
+            ],
+            null,
+            null
+          ]
+        }
+      ],
+      "windows": [
+        {
+          "id": "W1",
+          "wall": "south",
+          "room": "room:living",
+          "kind": "window",
+          "endpoints": [
+            [
+              -5.16668,
+              0,
+              -4.66583
+            ],
+            [
+              -3.33362,
+              0,
+              -4.66583
+            ]
+          ],
+          "bottom_m": 0.77,
+          "top_m": 2.08,
+          "width_m": 1.83306,
+          "source_px": [
+            [
+              238,
+              1166
+            ],
+            [
+              453,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "W2-3",
+          "wall": "south",
+          "room": "room:bed3",
+          "kind": "window",
+          "endpoints": [
+            [
+              -1.49203,
+              0,
+              -4.66583
+            ],
+            [
+              -0.57976,
+              0,
+              -4.66583
+            ]
+          ],
+          "bottom_m": 0.77,
+          "top_m": 2.08,
+          "width_m": 0.91227,
+          "source_px": [
+            [
+              669,
+              1166
+            ],
+            [
+              776,
+              1166
+            ]
+          ]
+        },
+        {
+          "id": "W2-2",
+          "wall": "south",
+          "room": "room:bed2",
+          "kind": "window",
+          "endpoints": [
+            [
+              1.15952,
+              0,
+              -4.66583
+            ],
+            [
+              2.07179,
+              0,
+              -4.66583
+            ]
+          ],
+          "bottom_m": 0.77,
+          "top_m": 2.08,
+          "width_m": 0.91227,
+          "source_px": [
+            [
+              980,
+              1166
+            ],
+            [
+              1087,
+              1166
+            ]
+          ]
+        }
+      ],
+      "balcony": {
+        "boundary_world_xz": [
+          [
+            2.9329,
+            -3.19869
+          ],
+          [
+            5.88285,
+            -3.19869
+          ],
+          [
+            5.88285,
+            -4.72554
+          ],
+          [
+            2.9329,
+            -4.72554
+          ]
+        ],
+        "rail_edge_indices": [
+          2
+        ],
+        "railing_height_m": 1.05
+      },
+      "furniture_reference": [
+        {
+          "id": "furniture:living-sofa",
+          "asset_node": "living-sofa",
+          "kind": "sofa",
+          "center_world": [
+            -3.03521,
+            0,
+            -2.32012
+          ],
+          "size_m": [
+            2.42,
+            0.88,
+            0.88
+          ],
+          "space_id": "room:living",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              1.2191999999999998,
+              0,
+              -0.7932750000000002
+            ],
+            "rotation": [
+              0,
+              1.570796,
+              0
+            ]
+          },
+          "rotation_y": 1.570796,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:living-table",
+          "asset_node": "living-table",
+          "kind": "table",
+          "center_world": [
+            -4.29704,
+            0,
+            -2.17511
+          ],
+          "size_m": [
+            1.04,
+            0.42,
+            0.68
+          ],
+          "space_id": "room:living",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.042629999999999946,
+              0,
+              -0.6482650000000001
+            ],
+            "rotation": [
+              0,
+              1.570796,
+              0
+            ]
+          },
+          "rotation_y": 1.570796,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:living-tv",
+          "asset_node": "living-tv",
+          "kind": "console",
+          "center_world": [
+            -5.85728,
+            0,
+            -2.15805
+          ],
+          "size_m": [
+            1.84,
+            1.2,
+            0.42
+          ],
+          "space_id": "room:living",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -1.6028700000000002,
+              0,
+              -0.6312049999999998
+            ],
+            "rotation": [
+              0,
+              -1.570796,
+              0
+            ]
+          },
+          "rotation_y": -1.570796,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:living-chair",
+          "asset_node": "living-chair",
+          "kind": "chair",
+          "center_world": [
+            -4.31409,
+            0,
+            -3.97491
+          ],
+          "size_m": [
+            0.69,
+            0.78,
+            0.72
+          ],
+          "space_id": "room:living",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.05968000000000018,
+              0,
+              -2.4480649999999997
+            ],
+            "rotation": [
+              0,
+              2.95,
+              0
+            ]
+          },
+          "rotation_y": 2.95,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:living-rug",
+          "asset_node": "living-rug",
+          "kind": "rug",
+          "center_world": [
+            -4.22883,
+            0,
+            -2.36277
+          ],
+          "size_m": [
+            2.38,
+            0.012,
+            3.11
+          ],
+          "space_id": "room:living",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.025579999999999714,
+              0,
+              -0.8359249999999998
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:kitchen-run",
+          "asset_node": "kitchen-run",
+          "kind": "range-run",
+          "center_world": [
+            -3.4615,
+            0,
+            4.04315
+          ],
+          "size_m": [
+            1.76,
+            0.9,
+            0.6
+          ],
+          "space_id": "room:kitchen",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.7971750000000002,
+              0,
+              1.1003549999999995
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            438,
+            145
+          ]
+        },
+        {
+          "id": "furniture:kitchen-peninsula",
+          "asset_node": "kitchen-peninsula",
+          "kind": "sink-run",
+          "center_world": [
+            -4.07537,
+            0,
+            1.96187
+          ],
+          "size_m": [
+            1.53,
+            0.91,
+            0.86
+          ],
+          "space_id": "room:kitchen",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.18330499999999983,
+              0,
+              -0.9809250000000003
+            ],
+            "rotation": [
+              0,
+              3.141593,
+              0
+            ]
+          },
+          "rotation_y": 3.141593,
+          "reference": "generated-reference/public-zone.png",
+          "basis": "plan",
+          "source_px": [
+            366,
+            389
+          ]
+        },
+        {
+          "id": "furniture:kitchen-fridge",
+          "asset_node": "kitchen-fridge",
+          "kind": "fridge",
+          "center_world": [
+            -2.82206,
+            0,
+            2.04716
+          ],
+          "size_m": [
+            0.76,
+            1.82,
+            0.76
+          ],
+          "space_id": "room:kitchen",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              1.4366150000000002,
+              0,
+              -0.8956350000000004
+            ],
+            "rotation": [
+              0,
+              3.141593,
+              0
+            ]
+          },
+          "rotation_y": 3.141593,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            513,
+            379
+          ]
+        },
+        {
+          "id": "furniture:bed3",
+          "asset_node": "bed3",
+          "kind": "bed",
+          "center_world": [
+            -1.26183,
+            0,
+            -3.28399
+          ],
+          "size_m": [
+            1.02,
+            0.89,
+            2.01
+          ],
+          "space_id": "room:bed3",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.22167500000000007,
+              0,
+              -1.0107850000000003
+            ],
+            "rotation": [
+              0,
+              -1.570796,
+              0
+            ]
+          },
+          "rotation_y": -1.570796,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:bed2",
+          "asset_node": "bed2",
+          "kind": "bed",
+          "center_world": [
+            1.58581,
+            0,
+            -2.95986
+          ],
+          "size_m": [
+            1.36,
+            0.89,
+            2.02
+          ],
+          "space_id": "room:bed2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.012784999999999824,
+              0,
+              -0.6951849999999999
+            ],
+            "rotation": [
+              0,
+              3.141593,
+              0
+            ]
+          },
+          "rotation_y": 3.141593,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:master-bed",
+          "asset_node": "master-bed",
+          "kind": "bed",
+          "center_world": [
+            3.94748,
+            0,
+            -1.40743
+          ],
+          "size_m": [
+            1.524,
+            0.89,
+            2.032
+          ],
+          "space_id": "room:master",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.46039500000000055,
+              0,
+              -0.946815
+            ],
+            "rotation": [
+              0,
+              -1.570796,
+              0
+            ]
+          },
+          "rotation_y": -1.570796,
+          "reference": "generated-reference/whole-home.png",
+          "basis": "plan",
+          "source_px": [
+            1307,
+            784
+          ]
+        },
+        {
+          "id": "furniture:master-wardrobe",
+          "asset_node": "master-wardrobe",
+          "kind": "wardrobe",
+          "center_world": [
+            5.64413,
+            0,
+            1.38184
+          ],
+          "size_m": [
+            1.58,
+            2.1,
+            0.45
+          ],
+          "space_id": "room:master",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              1.236254999999999,
+              0,
+              1.842455
+            ],
+            "rotation": [
+              0,
+              1.570796,
+              0
+            ]
+          },
+          "rotation_y": 1.570796,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "plan",
+          "source_px": [
+            1506,
+            457
+          ]
+        },
+        {
+          "id": "furniture:bed3-wardrobe",
+          "asset_node": "bed3-wardrobe",
+          "kind": "wardrobe",
+          "center_world": [
+            -0.23872,
+            0,
+            -0.29854
+          ],
+          "size_m": [
+            0.84,
+            2.1,
+            0.52
+          ],
+          "space_id": "room:bed3",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.8014349999999999,
+              0,
+              1.974665
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "plan",
+          "source_px": [
+            816,
+            654
+          ]
+        },
+        {
+          "id": "furniture:bed2-wardrobe",
+          "asset_node": "bed2-wardrobe",
+          "kind": "wardrobe",
+          "center_world": [
+            2.27641,
+            0,
+            0.53738
+          ],
+          "size_m": [
+            1.0,
+            2.1,
+            0.43
+          ],
+          "space_id": "room:bed2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.7033849999999997,
+              0,
+              2.802055
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "plan",
+          "source_px": [
+            1111,
+            556
+          ]
+        },
+        {
+          "id": "furniture:bath1-fixtures",
+          "asset_node": "bath1-fixtures",
+          "kind": "tub",
+          "center_world": [
+            -1.91832,
+            0,
+            3.10487
+          ],
+          "size_m": [
+            0.69,
+            0.53,
+            1.49
+          ],
+          "space_id": "room:bath1",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.9165300000000001,
+              0,
+              -0.25162499999999977
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            619,
+            255
+          ]
+        },
+        {
+          "id": "furniture:bath2-fixtures",
+          "asset_node": "bath2-fixtures",
+          "kind": "tub",
+          "center_world": [
+            3.41888,
+            0,
+            3.10487
+          ],
+          "size_m": [
+            0.69,
+            0.53,
+            1.49
+          ],
+          "space_id": "room:bath2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -1.0401500000000001,
+              0,
+              -0.25162499999999977
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            1245,
+            255
+          ]
+        },
+        {
+          "id": "furniture:bath1-toilet",
+          "asset_node": "bath1-toilet",
+          "kind": "toilet",
+          "center_world": [
+            -1.07426,
+            0,
+            3.97491
+          ],
+          "size_m": [
+            0.44,
+            0.77,
+            0.74
+          ],
+          "space_id": "room:bath1",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.07247000000000003,
+              0,
+              0.6184150000000002
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            718,
+            153
+          ]
+        },
+        {
+          "id": "furniture:bath2-toilet",
+          "asset_node": "bath2-toilet",
+          "kind": "toilet",
+          "center_world": [
+            4.39083,
+            0,
+            3.97491
+          ],
+          "size_m": [
+            0.44,
+            0.77,
+            0.74
+          ],
+          "space_id": "room:bath2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.06820000000000004,
+              0,
+              0.6184150000000002
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            1359,
+            153
+          ]
+        },
+        {
+          "id": "furniture:bath1-vanity",
+          "asset_node": "bath1-vanity",
+          "kind": "vanity",
+          "center_world": [
+            -0.16199,
+            0,
+            4.06021
+          ],
+          "size_m": [
+            0.91,
+            0.88,
+            0.6
+          ],
+          "space_id": "room:bath1",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.8398,
+              0,
+              0.7037149999999999
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            825,
+            143
+          ]
+        },
+        {
+          "id": "furniture:bath2-vanity",
+          "asset_node": "bath2-vanity",
+          "kind": "vanity",
+          "center_world": [
+            5.42246,
+            0,
+            4.06021
+          ],
+          "size_m": [
+            0.91,
+            0.88,
+            0.6
+          ],
+          "space_id": "room:bath2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.9634299999999998,
+              0,
+              0.7037149999999999
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/service-rooms.png",
+          "basis": "plan",
+          "source_px": [
+            1480,
+            143
+          ]
+        },
+        {
+          "id": "furniture:bed3-nightstand",
+          "asset_node": "bed3-nightstand",
+          "kind": "nightstand",
+          "center_world": [
+            -2.02063,
+            0,
+            -4.0005
+          ],
+          "size_m": [
+            0.4,
+            0.48,
+            0.39
+          ],
+          "space_id": "room:bed3",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -0.9804750000000002,
+              0,
+              -1.7272949999999998
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:bed2-nightstand",
+          "asset_node": "bed2-nightstand",
+          "kind": "nightstand",
+          "center_world": [
+            2.50661,
+            0,
+            -3.88961
+          ],
+          "size_m": [
+            0.42,
+            0.48,
+            0.4
+          ],
+          "space_id": "room:bed2",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              0.9335849999999997,
+              0,
+              -1.6249349999999998
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:master-nightstand",
+          "asset_node": "master-nightstand",
+          "kind": "nightstand",
+          "center_world": [
+            3.18868,
+            0,
+            -0.30707
+          ],
+          "size_m": [
+            0.44,
+            0.49,
+            0.44
+          ],
+          "space_id": "room:master",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              -1.2191950000000005,
+              0,
+              0.153545
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/bedrooms.png",
+          "basis": "visual",
+          "source_px": null
+        },
+        {
+          "id": "furniture:balcony-planter",
+          "asset_node": "balcony-planter",
+          "kind": "plant",
+          "center_world": [
+            5.55034,
+            0,
+            -4.27346
+          ],
+          "size_m": [
+            0.44,
+            0.85,
+            0.44
+          ],
+          "space_id": "room:balcony",
+          "resource_id": "residential:refined-furniture",
+          "transform": {
+            "position": [
+              1.1424649999999996,
+              0,
+              -0.3113450000000002
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation_y": 0,
+          "reference": "generated-reference/whole-home.png",
+          "basis": "visual",
+          "source_px": null
+        }
+      ],
+      "tracing": {
+        "source_sha256": "89d01b47bdaf7ed5b9b6a0e8baf4f3e2cc5d2ca22713a99626ab2e10f2ffc601",
+        "pdf_sha256": "2c118a7973f906b694f63ced63dce5754b26012a3854fb5e9a524674c9f20b0e",
+        "source": "source-original.pdf:1 · A5.4 detail 1 · Three Bedroom Type A",
+        "source_url": "https://www.sandiego.gov/sites/default/files/2025-05/ho-25-016-mercado-apartments-attachment-9-part-3.pdf",
+        "pdf_sheet": "A5.4",
+        "pdf_detail": 1,
+        "registration_px": [
+          [
+            116,
+            94
+          ],
+          [
+            1546,
+            1166
+          ]
+        ],
+        "registration_m": [
+          12.192,
+          9.144
+        ],
+        "basis_px": [
+          1600,
+          1552
+        ],
+        "native_px": [
+          1680,
+          1630
+        ],
+        "origin_basis_px": [
+          129,
+          1155
+        ],
+        "x_m_per_basis_px": 0.008525874125874126,
+        "z_m_per_basis_px": 0.008529850746268657,
+        "world_offset_xz": [
+          -6.096,
+          -4.572
+        ],
+        "heights": "approval assumptions, not measured"
+      }
+    }
+  }
+}

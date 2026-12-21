@@ -3,6 +3,8 @@
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 在 Windows 上试一次开门联动 | [首次运行](guides/quick-start.md) · [演示路线](../demo/README.md#演示路线) |
+| 从设备卡片进入隔离客厅 | [环境准备](../ha-dev/docs/FIRST_ROOM.md) · [设备与空间](../ha-dev/docs/AIR.md) |
+| 查看住宅模型和自动化示例 | [住宅编辑](../ha-dev/docs/MERCADO.md) · [桌面放置](../ha-dev/docs/TABLETOP.md) · [灯具联动](../ha-dev/docs/RELATION.md) |
 | 接入一块真实的 CYD | [硬件联调](guides/hardware-setup.md) · [固件配置与升级](../firmware/cyd/README.md) |
 | 修改 CYD 固件 | [源码导航](../firmware/cyd/README.md#源码导航) · [本机回归测试](../firmware/cyd/README.md#本机回归测试) |
 | 理解 HA、MQTT 和网关的分工 | [系统架构](architecture/overview.md) · [MQTT 原型协议](architecture/mqtt-protocol.md) |

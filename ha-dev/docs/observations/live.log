@@ -1,0 +1,23 @@
+A OK
+B OK
+C OK
+D OK
+E OK
+F-J OK
+UI OK
+OBS OK
+2026-12-16 23:45:51.471+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:45:51.472+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:45:53.548+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9ZRG3MHZ057AT251S96XPFW' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:965> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-16 23:45:55.546+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:45:55.548+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:46:00.963+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [133909566161760] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:01.026+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [133909566161760] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:01.027+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [133909566161760] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:03.651+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:46:03.653+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-16 23:46:06.726+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [123475479433504] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:06.727+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [123475479433504] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:06.728+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [123475479433504] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-16 23:46:18.537+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-16 23:46:18.539+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant

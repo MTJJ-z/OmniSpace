@@ -1,0 +1,24 @@
+A OK
+B OK
+C OK
+D OK
+E OK
+F-J OK
+UI OK
+OBS OK
+2026-12-15 22:33:59.657+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:33:59.659+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-15 22:34:02.225+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9X1ZTAA0YQTFXP2WSFY9NNS' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:965> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-15 22:34:04.201+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:34:04.203+08:00 WARNING (SyncWorker_1) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-15 22:34:07.899+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [135118790530592] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:07.900+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [135118790530592] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:07.901+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [135118790530592] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:08.150+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9X1ZTAA0YQTFXP2WSFY9NNS' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-15 22:34:10.172+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:34:10.174+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-15 22:34:13.048+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [138368616806208] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:13.050+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [138368616806208] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:13.050+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [138368616806208] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:34:24.956+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:34:24.958+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant

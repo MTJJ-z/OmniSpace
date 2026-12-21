@@ -12,7 +12,11 @@
 
 页面和模拟数据随包提供。启动只使用 Windows 自带的 PowerShell，无需安装 Home Assistant、Node.js 或 Python。设备、网关和联动均在浏览器内模拟。
 
-默认地址为 `http://127.0.0.1:4180/#/lovelace/spaces`。如果默认端口已被占用，以启动窗口显示的地址为准。页面顶部可切换「网关与诊断」和「联动与活动」，侧栏的「概览」保留了 HA 官方演示内容。
+启动后进入「空间与实体」页。默认地址为 `http://127.0.0.1:4180/#/lovelace/spaces`。如果默认端口已被占用，以启动窗口显示的地址为准。点「空间孪生」标签或打开 `#/lovelace/model-preview` 可进入整页三维视图。官方概览、设备与实体详情以及网关诊断和联动路线继续保留。
+
+「空间孪生」与 [HA 私有开发版](../ha-dev/docs/AIR.md)共用视图代码。它加载 `demo-home-living-review-v1.glb`，可以切换五个房间、旋转或俯视模型。模型缺失或加载失败时，页面会切回几何代理并显示原因。演示数据包含 22 个 HA 对象，模型预览隐藏设备标记。要打开实体详情，请回到「空间与实体」。
+
+「真实户型审批稿」位于 `#/lovelace/residential-approval`，使用独立的 `mercado-type-a-p1-r4.glb`。可以选择房间、切换俯视，结合原始平面图和四张参考图核对布局。
 
 ## 演示路线
 
@@ -33,7 +37,9 @@ cd demo
 .\start-demo.cmd
 ```
 
-首次执行会下载固定版本的 HA 前端到 `.frontend/` 并安装依赖。脚本把 `patches/ha-demo.patch`、`overlay/` 和 `static/quanyu/` 应用到该副本，生成 `site/`。修改后重新构建。省略 `-BuildOnly` 可以构建后直接启动服务，使用 `-Port 4181` 可以指定其他端口。
+首次执行会下载固定版本的 HA 前端到 `.frontend/` 并安装依赖。构建时保留主仓库中的 `ha-dev/` 与 `demo/` 同级。脚本应用 `patches/ha-demo.patch`、`overlay/` 和 `static/quanyu/`，从 `ha-dev/custom_components/quanyu_zhilian/` 复制空间视图、模型与两份 JSON 数据，并打包 `residential-reference/` 下的参考图。生成的 `site/` 包含运行时所需的这些资源。
+
+修改后重新构建。省略 `-BuildOnly` 可以构建后直接启动服务，使用 `-Port 4181` 可以指定其他端口。
 
 ## 打包离线演示
 

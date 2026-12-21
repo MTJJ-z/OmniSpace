@@ -1,0 +1,4903 @@
+{
+  "environment": {
+    "core": "2026.12.2",
+    "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "pid": 436,
+    "rule_sha256": "7ca90bedc90017c0d02d27789ef30f2221288f023f21a239a7f0adee93408c3e",
+    "integration": {
+      "__init__.py": "da1e5e45545d7ad69b665f8f7c105d675674538384d3bd0a6be21dd1392a45b0",
+      "binary_sensor.py": "f9de6032f6251ba9325451c7fa6028e24212ac4fd6b4ec7466349191fcdf9b69",
+      "button.py": "908e823940fd92f2a7ae3d02df45f09a9183fd6c0e55a27ad56793b53930314e",
+      "config_flow.py": "799ebe49a71c522fb9d858374d7132fdb472d68088b9d6c8c9b38568e0b67095",
+      "const.py": "3188ce58872689801de4c57c25d0e3a396573c274c4b49fecc80917d810b8e04",
+      "coordinator.py": "eda5d4fde5af582f65accda462160c40ea399a16e22262c49d1a8753aad4ba1f",
+      "diagnostics.py": "935f7fe68219e61ed23fcd3298e42c079e051bfa43fd4eba175f4c60af16be67",
+      "entity.py": "b3981d0e1302782c322e30ff093027ed01f360a4db73549ac23f1aebdeeba7d4",
+      "house.py": "f56a9d8fbea3b06b0280516c447da1e05e42957842d13b2412775f9d2c66d44e",
+      "ir_library.py": "9adcae3dd302814950044ffe3015043cf67a73ad2a4334ac5391602dc9607371",
+      "ir_services.py": "706441b4b15bf2459a3e3fd521c3956c4397a5a3159c35796fb570d73773c2a4",
+      "panel.py": "da802fa399f466fc17cb4dcb3f8a972db2ef6eece384e58de7ec902e3b78475a",
+      "protocol.py": "cf9686ad3c540672875f7c799360618e8b7545dd8af3a4dc131fd971b1e12f0a",
+      "reference.py": "706777bc5fa819785a974c960f33957da0084e5d766e0b88156e4f9ad5b362ce",
+      "relation.py": "e2342d5bab80a2c03fb3a5987f2dca183183f751e6a88b27e8aa1ddde2bf8718",
+      "select.py": "389497289ea8d66f26926132f73053e96ed986458336c72c9d5059bc2134b168",
+      "sensor.py": "fb3c706bc9324e3bcbb8cd3950211ee93806ca3717594c5b275677d113b911f6",
+      "spatial_model.py": "f56b19e4033463d8e9441d7be65425326fcf9590b1ddd8187f0295b3d2550f01",
+      "switch.py": "07517fba030ecc30b1a308433d945c774ad32dfb0fa47b3d6499268ed5836e0c"
+    }
+  },
+  "A": {
+    "model": {
+      "schema_version": "quanyu.spatial-model/v1",
+      "model_id": "quanyu.first-room",
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      },
+      "metadata": {
+        "name": "首房隔离样例",
+        "origin": "demo_fixture",
+        "updated_at": "2026-12-14T08:00:00Z"
+      },
+      "spaces": [
+        {
+          "id": "floor:main",
+          "type": "floor",
+          "key": "main",
+          "name": "一层",
+          "parent_id": null,
+          "ha": {},
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "room:study",
+          "type": "room",
+          "key": "study",
+          "name": "书房",
+          "parent_id": "floor:main",
+          "ha": {
+            "area_id": "study"
+          },
+          "resource_id": null,
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "objects": [],
+      "resources": [],
+      "items": [
+        {
+          "id": "desk",
+          "space_id": "room:study",
+          "name": "书桌",
+          "position": [
+            -1,
+            0,
+            0
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ]
+        }
+      ],
+      "placements": [
+        {
+          "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+          "on_item_id": "desk",
+          "offset_xz": [
+            0.5,
+            -0.2
+          ]
+        }
+      ]
+    },
+    "house": {
+      "nodes": {
+        "room:study": {
+          "id": "room:study",
+          "type": "room",
+          "name": "Study",
+          "frame": "floor:main",
+          "size": [
+            5,
+            2.8,
+            4
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "yaw": 0,
+          "ha": {
+            "area_id": "study"
+          },
+          "adjacent": [],
+          "connected": [],
+          "members": [
+            "desk",
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+            "ha/40143531f421c25ba5503a20d15281e3",
+            "ha/5e01e9ad6ec005d929cb18139bc93f90"
+          ],
+          "temperature_entity_id": "sensor.qyzl_a",
+          "humidity_entity_id": null
+        },
+        "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+          "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+          "type": "ha_device",
+          "name": "qyzl_desk",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            -0.5,
+            0.75,
+            -0.2
+          ],
+          "size": null,
+          "yaw": null,
+          "on_item_id": "desk",
+          "placement_valid": true,
+          "ha": {
+            "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+            "entity_ids": [
+              "light.qyzl_desk"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "ha/40143531f421c25ba5503a20d15281e3": {
+          "id": "ha/40143531f421c25ba5503a20d15281e3",
+          "type": "ha_device",
+          "name": "qyzl_b",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "40143531f421c25ba5503a20d15281e3",
+            "entity_ids": [
+              "sensor.qyzl_b"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "humidity_entity_ids": []
+        },
+        "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+          "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+          "type": "ha_device",
+          "name": "qyzl_a",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": null,
+          "size": null,
+          "yaw": null,
+          "on_item_id": null,
+          "placement_valid": null,
+          "ha": {
+            "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+            "entity_ids": [
+              "sensor.qyzl_a"
+            ],
+            "area_id": "study"
+          },
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "humidity_entity_ids": []
+        },
+        "desk": {
+          "id": "desk",
+          "type": "item",
+          "kind": null,
+          "name": "书桌",
+          "room_ids": [
+            "room:study"
+          ],
+          "frame": "room:study",
+          "position": [
+            -1,
+            0,
+            0
+          ],
+          "size": [
+            1.4,
+            0.75,
+            0.7
+          ],
+          "yaw": null,
+          "ha": null
+        }
+      },
+      "rooms": {
+        "room:study": {
+          "humidity_entity_id": null,
+          "area_id": "study",
+          "name": "Study",
+          "floor_id": "main",
+          "temperature_entity_id": "sensor.qyzl_a",
+          "selected_temperature_entity_id": "sensor.qyzl_a",
+          "device_ids": [
+            "336e364bbcbf3f237ac79c2dd5ef2c00",
+            "40143531f421c25ba5503a20d15281e3",
+            "5e01e9ad6ec005d929cb18139bc93f90"
+          ],
+          "entity_ids": [
+            "light.qyzl_desk",
+            "sensor.qyzl_a",
+            "sensor.qyzl_b"
+          ],
+          "item_ids": [
+            "desk"
+          ]
+        }
+      },
+      "devices": {
+        "336e364bbcbf3f237ac79c2dd5ef2c00": {
+          "name": "qyzl_desk",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "light.qyzl_desk"
+          ],
+          "temperature_entity_ids": [],
+          "humidity_entity_ids": []
+        },
+        "5e01e9ad6ec005d929cb18139bc93f90": {
+          "name": "qyzl_a",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_a"
+          ],
+          "humidity_entity_ids": []
+        },
+        "40143531f421c25ba5503a20d15281e3": {
+          "name": "qyzl_b",
+          "area_id": "study",
+          "via_device_id": null,
+          "entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "temperature_entity_ids": [
+            "sensor.qyzl_b"
+          ],
+          "humidity_entity_ids": []
+        }
+      },
+      "observations": {
+        "sensor.qyzl_a": {
+          "entity_id": "sensor.qyzl_a",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-21T03:33:09.871767+00:00",
+          "last_reported": "2026-12-21T03:33:09.871914+00:00",
+          "context_id": "01MABAJ23FKR6FJYH4P4G8SP41"
+        },
+        "sensor.qyzl_b": {
+          "entity_id": "sensor.qyzl_b",
+          "value": null,
+          "unit": "°C",
+          "available": false,
+          "last_updated": "2026-12-21T03:33:09.872974+00:00",
+          "last_reported": "2026-12-21T03:33:09.873146+00:00",
+          "context_id": "01MABAJ23GRNATWCF8DZ44YN00"
+        }
+      },
+      "placements": {
+        "336e364bbcbf3f237ac79c2dd5ef2c00": {
+          "valid": true,
+          "room_position": [
+            -0.5,
+            0.75,
+            -0.2
+          ]
+        }
+      }
+    }
+  },
+  "B": {
+    "invalid": [
+      {
+        "code": "invalid_model",
+        "message": "placement needs an existing support item"
+      },
+      {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      },
+      {
+        "code": "invalid_model",
+        "message": "placement needs an unanchored HA device in the support area"
+      }
+    ],
+    "cross_area_lamp": {
+      "valid": false,
+      "room_position": null
+    },
+    "store_sha256": "a3e8e2adf6711945b7f0c4b081652a58d50abc42c9e11eb502ff9c4fdb0b7c84"
+  },
+  "relation": {
+    "sha256": "a40869822bb40bb061146d9c2090b48f5dc913fd5ef586962de755d436dff47d",
+    "runs": [
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_a",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "living-table",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.042629999999999946,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.09737005882307398,
+                0.42,
+                -0.8282649542487049
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.461134+00:00",
+              "last_reported": "2026-12-21T03:33:15.461134+00:00",
+              "context_id": "01MABAJ7J5NZYAPAWD17T4YE9G"
+            },
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 23.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.329003+00:00",
+              "last_reported": "2026-12-21T03:33:15.329003+00:00",
+              "context_id": "01MABAJ7E13WTQYMH28CZ57EFN"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "366ed25f3bdb598debf442dc2b2cc278",
+          "context": {
+            "id": "01MABAJ7J50N4PY3M8Q9BCBNHY",
+            "parent_id": "01MABAJ7J5NZYAPAWD17T4YE9G",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:15.461333+00:00",
+            "finish": "2026-12-21T03:33:15.465023+00:00"
+          },
+          "last_step": "action/2",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:15.461377+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": null,
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:13.568510+00:00",
+                    "last_updated": "2026-12-21T03:33:13.568510+00:00",
+                    "context": {
+                      "id": "01MABAJ5Q0DN82Q8SDA46QB7JE",
+                      "parent_id": null,
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_a",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:15.461134+00:00",
+                          "last_reported": "2026-12-21T03:33:15.461134+00:00",
+                          "context_id": "01MABAJ7J5NZYAPAWD17T4YE9G"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:15.461234+00:00",
+                      "context": {
+                        "id": "01MABAJ7J5NZYAPAWD17T4YE9G",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:15.461407+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:15.461932+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJ7J50N4PY3M8Q9BCBNHY",
+                    "parent_id": "01MABAJ7J5NZYAPAWD17T4YE9G",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unique",
+                    "entity_id": "light.qyzl_desk"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_a",
+                      "observation_context": "01MABAJ7J5NZYAPAWD17T4YE9G"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:15.463712+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/2": [
+              {
+                "path": "action/2",
+                "timestamp": "2026-12-21T03:33:15.464128+00:00",
+                "result": {
+                  "params": {
+                    "domain": "light",
+                    "service": "turn_on",
+                    "service_data": {},
+                    "target": {
+                      "entity_id": [
+                        "light.qyzl_desk"
+                      ]
+                    }
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          }
+        },
+        "commands": [
+          {
+            "topic": "lab/lamp/set",
+            "payload": "ON",
+            "time": "2026-12-21T03:33:15.504112+00:00"
+          }
+        ],
+        "match": {
+          "reason": "unique",
+          "entity_id": "light.qyzl_desk"
+        },
+        "pid": 522,
+        "before_feedback": {
+          "entity_id": "light.qyzl_desk",
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": null,
+            "friendly_name": "New lamp qyzl_desk",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:15.327117+00:00",
+          "last_reported": "2026-12-21T03:33:15.327117+00:00",
+          "last_updated": "2026-12-21T03:33:15.327117+00:00",
+          "context": {
+            "id": "01MABAJ7DZZF26V0TEK6E3M7PY",
+            "parent_id": null,
+            "user_id": null
+          }
+        },
+        "feedback": {
+          "entity_id": "light.qyzl_desk",
+          "state": "on",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": "onoff",
+            "friendly_name": "New lamp qyzl_desk",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:15.779091+00:00",
+          "last_reported": "2026-12-21T03:33:15.779091+00:00",
+          "last_updated": "2026-12-21T03:33:15.779091+00:00",
+          "context": {
+            "id": "01MABAJ7J50N4PY3M8Q9BCBNHY",
+            "parent_id": "01MABAJ7J5NZYAPAWD17T4YE9G",
+            "user_id": null
+          }
+        }
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.23314067164010016,
+                0.42,
+                -0.6162087396570017
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:16.551102+00:00",
+              "last_reported": "2026-12-21T03:33:16.551102+00:00",
+              "context_id": "01MABAJ8M7975MH8HMP6XDCWRC"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.961677+00:00",
+              "last_reported": "2026-12-21T03:33:15.961677+00:00",
+              "context_id": "01MABAJ81SZT4TBMGTRKVNS0ZV"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "e299bd7a6137d23d9e0b4a2ba2068e13",
+          "context": {
+            "id": "01MABAJ8M7MXYC3KXRPR15SAZ6",
+            "parent_id": "01MABAJ8M7975MH8HMP6XDCWRC",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:16.551887+00:00",
+            "finish": "2026-12-21T03:33:16.556229+00:00"
+          },
+          "last_step": "action/2",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:16.551933+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:15.461847+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:15.464985+00:00",
+                    "last_updated": "2026-12-21T03:33:15.464985+00:00",
+                    "context": {
+                      "id": "01MABAJ7J50N4PY3M8Q9BCBNHY",
+                      "parent_id": "01MABAJ7J5NZYAPAWD17T4YE9G",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:16.551102+00:00",
+                          "last_reported": "2026-12-21T03:33:16.551102+00:00",
+                          "context_id": "01MABAJ8M7975MH8HMP6XDCWRC"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:16.551660+00:00",
+                      "context": {
+                        "id": "01MABAJ8M7975MH8HMP6XDCWRC",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:16.551970+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:16.552366+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJ8M7MXYC3KXRPR15SAZ6",
+                    "parent_id": "01MABAJ8M7975MH8HMP6XDCWRC",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unique",
+                    "entity_id": "light.second"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJ8M7975MH8HMP6XDCWRC"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:16.554457+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/2": [
+              {
+                "path": "action/2",
+                "timestamp": "2026-12-21T03:33:16.554583+00:00",
+                "result": {
+                  "params": {
+                    "domain": "light",
+                    "service": "turn_on",
+                    "service_data": {},
+                    "target": {
+                      "entity_id": [
+                        "light.second"
+                      ]
+                    }
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          }
+        },
+        "commands": [
+          {
+            "topic": "lab/second/set",
+            "payload": "ON",
+            "time": "2026-12-21T03:33:16.592860+00:00"
+          }
+        ],
+        "match": {
+          "reason": "unique",
+          "entity_id": "light.second"
+        },
+        "pid": 522,
+        "before_feedback": {
+          "entity_id": "light.second",
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": null,
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:15.328300+00:00",
+          "last_reported": "2026-12-21T03:33:15.328300+00:00",
+          "last_updated": "2026-12-21T03:33:15.328300+00:00",
+          "context": {
+            "id": "01MABAJ7E07EK3VW35SCAPG506",
+            "parent_id": null,
+            "user_id": null
+          }
+        },
+        "feedback": {
+          "entity_id": "light.second",
+          "state": "on",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": "onoff",
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:16.869761+00:00",
+          "last_reported": "2026-12-21T03:33:16.869761+00:00",
+          "last_updated": "2026-12-21T03:33:16.869761+00:00",
+          "context": {
+            "id": "01MABAJ8M7MXYC3KXRPR15SAZ6",
+            "parent_id": "01MABAJ8M7975MH8HMP6XDCWRC",
+            "user_id": null
+          }
+        }
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:17.088119+00:00",
+              "last_reported": "2026-12-21T03:33:17.088119+00:00",
+              "context_id": "01MABAJ950S6NY6Y3XZF32BEY2"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.961677+00:00",
+              "last_reported": "2026-12-21T03:33:15.961677+00:00",
+              "context_id": "01MABAJ81SZT4TBMGTRKVNS0ZV"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "9c94f43913bdd55aad4970fe09a92e17",
+          "context": {
+            "id": "01MABAJ95089V40B9FZT1DZ5CY",
+            "parent_id": "01MABAJ950S6NY6Y3XZF32BEY2",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:17.088583+00:00",
+            "finish": "2026-12-21T03:33:17.093137+00:00"
+          },
+          "last_step": "action/1",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:17.088656+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:16.552213+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:16.556139+00:00",
+                    "last_updated": "2026-12-21T03:33:16.556139+00:00",
+                    "context": {
+                      "id": "01MABAJ8M7MXYC3KXRPR15SAZ6",
+                      "parent_id": "01MABAJ8M7975MH8HMP6XDCWRC",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:17.088119+00:00",
+                          "last_reported": "2026-12-21T03:33:17.088119+00:00",
+                          "context_id": "01MABAJ950S6NY6Y3XZF32BEY2"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:17.088362+00:00",
+                      "context": {
+                        "id": "01MABAJ950S6NY6Y3XZF32BEY2",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:17.088690+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:17.089172+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJ95089V40B9FZT1DZ5CY",
+                    "parent_id": "01MABAJ950S6NY6Y3XZF32BEY2",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "no_light",
+                    "count": 0
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJ950S6NY6Y3XZF32BEY2"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:17.092728+00:00",
+                "result": {
+                  "result": false,
+                  "entities": []
+                }
+              }
+            ]
+          }
+        },
+        "commands": [],
+        "match": {
+          "reason": "no_light",
+          "count": 0
+        },
+        "pid": 522
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.23314067164010016,
+                0.42,
+                -0.6162087396570017
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.07927423304385378,
+                0.42,
+                -0.4373318900332565
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:17.516194+00:00",
+              "last_reported": "2026-12-21T03:33:17.516194+00:00",
+              "context_id": "01MABAJ9JC0FH3S8WBXKKPBNS2"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.961677+00:00",
+              "last_reported": "2026-12-21T03:33:15.961677+00:00",
+              "context_id": "01MABAJ81SZT4TBMGTRKVNS0ZV"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "8d97491aa40311ca7513c07dd3c48f8b",
+          "context": {
+            "id": "01MABAJ9JCME3HTA8PYJ3MSZ60",
+            "parent_id": "01MABAJ9JC0FH3S8WBXKKPBNS2",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:17.516409+00:00",
+            "finish": "2026-12-21T03:33:17.519228+00:00"
+          },
+          "last_step": "action/1",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:17.516457+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:17.088988+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:17.093024+00:00",
+                    "last_updated": "2026-12-21T03:33:17.093024+00:00",
+                    "context": {
+                      "id": "01MABAJ95089V40B9FZT1DZ5CY",
+                      "parent_id": "01MABAJ950S6NY6Y3XZF32BEY2",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:17.516194+00:00",
+                          "last_reported": "2026-12-21T03:33:17.516194+00:00",
+                          "context_id": "01MABAJ9JC0FH3S8WBXKKPBNS2"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:17.516296+00:00",
+                      "context": {
+                        "id": "01MABAJ9JC0FH3S8WBXKKPBNS2",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:17.516492+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:17.516764+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJ9JCME3HTA8PYJ3MSZ60",
+                    "parent_id": "01MABAJ9JC0FH3S8WBXKKPBNS2",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "ambiguous",
+                    "count": 2
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJ9JC0FH3S8WBXKKPBNS2"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:17.518885+00:00",
+                "result": {
+                  "result": false,
+                  "entities": []
+                }
+              }
+            ]
+          }
+        },
+        "commands": [],
+        "match": {
+          "reason": "ambiguous",
+          "count": 2
+        },
+        "pid": 522
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.23314067164010016,
+                0.42,
+                -0.6162087396570017
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:17.921678+00:00",
+              "last_reported": "2026-12-21T03:33:17.921678+00:00",
+              "context_id": "01MABAJ9Z1H0KVETG08ZFXWFT1"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.961677+00:00",
+              "last_reported": "2026-12-21T03:33:15.961677+00:00",
+              "context_id": "01MABAJ81SZT4TBMGTRKVNS0ZV"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "56b06331456ba74781039c456885e6ff",
+          "context": {
+            "id": "01MABAJ9Z1A4CJ1844D6E0WB80",
+            "parent_id": "01MABAJ9Z1H0KVETG08ZFXWFT1",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:17.921923+00:00",
+            "finish": "2026-12-21T03:33:17.924957+00:00"
+          },
+          "last_step": "action/1",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:17.921980+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:17.516668+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:17.519135+00:00",
+                    "last_updated": "2026-12-21T03:33:17.519135+00:00",
+                    "context": {
+                      "id": "01MABAJ9JCME3HTA8PYJ3MSZ60",
+                      "parent_id": "01MABAJ9JC0FH3S8WBXKKPBNS2",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:17.921678+00:00",
+                          "last_reported": "2026-12-21T03:33:17.921678+00:00",
+                          "context_id": "01MABAJ9Z1H0KVETG08ZFXWFT1"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:17.921806+00:00",
+                      "context": {
+                        "id": "01MABAJ9Z1H0KVETG08ZFXWFT1",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:17.922005+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:17.922395+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJ9Z1A4CJ1844D6E0WB80",
+                    "parent_id": "01MABAJ9Z1H0KVETG08ZFXWFT1",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unavailable"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJ9Z1H0KVETG08ZFXWFT1"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:17.924762+00:00",
+                "result": {
+                  "result": false,
+                  "entities": []
+                }
+              }
+            ]
+          }
+        },
+        "commands": [],
+        "match": {
+          "reason": "unavailable"
+        },
+        "pid": 522
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "客厅",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {},
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": null,
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {}
+        },
+        "trace": {
+          "run_id": "1cc0a91bb9be42a9617f66963bc9b835",
+          "context": {
+            "id": "01MABAJABW5EBFK03CYDRS765X",
+            "parent_id": "01MABAJABWYSCFFSDJV7TFAPWW",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:18.332781+00:00",
+            "finish": "2026-12-21T03:33:18.335232+00:00"
+          },
+          "last_step": "action/1",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:18.332813+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:17.922212+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:17.924914+00:00",
+                    "last_updated": "2026-12-21T03:33:17.924914+00:00",
+                    "context": {
+                      "id": "01MABAJ9Z1A4CJ1844D6E0WB80",
+                      "parent_id": "01MABAJ9Z1H0KVETG08ZFXWFT1",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:18.332632+00:00",
+                          "last_reported": "2026-12-21T03:33:18.332632+00:00",
+                          "context_id": "01MABAJABWYSCFFSDJV7TFAPWW"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:18.332714+00:00",
+                      "context": {
+                        "id": "01MABAJABWYSCFFSDJV7TFAPWW",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:18.332828+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:18.333009+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJABW5EBFK03CYDRS765X",
+                    "parent_id": "01MABAJABWYSCFFSDJV7TFAPWW",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unbound_room"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJABWYSCFFSDJV7TFAPWW"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:18.335001+00:00",
+                "result": {
+                  "result": false,
+                  "entities": []
+                }
+              }
+            ]
+          }
+        },
+        "commands": [],
+        "match": {
+          "reason": "unbound_room"
+        },
+        "pid": 522
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.23314067164010016,
+                0.42,
+                -0.6162087396570017
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:19.505400+00:00",
+              "last_reported": "2026-12-21T03:33:19.505400+00:00",
+              "context_id": "01MABAJBGHB1X7MJ0W6951FH6B"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:15.961677+00:00",
+              "last_reported": "2026-12-21T03:33:15.961677+00:00",
+              "context_id": "01MABAJ81SZT4TBMGTRKVNS0ZV"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "0c3ad925dbefd4414409a9fbdf0bbe6b",
+          "context": {
+            "id": "01MABAJBGJS7H6DZ5A9DW9C167",
+            "parent_id": "01MABAJBGHB1X7MJ0W6951FH6B",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:19.506502+00:00",
+            "finish": "2026-12-21T03:33:19.516494+00:00"
+          },
+          "last_step": "action/2",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:19.506548+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:18.332941+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:13.568510+00:00",
+                    "last_reported": "2026-12-21T03:33:18.335180+00:00",
+                    "last_updated": "2026-12-21T03:33:18.335180+00:00",
+                    "context": {
+                      "id": "01MABAJABW5EBFK03CYDRS765X",
+                      "parent_id": "01MABAJABWYSCFFSDJV7TFAPWW",
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:19.505400+00:00",
+                          "last_reported": "2026-12-21T03:33:19.505400+00:00",
+                          "context_id": "01MABAJBGHB1X7MJ0W6951FH6B"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:19.505512+00:00",
+                      "context": {
+                        "id": "01MABAJBGHB1X7MJ0W6951FH6B",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:19.506568+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:19.506787+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJBGJS7H6DZ5A9DW9C167",
+                    "parent_id": "01MABAJBGHB1X7MJ0W6951FH6B",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unique",
+                    "entity_id": "light.second"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJBGHB1X7MJ0W6951FH6B"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:19.511304+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/2": [
+              {
+                "path": "action/2",
+                "timestamp": "2026-12-21T03:33:19.511436+00:00",
+                "result": {
+                  "params": {
+                    "domain": "light",
+                    "service": "turn_on",
+                    "service_data": {},
+                    "target": {
+                      "entity_id": [
+                        "light.second"
+                      ]
+                    }
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          }
+        },
+        "commands": [
+          {
+            "topic": "lab/second/set",
+            "payload": "ON",
+            "time": "2026-12-21T03:33:19.512888+00:00"
+          }
+        ],
+        "match": {
+          "reason": "unique",
+          "entity_id": "light.second"
+        },
+        "pid": 522,
+        "before_feedback": {
+          "entity_id": "light.second",
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": null,
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:18.245344+00:00",
+          "last_reported": "2026-12-21T03:33:18.245344+00:00",
+          "last_updated": "2026-12-21T03:33:18.245344+00:00",
+          "context": {
+            "id": "01MABAJ8M7MXYC3KXRPR15SAZ6",
+            "parent_id": "01MABAJ8M7975MH8HMP6XDCWRC",
+            "user_id": null
+          }
+        },
+        "feedback": {
+          "entity_id": "light.second",
+          "state": "on",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": "onoff",
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:19.866546+00:00",
+          "last_reported": "2026-12-21T03:33:19.866546+00:00",
+          "last_updated": "2026-12-21T03:33:19.866546+00:00",
+          "context": {
+            "id": "01MABAJBGJS7H6DZ5A9DW9C167",
+            "parent_id": "01MABAJBGHB1X7MJ0W6951FH6B",
+            "user_id": null
+          }
+        }
+      },
+      {
+        "query": {
+          "paths": {
+            "room:living": [
+              "room:living"
+            ]
+          },
+          "nodes": {
+            "room:living": {
+              "id": "room:living",
+              "type": "room",
+              "name": "Study",
+              "frame": "floor:mercado",
+              "size": [
+                3.68318,
+                2.8,
+                6.090310000000001
+              ],
+              "position": [
+                -4.25441,
+                0,
+                -1.526845
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "yaw": 0,
+              "ha": {
+                "area_id": "study"
+              },
+              "adjacent": [
+                "room:bed3"
+              ],
+              "connected": [],
+              "members": [
+                "furniture:living-sofa",
+                "furniture:living-table",
+                "furniture:living-tv",
+                "furniture:living-chair",
+                "furniture:living-rug",
+                "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+                "ha/40143531f421c25ba5503a20d15281e3",
+                "ha/5e01e9ad6ec005d929cb18139bc93f90",
+                "ha/a178713762d28237d8b97f43f900abcd",
+                "west",
+                "south",
+                "bed3-west",
+                "W1"
+              ],
+              "temperature_entity_id": "sensor.qyzl_b",
+              "humidity_entity_id": null
+            },
+            "furniture:living-sofa": {
+              "id": "furniture:living-sofa",
+              "type": "item",
+              "kind": "sofa",
+              "name": "living-sofa",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                1.2191999999999998,
+                0,
+                -0.7932750000000002
+              ],
+              "size": [
+                2.42,
+                0.88,
+                0.88
+              ],
+              "yaw": 1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-table": {
+              "id": "furniture:living-table",
+              "type": "item",
+              "kind": "table",
+              "name": "新茶几",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.007370000000000057,
+                0,
+                -0.6482650000000001
+              ],
+              "size": [
+                1.04,
+                0.42,
+                0.68
+              ],
+              "yaw": 0.52,
+              "basis": "visual",
+              "surface_shape": "ellipse",
+              "ha": null
+            },
+            "furniture:living-tv": {
+              "id": "furniture:living-tv",
+              "type": "item",
+              "kind": "console",
+              "name": "living-tv",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -1.6028700000000002,
+                0,
+                -0.6312049999999998
+              ],
+              "size": [
+                1.84,
+                1.2,
+                0.42
+              ],
+              "yaw": -1.570796,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-chair": {
+              "id": "furniture:living-chair",
+              "type": "item",
+              "kind": "chair",
+              "name": "living-chair",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                -0.05968000000000018,
+                0,
+                -2.4480649999999997
+              ],
+              "size": [
+                0.69,
+                0.78,
+                0.72
+              ],
+              "yaw": 2.95,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "furniture:living-rug": {
+              "id": "furniture:living-rug",
+              "type": "item",
+              "kind": "rug",
+              "name": "living-rug",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.025579999999999714,
+                0,
+                -0.8359249999999998
+              ],
+              "size": [
+                2.38,
+                0.012,
+                3.11
+              ],
+              "yaw": 0,
+              "basis": "visual",
+              "surface_shape": "rectangle",
+              "ha": null
+            },
+            "ha/336e364bbcbf3f237ac79c2dd5ef2c00": {
+              "id": "ha/336e364bbcbf3f237ac79c2dd5ef2c00",
+              "type": "ha_device",
+              "name": "New lamp",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "336e364bbcbf3f237ac79c2dd5ef2c00",
+                "entity_ids": [
+                  "light.qyzl_desk"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "ha/40143531f421c25ba5503a20d15281e3": {
+              "id": "ha/40143531f421c25ba5503a20d15281e3",
+              "type": "ha_device",
+              "name": "qyzl_b",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "40143531f421c25ba5503a20d15281e3",
+                "entity_ids": [
+                  "sensor.qyzl_b"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_b"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/5e01e9ad6ec005d929cb18139bc93f90": {
+              "id": "ha/5e01e9ad6ec005d929cb18139bc93f90",
+              "type": "ha_device",
+              "name": "qyzl_a",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": null,
+              "size": null,
+              "yaw": null,
+              "on_item_id": null,
+              "placement_valid": null,
+              "ha": {
+                "device_id": "5e01e9ad6ec005d929cb18139bc93f90",
+                "entity_ids": [
+                  "sensor.qyzl_a"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [
+                "sensor.qyzl_a"
+              ],
+              "humidity_entity_ids": []
+            },
+            "ha/a178713762d28237d8b97f43f900abcd": {
+              "id": "ha/a178713762d28237d8b97f43f900abcd",
+              "type": "ha_device",
+              "name": "second",
+              "room_ids": [
+                "room:living"
+              ],
+              "frame": "room:living",
+              "position": [
+                0.23314067164010016,
+                0.42,
+                -0.6162087396570017
+              ],
+              "size": null,
+              "yaw": null,
+              "on_item_id": "furniture:living-table",
+              "placement_valid": true,
+              "ha": {
+                "device_id": "a178713762d28237d8b97f43f900abcd",
+                "entity_ids": [
+                  "light.second"
+                ],
+                "area_id": "study"
+              },
+              "temperature_entity_ids": [],
+              "humidity_entity_ids": []
+            },
+            "west": {
+              "id": "west",
+              "type": "wall",
+              "name": "west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:kitchen"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -6.19831,
+                0,
+                -0.09809499999999982
+              ],
+              "size": [
+                9.34019,
+                2.7,
+                0.20472
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "exterior",
+              "opening_ids": []
+            },
+            "south": {
+              "id": "south",
+              "type": "wall",
+              "name": "south",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3",
+                "room:bed2"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -1.6625450000000002,
+                0,
+                -4.66583
+              ],
+              "size": [
+                9.07153,
+                2.7,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "exterior",
+              "opening_ids": [
+                "W1",
+                "W2-3",
+                "W2-2"
+              ]
+            },
+            "bed3-west": {
+              "id": "bed3-west",
+              "type": "wall",
+              "name": "bed3-west",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living",
+                "room:bed3"
+              ],
+              "ha": null,
+              "frame": "world",
+              "position": [
+                -2.35314,
+                0,
+                -2.29453
+              ],
+              "size": [
+                4.7425999999999995,
+                2.7,
+                0.11942
+              ],
+              "yaw": 1.5707963267948966,
+              "kind": "partition",
+              "opening_ids": []
+            },
+            "W1": {
+              "id": "W1",
+              "type": "window",
+              "name": "W1",
+              "reference": "mercado-type-a-p1-r4",
+              "room_ids": [
+                "room:living"
+              ],
+              "ha": null,
+              "frame": "world",
+              "wall_id": "south",
+              "position": [
+                -4.25015,
+                0.77,
+                -4.66583
+              ],
+              "size": [
+                1.83306,
+                1.31,
+                0.20472
+              ],
+              "yaw": 0.0,
+              "kind": "window"
+            }
+          },
+          "observations": {
+            "sensor.qyzl_b": {
+              "entity_id": "sensor.qyzl_b",
+              "value": 29.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:26.318326+00:00",
+              "last_reported": "2026-12-21T03:33:26.318326+00:00",
+              "context_id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q"
+            },
+            "sensor.qyzl_a": {
+              "entity_id": "sensor.qyzl_a",
+              "value": 31.0,
+              "unit": "°C",
+              "available": true,
+              "last_updated": "2026-12-21T03:33:26.255639+00:00",
+              "last_reported": "2026-12-21T03:33:26.255639+00:00",
+              "context_id": "01MABAJJ3FZKY29R3VA14QHAP7"
+            }
+          }
+        },
+        "trace": {
+          "run_id": "4afb398cbccaa1346b50933acab34be2",
+          "context": {
+            "id": "01MABAJJ5E0398D9JXWYWW57N8",
+            "parent_id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q",
+            "user_id": null
+          },
+          "timestamp": {
+            "start": "2026-12-21T03:33:26.318496+00:00",
+            "finish": "2026-12-21T03:33:26.322185+00:00"
+          },
+          "last_step": "action/2",
+          "trace": {
+            "trigger/0": [
+              {
+                "path": "trigger/0",
+                "timestamp": "2026-12-21T03:33:26.318525+00:00",
+                "changed_variables": {
+                  "this": {
+                    "entity_id": "automation.qyzl_living_table_warm",
+                    "state": "on",
+                    "attributes": {
+                      "id": "qyzl_table_warm",
+                      "last_triggered": "2026-12-21T03:33:19.506704+00:00",
+                      "mode": "queued",
+                      "current": 0,
+                      "max": 10,
+                      "friendly_name": "QYZL Living table warm"
+                    },
+                    "last_changed": "2026-12-21T03:33:24.181163+00:00",
+                    "last_reported": "2026-12-21T03:33:24.181163+00:00",
+                    "last_updated": "2026-12-21T03:33:24.181163+00:00",
+                    "context": {
+                      "id": "01MABAJG2NHYZY3K8PEC3WTE9P",
+                      "parent_id": null,
+                      "user_id": null
+                    }
+                  },
+                  "trigger": {
+                    "id": "0",
+                    "idx": "0",
+                    "alias": null,
+                    "platform": "event",
+                    "event": {
+                      "event_type": "quanyu_zhilian_room_temperature",
+                      "data": {
+                        "area_id": "study",
+                        "observation": {
+                          "entity_id": "sensor.qyzl_b",
+                          "value": 29.0,
+                          "unit": "°C",
+                          "available": true,
+                          "last_updated": "2026-12-21T03:33:26.318326+00:00",
+                          "last_reported": "2026-12-21T03:33:26.318326+00:00",
+                          "context_id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q"
+                        },
+                        "previous_c": 23.0,
+                        "current_c": 29.0
+                      },
+                      "origin": "LOCAL",
+                      "time_fired": "2026-12-21T03:33:26.318413+00:00",
+                      "context": {
+                        "id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q",
+                        "parent_id": null,
+                        "user_id": null
+                      }
+                    },
+                    "description": "event 'quanyu_zhilian_room_temperature'"
+                  }
+                }
+              }
+            ],
+            "condition/0": [
+              {
+                "path": "condition/0",
+                "timestamp": "2026-12-21T03:33:26.318555+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/0": [
+              {
+                "path": "action/0",
+                "timestamp": "2026-12-21T03:33:26.318984+00:00",
+                "changed_variables": {
+                  "context": {
+                    "id": "01MABAJJ5E0398D9JXWYWW57N8",
+                    "parent_id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q",
+                    "user_id": null
+                  },
+                  "match": {
+                    "reason": "unique",
+                    "entity_id": "light.second"
+                  }
+                },
+                "result": {
+                  "params": {
+                    "domain": "quanyu_zhilian",
+                    "service": "resolve_support_light",
+                    "service_data": {
+                      "room_id": "room:living",
+                      "item_id": "furniture:living-table",
+                      "area_id": "study",
+                      "source": "sensor.qyzl_b",
+                      "observation_context": "01MABAJJ5EXD1Y9AD56V1DYQ1Q"
+                    },
+                    "target": {}
+                  },
+                  "running_script": false
+                }
+              }
+            ],
+            "action/1": [
+              {
+                "path": "action/1",
+                "timestamp": "2026-12-21T03:33:26.321027+00:00",
+                "result": {
+                  "result": true,
+                  "entities": []
+                }
+              }
+            ],
+            "action/2": [
+              {
+                "path": "action/2",
+                "timestamp": "2026-12-21T03:33:26.321385+00:00",
+                "result": {
+                  "params": {
+                    "domain": "light",
+                    "service": "turn_on",
+                    "service_data": {},
+                    "target": {
+                      "entity_id": [
+                        "light.second"
+                      ]
+                    }
+                  },
+                  "running_script": false
+                }
+              }
+            ]
+          }
+        },
+        "commands": [
+          {
+            "topic": "lab/second/set",
+            "payload": "ON",
+            "time": "2026-12-21T03:33:26.363117+00:00"
+          }
+        ],
+        "match": {
+          "reason": "unique",
+          "entity_id": "light.second"
+        },
+        "pid": 617,
+        "before_feedback": {
+          "entity_id": "light.second",
+          "state": "off",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": null,
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:26.254923+00:00",
+          "last_reported": "2026-12-21T03:33:26.254923+00:00",
+          "last_updated": "2026-12-21T03:33:26.254923+00:00",
+          "context": {
+            "id": "01MABAJJ3EHRDJ5DP64DQ3ZE7D",
+            "parent_id": null,
+            "user_id": null
+          }
+        },
+        "feedback": {
+          "entity_id": "light.second",
+          "state": "on",
+          "attributes": {
+            "supported_color_modes": [
+              "onoff"
+            ],
+            "color_mode": "onoff",
+            "friendly_name": "second second",
+            "supported_features": 0
+          },
+          "last_changed": "2026-12-21T03:33:26.642186+00:00",
+          "last_reported": "2026-12-21T03:33:26.642186+00:00",
+          "last_updated": "2026-12-21T03:33:26.642186+00:00",
+          "context": {
+            "id": "01MABAJJ5E0398D9JXWYWW57N8",
+            "parent_id": "01MABAJJ5EXD1Y9AD56V1DYQ1Q",
+            "user_id": null
+          }
+        }
+      }
+    ],
+    "switch": {
+      "result": {
+        "reason": "stale_observation"
+      },
+      "room": {
+        "humidity_entity_id": null,
+        "area_id": "study",
+        "name": "Study",
+        "floor_id": "main",
+        "temperature_entity_id": "sensor.qyzl_b",
+        "selected_temperature_entity_id": "sensor.qyzl_b",
+        "device_ids": [
+          "336e364bbcbf3f237ac79c2dd5ef2c00",
+          "40143531f421c25ba5503a20d15281e3",
+          "5e01e9ad6ec005d929cb18139bc93f90",
+          "a178713762d28237d8b97f43f900abcd"
+        ],
+        "entity_ids": [
+          "light.qyzl_desk",
+          "light.second",
+          "sensor.qyzl_a",
+          "sensor.qyzl_b"
+        ],
+        "item_ids": [
+          "furniture:living-sofa",
+          "furniture:living-table",
+          "furniture:living-tv",
+          "furniture:living-chair",
+          "furniture:living-rug"
+        ]
+      },
+      "commands": 1
+    },
+    "foreign": {
+      "result": {
+        "reason": "wrong_area"
+      },
+      "room": {
+        "humidity_entity_id": null,
+        "area_id": "study",
+        "name": "Study",
+        "floor_id": "main",
+        "temperature_entity_id": "sensor.qyzl_b",
+        "selected_temperature_entity_id": "sensor.qyzl_b",
+        "device_ids": [
+          "336e364bbcbf3f237ac79c2dd5ef2c00",
+          "40143531f421c25ba5503a20d15281e3",
+          "5e01e9ad6ec005d929cb18139bc93f90",
+          "a178713762d28237d8b97f43f900abcd"
+        ],
+        "entity_ids": [
+          "light.qyzl_desk",
+          "light.second",
+          "sensor.qyzl_a",
+          "sensor.qyzl_b"
+        ],
+        "item_ids": [
+          "furniture:living-sofa",
+          "furniture:living-table",
+          "furniture:living-tv",
+          "furniture:living-chair",
+          "furniture:living-rug"
+        ]
+      },
+      "commands": 1
+    },
+    "missing": {
+      "result": {
+        "reason": "missing_temperature"
+      },
+      "room": {
+        "humidity_entity_id": null,
+        "area_id": "study",
+        "name": "Study",
+        "floor_id": "main",
+        "temperature_entity_id": "sensor.qyzl_b",
+        "selected_temperature_entity_id": "sensor.qyzl_b",
+        "device_ids": [
+          "336e364bbcbf3f237ac79c2dd5ef2c00",
+          "40143531f421c25ba5503a20d15281e3",
+          "5e01e9ad6ec005d929cb18139bc93f90",
+          "a178713762d28237d8b97f43f900abcd"
+        ],
+        "entity_ids": [
+          "light.qyzl_desk",
+          "light.second",
+          "sensor.qyzl_a",
+          "sensor.qyzl_b"
+        ],
+        "item_ids": [
+          "furniture:living-sofa",
+          "furniture:living-table",
+          "furniture:living-tv",
+          "furniture:living-chair",
+          "furniture:living-rug"
+        ]
+      },
+      "commands": 2
+    },
+    "commands": [
+      {
+        "topic": "lab/lamp/set",
+        "payload": "ON",
+        "time": "2026-12-21T03:33:15.504112+00:00"
+      },
+      {
+        "topic": "lab/second/set",
+        "payload": "ON",
+        "time": "2026-12-21T03:33:16.592860+00:00"
+      },
+      {
+        "topic": "lab/second/set",
+        "payload": "ON",
+        "time": "2026-12-21T03:33:19.512888+00:00"
+      },
+      {
+        "topic": "lab/second/set",
+        "payload": "ON",
+        "time": "2026-12-21T03:33:26.363117+00:00"
+      }
+    ],
+    "final_sha256": "a40869822bb40bb061146d9c2090b48f5dc913fd5ef586962de755d436dff47d"
+  }
+}
