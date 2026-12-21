@@ -1,0 +1,201 @@
+{
+  "schema_version": "quanyu.spatial-model/v1",
+  "model_id": "quanyu.two-rooms",
+  "coordinate_system": {
+    "handedness": "right",
+    "up_axis": "Y",
+    "length_unit": "m",
+    "angle_unit": "rad",
+    "rotation_order": "XYZ",
+    "transform_space": "parent-local"
+  },
+  "metadata": {
+    "name": "模拟双房",
+    "origin": "demo_fixture",
+    "updated_at": "2026-12-14T08:00:00Z"
+  },
+  "spaces": [
+    {
+      "id": "floor:main",
+      "type": "floor",
+      "key": "main",
+      "name": "一层",
+      "parent_id": null,
+      "ha": {},
+      "resource_id": null,
+      "size": [
+        10,
+        2.8,
+        4
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "room:study",
+      "type": "room",
+      "key": "study",
+      "name": "书房",
+      "parent_id": "floor:main",
+      "ha": {
+        "area_id": "study"
+      },
+      "resource_id": null,
+      "size": [
+        5,
+        2.8,
+        4
+      ],
+      "transform": {
+        "position": [
+          -2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "room:hall",
+      "type": "room",
+      "key": "hall",
+      "name": "客厅",
+      "parent_id": "floor:main",
+      "ha": {
+        "area_id": "hall"
+      },
+      "resource_id": null,
+      "size": [
+        5,
+        2.8,
+        4
+      ],
+      "transform": {
+        "position": [
+          2.5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "objects": [],
+  "resources": [],
+  "items": [
+    {
+      "id": "desk",
+      "space_id": "room:study",
+      "name": "书桌",
+      "position": [
+        -1,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        0.75,
+        0.7
+      ],
+      "kind": "desk",
+      "yaw": 0
+    },
+    {
+      "id": "chair",
+      "kind": "chair",
+      "name": "椅子",
+      "space_id": "room:hall"
+    }
+  ],
+  "placements": [
+    {
+      "device_id": "REPLACE_HA_LAMP_DEVICE_ID",
+      "on_item_id": "desk",
+      "offset_xz": [
+        0.5,
+        -0.2
+      ],
+      "size": [
+        0.15,
+        0.35,
+        0.15
+      ],
+      "yaw": 0
+    },
+    {
+      "device_id": "REPLACE_HA_SENSOR_DEVICE_ID",
+      "position": [
+        -2,
+        1,
+        1
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "yaw": 0
+    }
+  ],
+  "walls": [
+    {
+      "id": "common",
+      "name": "共墙",
+      "room_ids": [
+        "room:study",
+        "room:hall"
+      ],
+      "side": "+x",
+      "thickness": 0.12
+    },
+    {
+      "id": "outer",
+      "name": "外墙",
+      "room_ids": [
+        "room:hall"
+      ],
+      "side": "-z",
+      "thickness": 0.15
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "name": "连通门",
+      "type": "door",
+      "wall_id": "common",
+      "width": 0.9,
+      "height": 2.1,
+      "offset": 0,
+      "sill": 0
+    },
+    {
+      "id": "window",
+      "name": "外窗",
+      "type": "window",
+      "wall_id": "outer",
+      "width": 1.5,
+      "height": 1.2,
+      "offset": 0,
+      "sill": 0.9
+    }
+  ]
+}

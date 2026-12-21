@@ -1,0 +1,15 @@
+- id: qyzl_study_warm
+  alias: QYZL Study Warm
+  triggers:
+    - trigger: event
+      event_type: quanyu_zhilian_room_temperature
+      event_data:
+        area_id: study
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.previous_c <= 26 < trigger.event.data.current_c }}"
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.qyzl_desk
+  mode: single

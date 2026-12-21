@@ -28,12 +28,16 @@ export function makeScene(canvas, overlay, onArrival) {
     if (!materials.has(color)) materials.set(color, new THREE.MeshStandardMaterial({ color, roughness: .86 }));
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), materials.get(color));
     mesh.position.set(x, y, z);
+    mesh.userData.quanyu_space_id = parent.userData.quanyu_space_id ?? null;
+    mesh.name = parent.userData.quanyu_space_id ? `${parent.userData.quanyu_space_id}:mesh` : "threejs-house-mesh";
     parent.add(mesh);
     return mesh;
   }
   function round(x, y, z, top, bottom, height, color) {
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, height, 24), new THREE.MeshStandardMaterial({ color, roughness: .7 }));
     mesh.position.set(x, y, z);
+    mesh.userData.quanyu_space_id = furniture.userData.quanyu_space_id ?? null;
+    mesh.name = furniture.userData.quanyu_space_id ? `${furniture.userData.quanyu_space_id}:round-mesh` : "threejs-house-round-mesh";
     furniture.add(mesh);
     return mesh;
   }
@@ -69,20 +73,23 @@ export function makeScene(canvas, overlay, onArrival) {
     box(x, 1.07, -5.35, 2.62, .8, .06, 0x90bdd1);
     box(x, 1.07, -5.30, .045, .82, .045, wall);
   }
+  const spaceIds = { "01": "room:living", "02": "room:study", "03": "room:bedroom", "04": "room:entrance" };
   const interior = Object.fromEntries(Object.entries(roomOffsets).map(([id, [x, z]]) => {
     const group = new THREE.Group();
     group.position.set(x, 0, z);
+    group.name = spaceIds[id];
+    group.userData.quanyu_space_id = spaceIds[id];
     house.add(group);
     return [id, group];
   }));
   furniture = interior["01"];
   // Living room: sofa, rug, TV, air conditioner and ceiling-light marker.
   box(-3.35, .032, 2.08, 3.4, .05, 2.7, 0xb7c9d6);
-  box(-3.72, .32, 3.27, 3.02, .51, 1.12, blue);
-  box(-3.72, .73, 3.72, 3.08, .64, .27, blue);
+  box(-3.72, .32, 3.27, 3.02, .51, 1.12, blue).name = "sofa-base";
+  box(-3.72, .73, 3.72, 3.08, .64, .27, blue).name = "sofa-back";
   for (const x of [-5.11, -2.34]) box(x, .6, 3.28, .29, .41, 1.02, blue);
   for (const x of [-4.55, -3.73, -2.91]) box(x, .59, 3.15, .77, .16, .79, 0x8cacc3);
-  box(-3.7, .22, 2.01, 1.38, .4, .7, oak);
+  box(-3.7, .22, 2.01, 1.38, .4, .7, oak).name = "coffee-table";
   box(-3.92, .44, 2.01, .32, .065, .22, 0x556f8b);
   box(-3.8, .22, .42, 2.72, .36, .49, wood);
   box(-3.8, .78, .47, 1.96, .81, .12, ink);
@@ -191,6 +198,7 @@ export function makeScene(canvas, overlay, onArrival) {
   const markers = Object.entries(roomPlans).map(([id, { label }]) => ({ button: overlay.querySelector(`[data-room="${id}"]`), point: new THREE.Vector3(...label) }));
   const hotspots = spaceDevices.map(({ id, anchor }) => ({ button: overlay.querySelector(`[data-device-point="${id}"]`), point: new THREE.Vector3(...anchor) }));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  canvas.__qzSpaceDraft = { scene, house, renderer, roomPlans };
   let yaw = -.33;
   let mode = "perspective";
   let focusRoom = "01";

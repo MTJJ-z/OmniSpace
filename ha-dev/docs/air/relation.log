@@ -1,0 +1,17 @@
+A OK
+unique light.qyzl_desk
+unique light.second
+no_light None
+ambiguous None
+unavailable None
+unbound_room None
+unique light.second
+unique light.second
+2026-12-21 11:33:07.389+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-21 11:33:07.392+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-21 11:33:10.033+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01MABAJ1GFY3JGTRZ83MTA7JR8' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:965> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-21 11:33:12.711+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-21 11:33:12.713+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-21 11:33:23.301+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-21 11:33:23.305+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-21 11:33:26.955+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01MABAJ1GFY3JGTRZ83MTA7JR8' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown

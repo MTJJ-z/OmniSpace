@@ -1,0 +1,47 @@
+{
+  "step": "restart",
+  "errors": [],
+  "shots": [
+    {
+      "name": "restart-list",
+      "layout": {
+        "width": 1184,
+        "content": 1184
+      },
+      "time": "2026-12-21T10:10:27.445Z"
+    },
+    {
+      "name": "restart",
+      "layout": {
+        "width": 1184,
+        "content": 1184
+      },
+      "time": "2026-12-21T10:10:28.763Z"
+    }
+  ],
+  "picks": [],
+  "cases": {},
+  "chrome": "156.0.8078.4",
+  "cards": [
+    {
+      "id": "f474a7e7be83255458fafe2fbf3acbfe",
+      "kind": "sensor",
+      "text": "在线\n客厅 · 边柜\n客厅温湿度传感器\n24 °C　57 %\n↗"
+    },
+    {
+      "id": "04e27f4145ebf4ae8dcfc261116d8289",
+      "kind": "humidifier",
+      "text": "在线\n客厅 · 已定位\n客厅加湿器\n0 W　已关闭\n↗"
+    },
+    {
+      "id": "401435bb29167c6b5c55dc9b2e368aea",
+      "kind": "lamp",
+      "text": "在线\n客厅 · 茶几\n客厅台灯\n已关闭　0 W\n↗"
+    },
+    {
+      "id": "2d53af1c4db2531adaf8dd02ed2d1735",
+      "kind": "sensor",
+      "text": "在线\n未分配区域 · 未放置\n备用温湿度传感器\n51 %\n↗"
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "schema_version": "quanyu.spatial-model/v1",
+  "model_id": "quanyu.demo.home.v1",
+  "coordinate_system": {
+    "handedness": "right",
+    "up_axis": "Y",
+    "length_unit": "m",
+    "angle_unit": "rad",
+    "rotation_order": "XYZ",
+    "transform_space": "parent-local"
+  },
+  "spaces": [
+    {
+      "id": "floor:main",
+      "key": "main",
+      "type": "floor",
+      "name": "一层",
+      "parent_id": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        16.6,
+        2.6,
+        11.6
+      ],
+      "resource_id": "model:demo-shell-v1",
+      "ha": {}
+    },
+    {
+      "id": "room:living",
+      "key": "01",
+      "type": "room",
+      "name": "客厅",
+      "parent_id": "floor:main",
+      "transform": {
+        "position": [
+          -4,
+          0,
+          3.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        8,
+        2.6,
+        4.6
+      ],
+      "resource_id": "geometry:living-floor-v1",
+      "ha": {
+        "area_id": "qyzl_living_room"
+      }
+    },
+    {
+      "id": "room:study",
+      "key": "02",
+      "type": "room",
+      "name": "书房",
+      "parent_id": "floor:main",
+      "transform": {
+        "position": [
+          -4,
+          0,
+          -3.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        8,
+        2.6,
+        4.6
+      ],
+      "resource_id": "geometry:study-floor-v1",
+      "ha": {
+        "area_id": "qyzl_study"
+      }
+    },
+    {
+      "id": "room:bedroom",
+      "key": "03",
+      "type": "room",
+      "name": "卧室",
+      "parent_id": "floor:main",
+      "transform": {
+        "position": [
+          4,
+          0,
+          -3.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        8,
+        2.6,
+        4.6
+      ],
+      "resource_id": "geometry:bedroom-floor-v1",
+      "ha": {
+        "area_id": "qyzl_bedroom"
+      }
+    },
+    {
+      "id": "room:entrance",
+      "key": "04",
+      "type": "room",
+      "name": "玄关",
+      "parent_id": "floor:main",
+      "transform": {
+        "position": [
+          1.65,
+          0,
+          3.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        3.3,
+        2.6,
+        4.6
+      ],
+      "resource_id": "geometry:entrance-floor-v1",
+      "ha": {
+        "area_id": "qyzl_entrance"
+      }
+    },
+    {
+      "id": "room:kitchen",
+      "key": "05",
+      "type": "room",
+      "name": "厨房",
+      "parent_id": "floor:main",
+      "transform": {
+        "position": [
+          5.65,
+          0,
+          3.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        4.7,
+        2.6,
+        4.6
+      ],
+      "resource_id": "geometry:kitchen-floor-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "device:living-main-light",
+      "type": "ha_device",
+      "name": "客厅主灯",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          0.09,
+          1.49,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.32,
+        0.18,
+        0.32
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "light.qyzl_living_room_main"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-01"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:living-climate",
+      "type": "ha_device",
+      "name": "客厅空调",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          1,
+          1.47,
+          -1.61
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.9,
+        0.24,
+        0.25
+      ],
+      "resource_id": "model:climate-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "climate.qyzl_living_room"
+        ]
+      }
+    },
+    {
+      "id": "device:living-temperature",
+      "type": "ha_device",
+      "name": "客厅温度计",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          -2.56,
+          0.81,
+          -1.52
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.16,
+        0.22,
+        0.12
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "sensor.qyzl_living_room_temperature"
+        ]
+      }
+    },
+    {
+      "id": "device:living-ir",
+      "type": "ha_device",
+      "name": "电视红外发射器",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          0.32,
+          0.64,
+          -1.36
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.12,
+        0.1,
+        0.12
+      ],
+      "resource_id": "model:ir-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "button.qyzl_ir_power"
+        ]
+      }
+    },
+    {
+      "id": "device:gateway-01",
+      "type": "ha_device",
+      "name": "CYD-01 空间网关",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          2.05,
+          1.5,
+          -0.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.54,
+        0.91,
+        0.41
+      ],
+      "resource_id": "model:gateway-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "binary_sensor.qyzl_cyd_01_online"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-01"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:floor-lamp",
+      "type": "ha_device",
+      "name": "落地灯",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          -2.78,
+          1.7,
+          1.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.2,
+        0.8,
+        0.2
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "light.floor_lamp"
+        ]
+      }
+    },
+    {
+      "id": "device:living-spotlights",
+      "type": "ha_device",
+      "name": "客厅射灯",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          -0.8,
+          1.57,
+          -0.18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "light.living_room_spotlights"
+        ]
+      }
+    },
+    {
+      "id": "device:living-speaker",
+      "type": "ha_device",
+      "name": "Nest Mini 音箱",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          -2.06,
+          0.71,
+          -0.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.18,
+        0.2,
+        0.18
+      ],
+      "resource_id": "model:speaker-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "media_player.living_room_nest_mini"
+        ]
+      }
+    },
+    {
+      "id": "device:living-humidity",
+      "type": "ha_device",
+      "name": "客厅湿度计",
+      "space_id": "room:living",
+      "transform": {
+        "position": [
+          -3.42,
+          1.05,
+          -0.65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.16,
+        0.18,
+        0.12
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_living_room",
+        "entity_ids": [
+          "sensor.living_room_humidity"
+        ]
+      }
+    },
+    {
+      "id": "device:study-spotlights",
+      "type": "ha_device",
+      "name": "书房射灯",
+      "space_id": "room:study",
+      "transform": {
+        "position": [
+          -1.15,
+          1.67,
+          0.42
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_study",
+        "entity_ids": [
+          "light.study_spotlights"
+        ]
+      }
+    },
+    {
+      "id": "device:study-hub",
+      "type": "ha_device",
+      "name": "Nest Hub 智能屏",
+      "space_id": "room:study",
+      "transform": {
+        "position": [
+          0.58,
+          1.34,
+          -1.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.34,
+        0.3,
+        0.12
+      ],
+      "resource_id": "model:display-v1",
+      "ha": {
+        "area_id": "qyzl_study",
+        "entity_ids": [
+          "media_player.study_nest_hub"
+        ]
+      }
+    },
+    {
+      "id": "device:study-desk",
+      "type": "ha_device",
+      "name": "升降桌高度",
+      "space_id": "room:study",
+      "transform": {
+        "position": [
+          -1.75,
+          0.96,
+          -0.84
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.5,
+        0.25,
+        0.38
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_study",
+        "entity_ids": [
+          "sensor.standing_desk_height"
+        ]
+      }
+    },
+    {
+      "id": "device:gateway-02",
+      "type": "ha_device",
+      "name": "CYD-02 空间网关",
+      "space_id": "room:study",
+      "transform": {
+        "position": [
+          1.9,
+          1.5,
+          1.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.54,
+        0.91,
+        0.41
+      ],
+      "resource_id": "model:gateway-v1",
+      "ha": {
+        "area_id": "qyzl_study",
+        "entity_ids": [
+          "binary_sensor.qyzl_cyd_02_online"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-02"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:bedroom-curtain",
+      "type": "ha_device",
+      "name": "卧室窗帘",
+      "space_id": "room:bedroom",
+      "transform": {
+        "position": [
+          -0.4,
+          1.75,
+          -1.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        2.64,
+        1.48,
+        0.07
+      ],
+      "resource_id": "model:cover-v1",
+      "ha": {
+        "area_id": "qyzl_bedroom",
+        "entity_ids": [
+          "cover.qyzl_bedroom_curtain"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-03"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:gateway-03",
+      "type": "ha_device",
+      "name": "CYD-03 空间网关",
+      "space_id": "room:bedroom",
+      "transform": {
+        "position": [
+          2.4,
+          1.5,
+          1.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.54,
+        0.91,
+        0.41
+      ],
+      "resource_id": "model:gateway-v1",
+      "ha": {
+        "area_id": "qyzl_bedroom",
+        "entity_ids": [
+          "binary_sensor.qyzl_cyd_03_online"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-03"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:entrance-contact",
+      "type": "ha_device",
+      "name": "玄关门磁",
+      "space_id": "room:entrance",
+      "transform": {
+        "position": [
+          -0.05,
+          1.89,
+          2.11
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.14,
+        0.16,
+        0.1
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_entrance",
+        "entity_ids": [
+          "binary_sensor.qyzl_entrance_door"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-04"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:gateway-04",
+      "type": "ha_device",
+      "name": "CYD-04 空间网关",
+      "space_id": "room:entrance",
+      "transform": {
+        "position": [
+          -1.05,
+          1.5,
+          -0.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.54,
+        0.91,
+        0.41
+      ],
+      "resource_id": "model:gateway-v1",
+      "ha": {
+        "area_id": "qyzl_entrance",
+        "entity_ids": [
+          "binary_sensor.qyzl_cyd_04_online"
+        ],
+        "device_identifiers": [
+          [
+            "quanyu_zhilian",
+            "qyzl-cyd-04"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "device:kitchen-spotlights",
+      "type": "ha_device",
+      "name": "厨房射灯",
+      "space_id": "room:kitchen",
+      "transform": {
+        "position": [
+          0,
+          1.68,
+          -0.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen",
+        "entity_ids": [
+          "light.kitchen_spotlights"
+        ]
+      }
+    },
+    {
+      "id": "device:worktop-spotlights",
+      "type": "ha_device",
+      "name": "台面射灯",
+      "space_id": "room:kitchen",
+      "transform": {
+        "position": [
+          1.03,
+          1.42,
+          -1.16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.18,
+        0.12,
+        0.18
+      ],
+      "resource_id": "model:light-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen",
+        "entity_ids": [
+          "light.worktop_spotlights"
+        ]
+      }
+    },
+    {
+      "id": "device:kitchen-motion",
+      "type": "ha_device",
+      "name": "厨房人体传感器",
+      "space_id": "room:kitchen",
+      "transform": {
+        "position": [
+          -0.98,
+          1.15,
+          -2.07
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.2,
+        0.14,
+        0.18
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen",
+        "entity_ids": [
+          "binary_sensor.kitchen_motion"
+        ]
+      }
+    },
+    {
+      "id": "device:fridge-contact",
+      "type": "ha_device",
+      "name": "冰箱门磁",
+      "space_id": "room:kitchen",
+      "transform": {
+        "position": [
+          1.59,
+          1.81,
+          1.29
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.14,
+        0.16,
+        0.1
+      ],
+      "resource_id": "model:sensor-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen",
+        "entity_ids": [
+          "binary_sensor.fridge_door"
+        ]
+      }
+    },
+    {
+      "id": "device:kitchen-speaker",
+      "type": "ha_device",
+      "name": "Nest Audio 音箱",
+      "space_id": "room:kitchen",
+      "transform": {
+        "position": [
+          1.18,
+          1.21,
+          0.48
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "size": [
+        0.22,
+        0.25,
+        0.22
+      ],
+      "resource_id": "model:speaker-v1",
+      "ha": {
+        "area_id": "qyzl_kitchen",
+        "entity_ids": [
+          "media_player.kitchen_nest_audio"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "model:demo-shell-v1",
+      "kind": "gltf",
+      "uri": "./assets/demo-home-living-review-v1.glb",
+      "media_type": "model/gltf-binary"
+    },
+    {
+      "id": "geometry:living-floor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://demo/room-floor/living/v1"
+    },
+    {
+      "id": "geometry:study-floor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://demo/room-floor/study/v1"
+    },
+    {
+      "id": "geometry:bedroom-floor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://demo/room-floor/bedroom/v1"
+    },
+    {
+      "id": "geometry:entrance-floor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://demo/room-floor/entrance/v1"
+    },
+    {
+      "id": "geometry:kitchen-floor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://demo/room-floor/kitchen/v1"
+    },
+    {
+      "id": "model:gateway-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/gateway/v1"
+    },
+    {
+      "id": "model:light-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/light/v1"
+    },
+    {
+      "id": "model:climate-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/climate/v1"
+    },
+    {
+      "id": "model:sensor-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/sensor/v1"
+    },
+    {
+      "id": "model:ir-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/ir/v1"
+    },
+    {
+      "id": "model:cover-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/cover/v1"
+    },
+    {
+      "id": "model:speaker-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/speaker/v1"
+    },
+    {
+      "id": "model:display-v1",
+      "kind": "procedural",
+      "uri": "quanyu-procedural://device/display/v1"
+    }
+  ],
+  "metadata": {
+    "name": "全域智能空间开发夹具",
+    "origin": "demo_fixture",
+    "updated_at": "2026-12-07T00:00:00Z",
+    "description": "五个 HA 区域与 22 个 HA 对象的空间映射。坐标、尺寸、设备锚点及家具仅为可运行演示几何，不代表现场测量。"
+  }
+}

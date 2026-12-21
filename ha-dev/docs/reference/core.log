@@ -1,0 +1,60 @@
+A OK
+B OK
+C OK
+D OK
+E OK
+F-J OK
+1797344955: mosquitto version 2.0.18 starting
+1797344955: Config loaded from mosquitto.conf.
+1797344955: Opening ipv4 listen socket on port 57887.
+1797344955: mosquitto version 2.0.18 running
+1797344955: New connection from 127.0.0.1:57788 on port 57887.
+1797344955: Client <unknown> closed its connection.
+1797344955: New connection from 127.0.0.1:34967 on port 57887.
+1797344955: New client connected from 127.0.0.1:34967 as auto-56F48A6E-3A53-07C3-5822-3F2DCFC31BA0 (p2, c1, k60).
+2026-12-15 22:29:18.311+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:29:18.313+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+1797344960: New connection from 127.0.0.1:47275 on port 57887.
+1797344960: New client connected from 127.0.0.1:47275 as 2Bf09tTKhf1BLoTiXI1nfX (p2, c1, k60).
+1797344960: Client 2Bf09tTKhf1BLoTiXI1nfX disconnected.
+1797344960: New connection from 127.0.0.1:56865 on port 57887.
+1797344960: New client connected from 127.0.0.1:56865 as 3OXw78tjNT5XSXfMTlQeXh (p5, c1, k60).
+1797344960: Client 3OXw78tjNT5XSXfMTlQeXh disconnected.
+1797344960: New connection from 127.0.0.1:35849 on port 57887.
+1797344960: New client connected from 127.0.0.1:35849 as 4fXvv8CfvVDKrSVDvtmqqL (p5, c1, k60).
+2026-12-15 22:29:20.867+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9X1Q7JKAP1B3K8WDGQDDPZT' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:965> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+1797344961: Client 4fXvv8CfvVDKrSVDvtmqqL closed its connection.
+2026-12-15 22:29:22.819+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:29:22.821+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+1797344964: New connection from 127.0.0.1:50141 on port 57887.
+1797344964: New client connected from 127.0.0.1:50141 as 4GZxnCCLc1jNHBD0ZH88U6 (p5, c1, k60).
+2026-12-15 22:29:26.586+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [133840598701600] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:29:26.587+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [133840598701600] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:29:26.835+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01M9X1Q7JKAP1B3K8WDGQDDPZT' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+1797344967: Client 4GZxnCCLc1jNHBD0ZH88U6 closed its connection.
+2026-12-15 22:29:28.856+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:29:28.858+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+1797344970: New connection from 127.0.0.1:54571 on port 57887.
+1797344970: New client connected from 127.0.0.1:54571 as 3EtLLc6F2i9spcieRxSThv (p5, c1, k60).
+2026-12-15 22:29:31.821+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [129958600544864] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-15 22:29:31.822+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [129958600544864] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+1797344978: Client 3EtLLc6F2i9spcieRxSThv closed its connection.
+2026-12-15 22:29:40.426+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-15 22:29:40.427+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+1797344981: New connection from 127.0.0.1:49035 on port 57887.
+1797344981: New client connected from 127.0.0.1:49035 as 5WE3qYbGuv1S6fiDIzeRCK (p5, c1, k60).
+1797344990: Client 5WE3qYbGuv1S6fiDIzeRCK closed its connection.
+1797344988: Client auto-56F48A6E-3A53-07C3-5822-3F2DCFC31BA0 disconnected.
+1797344988: mosquitto version 2.0.18 terminating
+
+Traceback (most recent call last):
+  File "/mnt/g/qyzl-v1/ha-quanyu-zhilian/examples/first_room/verify_core.py", line 822, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/g/qyzl-v1/ha-quanyu-zhilian/examples/first_room/verify_core.py", line 811, in main
+    exercise(folder, broker, port, devices)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/g/qyzl-v1/ha-quanyu-zhilian/examples/first_room/verify_core.py", line 543, in exercise
+    assert len(refs) == 64
+           ^^^^^^^^^^^^^^^
+AssertionError

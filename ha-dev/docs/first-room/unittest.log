@@ -1,0 +1,46 @@
+test_complete_snapshot_integrity_and_source_retention (test_ir_library.InfraredTests.test_complete_snapshot_integrity_and_source_retention) ... ok
+test_does_not_truncate_raw (test_ir_library.InfraredTests.test_does_not_truncate_raw) ... ok
+test_parse_preserves_duplicate_names_and_parsed_fields (test_ir_library.InfraredTests.test_parse_preserves_duplicate_names_and_parsed_fields) ... ok
+test_parsed_protocol_aliases_and_unsupported_variants (test_ir_library.InfraredTests.test_parsed_protocol_aliases_and_unsupported_variants) ... ok
+test_real_tcl_record_preserves_long_gap_and_is_sendable (test_ir_library.InfraredTests.test_real_tcl_record_preserves_long_gap_and_is_sendable) ... ok
+test_search_pagination_filters_and_safe_queries (test_ir_library.InfraredTests.test_search_pagination_filters_and_safe_queries) ... ok
+test_supported_protocol_bit_lengths (test_ir_library.InfraredTests.test_supported_protocol_bit_lengths) ... ok
+test_invalid_or_offline_calls_publish_nothing (test_ir_services.ActionTests.test_invalid_or_offline_calls_publish_nothing) ... /home/lab/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/re/_parser.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x78969d0223e0>
+  return list(dict.fromkeys(items))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Executing <Task finished name='Task-1' coro=<ActionTests.asyncSetUp() done, defined at /mnt/g/qyzl-v1/ha-quanyu-zhilian/tests/test_ir_services.py:32> result=None created at /home/lab/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/asyncio/runners.py:110> took 0.140 seconds
+ok
+test_search_inspect_send_without_network_or_fixed_component_id (test_ir_services.ActionTests.test_search_inspect_send_without_network_or_fixed_component_id) ... Executing <Task finished name='Task-6' coro=<ActionTests.asyncSetUp() done, defined at /mnt/g/qyzl-v1/ha-quanyu-zhilian/tests/test_ir_services.py:32> result=None created at /home/lab/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/asyncio/runners.py:110> took 0.101 seconds
+ok
+test_boot_change_drops_pending_command (test_protocol.ProtocolTests.test_boot_change_drops_pending_command) ... ok
+test_broker_reconnect_reserves_revision_against_old_config_ack (test_protocol.ProtocolTests.test_broker_reconnect_reserves_revision_against_old_config_ack) ... ok
+test_command_waits_for_correlated_ack_and_never_replays (test_protocol.ProtocolTests.test_command_waits_for_correlated_ack_and_never_replays) ... ok
+test_component_extension_discovers_state_and_validates_command (test_protocol.ProtocolTests.test_component_extension_discovers_state_and_validates_command) ... ok
+test_generic_component_command_uses_advertised_action (test_protocol.ProtocolTests.test_generic_component_command_uses_advertised_action) ... ok
+test_handshake_and_controller_heartbeat_sequence (test_protocol.ProtocolTests.test_handshake_and_controller_heartbeat_sequence) ... ok
+test_invalid_component_descriptors_are_rejected (test_protocol.ProtocolTests.test_invalid_component_descriptors_are_rejected) ... ok
+test_invalid_or_duplicate_state_cannot_extend_freshness (test_protocol.ProtocolTests.test_invalid_or_duplicate_state_cannot_extend_freshness) ... ok
+test_learning_mode_switch_descriptor_is_valid (test_protocol.ProtocolTests.test_learning_mode_switch_descriptor_is_valid) ... ok
+test_live_state_after_retained_snapshot_starts_controller_sync (test_protocol.ProtocolTests.test_live_state_after_retained_snapshot_starts_controller_sync) ... ok
+test_long_utf8_room_blocks_controls_and_config_publish (test_protocol.ProtocolTests.test_long_utf8_room_blocks_controls_and_config_publish) ... ok
+test_old_session_ack_cannot_complete_command (test_protocol.ProtocolTests.test_old_session_ack_cannot_complete_command) ... ok
+test_retained_or_wrong_identity_telemetry_never_marks_online (test_protocol.ProtocolTests.test_retained_or_wrong_identity_telemetry_never_marks_online) ... ok
+test_room_change_invalidates_readiness_until_ack (test_protocol.ProtocolTests.test_room_change_invalidates_readiness_until_ack) ... ok
+test_session_change_fails_pending_command (test_protocol.ProtocolTests.test_session_change_fails_pending_command) ... ok
+test_stale_status_is_unavailable_then_new_session_recovers (test_protocol.ProtocolTests.test_stale_status_is_unavailable_then_new_session_recovers) ... ok
+test_timeout_reports_unknown_and_does_not_replay (test_protocol.ProtocolTests.test_timeout_reports_unknown_and_does_not_replay) ... ok
+test_unknown_schema_is_rejected_but_new_firmware_is_accepted (test_protocol.ProtocolTests.test_unknown_schema_is_rejected_but_new_firmware_is_accepted) ... ok
+test_unload_fails_waiter_and_rejects_new_commands (test_protocol.ProtocolTests.test_unload_fails_waiter_and_rejects_new_commands) ... ok
+test_fixture_covers_rooms_ha_objects_and_resources (test_spatial_model.SpatialModelTests.test_fixture_covers_rooms_ha_objects_and_resources) ... ok
+test_items_and_placements_are_strict (test_spatial_model.SpatialModelTests.test_items_and_placements_are_strict) ... ok
+test_items_support_unknown_geometry_and_room_relative_contact (test_spatial_model.SpatialModelTests.test_items_support_unknown_geometry_and_room_relative_contact) ... ok
+test_rejects_duplicate_entities_unknown_fields_and_invalid_references (test_spatial_model.SpatialModelTests.test_rejects_duplicate_entities_unknown_fields_and_invalid_references) ... ok
+test_residential_approval_fixture_accepts_geometry_extension (test_spatial_model.SpatialModelTests.test_residential_approval_fixture_accepts_geometry_extension) ... ok
+test_empty_store_does_not_seed_or_write_the_demo (test_spatial_model.SpatialStoreTests.test_empty_store_does_not_seed_or_write_the_demo) ... ok
+test_invalid_or_unconfirmed_save_preserves_the_previous_model (test_spatial_model.SpatialStoreTests.test_invalid_or_unconfirmed_save_preserves_the_previous_model) ... ok
+test_saved_model_survives_reload_without_live_state (test_spatial_model.SpatialStoreTests.test_saved_model_survives_reload_without_live_state) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 17.404s
+
+OK

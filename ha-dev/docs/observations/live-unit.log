@@ -1,0 +1,9 @@
+......./home/lab/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/re/_parser.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7c08a318a3e0>
+  return list(dict.fromkeys(items))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+Executing <Task finished name='Task-1' coro=<ActionTests.asyncSetUp() done, defined at /mnt/g/qyzl-v1/ha-quanyu-zhilian/tests/test_ir_services.py:32> result=None created at /home/lab/.local/share/uv/python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/asyncio/runners.py:110> took 0.146 seconds
+.............................
+----------------------------------------------------------------------
+Ran 36 tests in 16.127s
+
+OK

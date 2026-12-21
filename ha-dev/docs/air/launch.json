@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:24828/quanyu-devices",
+  "login": true,
+  "closed": true,
+  "sha256": {
+    "start-living-room.cmd": "8f559b0e3bf7312e986c0ca2f19b917e24653d5eb80dbd8b943e09618b94c397",
+    "examples/first_room/open_air.py": "a8d6ae4603e26ccfba5b9f27fc3c789397030d828a0e0763ab89323bee59b4e9",
+    "examples/first_room/air.sh": "80e6b5d7499b900d58e6729a2ff43d3ddcf8f69fd5ce49ea554b1856b662312c",
+    "tests/air_launch.py": "c1961aba9a9a8ffc5e29ea24910a1c8223f170c57a88e513e4aa664d7942c379"
+  }
+}

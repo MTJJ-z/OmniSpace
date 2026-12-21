@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quanyu-zhilian.local/schemas/spatial-model-v1.json",
+  "title": "全域空间孪生模型",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_id",
+    "coordinate_system",
+    "spaces",
+    "objects",
+    "resources",
+    "metadata"
+  ],
+  "if": {"properties": {"model_id": {"const": "quanyu.mercado.editable"}}},
+  "then": {
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "minItems": 24, "maxItems": 24,
+        "items": {"required": ["kind", "position", "size", "yaw"]}
+      },
+      "metadata": {
+        "required": ["plan_geometry"],
+        "properties": {
+          "plan_geometry": {
+            "required": ["revision", "furniture_reference"],
+            "properties": {"revision": {"const": "mercado-type-a-p1-r4"}}
+          }
+        }
+      }
+    }
+  },
+  "allOf": [{
+    "if": {
+      "properties": {"metadata": {"anyOf": [{"required": ["air_demo"]}, {"required": ["scene_rule"]}]}}
+    },
+    "then": {
+      "properties": {
+        "model_id": {"const": "quanyu.air"},
+        "metadata": {
+          "required": ["air_demo", "scene_rule"],
+          "properties": {"origin": {"const": "demo_fixture"}}
+        }
+      }
+    }
+  }],
+  "properties": {
+    "schema_version": {
+      "const": "quanyu.spatial-model/v1"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinate_system": {
+      "const": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "rotation_order": "XYZ",
+        "transform_space": "parent-local"
+      }
+    },
+    "spaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/space"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "space_id"],
+        "properties": {
+          "id": {"$ref": "#/$defs/object/properties/id"},
+          "name": {"type": "string", "minLength": 1},
+          "space_id": {"type": "string", "minLength": 1},
+          "yaw": {"type":"number"}, "kind":{"type":"string","minLength":1},
+          "position": {"$ref": "#/$defs/vector3"},
+          "size": {"$ref": "#/$defs/size"}
+        }
+      }
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["device_id"],
+        "properties": {
+          "device_id": {"type": "string", "minLength": 1},
+          "position":{"$ref":"#/$defs/vector3"}, "size":{"$ref":"#/$defs/size"}, "yaw":{"type":"number"},
+          "on_item_id": {"type": "string", "minLength": 1},
+          "offset_xz": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": {"type": "number", "minimum": -1000000, "maximum": 1000000}
+          }
+        }
+      }
+    },
+    "walls": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "room_ids", "side", "thickness"], "properties": {"id": {"type": "string", "minLength": 1}, "name": {"type": "string", "minLength": 1}, "room_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "maxItems": 2, "uniqueItems": true}, "side": {"enum": ["+x", "-x", "+z", "-z"]}, "thickness": {"type": "number"}}}},
+    "openings": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "type", "wall_id", "width", "height", "offset", "sill"], "properties": {"id": {"type": "string", "minLength": 1}, "name": {"type": "string", "minLength": 1}, "type": {"enum": ["door", "window"]}, "wall_id": {"type": "string", "minLength": 1}, "width": {"type": "number"}, "height": {"type": "number"}, "offset": {"type": "number"}, "sill": {"type": "number"}, "contact_entity_id":{"type":"string","pattern":"^binary_sensor[.][a-z0-9_]+$"}}}},
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "origin",
+        "updated_at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "production",
+            "demo_fixture"
+          ]
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string"
+        },
+        "air_demo": {"const": true},
+        "scene_rule": {"const": "automation.qyzl_air"},
+        "device_models": {
+          "type": "object",
+          "propertyNames": {"minLength": 1},
+          "additionalProperties": {"enum": ["sensor", "humidifier", "lamp"]}
+        },
+        "plan_geometry": {
+          "type": "object",
+          "description": "Optional geometry extension consumed by the residential twin. HA identity and parent transforms remain in the regular model nodes."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000000,
+        "maximum": 1000000
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1000000
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "局部轴宽、高、深的米制尺寸；需要三个正数且不超过一百万米"
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "rotation"
+      ],
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/vector3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vector3",
+          "description": "Euler XYZ rotation in radians"
+        }
+      }
+    },
+    "spaceHaRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "area_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "deviceHaRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_ids"
+      ],
+      "properties": {
+        "area_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+          }
+        },
+        "device_identifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "space": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "type",
+        "name",
+        "parent_id",
+        "transform",
+        "size",
+        "resource_id",
+        "ha"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "type": {
+          "enum": [
+            "floor",
+            "room",
+            "zone"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transform": {
+          "$ref": "#/$defs/transform"
+        },
+        "size": {
+          "$ref": "#/$defs/size",
+          "description": "Local-axis width, height and depth in metres"
+        },
+        "resource_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ha": {
+          "$ref": "#/$defs/spaceHaRef"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "space_id",
+        "transform",
+        "size",
+        "resource_id",
+        "ha"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "type": {
+          "const": "ha_device"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "space_id": {
+          "type": "string"
+        },
+        "transform": {
+          "$ref": "#/$defs/transform"
+        },
+        "size": {
+          "$ref": "#/$defs/size"
+        },
+        "resource_id": {
+          "type": "string"
+        },
+        "ha": {
+          "$ref": "#/$defs/deviceHaRef"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "uri"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "procedural"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "uri": {
+            "pattern": "^quanyu-procedural://"
+          }
+        }
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "procedural",
+            "gltf"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media_type": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+准备独立的 HA Core 和模拟设备…
+Browser first
+first-list { width: 1184, content: 1184 }
+added { width: 1184, content: 1184 }
+unsupported { width: 1184, content: 1184 }
+spare { width: 1184, content: 1184 }
+sensor { width: 1184, content: 1184 }
+room-sensor { width: 1184, content: 1184 }
+native-sensor { width: 1184, content: 1184 }
+humidifier { width: 1184, content: 1184 }
+room-humidifier { width: 1184, content: 1184 }
+native-humidifier { width: 1184, content: 1184 }
+lamp { width: 1184, content: 1184 }
+light-on { width: 1184, content: 1184 }
+room-lamp { width: 1184, content: 1184 }
+native-lamp { width: 1184, content: 1184 }
+dry { width: 1184, content: 1184 }
+stopped { width: 1184, content: 1184 }
+offline { width: 1184, content: 1184 }
+offline-detail { width: 1184, content: 1184 }
+missing { width: 1184, content: 1184 }
+delay { width: 1184, content: 1184 }
+pending { width: 1184, content: 1184 }
+delayed-on { width: 1184, content: 1184 }
+silent { width: 1184, content: 1184 }
+mobile-room { width: 390, content: 390 }
+mobile-detail { width: 390, content: 390 }
+mobile-cards { width: 390, content: 390 }
+浏览器已退出，独立触发 reset → dry
+Browser restart
+restart-list { width: 1184, content: 1184 }
+restart { width: 1184, content: 1184 }

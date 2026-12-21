@@ -1,0 +1,42 @@
+A OK
+B OK
+C OK
+D OK
+E OK
+F-J OK
+UI OK
+OBS OK
+editor 1797612302311 recorder/info unknown_command
+Mercado created
+Mercado unbound
+mesh first-scene 0.41999998688697815 0.4199999994277954 1.2540817273531957e-8 48
+draft 1797612307566 recorder/info unknown_command
+mesh second-scene 0.41999998688697815 0.4199999994277954 1.2540817273531957e-8 48
+draft 1797612310514 quanyu_zhilian/spatial_model/set invalid_model
+Mercado plan
+Mercado scene
+Mercado switch
+editor 1797612323801 recorder/info unknown_command
+mesh reopen-scene 0.41999998688697815 0.4199999994277954 1.2540817273531957e-8 48
+K-N OK
+2026-12-19 00:44:07.435+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-19 00:44:07.438+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-19 00:44:10.382+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01MA50M8FFRM9WF3GVRQ0895BT' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:965> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-19 00:44:12.767+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-19 00:44:12.769+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-19 00:44:16.721+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [128661352535584] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:16.722+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [128661352535584] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:16.723+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [128661352535584] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:17.028+08:00 WARNING (MainThread) [homeassistant.core] Task <Task pending name='marketplace_startup_tasks  marketplace 01MA50M8FFRM9WF3GVRQ0895BT' coro=<MarketplaceManager.startup_tasks() running at /home/lab/qyzl-core-1214/env/lib/python3.14/site-packages/homeassistant/components/marketplace/base.py:966> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()]> cb=[set.remove(), set.remove()]> was still running after final writes shutdown stage; Integrations should cancel non-critical tasks when receiving the stop event to prevent delaying shutdown
+2026-12-19 00:44:19.519+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-19 00:44:19.521+08:00 WARNING (SyncWorker_1) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-19 00:44:22.534+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139905072197728] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:22.535+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139905072197728] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:22.535+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [139905072197728] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:44:36.281+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-19 00:44:36.283+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+2026-12-19 00:45:15.379+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [136102764471904] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:45:15.382+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [136102764471904] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:45:15.382+08:00 ERROR (MainThread) [homeassistant.components.websocket_api.http.connection] [136102764471904] Error handling message: Unauthorized (unauthorized) Reader from 127.0.0.1
+2026-12-19 00:45:18.652+08:00 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2026-12-19 00:45:18.654+08:00 WARNING (SyncWorker_0) [homeassistant.loader] We found a custom integration quanyu_zhilian which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant

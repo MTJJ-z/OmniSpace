@@ -114,6 +114,14 @@ i.lost, [data-status="offline"] i, .step[data-status="blocked"] i { background: 
 .overlay .hotspot[data-status="offline"] { background: #fff0ec; border-color: #d34340; color: #9b312e; }
 .device-number { display: inline-grid; align-items: center; justify-content: center; width: 18px; height: 18px; margin-inline-end: 5px; background: #daeef9; color: #205272; font-size: 11px; }
 .device-source { font-size: 11px; }
+.preview .workspace { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+.preview .viewport { height: clamp(480px, 66vw, 760px); }
+.preview .inspector, .preview .dispatch, .preview .avatar-status,
+.preview .stage-footer .legend, .preview .overlay .hotspot { display: none !important; }
+.preview .stage-footer { justify-content: center; font-size: 12px; }
+.preview-note { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #d39b37; background: #fff8e8; color: #655126; }
+.preview-back { display: inline-block; margin-top: 10px; font-size: 12px; }
+@container (max-width: 650px) { .preview .viewport { height: 58vh; min-height: 370px; } }
 @container (min-width: 651px) {
   .device-list { max-height: 420px; overflow-y: auto; scrollbar-width: thin; padding-inline: 2px; }
 }

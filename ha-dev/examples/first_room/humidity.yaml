@@ -1,0 +1,15 @@
+- id: qyzl_study_humid
+  alias: QYZL Study Humid
+  triggers:
+    - trigger: event
+      event_type: quanyu_zhilian_room_humidity
+      event_data:
+        area_id: study
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.event.data.previous_percent <= 60 < trigger.event.data.observation.value }}"
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id: light.qyzl_desk
+  mode: single

@@ -41,7 +41,29 @@ export const demoLovelaceQuanyu = (localize: LocalizeFunc): LovelaceConfig => {
     ...official,
     views: [...official.views.map((view, index) => index === 0 && view.type === "sections" ? {
       ...view,
-      sections: [{ ...grid(link("全域智联 · 打开 3D 空间", "mdi:floor-plan", "/lovelace/spaces")), column_span: 1 }, ...(view.sections ?? [])],
+      title: "首页",
+      icon: undefined,
+      max_columns: 3,
+      header: { ...view.header, layout: "start" as const },
+      // Only localize section headings. Let HA keep the complete upstream card objects.
+      sections: (view.sections ?? []).map((section) => {
+        if (!("cards" in section)) return section;
+        const labels: Record<string, [string, string, number]> = {
+          "mdi:sofa": ["客厅", "rooms", 1],
+          "mdi:fridge": ["厨房", "rooms", 2],
+          "mdi:desk-lamp": ["书房", "rooms", 3],
+          "mdi:thermometer": ["室内环境", "environment", 4],
+          "mdi:tree": ["户外", "environment", 5],
+          "mdi:transmission-tower": ["能源", "environment", 6],
+          "mdi:update": ["系统更新", "system", 7],
+        };
+        const first = section.cards[0];
+        const [title, group, order] = labels[first?.icon] ?? ["关于演示", "system", 8];
+        return {
+          ...section, qyGroup: group, qyOrder: order,
+          cards: section.cards.map((card) => card.type === "heading" ? {...card, heading: title} : card),
+        };
+      }).sort((a,b) => ("qyOrder" in a ? a.qyOrder : 9) - ("qyOrder" in b ? b.qyOrder : 9)),
     } : view),
     {
       title: "空间与实体",
@@ -53,6 +75,10 @@ export const demoLovelaceQuanyu = (localize: LocalizeFunc): LovelaceConfig => {
           ...grid({ type: "custom:qyzl-space-card", device_links: DEVICE_LINKS, grid_options: { columns: "full", rows: "auto" } }),
           column_span: 3,
         },
+        grid(
+          link("单独查看空间模型", "mdi:cube-scan", "/lovelace/model-preview"),
+          link("真实户型审批稿", "mdi:floor-plan", "/lovelace/residential-approval"),
+        ),
         grid(
           heading("客厅 · CYD-01", "mdi:sofa"),
           tile("light.qyzl_living_room_main", "light-brightness"),
@@ -71,6 +97,24 @@ export const demoLovelaceQuanyu = (localize: LocalizeFunc): LovelaceConfig => {
           link("区域、楼层与标签", "mdi:floor-plan", "/config/areas"),
         ),
       ],
+    },
+    {
+      title: "空间孪生",
+      path: "model-preview",
+      type: "panel",
+      cards: [{
+        type: "custom:qyzl-space-twin-view",
+        demo_fixture_url: "/quanyu/spatial-model.fixture.json",
+      } as LovelaceCardConfig],
+    },
+    {
+      title: "真实户型审批稿",
+      path: "residential-approval",
+      type: "panel",
+      cards: [{
+        type: "custom:qyzl-space-twin-view",
+        demo_fixture_url: "/quanyu/residential-approval.fixture.json",
+      } as LovelaceCardConfig],
     },
     {
       title: "网关与诊断",

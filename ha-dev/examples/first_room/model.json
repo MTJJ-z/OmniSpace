@@ -1,0 +1,31 @@
+{
+  "schema_version": "quanyu.spatial-model/v1",
+  "model_id": "quanyu.first-room",
+  "coordinate_system": {
+    "handedness": "right", "up_axis": "Y", "length_unit": "m",
+    "angle_unit": "rad", "rotation_order": "XYZ", "transform_space": "parent-local"
+  },
+  "metadata": {
+    "name": "首房隔离样例", "origin": "demo_fixture", "updated_at": "2026-12-14T08:00:00Z"
+  },
+  "spaces": [
+    {
+      "id": "floor:main", "type": "floor", "key": "main", "name": "一层",
+      "parent_id": null, "ha": {}, "resource_id": null, "size": [5, 2.8, 4],
+      "transform": {"position": [0, 0, 0], "rotation": [0, 0, 0]}
+    },
+    {
+      "id": "room:study", "type": "room", "key": "study", "name": "书房",
+      "parent_id": "floor:main", "ha": {"area_id": "study"}, "resource_id": null,
+      "size": [5, 2.8, 4], "transform": {"position": [0, 0, 0], "rotation": [0, 0, 0]}
+    }
+  ],
+  "objects": [],
+  "resources": [],
+  "items": [
+    {"id": "desk", "space_id": "room:study", "name": "书桌", "position": [-1, 0, 0], "size": [1.4, 0.75, 0.7]}
+  ],
+  "placements": [
+    {"device_id": "REPLACE_HA_LAMP_DEVICE_ID", "on_item_id": "desk", "offset_xz": [0.5, -0.2]}
+  ]
+}
