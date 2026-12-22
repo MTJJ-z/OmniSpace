@@ -68,8 +68,7 @@ def build(source: Path, destination: Path):
             raise RuntimeError("Catalogue integrity check failed")
     db.close()
     staging.replace(destination)
-    for name in ("LICENSE", "README.md"):
-        shutil.copyfile(source / name, destination.parent / ("FLIPPER_IRDB_" + name))
+    shutil.copyfile(source / "LICENSE", destination.parent / "FLIPPER_IRDB_LICENSE")
     (destination.parent / "ir_library_manifest.json").write_text(
         json.dumps({**metadata, "database_sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
                     "parse_issues": problems}, ensure_ascii=False, indent=2), encoding="utf-8")
