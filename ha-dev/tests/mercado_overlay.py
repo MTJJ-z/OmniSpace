@@ -4,7 +4,8 @@ import json
 from math import degrees
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[1] / "docs/mercado"
+EVIDENCE = Path(__file__).resolve().parent / "evidence/mercado"
+OUTPUT = Path(__file__).resolve().parents[1] / "dist/mercado"
 TABLE = "furniture:living-table"
 
 
@@ -63,13 +64,14 @@ def card(report, key, title):
 
 
 def main():
-    data = json.loads((HERE/"core.json").read_bytes())["mercado"]
+    data = json.loads((EVIDENCE / "core.json").read_bytes())["mercado"]
     panels = "".join(card(src, key, title) for src, key, title in [
         (data["browser"], "first", "01　平面保存 · 90°"),
         (data["browser"], "second", "02　三维保存 · 30°"),
         (data["reopen"], "reopen", "03　重启回读 · 30°"),
     ])
-    (HERE/"overlay.html").write_text("""<!doctype html><html lang="zh"><meta charset="utf-8">
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "overlay.html").write_text("""<!doctype html><html lang="zh"><meta charset="utf-8">
     <title>Mercado · 茶几与台灯坐标复核</title>
     <style>body{background:#0b1c2a;color:#e4f6ff;margin:5%;font:16px/1.8 system-ui}
     main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}

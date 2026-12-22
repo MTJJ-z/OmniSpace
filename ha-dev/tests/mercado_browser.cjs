@@ -6,7 +6,7 @@ const [base, run, device] = process.argv.slice(2);
 const password = fs.readFileSync(0, "utf8");
 const exe = path.join(process.env.LOCALAPPDATA, "ms-playwright/chromium-1248/chrome-win64/chrome.exe");
 const table = "furniture:living-table", lamp = "ha/"+device, living = "room:living";
-const output = process.env.QYZL_SHARED_TAB==="1" ? "docs/mercado/shared" : "docs/mercado/tabletop";
+const output = process.env.QYZL_SHARED_TAB==="1" ? "dist/mercado/shared" : "dist/mercado/tabletop";
 const origin = [-4.25441,0,-1.526845];
 // Independent r4 living-room anchors in metres. +Y up, positive yaw turns +X toward -Z.
 // Table height .42, offset (.18,.14) rotated by 90 and 30 degrees respectively.

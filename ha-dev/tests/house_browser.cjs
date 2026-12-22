@@ -49,7 +49,7 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
      assert.equal(result.render.room,"living");
      assert(result.render.triangles>0);
      assert.deepEqual(errors,[]);
-     await page.screenshot({path:"docs/house-ui/residential.png"});
+     await page.screenshot({path:"dist/house-ui/residential.png"});
      console.log(JSON.stringify(result));return;
    }
    await root.waitFor({timeout:25000});
@@ -106,7 +106,7 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
      assert.match(result.after.contact,/关闭.*contact_a/);
      assert.equal(result.after.metrics,result.bound.metrics);
      assert.equal(result.after.contact,result.bound.contact);
-     await page.screenshot({path:"docs/observations/live.png"});
+     await page.screenshot({path:"dist/observations/live.png"});
      result.draft=await field.inputValue();
      assert.equal(result.draft,"0.61");
      assert.equal(await editor.locator(".metrics").textContent(),result.after.metrics);
@@ -145,7 +145,7 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
      assert.equal(result.attached.on_item_id,"desk");
      assert(Math.abs(result.attached.position[0]-.15)<1e-8);
      result.screen=await read();
-     await page.screenshot({path:"docs/attachment/attached.png"});
+     await page.screenshot({path:"dist/attachment/attached.png"});
      await page.reload();await root.waitFor();
      assert.deepEqual(await inspect(),result.attached);
    }else if(["unknown","opened"].includes(action)){
@@ -158,7 +158,7 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
      assert.equal(result.sides[0],result.sides[1]);
      assert.match(result.sides[0],action==="unknown"?/未知.*contact_a/:/开启.*contact_b/);
      assert.match(result.start.metrics,action==="unknown"?/缺测.*hum_a/:/68.*hum_b/);
-     await page.screenshot({path:"docs/observations/"+action+".png"});
+     await page.screenshot({path:"dist/observations/"+action+".png"});
    }else if(action==="edit"){
      for(const id of ["room:hall","room:study"]){
        await click('[data-area="'+id+'"]');
@@ -167,7 +167,7 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
          assert.equal(await root.locator("section small").first().textContent(),member);
        }
      }
-     await page.screenshot({path:"docs/house-ui/door.png"});
+     await page.screenshot({path:"dist/house-ui/door.png"});
      await click('[data-member="desk"]');
      const save=root.getByText("保存更改");
      await root.locator('[name=position1]').fill("10");
@@ -180,19 +180,19 @@ const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome
      await save.click();
      await root.getByText("已保存并回读").waitFor();
      result.saved=await read();
-     await page.screenshot({path:"docs/house-ui/saved.png"});
+     await page.screenshot({path:"dist/house-ui/saved.png"});
      await page.reload();await root.waitFor();
      result.reload=await read();
      assert.deepEqual(result.saved,result.reload);
    }else if(action==="missing"){
      assert.match(result.start.metrics,/缺测/);
-     await page.screenshot({path:"docs/house-ui/missing.png"});
+     await page.screenshot({path:"dist/house-ui/missing.png"});
    }else{
      assert.match(result.start.metrics,/21/);
      await root.getByText("New lamp",{exact:true}).first().click();
      await click('[data-entity="light.qyzl_desk"]');
      await page.getByRole("dialog").waitFor();
-     await page.screenshot({path:"docs/house-ui/detail.png"});
+     await page.screenshot({path:"dist/house-ui/detail.png"});
      await page.keyboard.press("Escape");
      await root.getByText("切换灯光").click();
    }
