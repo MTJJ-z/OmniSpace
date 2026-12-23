@@ -1,0 +1,451 @@
+"""Local research session. No notification service, actuator or replay write capability."""
+
+from __future__ import annotations
+
+from dataclasses import asdict
+
+from . import memory, predict, week
+from .preference import history_counts, hypothesize
+from .series import RELATIONS
+
+SENSORS = {
+    "heating": "取暖",
+    "occupied": "浴室占用",
+    "water": "用水",
+    "drying": "干燥",
+    "vent": "换气",
+    "playing": "观影",
+}
+SWITCHES = {"exception": "当次不打扰", "paused": "手动接管", "shared": "与照明共用电源"}
+READINGS = {"on": "开", "off": "关", "stale": "过期", "missing": "缺测", "conflict": "冲突"}
+MEMBERS = ("U", "V", "unknown")
+MASKS = {
+    "none": (),
+    "heating": ("heating",),
+    "related": ("power", "heating", "return30"),
+    "bath": ("humidity", "bath_occupied", "door", "water", "drying", "end_age"),
+    "climate": ("temperature", "outside", "humidity"),
+}
+CHANNELS = {
+    "heater": "heating",
+    "bath": "occupied",
+    "water": "water",
+    "drying": "drying",
+    "watching": "playing",
+}
+
+
+def new_state():
+    model, head = predict.defaults()
+    return dict(
+        day=0,
+        now=0,
+        member="U",
+        version=1,
+        model=model,
+        head=head,
+        budget=1,
+        mask="none",
+        edges=[],
+        memory=memory.empty_memory(),
+        edits=[],
+        fail=False,
+        requests=[],
+        choices=[],
+        cuts=[],
+    )
+
+
+def moment(s):
+    return week.start(s["day"]) + s["now"]
+
+
+def scope(s):
+    return memory.Scope(week.HOME, s["member"], version=s["version"])
+
+
+def cursor(s):
+    day = s["day"]
+    return {
+        "day": day,
+        "offset": s["now"],
+        "at": moment(s),
+        "member": s["member"],
+        "version": s["version"],
+    }
+
+
+def preference_view(s):
+    now = moment(s)
+    identity = scope(s)
+    m = s["memory"]
+    active = memory.public_memory(m, identity, now)
+    prior = [r for r in s["choices"] if r["member"] == s["member"] and r["version"] == s["version"]]
+    latest = max((r["at"] for r in prior), default=0)
+    remaining = sum(
+        1
+        for q in m["questions"]
+        if q["scope"]["home"] == week.HOME
+        and q["scope"]["member"] == s["member"]
+        and now - memory.WEEK < q["at"] <= now
+    )
+    return active | {
+        "editable": now >= latest and identity.known,
+        "budget": s["budget"],
+        "remaining": max(0, s["budget"] - remaining),
+        "actions": [r for r in prior if r["at"] <= now],
+    }
+
+
+def observed(s, when):
+    day = s["day"]
+    flags = week.controls(s, day, when)
+    snapshot = week.snapshot(s, day, when)
+    facts = week.evidence(snapshot)
+    seen = {key: facts[key]["value"] for key in ("heating", "occupied", "water", "drying", "playing")}
+    age = flags["end_age"]
+    seen["bath_end"] = None if age is None else week.start(day) - age * 60
+    return flags, facts, seen
+
+
+def advisory(s, when, repeats):
+    cfg, _, seen = observed(s, when)
+    return memory.advise(
+        s["memory"],
+        scope(s),
+        week.start(s["day"]) + when,
+        seen,
+        exception=cfg["exception"] or cfg["paused"],
+        repeat=repeats if s["member"] == "U" and s["version"] == 1 else 0,
+        app_open=s["day"] == week.ASK_DAY,
+        budget=s["budget"],
+    )
+
+
+def shadow(s, repeats):
+    """Project the one due-time decision, including when the cursor jumped over it."""
+    day, now = s["day"], s["now"]
+    first = advisory(s, now, repeats)
+    if first.choice == "clarify":
+        return asdict(first), []
+    base = week.start(day)
+    ticks = {0, now, *[e["time"] for e in week.changes(s, day, now)]}
+    for when in list(ticks):
+        age = week.controls(s, day, when)["end_age"]
+        if age is not None:
+            ticks.add(max(0, (10 - age) * 60))
+    records = []
+    for t in sorted(ticks):
+        if t > now:
+            break
+        check = advisory(s, t, repeats)
+        if check.choice == "suggest" and check.due is not None and check.due == base + t:
+            records.append({"at": base + t, "due": check.due, "member": s["member"], "virtual": True})
+            break
+    if records:
+        if records[0]["at"] != base + now:
+            first = memory.Advice("quiet", "本次已记录过一次影子建议，不重复提醒。")
+    elif first.choice == "suggest":
+        first = memory.Advice("quiet", "错过核查时点或当时条件不满足，不补发。")
+    return asdict(first), records
+
+
+def compare_paths(s, cfg, seen):
+    """A one-off request allows only a separate forecast. Even approval has no write route."""
+    reasons = []
+    if s["member"] == "unknown":
+        reasons.append("成员不明")
+    if cfg["paused"] or cfg["exception"]:
+        reasons.append("已接管或当次例外")
+    if seen["heating"] is not True:
+        reasons.append("未确认取暖仍开")
+    if seen["playing"] is not True:
+        reasons.append("未确认正在播放")
+    for k, title in (("occupied", "浴室占用"), ("water", "用水"), ("drying", "延时干燥")):
+        if seen[k] is not False:
+            reasons.append(title + "未排除")
+    request = next(
+        (r for r in reversed(s["requests"]) if r["day"] == s["day"] and r["at"] <= moment(s)), None
+    )
+    allowed = ["quiet"]
+    pref = memory.lookup(s["memory"], scope(s), moment(s))
+    if not reasons and not (pref and pref["remind"] is False):
+        allowed.append("remind")
+    stop = list(reasons)
+    if not request or request["member"] != s["member"] or request["version"] != s["version"]:
+        stop.append("没有本人对本绑定的当次关停请求")
+    elif moment(s) - request["at"] >= 60:
+        stop.append("当次请求已过期")
+    elif any(e["index"] > request["index"] for e in week.changes(s, s["day"], s["now"])):
+        stop.append("请求后现场已变化，请重新核对")
+    if cfg["shared"]:
+        stop.append("无法单独关取暖")
+    if not stop:
+        allowed.append("heat_only")
+    return {
+        "allowed": allowed,
+        "request": request,
+        "blocked": stop,
+        "risk": reasons,
+        "sent": 0,
+        "commands": 0,
+    }
+
+
+def watch_model(s, day, cut, *, allowed=("quiet",)):
+    x = week.inputs(s, day, cut)
+    out = predict.infer(
+        x,
+        s["model"],
+        head=s["head"],
+        mask=MASKS[s["mask"]],
+        edges=s["edges"],
+        known=s["member"] != "unknown",
+        allowed=allowed,
+        fail=s["fail"],
+    )
+    return x, out
+
+
+def replay_summary(s):
+    day, t = s["day"], s["now"]
+    settings, facts, seen = observed(s, t)
+    log = week.diary(s)
+    actual = week.summary(s, day, t)
+    control = compare_paths(s, settings, seen)
+    advice, records = shadow(s, log["self"])
+    m = preference_view(s)
+    x, output = watch_model(s, day, t, allowed=control["allowed"])
+    enabled = bool(
+        not control["risk"]
+        and seen["bath_end"] is not None
+        and 600 <= moment(s) - seen["bath_end"] <= 7200
+    )
+    diagnoses = {}
+    prior = history_counts(x)
+    for name, preference, head in (
+        ("agent", None, None),
+        ("memory", m["preference"], None),
+        ("head", m["preference"], output["intent"]),
+    ):
+        diagnoses[name] = hypothesize(*prior, preference, eligible=enabled, proposed=head).record()
+    if s["member"] == "unknown":
+        diagnoses = {}
+    return {
+        "observed": seen,
+        "facts": facts,
+        "control": control,
+        "forecast": output,
+        "diary": log,
+        "settings": settings,
+        "advice": advice,
+        "recommendations": records,
+        "hypotheses": diagnoses,
+        "memory": m,
+        "actual": actual,
+        "history": {"yes": prior[0], "n": prior[1]},
+        "events": week.trace(s, day, t),
+        "clock": cursor(s),
+        "start": week.start(day),
+        "model": s["model"],
+        "head": s["head"],
+        "mask": s["mask"],
+        "edges": s["edges"],
+        "fail": s["fail"],
+    }
+
+
+def view(s):
+    record = replay_summary(s)
+    day, cut = s["day"], s["now"]
+    enabled = record["control"]["allowed"]
+    opening = watch_model(s, day, 0)[1] if cut else record["forecast"]
+    ticks = sorted(set(week.STOPS) | {q for q in (30, 90, 180, 240, 480, 3000) if 0 < q < week.SPAN})
+    current = record["clock"]
+    earlier = [
+        v
+        for v in s["cuts"]
+        if v["at"] <= current["at"] and v["member"] == s["member"] and v["version"] == s["version"]
+    ]
+    return record | {
+        "opening": opening,
+        "days": [n.title for n in week.NIGHTS],
+        "ticks": ticks,
+        "models": predict.identifiers(),
+        "branches": enabled,
+        "saved": earlier,
+        "study_default": predict.defaults()[0],
+        "modified": bool(week.changes(s, day, cut)),
+        "origin": week.HOME,
+        "research_only": True,
+    }
+
+
+def _prior(s):
+    x = replay_summary(s)
+    stamp = cursor(s) | {
+        "forecast": x["forecast"],
+        "advice": x["advice"],
+        "action": x["actual"]["action"],
+        "evidence": x["observed"],
+        "mask": s["mask"],
+        "edges": s["edges"],
+    }
+    if not s["cuts"] or stamp != s["cuts"][-1]:
+        s["cuts"] = [*s["cuts"][-23:], stamp]
+
+
+def _edit(s, change):
+    if len(s["edits"]) >= 96:
+        raise ValueError("分支过多，请重置回放")
+    if any(e["day"] == s["day"] and e["time"] > s["now"] for e in s["edits"]):
+        raise ValueError("本晚已有更晚的修改，请先回到该时刻或还原本晚。")
+    labels = []
+    for k, v in change.items():
+        if k in SENSORS and isinstance(v, str) and v in READINGS:
+            labels.append(SENSORS[k] + " · " + READINGS[v])
+        elif k in SWITCHES and type(v) is bool:
+            labels.append(SWITCHES[k] + ("开启" if v else "解除"))
+        elif k == "end_age" and (v is None or type(v) is int and 0 <= v <= 120):
+            labels.append("洗浴结束未知" if v is None else f"开播前 {v} 分钟结束洗浴")
+        else:
+            raise ValueError("不支持的现场输入")
+    if not labels:
+        raise ValueError("未选择修改项")
+    _prior(s)
+    index = 1 + max((e["index"] for e in s["edits"]), default=0)
+    s["edits"].append(
+        {
+            "day": s["day"],
+            "time": s["now"],
+            "index": index,
+            "change": dict(change),
+            "note": "，".join(labels),
+        }
+    )
+
+
+def _personal(s, action, data):
+    current = scope(s)
+    now = moment(s)
+    m = s["memory"]
+    if not current.known:
+        raise ValueError("请先核实成员")
+    if action == "forget":
+        if data:
+            raise ValueError("未识别的选项")
+        memory.clear_person(m, current.home, current.member)
+        for key in ("choices", "cuts", "requests"):
+            s[key] = [e for e in s[key] if e["member"] != current.member]
+        return
+    if not preference_view(s)["editable"]:
+        raise ValueError("回看期间不可改写后来的回答，请回到最近的时点。")
+    if len(s["choices"]) >= 96:
+        raise ValueError("请先清理本次演示的偏好记录")
+    details = {}
+    if action == "ask" and not data:
+        repeated = week.diary(s)["self"]
+        if advisory(s, s["now"], repeated).choice != "clarify":
+            raise ValueError("不满足本次询问条件")
+        q = memory.ask(m, current, now, "return-" + str(repeated), budget=s["budget"])
+        if not q:
+            raise ValueError("预算已用完或已有同类待答问题")
+        details = {"question": q}
+    elif action == "revoke" and not data:
+        memory.revoke(m, current, now)
+    elif action == "answer" and set(data) == {"id", "value", "save"}:
+        if (
+            type(data["id"]) is not str
+            or type(data["save"]) is not bool
+            or type(data["value"]) is not str
+        ):
+            raise ValueError("回答格式不符")
+        memory.answer(m, current, now, data["id"], data["value"], explicit=data["save"])
+        details = {"question": data["id"], "confirmed": data["save"]}
+        if not data["save"] and data["value"] in ("keep15", "quiet"):
+            _edit(s, {"exception": True})
+    elif action == "save" and set(data) == {"value", "explicit"} and type(data["value"]) is str:
+        memory.save(m, current, now, data["value"], explicit=data["explicit"])
+        details = {"confirmed": True}
+    else:
+        raise ValueError("请逐项确认偏好")
+    s["choices"].append(cursor(s) | {"action": action, **details})
+
+
+def act(s, action, payload):
+    if not isinstance(action, str) or not isinstance(payload, dict):
+        raise ValueError("请求格式有误")
+    d = payload
+    if action == "seek" and set(d) == {"day", "offset"}:
+        day, offset = d["day"], d["offset"]
+        if (
+            type(day) is not int
+            or not 0 <= day < len(week.NIGHTS)
+            or type(offset) is not int
+            or not 0 <= offset <= week.SPAN
+        ):
+            raise ValueError("时间越界")
+        s.update(day=day, now=offset)
+    elif action == "bookmark" and not d:
+        _prior(s)
+    elif action == "edit":
+        _edit(s, d)
+    elif action == "cancel" and not d:
+        _edit(s, {"exception": True})
+    elif action == "request" and not d:
+        if s["member"] == "unknown":
+            raise ValueError("身份未核实")
+        s["requests"] = [
+            *s["requests"][-11:],
+            cursor(s) | {"index": max((e["index"] for e in s["edits"]), default=0)},
+        ]
+    elif action == "restore" and not d:
+        s["edits"] = [e for e in s["edits"] if e["day"] != s["day"]]
+        s["requests"] = [e for e in s["requests"] if e["day"] != s["day"]]
+    elif action == "focus" and set(d) == {"member"} and d["member"] in MEMBERS:
+        s["member"] = d["member"]
+    elif action == "replace" and not d:
+        if s["version"] >= 99:
+            raise ValueError("请重置回放")
+        s["version"] += 1
+        s["requests"] = []
+    elif (
+        action == "budget" and set(d) == {"limit"} and type(d["limit"]) is int and d["limit"] in (0, 1)
+    ):
+        s["budget"] = d["limit"]
+    elif action in ("ask", "answer", "save", "forget", "revoke"):
+        _personal(s, action, d)
+    elif action == "options" and d and set(d) <= {"model", "head", "edges", "mask", "fail"}:
+        config = {**s, **d}
+        if config["head"] not in ("compact", "frozen", "none"):
+            raise ValueError("无效的预测头")
+        if config["model"] not in [*predict.identifiers(), "none"]:
+            raise ValueError("无效的模型")
+        if (
+            type(config["fail"]) is not bool
+            or not isinstance(config["mask"], str)
+            or config["mask"] not in MASKS
+        ):
+            raise ValueError("无效的选项")
+        edges = config["edges"]
+        if (
+            not isinstance(edges, list)
+            or len(edges) > len(RELATIONS)
+            or any(type(i) is not int or i not in range(len(RELATIONS)) for i in edges)
+        ):
+            raise ValueError("关系不存在")
+        if edges and config["model"] not in (
+            "entity_gate",
+            "entity_static",
+            "object_gate",
+            "object_static",
+            "object_weight",
+        ):
+            raise ValueError("请选择带边的图模型")
+        _prior(s)
+        s.update(d)
+    elif action == "reset" and not d:
+        s.clear()
+        s.update(new_state())
+    else:
+        raise ValueError("无效的回放操作")

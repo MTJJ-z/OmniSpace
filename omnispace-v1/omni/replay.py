@@ -125,6 +125,16 @@ class Replay:
             raise ValueError("判断尚不可见")
         return row, json.loads(row["data"])
 
+    def before(self, id, at, seconds_ago=0):
+        """A feature-only cut. Do not use a later version or a later arrival."""
+        self._check("state")
+        seconds(seconds_ago)
+        row, info = self._decision(id, at)
+        snap = self._snapshot(row["occurred"] - seconds_ago, info["mark"])
+        if snap.graph.version != row["version"]:
+            raise ValueError("旧绑定的帧不可拼接")
+        return snap
+
     def decision(self, id, at):
         self._check("replay")
         row, info = self._decision(id, at)

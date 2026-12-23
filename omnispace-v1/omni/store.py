@@ -7,7 +7,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import simulation
+from . import predict, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
 
@@ -31,12 +31,21 @@ def fresh():
 def render(state, screen, revision):
     if screen == "bedroom":
         return simulation.view(state["bedroom"]) | {"revision": revision}
+    if screen == "replay":
+        return watching.view(state.get("replay") or watching.new_state()) | {"revision": revision}
+    if screen == "study":
+        try:
+            return predict.study() | {"revision": revision}
+        except predict.FAULTS as err:
+            raise ValueError("本地模型证据缺失或校验失败") from err
     raise ValueError("未知页面")
 
 
 def reduce_action(state, screen, action, payload):
     if screen == "bedroom":
         simulation.act(state["bedroom"], action, payload)
+    elif screen == "replay":
+        watching.act(state.setdefault("replay", watching.new_state()), action, payload)
     else:
         raise ValueError("未知页面")
 

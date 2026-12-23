@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from . import casebook, week
 from .bedroom import house
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
@@ -27,7 +28,7 @@ LIBRARY = {
     "assets/mercado-type-a-p1-r4.glb",
     "THREE-LICENSE.txt",
 }
-PAGES = {"bedroom"}
+PAGES = {"bedroom", "replay", "study"}
 
 
 class Simulator(ThreadingHTTPServer):
@@ -138,6 +139,15 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/graph":
                 site = db.export(self.key())["state"]["bedroom"]["site"]
                 return self.reply(200, house(site).as_dict())
+            if path == "/api/watch-graph":
+                current = db.export(self.key())["state"].get("replay", {})
+                return self.reply(200, week.space(current.get("version", 1)).as_dict())
+            if path.startswith("/api/cases/"):
+                db.export(self.key())
+                parts = path.split("/")
+                if len(parts) != 5 or parts[4] not in {str(i) for i in range(len(casebook.CUTS))}:
+                    raise ValueError("回放位置无效")
+                return self.reply(200, casebook.inspect(parts[3], int(parts[4])))
             if path == "/api/record":
                 return self.reply(200, db.export(self.key()), download=True)
             if path.startswith("/api/") and path[5:] in PAGES:

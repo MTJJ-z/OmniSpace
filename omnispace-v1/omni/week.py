@@ -1,0 +1,257 @@
+"""Event-time projections of the synthetic seven evenings. No simulator or device writes."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from functools import lru_cache
+
+from .h07 import HEATER, START, TV, living_graph, sample
+from .memory import DAY
+from .replay import Snapshot
+from .series import HISTORY, NAMES, OFFSETS, frame, observation, sequence
+from .world import BATH, LIVING
+
+HOME = "watch-demo"
+SPAN = 7200
+WEEK = 7
+ASK_DAY = 7
+REPLY_DAY = 8
+CHECK_DAY = 9
+DAYS = ("一", "二", "三", "四", "五", "六", "日")
+
+
+@dataclass(frozen=True)
+class Night:
+    title: str
+    hour: int
+    minute: int
+    heating: bool
+    off_after: int | None = None
+    end_age: int | None = None
+
+
+# Only known outcomes are scheduled. Durations for off_after are in minutes.
+NIGHTS = (
+    Night("周一", 21, 0, True, 30),
+    Night("周二", 21, 10, True, 50),
+    Night("周三", 20, 50, False),
+    Night("周四", 21, 20, True, 20),
+    Night("周五", 20, 30, True),
+    Night("周六", 20, 30, False),
+    Night("周日", 21, 0, True),
+    Night("下周一", 21, 0, True),
+    Night("下周二", 21, 0, False),
+    Night("下周三", 20, 56, True, end_age=6),
+    Night("下周四", 21, 0, True, end_age=2),
+)
+
+# The published story only supplies the sequence on Friday. The exact offsets
+# for dialogue and synthetic sensor values are illustration, not claims about the source.
+FRIDAY_ASK = 30
+FRIDAY_REPLY = 60
+FRIDAY_OFF = 90
+SUNDAY_NOTE = "睡前曾自行关闭，具体时刻不详。"
+STOPS = (0, 10, 60, 300, 600, 1200, 1800, 3600, SPAN)
+FACTS = {
+    "playing": (TV, "playing"),
+    "living": (LIVING, "occupied"),
+    "occupied": (BATH, "occupied"),
+    "water": (BATH, "water"),
+    "drying": (HEATER, "drying"),
+    "heating": (HEATER, "heating"),
+    "vent": (HEATER, "vent"),
+    "meter": ("ha/meter", "power"),
+    "humidity": (BATH, "humidity"),
+    "temperature": (BATH, "temperature"),
+}
+
+
+def start(day):
+    night = NIGHTS[day]
+    return START - 7 * DAY + day * DAY + (night.hour - 21) * 3600 + night.minute * 60
+
+
+def at_day(s, day):
+    return s["now"] if day == s["day"] else SPAN
+
+
+def changes(s, day, cut):
+    return [e for e in s["edits"] if e["day"] == day and e["time"] <= cut]
+
+
+def changes_until(s, day, cut):
+    config = {}
+    for event in changes(s, day, cut):
+        config.update(event["change"])
+    return config
+
+
+def trace(s, day, cut):
+    """Return only the prefix. Forking a night censors the scripted continuation."""
+    night = NIGHTS[day]
+    edits = changes(s, day, cut)
+    stop = edits[0]["time"] if edits else SPAN + 1
+    visible = []
+
+    def event(t, kind, text, approx=False):
+        if t <= cut and t < stop:
+            visible.append(dict(time=t, kind=kind, text=text, illustration=approx))
+
+    if day == ASK_DAY:
+        event(0, "app", "U 打开应用，适合询问上周的折返。", True)
+    elif day == REPLY_DAY:
+        event(0, "app", "可从原问题补答，未回复仍保留未知。", True)
+    else:
+        event(0, "play", "电视开播，取暖" + ("仍开。" if night.heating else "已关闭。"))
+    if night.off_after is not None:
+        event(night.off_after * 60, "self", "U 回到浴室，手动关闭取暖。")
+    if day == 4:
+        event(FRIDAY_ASK, "remind", "合成提示已送达，安静观察窗口到此结束。", True)
+        event(FRIDAY_REPLY, "request", "U 说忘了关，感谢提醒并请求只关取暖。本次有效。", True)
+        event(FRIDAY_OFF, "requested_off", "虚拟设备回报取暖已关，换气保持。", True)
+    if day == 6:
+        event(SPAN, "untimed", SUNDAY_NOTE, True)
+    if day == 7:
+        event(SPAN, "untimed", SUNDAY_NOTE, True)
+    for e in edits:
+        visible.append(dict(time=e["time"], kind="edit", text=e["note"], illustration=True))
+    return visible
+
+
+def summary(s, day, cut):
+    events = trace(s, day, cut)
+    opening = changes_until(s, day, 0).get("heating", "on" if NIGHTS[day].heating else "off")
+    started = {"on": True, "off": False}.get(opening)
+    kinds = {e["kind"]: e["time"] for e in events}
+    end = kinds.get("self")
+    taken = bool("self" in kinds or "untimed" in kinds)
+    actual = "remind" if "remind" in kinds else "quiet"
+    if "request" in kinds:
+        actual = "request"
+    if "edit" in kinds:
+        actual = "fork"
+    return {
+        "day": day,
+        "on": started,
+        "self": taken,
+        "timed": end,
+        "action": actual,
+        "prompted": "request" in kinds,
+        "within": end <= 1800 if end is not None else None,
+        "opening": start(day),
+    }
+
+
+def diary(s):
+    rows = [summary(s, i, at_day(s, i)) for i in range(min(s["day"] + 1, WEEK))]
+    return {
+        "rows": rows,
+        "n": len(rows),
+        "on": sum(r["on"] is True for r in rows),
+        "known": sum(r["on"] is not None for r in rows),
+        "self": sum(r["self"] for r in rows),
+        "timed": sum(r["timed"] is not None for r in rows),
+        "within": sum(r["within"] is True for r in rows),
+        "prompted": sum(r["prompted"] for r in rows),
+    }
+
+
+def controls(s, day, cut):
+    values = changes_until(s, day, cut)
+    heat = NIGHTS[day].heating
+    for e in trace(s, day, cut):
+        if e["kind"] in ("self", "requested_off", "untimed"):
+            heat = False
+    return {
+        "heating": "on" if heat else "off",
+        "occupied": "off",
+        "water": "off",
+        "drying": "off",
+        "vent": "on",
+        "playing": "on" if day not in (ASK_DAY, REPLY_DAY) else "off",
+        "exception": False,
+        "paused": False,
+        "shared": False,
+        "requested": False,
+        "end_age": NIGHTS[day].end_age,
+        **values,
+    }
+
+
+@lru_cache(maxsize=4)
+def space(version):
+    return living_graph(HOME, version)
+
+
+def snapshot(s, day, cut):
+    graph = space(s["version"])
+    at = start(day) + cut
+    if cut < 0:
+        # No invented pre-roll of the target. No future events are queried.
+        return Snapshot(graph, at, 0, (), ())
+    cfg = controls(s, day, cut)
+    on = cfg["heating"]
+    signals = {
+        "media_player.tv": cfg["playing"],
+        "binary_sensor.living": "on",
+        "binary_sensor.bath": cfg["occupied"],
+        "binary_sensor.water": cfg["water"],
+        "switch.bath_drying": cfg["drying"],
+        "switch.bath_vent": cfg["vent"],
+        "switch.bath_heat": on,
+        "sensor.bath_rh": max(50, 71 - cut // 135),
+        "sensor.bath_t": 24,
+    }
+    if on in ("on", "off"):
+        signals["sensor.independent"] = 1170 if on == "on" else 14
+        signals["sensor.bath_power"] = signals["sensor.independent"]
+        signals["binary_sensor.bath_panel"] = on
+    rows = []
+    for entity, v in signals.items():
+        if v == "missing":
+            continue
+        if v == "conflict":
+            rows.extend(
+                sample(graph, entity, status, at, event=f"{entity}/{at}/{status}")
+                for status in (True, False)
+            )
+        elif v == "stale":
+            rows.append(sample(graph, entity, True, at - 200))
+        else:
+            rows.append(sample(graph, entity, v, at))
+    return Snapshot(graph, at, len(rows), tuple(rows), ())
+
+
+def cut_frame(s, day, cut):
+    if cut < 0:
+        return frame({})
+    snap = snapshot(s, day, cut)
+    raw, ages, invalid = observation(snap)
+    age = controls(s, day, cut)["end_age"]
+    raw.update(
+        weekend=day % 7 >= 5,
+        late=NIGHTS[day].hour + (NIGHTS[day].minute + cut / 60) / 60,
+        end_age=None if age is None else age + cut / 60,
+        member_known=s["member"] != "unknown",
+        elapsed_play=cut / 60 if raw.get("playing") else None,
+    )
+    return frame(raw, ages, invalid)
+
+
+def inputs(s, day, cut):
+    # Build history only from fully elapsed evenings in this household.
+    history = []
+    for i in range(max(0, day - HISTORY), day):
+        past = cut_frame(s, i, 0)
+        earlier = summary(s, i, SPAN)
+        if earlier["within"] is not None:
+            past[NAMES.index("return30")] = [1.0 if earlier["within"] else -1.0, 1.0, 0.0, 0.0]
+        if s["version"] != 1:
+            for key in ("heating", "vent", "power", "drying", "return30"):
+                past[NAMES.index(key)] = [0.0] * 4
+        history.append(past)
+    return sequence(history, [cut_frame(s, day, cut + offset) for offset in OFFSETS])
+
+
+def evidence(snap):
+    return {key: asdict(snap.fact(*pair)) for key, pair in FACTS.items()}
