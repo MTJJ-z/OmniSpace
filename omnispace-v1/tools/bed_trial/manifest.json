@@ -1,0 +1,10 @@
+{
+  "domain": "omni_trial",
+  "name": "Disposable OmniSpace test fixture",
+  "version": "0.1.0",
+  "dependencies": ["quanyu_zhilian"],
+  "after_dependencies": ["mqtt"],
+  "codeowners": [],
+  "iot_class": "local_push",
+  "requirements": []
+}

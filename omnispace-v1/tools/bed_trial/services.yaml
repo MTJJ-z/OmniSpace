@@ -1,0 +1,23 @@
+control:
+  name: Disposable test interlock
+  description: Stages a synthetic household request for the isolated test driver.
+  fields:
+    task:
+      required: true
+      selector:
+        text:
+    op:
+      required: true
+      selector:
+        text:
+    mode:
+      selector:
+        text:
+review:
+  name: Disposable test review
+  description: Checks one plan for the fixed local virtual unit.
+  fields:
+    plan:
+      required: true
+      selector:
+        object:

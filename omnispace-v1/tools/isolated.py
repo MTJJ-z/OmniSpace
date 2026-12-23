@@ -80,8 +80,22 @@ frontend:
 automation: !include automations.yaml
 quanyu_zhilian:
 """
+                core = Core(lab, folder, broker, port)
+                if rule == "bed":
+                    config += "omni_trial:\n"
+                    core.trial = secrets.token_hex(12)
+                    os.environ.update(
+                        OMNI_TRIAL_ROOT=str(folder),
+                        OMNI_TRIAL_ID=core.trial,
+                        OMNI_TRIAL_BROKER=str(broker),
+                    )
+                    unit = folder / "custom_components/omni_trial"
+                    unit.mkdir(parents=True)
+                    sources = ROOT / "tools/bed_trial"
+                    for name in ("__init__.py", "gate.py", "manifest.json", "services.yaml"):
+                        shutil.copy2(sources / name, unit / name)
                 (folder / "configuration.yaml").write_text(config)
-                if rule is None:
+                if rule in (None, "bed"):
                     (folder / "automations.yaml").write_text("[]\n")
                 elif rule == "air":
                     shutil.copy(HERE / "air.yaml", folder / "automations.yaml")
@@ -93,7 +107,30 @@ quanyu_zhilian:
                     target,
                     ignore=shutil.ignore_patterns("__pycache__", "*.blend*", "*.glb"),
                 )
-                yield Core(lab, folder, broker, port)
+                yield core
+
+
+def confirm_loopback(ha, port):
+    """A fresh Core will revert unconfirmed HTTP settings after five minutes."""
+    config = ha.call("http/config")
+    pending = config["pending"]
+    active = config["active_config_type"]
+    current = pending if active == "pending" else config["stable"]
+    if (
+        active not in ("pending", "stable")
+        or not current
+        or current.get("server_host") != ["127.0.0.1"]
+        or current.get("server_port") != port
+        or current.get("error") is not None
+        or bool(pending) != (active == "pending")
+    ):
+        raise RuntimeError("实验监听不符合临时回环配置")
+    if pending:
+        ha.call("http/config/promote")
+        config = ha.call("http/config")
+        if config["pending"] or config["revert_at"] or config["stable"] != current:
+            raise RuntimeError("临时回环配置尚未确认")
+    return active
 
 
 class Core:
@@ -104,6 +141,8 @@ class Core:
         self.port = port
         self.base = f"http://127.0.0.1:{port}"
         self._token = None
+        self.trial = None
+        self.loopback_checks = []
 
     @contextmanager
     def running(self):
@@ -123,6 +162,8 @@ class Core:
                 self._token = lab.authorize(self.base, user["auth_code"])
             with closing(self.client()) as ha:
                 lab.wait(lambda: ha.call("get_config")["state"] == "RUNNING", 45)
+                if self.trial:
+                    self.loopback_checks.append(confirm_loopback(ha, self.port))
                 yield ha
 
     def client(self):

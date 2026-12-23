@@ -1,0 +1,233 @@
+"""Unit checks for the optional isolated fixture, with no Home Assistant installation."""
+
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from unittest.mock import Mock, call
+
+from tools.bed_trial import _runtime
+from tools.bed_trial import gate as g
+from tools.bed_trial.trace import classify, finish, status_at
+from tools.isolated import confirm_loopback
+
+
+def reading(key, value, **fields):
+    return dict(
+        state=value,
+        device=g.TAGS[key],
+        verified=True,
+        attributes=dict(sampled=100, reported=101, cause="B001") | fields,
+    )
+
+
+class Gate(unittest.TestCase):
+    def setUp(self):
+        self.ids = {k: g.TAGS[k] for k in g.REQUIRED}
+        self.grant = dict(
+            task="B001",
+            at=101,
+            expires=161,
+            ids=self.ids,
+            mode="auto",
+            revision=1,
+            version=1,
+            stopped=None,
+            consumed=False,
+            ack=None,
+        )
+        self.values = {
+            g.AC: reading(
+                g.AC,
+                "off",
+                mode="off",
+                temperature=20,
+                setpoint=20,
+                temperature_unit="°C",
+                hvac_modes=["heat", "off"],
+            ),
+            g.TEMP: reading(g.TEMP, "22", unit_of_measurement="°C"),
+            g.PIR: reading(g.PIR, "off"),
+            g.IR: reading(g.IR, "idle"),
+        }
+        self.scene = dict(
+            model_changed=False, ids=deepcopy(self.ids), targets=[g.AC], values=self.values, epoch=1
+        )
+        self.plan = g.expected(self.grant, "test")
+        self.cmd = {
+            "retained": False,
+            "received": 99,
+            "command": {"task": "B001", "mode": "heat", "setpoint": 26},
+        }
+
+    def result(self, now=110):
+        return g.decide(self.grant, self.plan, "test", self.scene, now)
+
+    def test_only_confirm_checked_loopback_config(self):
+        current = {"server_host": ["127.0.0.1"], "server_port": 4510, "error": None}
+        pending = dict(pending=current, active_config_type="pending")
+        stable = dict(pending=None, active_config_type="stable", stable=current, revert_at=None)
+        ha = Mock()
+        ha.call.side_effect = [pending, None, stable, stable]
+        self.assertEqual(confirm_loopback(ha, 4510), "pending")
+        self.assertEqual(confirm_loopback(ha, 4510), "stable")
+        self.assertEqual(
+            ha.call.call_args_list,
+            [
+                call("http/config"),
+                call("http/config/promote"),
+                call("http/config"),
+                call("http/config"),
+            ],
+        )
+        for change in (
+            dict(server_host=["0.0.0.0"]),
+            dict(server_host=["127.0.0.1", "::"]),
+            dict(server_port=5000),
+            dict(error="bad"),
+        ):
+            ha = Mock()
+            ha.call.return_value = pending | dict(pending=current | change)
+            with self.assertRaises(RuntimeError):
+                confirm_loopback(ha, 4510)
+            ha.call.assert_called_once_with("http/config")
+
+    def test_no_live_service_outside_test_harness(self):
+        self.assertIsNone(_runtime(Path("/tmp/other-home")))
+        self.assertIsNone(_runtime(Path("/tmp/omnispace-lab-test")))
+        self.assertEqual(g.decide(None, self.plan, "test", self.scene, 103), "not_armed")
+
+    def test_binding_epoch_and_one_shot(self):
+        self.assertEqual(self.result(), "accepted")
+        self.scene["epoch"] += 2
+        self.assertEqual(self.result(), "binding_changed")
+        self.scene["epoch"] = 1
+        self.scene["model_changed"] = True
+        self.assertEqual(self.result(), "binding_changed")
+        self.scene["model_changed"] = False
+        self.scene["targets"].append(g.SPARE)
+        self.assertEqual(self.result(), "ambiguous_target")
+        self.scene["targets"].pop()
+        self.grant["consumed"] = True
+        self.assertEqual(self.result(), "duplicate")
+        self.grant["stopped"] = "takeover"
+        self.assertEqual(self.result(), "takeover")
+
+    def test_checked_scope_for_auto_and_confirm(self):
+        self.assertEqual(self.result(160), "accepted")
+        self.assertEqual(self.result(161), "expired")
+        for k, v in (
+            ("setpoint", 26.0),
+            ("version", True),
+            ("grant_revision", True),
+            ("task_id", "B002"),
+            ("home", "other"),
+            ("member", "V"),
+            ("topic", "extra"),
+        ):
+            self.assertEqual(
+                g.decide(self.grant, self.plan | {k: v}, "test", self.scene, 102), "out_of_scope"
+            )
+        self.grant["mode"] = self.plan["mode"] = "confirm"
+        self.assertEqual(self.result(), "no_confirmation")
+        self.grant["ack"] = dict(task="B001", revision=1, version=1, at=111, by="U")
+        self.assertEqual(self.result(), "no_confirmation")
+        self.assertEqual(self.result(111), "accepted")
+        self.grant["ack"]["by"] = "V"
+        self.assertEqual(self.result(111), "no_confirmation")
+        self.grant["mode"] = self.plan["mode"] = "other"
+        self.assertEqual(self.result(), "out_of_scope")
+
+    def test_changed_data_after_plan(self):
+        for key in (g.TEMP, g.AC, g.PIR):
+            for k, v in (
+                ("sampled", None),
+                ("sampled", float("nan")),
+                ("sampled", 120),
+                ("reported", 120),
+                ("reported", 99),
+                ("assumed_state", True),
+                ("restored", True),
+            ):
+                scene = deepcopy(self.scene)
+                scene["values"][key]["attributes"][k] = v
+                self.assertNotEqual(g.decide(self.grant, self.plan, "test", scene, 110), "accepted")
+        self.values[g.AC]["attributes"]["temperature_unit"] = "°F"
+        self.assertEqual(self.result(), "cannot_verify")
+        self.values[g.AC]["attributes"]["temperature_unit"] = "°C"
+        self.values[g.TEMP]["state"] = "26"
+        self.assertEqual(self.result(), "not_cold")
+        self.values[g.TEMP]["state"] = "22"
+        self.values[g.PIR]["state"] = "unknown"
+        self.assertEqual(self.result(), "not_empty")
+        self.values[g.PIR]["state"] = "off"
+        self.assertEqual(self.result(), "accepted")
+
+    def observe(self):
+        return classify(self.values, self.ids, "B001", self.cmd, 102)
+
+    def test_ir_only_environment_only_and_mismatches(self):
+        self.values[g.AC]["attributes"]["cause"] = "fixture"
+        self.values[g.IR]["state"] = "transmitted_only"
+        self.assertEqual(self.observe()["ir"], "transmitted_only")
+        self.assertIsNone(self.observe()["device"])
+        self.values[g.TEMP]["state"] = "26"
+        self.assertTrue(self.observe()["reached"])
+        self.assertIsNone(self.observe()["matched"])
+        self.values[g.AC] = reading(
+            g.AC, "heat", mode="heat", setpoint=26, temperature=26, temperature_unit="°C"
+        )
+        self.assertTrue(self.observe()["matched"])
+        self.assertEqual(finish(self.observe(), 102, 120)["result"], "done")
+        for key, val in (
+            ("cause", "B000"),
+            ("sampled", 99),
+            ("assumed_state", True),
+            ("temperature", 24),
+            ("reported", 108),
+        ):
+            previous = self.values[g.AC]["attributes"].copy()
+            self.values[g.AC]["attributes"][key] = val
+            self.assertIsNone(self.observe()["device"])
+            self.values[g.AC]["attributes"] = previous
+        self.values[g.AC]["attributes"].update(temperature=25, setpoint=25)
+        self.assertFalse(self.observe()["matched"])
+        self.assertEqual(finish(self.observe(), 102, 120)["result"], "mismatch")
+        self.values[g.TEMP]["device"] = "unit"
+        self.assertIsNone(self.observe()["temperature"])
+        self.cmd["retained"] = True
+        with self.assertRaises(ValueError):
+            self.observe()
+
+    def test_receipt_after_deadline_is_audit_only(self):
+        early = deepcopy(self.values)
+        early[g.AC]["attributes"]["cause"] = "initial"
+        early[g.TEMP]["attributes"]["sampled"] = 95
+        self.values[g.AC] = reading(
+            g.AC, "heat", mode="heat", temperature=26, setpoint=26, temperature_unit="°C"
+        )
+        self.values[g.TEMP] = reading(g.TEMP, "26", unit_of_measurement="°C")
+        # The late message even claims an early timestamp. Only its receipt counts.
+        for at in (120.0001, 121):
+            events = [dict(states=early, at=105), dict(states=self.values, at=at)]
+            status, source = status_at(events, self.ids, "B001", self.cmd, 120)
+            self.assertEqual(source, 105)
+            self.assertIsNone(status["matched"])
+            self.assertIsNone(status["reached"])
+            self.assertEqual(finish(status, at, 120)["result"], "response_unknown")
+        status, source = status_at([dict(states=self.values, at=120)], self.ids, "B001", self.cmd, 120)
+        self.assertEqual(source, 120)
+        self.assertEqual(finish(status, 120, 120)["result"], "done")
+        status, source = status_at([dict(states=self.values, at=121)], self.ids, "B001", self.cmd, 120)
+        self.assertIsNone(source)
+        self.assertIsNone(status["matched"])
+
+    def test_overdue_record_is_local_and_final(self):
+        self.values[g.AC]["attributes"]["cause"] = "other"
+        status = self.observe()
+        self.assertIsNone(finish(status, 102, 120))
+        report = finish(status, 120, 120)
+        self.assertIs(finish(status | {"matched": True, "reached": True}, 121, 120, report), report)
+        self.assertEqual(report["result"], "response_unknown")
+        self.assertEqual(len(report["notices"]), 1)
+        self.assertIs(report["notices"][0]["local_only"], True)
+        self.assertEqual(finish(status | {"matched": True}, 121, 120)["result"], "not_reached")
