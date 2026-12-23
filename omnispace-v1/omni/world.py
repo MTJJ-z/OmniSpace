@@ -261,7 +261,9 @@ class Graph:
                 quality = s.quality
                 if not b.trusted:
                     quality = "unverified"
-                elif not b.online or s.value in ("unavailable", "unknown", None):
+                elif not b.online or (
+                    quality != "invalid" and s.value in ("unavailable", "unknown", None)
+                ):
                     quality = "missing"
                 elif s.observed_at is None and quality == "valid":
                     quality = "unsampled"

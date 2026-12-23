@@ -1,0 +1,72 @@
+"""Caller-owned, one-way adapter for allowlisted HA state payloads from the lab."""
+
+from __future__ import annotations
+
+from .journal import Collector
+from .world import Sample
+
+
+class Ingress:
+    def __init__(self, writer: Collector):
+        self._writer = writer
+        self._bootstrapped = False
+        if writer.policy.origin != "isolated_ha":
+            raise PermissionError("仅用于隔离 HA 实验")
+
+    def _extract(
+        self,
+        raw,
+        *,
+        version,
+        registry,
+        event_id,
+        occurred_at,
+        received_at,
+        available_at,
+        observed_at=None,
+        baseline=False,
+    ):
+        graph = self._writer.graphs[version][1]
+        address = raw.get("entity_id")
+        for b in graph.bindings:
+            if b.entity != address or b.registry != tuple(registry):
+                continue
+            attrs = raw.get("attributes") or {}
+            # Never forward the attributes object, last_reported, context user
+            # or media metadata. Physical measurement time may be unknown.
+            value = raw.get("state") if b.attribute == "state" else attrs.get(b.attribute)
+            unit = attrs.get("unit_of_measurement", b.unit) if b.attribute == "state" else b.unit
+            yield Sample(
+                event_id,
+                graph.home,
+                version,
+                address,
+                b.registry,
+                value,
+                occurred_at,
+                received_at,
+                available_at,
+                observed_at,
+                unit,
+                "assumed" if attrs.get("assumed_state") else "valid",
+                b.attribute,
+                baseline,
+            )
+
+    def push(self, raw, **evidence):
+        return sum(int(self._writer.offer(sample)) for sample in self._extract(raw, **evidence))
+
+    def baseline(self, records):
+        if self._bootstrapped:
+            raise ValueError("启动基线只能写入一次")
+        count = 0
+        for raw, evidence in records:
+            for sample in self._extract(raw, baseline=True, **evidence):
+                count += int(self._writer.ingest(sample))
+        self._bootstrapped = True
+        return count + self._writer.flush()
+
+    def drain(self):
+        if not self._bootstrapped:
+            raise ValueError("尚未对齐启动快照")
+        return self._writer.flush()
