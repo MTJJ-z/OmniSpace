@@ -14,6 +14,7 @@ from .world import BATH, LIVING, Edge, Node
 HOME = "watch-demo"
 SPAN = 7200
 WEEK = 7
+MAX_UNITS = 99
 ASK_DAY = 7
 REPLY_DAY = 8
 CHECK_DAY = 9
@@ -235,11 +236,18 @@ def controls(s, day, cut):
     }
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)
+def _layout():
+    # All simulated heater epochs share immutable ha-dev geometry. No
+    # session observations or choices belong in this cache.
+    return living_graph(HOME, 1)
+
+
+@lru_cache(maxsize=MAX_UNITS, typed=True)
 def space(version):
     # The appliance slot is stable. A replacement may reuse its entity
     # addresses, but the HA source, registry IDs and measurement chains change.
-    graph = living_graph(HOME, version)
+    graph = _layout()
     source = f"ha/bath-unit-{version}"
     slot = replace(graph.node(HEATER), kind="appliance", name="浴霸")
     unit = Node(source, "ha_device", f"浴霸设备 · 第 {version} 台", BATH)
@@ -252,7 +260,9 @@ def space(version):
         suffix = f"/unit-{version}" if version > 1 else ""
         return replace(b, node=source, target=HEATER, uid=b.uid + suffix, lineage=b.lineage + suffix)
 
-    return replace(graph, nodes=nodes, edges=links, bindings=tuple(map(channel, graph.bindings)))
+    return replace(
+        graph, version=version, nodes=nodes, edges=links, bindings=tuple(map(channel, graph.bindings))
+    )
 
 
 def snapshot(s, day, cut):

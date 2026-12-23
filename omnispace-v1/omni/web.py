@@ -10,8 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import bed_archive, casebook, cyd_archive, lab, week
-from .bedroom import house
+from . import bed_archive, casebook, cyd_archive, lab
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -136,12 +135,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, {"app": "OmniSpace", "isolated": True, "transport": "virtual"})
             if path == "/api/model":
                 return self.reply(200, seed())
-            if path == "/api/graph":
-                site = db.export(self.key())["state"]["bedroom"]["site"]
-                return self.reply(200, house(site).as_dict())
-            if path == "/api/watch-graph":
-                current = db.export(self.key())["state"].get("replay", {})
-                return self.reply(200, week.space(current.get("version", 1)).as_dict())
+            if path in ("/api/graph", "/api/watch-graph"):
+                return self.reply(200, db.read(self.key(), path[5:]))
             if path.startswith(("/api/lab/air/", "/api/lab/bed/", "/api/lab/cyd/")):
                 db.export(self.key())
                 parts = path.split("/")

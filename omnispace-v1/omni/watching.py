@@ -447,7 +447,7 @@ def act(s, action, payload):
     elif action == "focus" and set(d) == {"member"} and d["member"] in MEMBERS:
         s["member"] = d["member"]
     elif action == "replace" and not d:
-        if s["version"] >= 99:
+        if s["version"] >= week.MAX_UNITS:
             raise ValueError("请重置回放")
         replacements = s.setdefault("replacements", [])
         if replacements and moment(s) <= replacements[-1]["at"]:

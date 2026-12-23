@@ -7,7 +7,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import lab, predict, rare_panel, simulation, watching
+from . import lab, object_view, predict, rare_panel, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
 MICROS = 1_000_000
@@ -30,6 +30,10 @@ def fresh():
 
 
 def render(state, screen, revision):
+    if screen == "graph":
+        return object_view.bedroom(state["bedroom"], revision)
+    if screen == "watch-graph":
+        return object_view.replay(state.get("replay") or watching.new_state(), revision)
     if screen == "bedroom":
         return simulation.view(state["bedroom"]) | {"revision": revision}
     if screen == "replay":

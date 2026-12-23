@@ -147,6 +147,39 @@ class HttpTests(unittest.TestCase):
         self.assertIn("spaces", self.call("/api/model"))
         self.assertGreater(len(self.call("/spatial/three.module.js")), 300000)
 
+    def test_object_routes_scope_cut_and_revision_to_a_single_view(self):
+        s = self.call("/api/new", 201, {})["session"]
+        for path in ("/api/graph", "/api/watch-graph"):
+            self.call(path, 410)
+            self.call(path, 404, {}, s)
+
+        def read():
+            return self.call("/api/watch-graph", sid=s)
+
+        def edit(revision, action, **payload):
+            return self.call(
+                "/api/action",
+                200,
+                dict(screen="replay", action=action, payload=payload, revision=revision),
+                s,
+            )
+
+        old = read()
+        self.assertEqual(old["home"], "watch-demo")
+        self.assertNotIn("ha/ac-01", json.dumps(old))
+        edit(0, "seek", day=1, offset=50)
+        edit(1, "replace")
+        changed = read()
+        self.assertEqual(changed["changes"][-1]["kind"], "replacement")
+        self.assertEqual(changed["version"], 2)
+        self.assertEqual(changed["revision"], 2)
+        bedroom = self.call("/api/graph", sid=s)
+        self.assertEqual(bedroom["home"], "lab")
+        self.assertNotIn("ha/bath-unit", json.dumps(bedroom))
+        self.assertFalse(bedroom["changes"])
+        edit(2, "seek", day=0, offset=0)
+        self.assertEqual(old | {"revision": 3}, read())
+
     def test_gateway_evidence_cannot_cross_view_or_run_commands(self):
         sid = self.call("/api/new", 201, {})["session"]
         self.call("/api/lab/cyd/ha/0", 410)
