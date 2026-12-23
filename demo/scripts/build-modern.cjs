@@ -1,6 +1,6 @@
 const path = require("node:path");
 
-const root = path.join(__dirname, ".frontend");
+const root = path.join(__dirname, "..", ".frontend");
 const rspack = require("node:module").createRequire(path.join(root, "build-scripts/rspack.cjs"))("@rspack/core");
 const { createDemoConfig } = require(path.join(root, "build-scripts/rspack.cjs"));
 const config = createDemoConfig({ isProdBuild: false, latestBuild: true });

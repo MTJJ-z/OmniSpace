@@ -6,8 +6,8 @@ import subprocess
 import sys
 
 root = Path(sys.argv[1]).resolve()
-source = Path(__file__).resolve().parent
-patch = source / "ha-demo.patch"
+source = Path(__file__).resolve().parents[1]
+patch = source / "patches" / "ha-demo.patch"
 workspace = source.parent
 
 # Support repeat builds and older checkouts that already contain the demo hooks.
@@ -31,7 +31,10 @@ for item in patches:
 if pending:
     apply([], "".join(pending), check=True)
 
-shutil.copytree(source / "overlay", root / "demo/src/configs/quanyu", dirs_exist_ok=True)
+shutil.copytree(
+    source / "overlay", root / "demo/src/configs/quanyu",
+    dirs_exist_ok=True, ignore=shutil.ignore_patterns("home-layout.ts"),
+)
 shutil.copytree(source / "static/quanyu", root / "demo/public/quanyu", dirs_exist_ok=True)
 component = workspace / "ha-dev/custom_components/quanyu_zhilian"
 shutil.copytree(
@@ -40,13 +43,10 @@ shutil.copytree(
     dirs_exist_ok=True,
     ignore=shutil.ignore_patterns("three.module.js"),
 )
-for module in ("GLTFLoader.js", "BufferGeometryUtils.js"):
-    path = root / "demo/public/quanyu/spatial" / module
-    content = path.read_text(encoding="utf-8")
-    path.write_text(
-        content.replace("from './three.module.js';", "from '../vendor/three.module.js';"),
-        encoding="utf-8",
-    )
+# All spatial imports, including the GLTF loader, share the demo's Three.js instance.
+(root / "demo/public/quanyu/spatial/three.module.js").write_text(
+    'export * from "../vendor/three.module.js";\n', encoding="utf-8"
+)
 shutil.copy2(
     component / "data/spatial-model.fixture.json",
     root / "demo/public/quanyu/spatial-model.fixture.json",
@@ -74,7 +74,25 @@ def replace(relative, old, new):
         return
     if old not in text:
         sys.exit(f"Cannot apply Home Assistant build hook: {relative}")
-    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    path.write_text(text.replace(old, new), encoding="utf-8")
+
+# With pnpm's isolated layout these plugins belong to preset-env, not the
+# frontend root. Resolve the exact versions already in the upstream lockfile.
+for plugin in ("@babel/plugin-transform-class-properties", "@babel/plugin-transform-private-methods"):
+    replace(
+        "build-scripts/bundle.cjs",
+        f'    "{plugin}",',
+        f'    require.resolve("{plugin}", {{ paths: [require.resolve("@babel/preset-env")] }}),',
+    )
+
+# Babel receives native Windows paths. Match both separators for the CommonJS
+# override and its ESM/polyfill exclusions, including scoped package names.
+replace("build-scripts/bundle.cjs", r"include: /\/node_modules\//", r"include: /[\\/]node_modules[\\/]/")
+replace(
+    "build-scripts/bundle.cjs",
+    'new RegExp(`/node_modules/${p}/`)',
+    r'new RegExp(`/node_modules/${p}/`.replaceAll("/", String.raw`[\\/]`))',
+)
 
 template = root / "demo/src/html/index.html.template"
 template_text = template.read_text(encoding="utf-8")
@@ -104,7 +122,7 @@ replace(
 # Keep the scoped home presentation beside the pinned demo overlay. Use idempotent
 # anchors in the two Lit renderers so the native HA sections and dialogs stay intact.
 ui = 'src/panels/lovelace'
-shutil.copy2(source / 'home-layout.ts', root / ui / 'quanyu-home.ts')
+shutil.copy2(source / 'overlay/home-layout.ts', root / ui / 'quanyu-home.ts')
 sections = f'{ui}/views/hui-sections-view.ts'
 replace(sections, 'import { ResizeController }',
         'import { homeHeader, homeStyles } from "../quanyu-home";\nimport { ResizeController }')

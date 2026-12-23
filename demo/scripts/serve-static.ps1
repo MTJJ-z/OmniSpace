@@ -1,9 +1,9 @@
 param([ValidateRange(1024, 65535)][int]$Port = 4180, [switch]$Open)
 
 $ErrorActionPreference = 'Stop'
-$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'site'))
+$root = [IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $PSScriptRoot) 'site'))
 if (!(Test-Path -LiteralPath (Join-Path $root 'index.html') -PathType Leaf) -or !(Test-Path -LiteralPath (Join-Path $root 'frontend_latest/main.js') -PathType Leaf)) {
-    throw 'Demo files are missing. Extract the entire ZIP before starting.'
+    throw 'Demo files are missing. Extract the entire ZIP, or build from source with .\scripts\run.ps1 -BuildOnly in demo/.'
 }
 
 $prefix = $root + [IO.Path]::DirectorySeparatorChar
@@ -13,6 +13,7 @@ $types = @{
     '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.ico' = 'image/x-icon'
     '.webp' = 'image/webp'; '.woff' = 'font/woff'; '.woff2' = 'font/woff2'; '.wasm' = 'application/wasm'
     '.mp3' = 'audio/mpeg'; '.mp4' = 'video/mp4'; '.avif' = 'image/avif'
+    '.glb' = 'model/gltf-binary'
 }
 $lastPort = if ($Open) { [Math]::Min($Port + 10, 65535) } else { $Port }
 foreach ($candidatePort in $Port..$lastPort) {

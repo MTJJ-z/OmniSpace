@@ -6,6 +6,7 @@ import sys
 import types
 import unittest
 import zlib
+from contextlib import closing
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -127,7 +128,7 @@ data: 9000 4500 560
             self.library.signal(results[0]["id"], 999999)
 
     def test_complete_snapshot_integrity_and_source_retention(self):
-        with sqlite3.connect(DATABASE) as db:
+        with closing(sqlite3.connect(DATABASE)) as db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             metadata = dict(db.execute("SELECT key, value FROM metadata"))
             self.assertEqual(db.execute("SELECT count(*) FROM profiles").fetchone()[0], int(metadata["profiles"]))

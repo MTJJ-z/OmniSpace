@@ -30,7 +30,11 @@ export function makeTwinScene(THREE, canvas, overlay, model, onAssetStatus = () 
   const structure = planGeometry.revision && planGeometry.room_polygons
     ? buildResidentialStructure(THREE, proxyRoot, planGeometry) : null;
   const furnitureAssets = new Map((structure ? planGeometry.furniture_reference ?? [] : []).map((entry) => [entry.id, entry.asset_node]));
-  const assetState = { status: structure ? "loading" : "legacy", urls: [], count: 0 };
+  // The demo exports one furnished floor. The residential plan binds furniture individually.
+  const demoFloor = !structure && model.model_id === "quanyu.demo.home.v1"
+    ? resources.get(model.spaces.find((space) => space.type === "floor")?.resource_id) : null;
+  const assetState = { status: structure || demoFloor ? "loading" : "legacy", urls: [], count: 0 };
+  let gltfRoot;
   let disposed = false;
   if (structure) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -370,8 +374,13 @@ export function makeTwinScene(THREE, canvas, overlay, model, onAssetStatus = () 
         node.visible = node.userData.quanyu_space_ids.some(isActive);
       }
       for (const { object, group } of devices.values()) group.visible = isActive(object.space_id);
+    } else if (gltfRoot) {
+      gltfRoot.traverse((node) => {
+        if (node.isMesh) node.visible = isActive(node.userData.quanyu_space_id);
+      });
     } else {
-      scene.traverse((node) => {
+      for (const { group } of rooms.values()) group.visible = mode !== "room" || group === rooms.get(room)?.group;
+      proxyRoot.traverse((node) => {
         const ids = node.userData?.quanyu_space_ids;
         if (Array.isArray(ids) && ids.length && (node.userData.quanyu_wall || node.userData.quanyu_geometry_kind === "balcony")) {
           node.visible = ids.some(isActive);
@@ -380,21 +389,45 @@ export function makeTwinScene(THREE, canvas, overlay, model, onAssetStatus = () 
     }
     for (const { object, marker } of devices.values()) { if (marker) marker.hidden = mode === "room" && spaces.get(object.space_id)?.key !== room; }
   };
-  async function loadFurniture() {
-    if (!structure) return;
+  function assetUrl(resource) {
+    const url = new URL(resource.uri, import.meta.url);
+    // Persisted HA data must refer to the integration's own assets.
+    if (resource.kind !== "gltf" || !url.href.startsWith(new URL("./assets/", import.meta.url).href) ||
+        !url.pathname.endsWith(".glb")) {
+      throw new Error(`资源不在集成资产目录：${resource.id}`);
+    }
+    return url;
+  }
+  async function loadAssets() {
+    if (!structure && !demoFloor) return;
     try {
       const { GLTFLoader } = await import("./GLTFLoader.js");
       const loader = new GLTFLoader();
+      if (demoFloor) {
+        const url = assetUrl(demoFloor);
+        const { scene: floor } = await loader.loadAsync(url.href);
+        if (disposed) {
+          disposeTree(floor);
+          return;
+        }
+        gltfRoot = floor;
+        scene.add(floor);
+        proxyRoot.visible = false;
+        canvas.__qzDebug.gltfRoot = floor;
+        setModelRoomVisibility();
+        assetState.urls = [url.href];
+        assetState.count = 1;
+        assetState.status = "loaded";
+        invalidate();
+        onAssetStatus("GLB 模型已加载");
+        return;
+      }
       const bindings = new Map();
       for (const [id, nodeName] of furnitureAssets) {
         const device = devices.get(id);
         const resource = resources.get(device?.object.resource_id);
         if (resource?.kind !== "gltf" || !nodeName) throw new Error(`家具资源缺少绑定：${id}`);
-        const url = new URL(resource.uri, import.meta.url);
-        // Persisted HA data must refer to the integration's own assets.
-        if (!url.href.startsWith(new URL("./assets/", import.meta.url).href) || !url.pathname.endsWith(".glb")) {
-          throw new Error(`家具资源不在集成资产目录：${id}`);
-        }
+        const url = assetUrl(resource);
         if (!bindings.has(url.href)) bindings.set(url.href, []);
         bindings.get(url.href).push({ device, nodeName, id });
       }
@@ -439,7 +472,7 @@ export function makeTwinScene(THREE, canvas, overlay, model, onAssetStatus = () 
       if (disposed) return;
       assetState.status = "error";
       assetState.error = error.message;
-      onAssetStatus(`Blender 家具未加载 · ${error.message}`);
+      onAssetStatus(demoFloor ? `已切回几何代理 · ${error.message}` : `Blender 家具未加载 · ${error.message}`);
     }
     invalidate();
   }
@@ -451,7 +484,7 @@ export function makeTwinScene(THREE, canvas, overlay, model, onAssetStatus = () 
     });
   }
   setModelRoomVisibility();
-  const assetReady = loadFurniture();
+  const assetReady = loadAssets();
   const observer = new ResizeObserver(([{ contentRect }]) => { width = Math.max(1, contentRect.width); height = Math.max(1, contentRect.height); renderer.setSize(width, height, false); invalidate(); });
   observer.observe(canvas);
   const start = (event) => { if (event.button !== 0) return; drag = { startX: event.clientX, angle }; canvas.setPointerCapture(event.pointerId); };

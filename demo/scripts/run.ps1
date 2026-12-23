@@ -5,22 +5,25 @@
 )
 $ErrorActionPreference = 'Stop'
 $revision = 'd8751e5b89e23cd1e9fef44af25288e4a4b915b2'
-$build = Join-Path $PSScriptRoot '.frontend'
+$demoRoot = Split-Path -Parent $PSScriptRoot
+$build = Join-Path $demoRoot '.frontend'
 $installed = Join-Path $build 'node_modules/.bin/gulp.cmd'
 $output = Join-Path $build 'demo/dist'
-$site = Join-Path $PSScriptRoot 'site'
-if (!(Test-Path -LiteralPath (Join-Path $build 'package.json'))) {
+$site = Join-Path $demoRoot 'site'
+$archive = Join-Path $demoRoot ".frontend-$revision.tar.gz"
+# A leftover archive indicates an interrupted download or extraction.
+if ((Test-Path -LiteralPath $archive) -or !(Test-Path -LiteralPath (Join-Path $build 'package.json'))) {
     if ($UpstreamSource) {
         $upstreamPackage = Get-FileHash -LiteralPath (Join-Path $UpstreamSource 'package.json') -Algorithm SHA256
         if ($upstreamPackage.Hash -ne '24E9D3DF6070385346B3E5584BB8BB16703D2915AE706C26D7B87800DF08BDB7') { throw '本地源码与演示所用的 Home Assistant 版本不同。' }
         robocopy $UpstreamSource $build /E /XD .git node_modules build dist hass_frontend /NFL /NDL /NJH /NJS /NP
         if ($LASTEXITCODE -ge 8) { throw '无法复制 Home Assistant 前端源码。' }
     } else {
-        $archive = Join-Path $PSScriptRoot ".frontend-$revision.tar.gz"
         New-Item -ItemType Directory -Path $build -Force | Out-Null
         curl.exe -fL --retry 2 --output $archive "https://codeload.github.com/home-assistant/frontend/tar.gz/$revision"
         if ($LASTEXITCODE -ne 0) { throw '无法下载 Home Assistant 前端源码。' }
-        tar.exe -xf $archive --strip-components 1 -C $build
+        # These upstream editor symlinks require extra privileges on Windows.
+        tar.exe -xf $archive --strip-components 1 -C $build --exclude '*/.claude/skills' --exclude '*/.github/copilot-instructions.md' --exclude '*/CLAUDE.md'
         if ($LASTEXITCODE -ne 0) { throw '无法解包 Home Assistant 前端源码。' }
         Remove-Item -LiteralPath $archive
     }
@@ -43,7 +46,7 @@ try {
     if ($LASTEXITCODE -ge 8) { throw '无法更新静态预览。' }
 } finally { Pop-Location }
 if (!$BuildOnly) {
-    Write-Host "Home Assistant Demo: http://127.0.0.1:$Port/#/lovelace"
-    Write-Host "全域智联: http://127.0.0.1:$Port/#/quanyu-zhilian/spaces"
     & (Join-Path $PSScriptRoot 'serve-static.ps1') -Port $Port
 }
+# Robocopy returns 1 when it successfully copies files. Report success to CI.
+exit 0
