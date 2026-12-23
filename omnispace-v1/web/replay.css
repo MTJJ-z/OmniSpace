@@ -163,14 +163,14 @@
 #fastFacts button {
   white-space: nowrap;
 }
-.quick {
+.quickFact {
   background: transparent;
   padding: 6px;
   font-size: 13px;
   gap: 6px;
   color: #46665d;
 }
-.quick svg {
+.quickFact svg {
   color: var(--green);
 }
 .scrub {
@@ -681,7 +681,7 @@ button.historyNight:hover {
   #fastFacts > div {
     gap: 1px;
   }
-  .quick {
+  .quickFact {
     font-size: 12px;
     gap: 4px;
     padding: 6px 4px;
@@ -753,10 +753,10 @@ button.historyNight:hover {
   .consultLinks .link {
     font-size: 12px;
   }
-  #fastFacts .quick svg {
+  #fastFacts .quickFact svg {
     display: none;
   }
-  #fastFacts .quick {
+  #fastFacts .quickFact {
     padding: 6px;
   }
   .historyNight small {
@@ -808,7 +808,7 @@ button.historyNight:hover {
   #fastFacts {
     padding: 6px 15px;
   }
-  #fastFacts .quick svg {
+  #fastFacts .quickFact svg {
     display: inline;
   }
   .consult {
@@ -966,11 +966,11 @@ button.historyNight:hover {
     padding: 7px 10px;
     gap: 3px;
   }
-  #fastFacts button.quick {
+  #fastFacts button.quickFact {
     padding: 4px;
     font-size: 11px;
   }
-  #fastFacts button.quick svg {
+  #fastFacts button.quickFact svg {
     display: none;
   }
   #fastFacts button.link {

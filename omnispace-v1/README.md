@@ -34,6 +34,7 @@ python -m omni.inspect_world room:master
 python -m omni.inspect_world furniture:living-table
 python -m unittest discover -s tests -v
 python tools/browser.py --out runs/browser
+python tools/race_browser.py --out runs/fast-click
 python tools/replay_browser.py --out runs/replay-browser
 ```
 

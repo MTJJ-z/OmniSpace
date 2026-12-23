@@ -34,6 +34,39 @@ class Bedroom(unittest.TestCase):
         self.assertEqual(s["task"]["phase"], "skip")
         self.assertIsNone(s["task"]["command"])
 
+    def test_transition_starts_clock_atomically(self):
+        self.s = new_state(Scenario(permission="confirm"))
+        act(self.s, "start", {"autoplay": True})
+        self.assertEqual(self.s["speed"], 1)
+        self.do("confirm", member="U", autoplay=True)
+        self.assertEqual(self.s["speed"], 60)
+        self.do("speed", value=0)
+        self.do("start", autoplay=True)
+        self.assertEqual(self.s["speed"], 0)
+        self.do("takeover")
+        self.do("start", autoplay=True)
+        self.assertEqual(self.s["speed"], 0)
+        self.count(1)
+        for mode in ("hold", "manual"):
+            self.s = new_state(
+                Scenario(
+                    permission="confirm",
+                    hold=mode == "hold",
+                    response="manual" if mode == "manual" else "normal",
+                )
+            )
+            act(self.s, "start", {"autoplay": True})
+            self.do("confirm", member="U", autoplay=True)
+            self.assertEqual(self.s["speed"], 0)
+            if mode == "hold":
+                self.count(0)
+                self.do("enter")
+                self.do("execute", autoplay=True)
+                self.count(0)
+                self.assertEqual(self.s["task"]["phase"], "blocked")
+            else:
+                self.count(1)
+
     def test_exactly_one_four_levels(self):
         t = self.start()
         self.assertEqual(t["command"]["mode"], "heat")

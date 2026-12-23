@@ -449,6 +449,27 @@ def act(s, action, payload=None):
     p = {} if payload is None else payload
     if not isinstance(p, dict):
         raise ValueError("参数须为对象")
+    # A transition and its UI clock change must commit together. A delayed
+    # network reply may otherwise try to restart a task after a takeover.
+    auto = p.get("autoplay", False)
+    if type(auto) is not bool or (
+        auto and action not in ("start", "confirm", "choose", "select", "execute")
+    ):
+        raise ValueError("不能在本次操作中启动模拟时钟")
+    duplicate = action == "start" and s["task"] is not None
+    _transition(s, action, p)
+    if auto and not duplicate:
+        task = s["task"]
+        phase = task["phase"]
+        if phase in ("ask_room", "ask_target", "confirm"):
+            s["speed"] = 1
+        elif phase == "tracking" and task["profile"] != "manual":
+            s["speed"] = 60
+        else:
+            s["speed"] = 0
+
+
+def _transition(s, action, p):
     t = s["task"]
     site = s["site"]
     if action == "configure":
@@ -515,7 +536,8 @@ def act(s, action, payload=None):
         }
         _log(s, "answer", "仅同意本次制热，重新检查现场")
         t["phase"] = "ready"
-        _execute(s)
+        if not site["scenario"]["hold"]:
+            _execute(s)
     elif action == "execute" and t["phase"] == "ready":
         _execute(s)
     elif (

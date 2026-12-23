@@ -96,7 +96,7 @@ function badges(s) {
   return pin("playing", "客厅") + pin("heating", "主卫")
 }
 function quick(s) {
-  return `<div>${["occupied", "water", "drying", "vent"].map((k) => `<button class="quick" data-observe="${k}">${icon(thermals[k][0], 15)}${k === "occupied" ? "浴室" : ""}${label(s, k)}</button>`).join("")}</div>
+  return `<div>${["occupied", "water", "drying", "vent"].map((k) => `<button class="quickFact" data-observe="${k}">${icon(thermals[k][0], 15)}${k === "occupied" ? "浴室" : ""}${label(s, k)}</button>`).join("")}</div>
  <button class="link" data-detail="edit">${icon("tune", 16)}改变现场</button>`
 }
 

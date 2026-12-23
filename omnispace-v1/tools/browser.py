@@ -49,7 +49,17 @@ class Check:
             reduced_motion="reduce",
         )
         self.ctx.route("**/*", self.route)
+        self.ctx.on("response", self.response)
         self.page = self.open_page()
+
+    def response(self, response):
+        if response.url.endswith("/api/action"):
+            action = response.request.post_data_json["action"]
+            self.log.setdefault("actions", []).append([action, response.status])
+            if response.status >= 400:
+                issue = f"{action} failed with HTTP {response.status}"
+                self.log["errors"].append(issue)
+                print(issue, flush=True)
 
     def route(self, route):
         url = route.request.url

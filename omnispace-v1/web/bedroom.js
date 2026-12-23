@@ -298,7 +298,6 @@ export async function mount(root, initial, send) {
     scene.update(s)
   }
   render(initial)
-  const startSpeed = () => (s.task?.phase === "tracking" ? 60 : 1)
   const configure = (d) => send("configure", d)
   const command = async (el) => {
     const key = el.dataset.command
@@ -308,17 +307,9 @@ export async function mount(root, initial, send) {
     if (key === "select") payload.node = el.dataset.node
     if (key === "speed") payload.value = s.speed ? 0 : Number($('[name="speed"]').value)
     if (key === "advance") payload.seconds = Number(el.dataset.seconds)
+    if (["start", "confirm", "choose", "select", "execute"].includes(key)) payload.autoplay = true
     close()
-    if (await send(key, payload)) {
-      if (
-        ["start", "confirm", "choose", "select", "execute"].includes(key) &&
-        s.active &&
-        s.task.phase !== "ready" &&
-        (s.task.phase !== "tracking" || s.task.profile !== "manual")
-      ) {
-        await send("speed", { task: s.task.id, value: startSpeed() })
-      }
-    }
+    return send(key, payload)
   }
   const listener = async (el) => {
     const d = el.dataset,
