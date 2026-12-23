@@ -1,0 +1,531 @@
+"""Small event-driven virtual household. The clock advances only when requested."""
+
+from __future__ import annotations
+
+from dataclasses import asdict
+
+from . import executor
+from .bedroom import (
+    AC,
+    ACTIVE,
+    CONFIRM_TTL,
+    GOAL,
+    START,
+    THERM,
+    Scenario,
+    house,
+    inspect,
+    propose,
+    reading,
+    setup,
+)
+from .world import MASTER
+
+TEMP = "sensor.master_thermometer"
+MOVEMENT = "binary_sensor.master_presence"
+
+
+def new_state(cfg: Scenario | None = None):
+    return {
+        "now": START,
+        "site": setup(cfg or Scenario(), START, 1),
+        "task": None,
+        "history": [],
+        "speed": 0,
+        "count": 0,
+        "lock": {"paused": cfg.paused if cfg else False, "sent": [], "stopped": []},
+    }
+
+
+def _log(s, kind, message, **details):
+    task = s["task"]
+    task["events"].append(dict(at=s["now"], kind=kind, message=message, **details))
+    task["reason"] = message
+
+
+def _finish(s, phase, why):
+    task = s["task"]
+    if task["ended_at"] is not None:
+        return
+    task.update(phase=phase, ended_at=s["now"])
+    s["speed"] = 0
+    s["lock"]["stopped"].append(task["id"])
+    _log(s, phase, why)
+
+
+def _execute(s):
+    task = s["task"]
+    if task["phase"] != "ready":
+        return
+    assessment = inspect(s["site"], s["now"])
+    command, error = executor.dispatch(task["plan"], s)
+    _log(
+        s,
+        "check",
+        error or "执行器复查通过，授权、设备与最新现场均匹配",
+        snapshot=assessment.evidence(),
+    )
+    if error:
+        _finish(s, "blocked", error)
+        return
+    task.update(
+        phase="tracking", command=command, deadline=s["now"] + s["site"]["scenario"]["minutes"] * 60
+    )
+    _log(
+        s,
+        "sent",
+        f"已向虚拟空调发出一次制热 {GOAL} ℃ 请求，等待独立回报",
+        action_id=command["action_id"],
+    )
+
+
+def _plan(s):
+    task = s["task"]
+    scene = inspect(s["site"], s["now"])
+    choice = propose(task, scene)
+    _log(
+        s,
+        "plan",
+        choice.reason,
+        choice=choice.choice,
+        snapshot=scene.evidence(),
+        candidates=["keep", "ask", "heat"],
+        policy="bedroom-rules/1",
+        probability=1,
+    )
+    if choice.choice in ("skip", "comfortable"):
+        _finish(s, choice.choice, choice.reason)
+        return
+    if choice.choice in ("ask_room", "ask_target"):
+        task.update(phase=choice.choice, deadline=s["now"] + CONFIRM_TTL)
+        return
+    task.update(
+        phase=choice.choice, plan=asdict(choice.plan), planned_at=s["now"], deadline=choice.plan.expires
+    )
+    if choice.choice == "confirm":
+        _log(s, "ask", f"本次允许主卧制热到 {GOAL} ℃ 吗？60 秒内未答将退出。")
+    elif not s["site"]["scenario"]["hold"]:
+        _execute(s)
+
+
+def _begin(s):
+    if s["task"] is not None:
+        return
+    cfg = Scenario(**s["site"]["scenario"])
+    s["count"] += 1
+    s["task"] = dict(
+        id=f"S{s['count']:03}",
+        member=cfg.member,
+        room=cfg.room,
+        phase="starting",
+        reason="",
+        started_at=s["now"],
+        planned_at=None,
+        ended_at=None,
+        deadline=None,
+        plan=None,
+        confirmation=None,
+        command=None,
+        gateway=None,
+        device=None,
+        ambient=None,
+        notice=None,
+        events=[],
+        profile=cfg.response,
+    )
+    _log(s, "start", "家人明确开启了洗澡模式")
+    _plan(s)
+
+
+def _accept(s, event):
+    t, now, site = s["task"], s["now"], s["site"]
+    cmd = t["command"]
+    return (
+        t["phase"] == "tracking"
+        and cmd
+        and site["version"] == cmd["plan"]["version"]
+        and event.get("action_id") == cmd["action_id"]
+        and event.get("node") == cmd["plan"]["node"]
+        and type(event.get("observed_at")) is int
+        and cmd["sent_at"] < event["observed_at"] <= now <= t["deadline"]
+        and event.get("version") == site["version"]
+        and not event.get("baseline")
+    )
+
+
+def receive(s, event):
+    """Correlate only observations from the simulated transport, never UI acknowledgements."""
+    t, site = s["task"], s["site"]
+    if not t or not _accept(s, event):
+        return False
+    if event.get("kind") == "gateway":
+        if event.get("result") not in ("output_level_only", "transmitted_only") or t["gateway"]:
+            return False
+        t["gateway"] = dict(event)
+        _log(
+            s,
+            "gateway",
+            "网关仅报告红外已发射，未证明空调执行"
+            if event["result"] == "transmitted_only"
+            else "网关仅报告输出电平，尚未证明红外发射",
+        )
+    elif event.get("kind") == "device":
+        b = house(site).lookup(site["entity"])
+        if (
+            not b
+            or not b.trusted
+            or not b.online
+            or event.get("source") != "climate_report"
+            or tuple(event.get("registry") or ()) != b.registry
+            or event.get("assumed")
+            or not {"mode", "setpoint"} <= set(b.verifies)
+            or (t["device"] and event["observed_at"] <= t["device"]["observed_at"])
+        ):
+            return False
+        mode, target = event.get("mode"), event.get("setpoint")
+        if (
+            mode not in ("heat", "cool", "off")
+            or type(target) not in (int, float)
+            or not 5 <= target <= 40
+        ):
+            return False
+        graph = house(site)
+        for key, value in (("state", mode), ("temperature", target)):
+            site["samples"].append(
+                reading(graph, site["entity"], value, event["observed_at"], attribute=key)
+            )
+        ok = mode == "heat" and target == t["command"]["setpoint"]
+        t["device"] = event | {"matched": ok}
+        _log(
+            s,
+            "device",
+            f"空调回报制热 {target} ℃，等待环境核验" if ok else "设备回报与计划不符，不重发",
+        )
+        if mode == "off":
+            _finish(s, "takeover", "空调已关闭，停止本次任务")
+        elif not ok:
+            _finish(s, "mismatch", "设备模式或设定值不符，停止跟踪，不重发")
+    else:
+        return False
+    _complete(s)
+    return True
+
+
+def _complete(s):
+    t = s["task"]
+    if (
+        t["phase"] == "tracking"
+        and (t["device"] or {}).get("matched")
+        and (t["ambient"] or {}).get("reached")
+        and inspect(s["site"], s["now"]).temperature.valid
+    ):
+        _finish(s, "done", "设备已响应，独立温度计确认室温达标")
+
+
+def _ambient(s, value):
+    t, site, now = s["task"], s["site"], s["now"]
+    if type(value) not in (int, float) or not 5 <= value <= 40:
+        raise ValueError("温度超出模拟范围")
+    graph = house(site)
+    site["samples"].append(reading(graph, TEMP, value, now))
+    fact = inspect(site, now).temperature
+    if t["phase"] != "tracking":
+        _log(s, "temperature", f"独立温度计新读数 {value:g} ℃")
+        return
+    cmd = t["command"]
+    independent = [
+        e
+        for e in fact.evidence
+        if e["source_ref"] == THERM
+        and e["validity"] == "valid"
+        and not e["baseline"]
+        and e["observed_at"] > cmd["sent_at"]
+    ]
+    if not fact.valid or not independent or cmd["plan"]["version"] != site["version"]:
+        return
+    reached = site["scenario"]["lower"] <= fact.value <= site["scenario"]["upper"]
+    t["ambient"] = {
+        "at": now,
+        "value": fact.value,
+        "source": THERM,
+        "reached": reached,
+        "evidence": independent,
+    }
+    _log(s, "temperature", f"独立温度计 {fact.value:g} ℃，" + ("室温已达标" if reached else "尚未达标"))
+    _complete(s)
+
+
+def _emit(s, kind):
+    t, site = s["task"], s["site"]
+    event = dict(
+        action_id=t["command"]["action_id"],
+        observed_at=s["now"],
+        node=site["device_id"],
+        version=site["version"],
+    )
+    if kind in ("ir", "level"):
+        receive(
+            s,
+            event
+            | dict(kind="gateway", result="transmitted_only" if kind == "ir" else "output_level_only"),
+        )
+    else:
+        receive(
+            s,
+            event
+            | dict(
+                kind="device",
+                source="climate_report",
+                mode="heat",
+                setpoint=GOAL if kind == "report" else 24,
+                registry=house(site).lookup(site["entity"]).registry,
+            ),
+        )
+
+
+def _schedule(t, site):
+    if t["phase"] != "tracking":
+        return []
+    start = t["command"]["sent_at"]
+    end = t["deadline"]
+    profile = t["profile"]
+    out = []
+    if profile in ("normal", "cold", "ir_only", "wrong"):
+        out.append((start + 2, "ir", None))
+    if profile in ("normal", "cold", "wrong"):
+        out.append((start + 5, "wrong" if profile == "wrong" else "report", None))
+    if profile in ("normal", "cold", "temperature_only"):
+        # Simulated thermometer has its own channel. Temperature-only explicitly
+        # models a different source of heat and a lost appliance report.
+        temp = site["scenario"]["temperature"]
+        for i in range(1, (end - start) // 60 + 1):
+            v = temp if profile == "cold" else temp + (GOAL - temp) * min(i / 18, 1)
+            out.append((start + i * 60, "reading", round(v, 1)))
+    return out
+
+
+def _due(s):
+    t = s["task"]
+    if t["phase"] in ("ask_room", "ask_target", "confirm", "ready"):
+        _finish(s, "expired", "等待超时，本次退出，不补发指令")
+    elif t["phase"] == "tracking":
+        fact = inspect(s["site"], s["now"]).temperature
+        device = "设备已响应" if (t["device"] or {}).get("matched") else "设备响应未知"
+        environment = "室温结果未知"
+        if fact.valid and t["ambient"]:
+            environment = "室温已达标" if t["ambient"]["reached"] else "室温未达标"
+        message = f"{device}，{environment}。跟踪到期，不重试。"
+        if environment != "室温已达标":
+            t["notice"] = {
+                "at": s["now"],
+                "text": message,
+                "channel": "local_record",
+                "delivered": False,
+            }
+            _log(s, "notice", "已在本机记录一次到期提醒")
+        _finish(s, "timeout", message)
+
+
+def advance(s, seconds):
+    if type(seconds) is not int or not 1 <= seconds <= 7200:
+        raise ValueError("请以秒推进模拟时钟")
+    t = s["task"]
+    if not t or t["ended_at"] is not None:
+        return
+    target = min(s["now"] + seconds, t["deadline"])
+    for at, kind, value in _schedule(t, s["site"]):
+        if s["now"] < at <= target:
+            s["now"] = at
+            if kind == "reading":
+                _ambient(s, value)
+            else:
+                _emit(s, kind)
+            if t["ended_at"] is not None:
+                return
+    s["now"] = target
+    if target >= t["deadline"]:
+        _due(s)
+
+
+def interrupt(s, reason="服务重新启动，旧任务已结束，不补发、不重放"):
+    t = s["task"]
+    s["speed"] = 0
+    if t and t["phase"] in ACTIVE:
+        _finish(s, "interrupted", reason)
+        return True
+    return False
+
+
+def _reset_scene(s, cfg):
+    s["site"] = setup(cfg, s["now"], s["site"]["version"] + 1)
+    s["lock"]["paused"] = cfg.paused
+
+
+def _next(s):
+    t = s["task"]
+    if not t or t["phase"] in ACTIVE:
+        raise ValueError("请先结束本次任务")
+    s["history"] = [t] + s["history"][:11]
+    s["task"] = None
+    s["now"] += 60
+    _reset_scene(s, Scenario(**s["site"]["scenario"]))
+    # Retain stopped episode IDs across refreshes. No replay endpoint exists.
+    s["lock"]["stopped"] = s["lock"]["stopped"][-32:]
+    s["lock"]["sent"] = s["lock"]["sent"][-32:]
+
+
+def _change(s, action, value):
+    t, site = s["task"], s["site"]
+    if action == "pause":
+        site["paused"] = s["lock"]["paused"] = site["scenario"]["paused"] = True
+        _finish(s, "paused", "设备自动化已暂停，本次任务结束")
+    elif action == "takeover":
+        if house(site).lookup(site["entity"]):
+            s["now"] += 1
+            site["samples"].append(reading(house(site), site["entity"], "off", s["now"]))
+        _finish(s, "takeover", "家人已手动关机，停止本次任务，不再开机")
+    elif action == "cancel":
+        _finish(
+            s, "cancelled", "本次已取消，原设置保留" + ("。此前的指令无法撤回" if t["command"] else "")
+        )
+    elif action == "revoke":
+        site["permit"]["mode"] = site["scenario"]["permission"] = "observe"
+        site["permit"]["revision"] += 1
+        _finish(s, "blocked", "授权已撤销，停止本次任务")
+    elif action in ("swap", "rename"):
+        old = site["device_id"]
+        site["version"] += 1
+        if action == "swap":
+            site["device_id"] = "ha/ac-02"
+            site["scenario"]["permission"] = "observe"
+            reason = "已换机，新设备不继承旧授权"
+        else:
+            site["entity"] = "climate.master_renamed"
+            reason = "空调地址已变，注册身份未变，请按新绑定复核"
+        _log(s, action, reason, previous=old, current=site["device_id"], version=site["version"])
+        _finish(s, "blocked", reason)
+    elif action == "offline":
+        site["online"] = False
+        _finish(s, "blocked", "空调已离线，停止跟踪，不补发指令")
+    elif action in ("enter", "leave", "meter", "lost"):
+        # A new simulated sample occurs strictly after the previous one.
+        advance(s, 1)
+        if t["ended_at"] is not None:
+            return
+        if action == "meter":
+            _ambient(s, value)
+        else:
+            occupied = {"enter": True, "leave": False, "lost": None}[action]
+            site["samples"].append(reading(house(site), MOVEMENT, occupied, s["now"]))
+            _log(
+                s,
+                "occupancy",
+                {"enter": "家人进入主卧", "leave": "主卧无人", "lost": "占用读数缺测"}[action],
+            )
+            if t["phase"] == "tracking" and occupied is not False:
+                _finish(s, "blocked", "无法继续确认无人，停止本次跟踪，不追加指令")
+
+
+def act(s, action, payload=None):
+    """Reduce a UI action under a transaction. The caller checks session and revision."""
+    if not isinstance(action, str):
+        raise ValueError("操作无效")
+    p = {} if payload is None else payload
+    if not isinstance(p, dict):
+        raise ValueError("参数须为对象")
+    t = s["task"]
+    site = s["site"]
+    if action == "configure":
+        if t is not None:
+            raise ValueError("请先进入下一次场景")
+        try:
+            cfg = Scenario(**(site["scenario"] | p))
+        except TypeError as exc:
+            raise ValueError("场景参数无效") from exc
+        _reset_scene(s, cfg)
+        return
+    if action == "start":
+        _begin(s)
+        return
+    if action == "reboot":
+        interrupt(s)
+        return
+    if not t or p.get("task") != t["id"]:
+        raise ValueError("操作不属于本次任务")
+    if action == "next":
+        _next(s)
+        return
+    if t["phase"] not in ACTIVE:
+        raise ValueError("任务已结束")
+    if action == "advance":
+        advance(s, p.get("seconds"))
+    elif action == "speed":
+        speed = p.get("value")
+        if type(speed) is not int or speed not in (0, 1, 5, 30, 60, 120):
+            raise ValueError("模拟倍速无效")
+        s["speed"] = speed
+    elif action in (
+        "cancel",
+        "takeover",
+        "pause",
+        "swap",
+        "rename",
+        "revoke",
+        "offline",
+        "enter",
+        "leave",
+        "meter",
+        "lost",
+    ):
+        _change(s, action, p.get("value"))
+    elif action == "choose" and t["phase"] == "ask_room" and p.get("room") == MASTER:
+        t["room"] = MASTER
+        _log(s, "answer", "家人指定本次准备主卧")
+        _plan(s)
+    elif action == "select" and t["phase"] == "ask_target" and p.get("node") in (AC, "ha/other"):
+        t["selection"] = p["node"]
+        _log(s, "answer", "家人指定了本次空调", node=p["node"])
+        _plan(s)
+    elif action == "confirm" and t["phase"] == "confirm":
+        if p.get("member") != t["member"] or s["now"] >= t["deadline"]:
+            raise ValueError("确认者或确认时间无效")
+        plan = t["plan"]
+        t["confirmation"] = {
+            "by": t["member"],
+            "task": t["id"],
+            "version": plan["version"],
+            "revision": plan["grant_revision"],
+            "at": s["now"],
+        }
+        _log(s, "answer", "仅同意本次制热，重新检查现场")
+        t["phase"] = "ready"
+        _execute(s)
+    elif action == "execute" and t["phase"] == "ready":
+        _execute(s)
+    elif (
+        action in ("ir", "level", "report", "wrong")
+        and t["phase"] == "tracking"
+        and t["profile"] == "manual"
+    ):
+        advance(s, 1)
+        if t["phase"] == "tracking":
+            _emit(s, action)
+    else:
+        raise ValueError("当前阶段不允许此操作")
+
+
+def view(s):
+    t = s["task"]
+    scene = inspect(s["site"], s["now"])
+    return {
+        "now": s["now"],
+        "task": t,
+        "history": [
+            {k: item[k] for k in ("id", "phase", "started_at", "ended_at", "reason")}
+            for item in s["history"]
+        ],
+        "scenario": s["site"]["scenario"],
+        "speed": s["speed"],
+        "evidence": scene.evidence(),
+        "active": bool(t and t["phase"] in ACTIVE),
+    }
