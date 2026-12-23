@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import casebook, lab, week
+from . import bed_archive, casebook, lab, week
 from .bedroom import house
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
@@ -142,12 +142,13 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/watch-graph":
                 current = db.export(self.key())["state"].get("replay", {})
                 return self.reply(200, week.space(current.get("version", 1)).as_dict())
-            if path.startswith("/api/lab/air/"):
+            if path.startswith(("/api/lab/air/", "/api/lab/bed/")):
                 db.export(self.key())
                 parts = path.split("/")
                 if len(parts) != 6 or not parts[5].isascii() or not parts[5].isdecimal():
                     raise ValueError("回放位置无效")
-                return self.reply(200, lab.inspect(parts[4], int(parts[5])))
+                source = lab if parts[3] == "air" else bed_archive
+                return self.reply(200, source.inspect(parts[4], int(parts[5])))
             if path.startswith("/api/cases/"):
                 db.export(self.key())
                 parts = path.split("/")

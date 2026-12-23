@@ -151,6 +151,12 @@ class HttpTests(unittest.TestCase):
         sid = self.call("/api/new", 201, {})["session"]
         self.call("/api/lab", 410)
         self.call("/api/lab/air/dry/0", 410)
+        self.call("/api/lab/bed/auto/0", 410)
+        self.call("/api/lab/bed/auto/-1", 400, sid=sid)
+        self.call("/api/lab/bed/notacase/1", 400, sid=sid)
+        bedroom = self.call("/api/lab/bed/auto/0", sid=sid)
+        self.assertFalse(bedroom["events"])
+        self.assertNotIn("result", bedroom)
         page = self.call("/api/lab", sid=sid)
         self.assertEqual(page["collector"]["collector_writes"], 0)
         data = self.call("/api/lab/air/delay/0", sid=sid)

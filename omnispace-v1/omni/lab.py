@@ -6,6 +6,8 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from . import bed_archive
+
 SCENARIOS = ("dry", "delay", "silent", "offline", "missing")
 DATA = Path(__file__).resolve().parents[1] / "data/lab.json"
 
@@ -31,6 +33,7 @@ def overview():
     cases = data["scenarios"]
     return dict(
         core=source["core"],
+        bed=bed_archive.overview(),
         sources=source["sources"],
         table=source["table"],
         air=source["air"],
