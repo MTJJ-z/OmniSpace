@@ -109,6 +109,11 @@ class Sample:
     baseline: bool = False
 
     def visible(self, cutoff: int | float):
+        for stamp in (self.occurred_at, self.received_at, self.available_at, cutoff):
+            if not _timestamp(stamp):
+                return False
+        if self.observed_at is not None and not _timestamp(self.observed_at):
+            return False
         return (
             self.available_at is not None
             and self.available_at <= cutoff
@@ -116,6 +121,10 @@ class Sample:
             and self.received_at <= cutoff
             and (self.observed_at is None or self.observed_at <= cutoff)
         )
+
+
+def _timestamp(value):
+    return type(value) is int or type(value) is float and math.isfinite(value)
 
 
 @dataclass(frozen=True)
@@ -141,7 +150,9 @@ def normalize(feature, value, unit):
         if feature == "humidity" and unit == "%" and 0 <= v <= 100:
             return v, "%"
         if feature == "power" and unit in ("W", "kW") and v >= 0:
-            return v * (1000 if unit == "kW" else 1), "W"
+            watts = v * (1000 if unit == "kW" else 1)
+            if math.isfinite(watts):
+                return watts, "W"
         if feature in ("temperature", "setpoint") and unit in ("°C", "°F", "K"):
             return round({"°C": v, "°F": (v - 32) / 1.8, "K": v - 273.15}[unit], 4), "°C"
     elif feature in ("occupied", "water", "heating", "drying", "playing", "light", "vent", "mist"):
@@ -164,7 +175,13 @@ class Graph:
 
     def __post_init__(self):
         nodes = {x.id: x for x in self.nodes}
-        if len(nodes) != len(self.nodes) or self.version < 1 or not self.home:
+        if (
+            len(nodes) != len(self.nodes)
+            or type(self.version) is not int
+            or self.version < 1
+            or not isinstance(self.home, str)
+            or not self.home
+        ):
             raise ValueError("对象冲突或版本错误")
         for node in self.nodes:
             visited = {node.id}
@@ -180,7 +197,22 @@ class Graph:
         registry = {}
         owners = {}
         for b in self.bindings:
-            if b.node not in nodes or b.slot[0] not in nodes or b.ttl < 1:
+            if (
+                b.node not in nodes
+                or b.slot[0] not in nodes
+                or type(b.ttl) is not int
+                or b.ttl < 1
+                or any(type(v) is not bool for v in (b.online, b.verified, b.derived))
+                or any(
+                    not isinstance(v, tuple) or any(type(k) is not str or not k for k in v)
+                    for v in (b.actions, b.verifies)
+                )
+                or any(
+                    not isinstance(v, str)
+                    for v in (b.lineage, b.platform, b.entity, b.attribute, b.feature)
+                )
+                or (b.uid is not None and not isinstance(b.uid, str))
+            ):
                 raise ValueError("无效的观测绑定")
             if b.address in seen or "." not in b.entity:
                 raise ValueError("访问地址重复或无效")
@@ -233,7 +265,9 @@ class Graph:
             if (
                 not b
                 or s.home != self.home
+                or type(s.version) is not int
                 or s.version != self.version
+                or not isinstance(s.registry, (tuple, list))
                 or b.registry != tuple(s.registry)
                 or not s.visible(cutoff)
             ):
@@ -259,7 +293,12 @@ class Graph:
                 continue
             for s in latest[b][1]:
                 quality = s.quality
-                if not b.trusted:
+                if type(s.baseline) is not bool or not (
+                    (s.observed_at is None or s.observed_at <= s.occurred_at)
+                    and s.occurred_at <= s.received_at <= s.available_at
+                ):
+                    quality = "invalid"
+                elif not b.trusted:
                     quality = "unverified"
                 elif not b.online or (
                     quality != "invalid" and s.value in ("unavailable", "unknown", None)

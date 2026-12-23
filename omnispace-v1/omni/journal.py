@@ -137,8 +137,16 @@ def restrict(graph: Graph, scope: Grant):
     for b in graph.bindings:
         if b.address not in scope.channels or b.feature not in OBSERVABLE:
             continue
-        if graph.node(b.node).parent not in scope.rooms or (b.target and b.target not in scope.rooms):
+        source = graph.node(b.node)
+        if source.parent not in scope.rooms:
             continue
+        if b.target and b.target not in scope.rooms:
+            target = graph.node(b.target)
+            # A semantic appliance/item is not a room grant. Both the
+            # source and the target must be in the same allowed room.
+            if target.kind not in ("appliance", "item") or target.parent != source.parent:
+                continue
+            keep.add(target.id)
         for key in (b.node, b.entity, b.platform, b.lineage):
             uid(key)
         if b.uid:
@@ -366,25 +374,26 @@ class Collector:
         return max((v for v, (start, _) in self.graphs.items() if start <= at), default=0)
 
     def _sanitize(self, s, actor):
+        seconds(s.occurred_at, s.received_at)
         if (
             s.home != self.policy.home
+            or type(s.version) is not int
             or s.version not in self.graphs
             or self._clock_version(s.occurred_at) != s.version
         ):
             raise PermissionError("家庭或事件绑定版本不匹配")
         graph = self.graphs[s.version][1]
         b = graph.lookup(s.entity, s.attribute)
-        if not b or tuple(s.registry) != b.registry:
+        if not b or not isinstance(s.registry, (tuple, list)) or tuple(s.registry) != b.registry:
             raise PermissionError("通道未授权或身份不匹配")
         if s.quality not in QUALITY or type(s.baseline) is not bool or actor not in AGENTS:
             raise ValueError("来源未登记")
-        seconds(s.occurred_at, s.received_at)
         if s.observed_at is not None:
             seconds(s.observed_at)
             if s.observed_at > s.occurred_at:
                 raise ValueError("采样时间错误")
-            if s.observed_at < self.policy.start:
-                raise PermissionError("授权前的观测")
+            if s.observed_at < self.graphs[s.version][0]:
+                raise PermissionError("当前绑定生效前的观测")
         if s.available_at is not None:
             seconds(s.available_at)
             if s.available_at < s.received_at:
@@ -462,9 +471,18 @@ class Collector:
         previous = _previous(self.db, self.scope, "sample", eid)
         if previous:
             stored = json.loads(previous["data"])["sample"]
+            # The same event can arrive once in the startup snapshot and
+            # once through the subscription. Keep its original baseline flag.
             if any(
                 stored[k] != getattr(s, k)
-                for k in ("occurred_at", "value", "entity", "observed_at", "unit")
+                for k in (
+                    "occurred_at",
+                    "value",
+                    "entity",
+                    "observed_at",
+                    "unit",
+                    "quality",
+                )
             ):
                 self._note_gap("event_collision", s.occurred_at, s.received_at, 1)
             return False
