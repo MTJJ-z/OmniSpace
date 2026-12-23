@@ -7,7 +7,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import lab, predict, simulation, watching
+from . import lab, predict, rare_panel, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
 
@@ -37,7 +37,7 @@ def render(state, screen, revision):
         return lab.overview() | {"revision": revision}
     if screen == "study":
         try:
-            return predict.study() | {"revision": revision}
+            return predict.study() | {"revision": revision, "rare": rare_panel.view(state)}
         except predict.FAULTS as err:
             raise ValueError("本地模型证据缺失或校验失败") from err
     raise ValueError("未知页面")

@@ -1,0 +1,163 @@
+{
+  "choice": {
+    "lowest_brier": "path_tree",
+    "ranked": [
+      {
+        "brier": 0.042566086039130285,
+        "eligible": true,
+        "hits": 0.08703125,
+        "name": "compact"
+      },
+      {
+        "brier": 0.042363744877681825,
+        "eligible": true,
+        "hits": 0.08544642857142856,
+        "name": "path_tree"
+      },
+      {
+        "brier": 0.04259712197037058,
+        "eligible": true,
+        "hits": 0.08457589285714286,
+        "name": "path"
+      },
+      {
+        "brier": 0.04252660376099615,
+        "eligible": true,
+        "hits": 0.08319196428571429,
+        "name": "trees"
+      },
+      {
+        "brier": 0.04240442581632639,
+        "eligible": true,
+        "hits": 0.08279017857142858,
+        "name": "compact_tree"
+      },
+      {
+        "brier": 0.04236579496068918,
+        "eligible": true,
+        "hits": 0.08142857142857143,
+        "name": "bins"
+      },
+      {
+        "brier": 0.04246074285322623,
+        "eligible": true,
+        "hits": 0.08037946428571428,
+        "name": "weighted"
+      },
+      {
+        "brier": 0.042903629633004564,
+        "eligible": false,
+        "hits": 0.07841517857142857,
+        "name": "linear"
+      },
+      {
+        "brier": 0.41777867059550927,
+        "eligible": false,
+        "hits": 0.07611607142857141,
+        "name": "persist"
+      },
+      {
+        "brier": 0.04414804531209019,
+        "eligible": false,
+        "hits": 0.03988839285714285,
+        "name": "mean"
+      }
+    ],
+    "selected": "compact",
+    "tolerance": 0.00035
+  },
+  "costs": {
+    "bins": {
+      "bytes": 285.4,
+      "p50_ms": 0.0007508,
+      "p95_ms": 0.00149985,
+      "seconds": 0.0011614196002483368
+    },
+    "compact": {
+      "bytes": 625,
+      "p50_ms": 0.1851195,
+      "p95_ms": 0.97736175,
+      "seconds": 0.05828285060015333
+    },
+    "compact_tree": {
+      "bytes": 12294.4,
+      "p50_ms": 0.2065023,
+      "p95_ms": 1.1046078499999998,
+      "seconds": 0.4084050612000283
+    },
+    "linear": {
+      "bytes": 2286.6,
+      "p50_ms": 0.214871,
+      "p95_ms": 0.84087795,
+      "seconds": 0.3216034294000565
+    },
+    "mean": {
+      "bytes": 153,
+      "p50_ms": 0.0004975,
+      "p95_ms": 0.00093915,
+      "seconds": 0.0006171400000312133
+    },
+    "path": {
+      "bytes": 1401.6,
+      "p50_ms": 0.1959744,
+      "p95_ms": 0.8543566,
+      "seconds": 0.10649489479983458
+    },
+    "path_tree": {
+      "bytes": 12357.6,
+      "p50_ms": 0.1991186,
+      "p95_ms": 0.6650339,
+      "seconds": 0.3673518214000069
+    },
+    "persist": {
+      "bytes": 212.4,
+      "p50_ms": 0.0007082,
+      "p95_ms": 0.0015087499999999999,
+      "seconds": 0.0006472418001067127
+    },
+    "trees": {
+      "bytes": 12943,
+      "p50_ms": 0.2355361,
+      "p95_ms": 1.04520885,
+      "seconds": 2.2097800214000016
+    },
+    "weighted": {
+      "bytes": 12891.8,
+      "p50_ms": 0.2269246,
+      "p95_ms": 1.0926313,
+      "seconds": 2.2399479673997122
+    }
+  },
+  "draws": 2000,
+  "first": 4000037,
+  "households": {
+    "test_time": 3200,
+    "test_unseen": 1120
+  },
+  "locked": {
+    "results": "aa5356444f5249b8527ee532b78e06d846af8256681f5484624bf5047821388c",
+    "selected": "compact",
+    "selection": "9bfba351d3781e0fe1b1946e8f3c394190bd7f53868911ec83867864c04c63c5"
+  },
+  "models": "6a1fd2d66c1be58f59b32a349bf95cbe4c8c4839a3b3170179c0ead8df81dd40",
+  "order": [
+    "compact",
+    "path_tree",
+    "path",
+    "trees",
+    "compact_tree",
+    "bins",
+    "weighted",
+    "linear",
+    "persist",
+    "mean"
+  ],
+  "seeds": [
+    4000037,
+    4001017,
+    4007027,
+    4008059,
+    4010053
+  ],
+  "summary": "f2ff42de47c1e526c4e587279c7f003abb3f6828b3d8ee5a3a3343726dfb9be8"
+}
