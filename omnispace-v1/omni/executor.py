@@ -15,6 +15,22 @@ def check(plan: Plan, site: dict, task: dict, now: int, interlock: dict):
         return "设备已暂停或被接管"
     scene = inspect(site, now)
     p = scene.permit
+    # Python compares True equal to 1. Reject it as a version, deadline or parameter.
+    if any(
+        type(value) is not int or value <= 0
+        for value in (
+            p.setpoint,
+            p.revision,
+            p.version,
+            p.expires,
+            plan.setpoint,
+            plan.grant_revision,
+            plan.version,
+            plan.expires,
+            task["planned_at"],
+        )
+    ):
+        return "授权或计划参数格式无效"
     if (
         p.mode not in ("auto", "confirm")
         or now >= p.expires
@@ -45,6 +61,8 @@ def check(plan: Plan, site: dict, task: dict, now: int, interlock: dict):
         # original, still live plan and never extends its deadline.
         if (
             type(stamp) is not int
+            or type(ack.get("revision")) is not int
+            or type(ack.get("version")) is not int
             or not task["planned_at"] <= stamp <= now
             or ack
             != {

@@ -362,7 +362,17 @@ def propose(task, scene: Scene):
         return Decision("skip", "空调未确认关闭，避免覆盖当前操作")
     if (
         permit.mode not in ("confirm", "auto")
+        or task["member"] == "unknown"
         or task["member"] != permit.member
+        or permit.home != scene.graph.home
+        or permit.room != task["room"]
+        or permit.action != COMMAND
+        or type(permit.setpoint) is not int
+        or permit.setpoint != GOAL
+        or type(permit.revision) is not int
+        or permit.revision <= 0
+        or type(permit.version) is not int
+        or type(permit.expires) is not int
         or permit.version != scene.graph.version
         or permit.expires <= scene.now
         or permit.node != b.node

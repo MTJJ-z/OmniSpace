@@ -220,6 +220,27 @@ class Bedroom(unittest.TestCase):
                 self.assertNotEqual(house(self.s["site"]).lookup("climate.master").registry, old)
             self.assertTrue(t["ended_at"])
 
+    def test_never_ask_for_actions_outside_the_grant(self):
+        for mode in ("auto", "confirm"):
+            for field, bad in (
+                ("home", "other"),
+                ("room", "room:living"),
+                ("action", "set_cool"),
+                ("setpoint", 24),
+                ("setpoint", 26.0),
+                ("revision", True),
+                ("version", True),
+            ):
+                with self.subTest(mode=mode, field=field, bad=bad):
+                    self.s = new_state(Scenario(permission=mode))
+                    self.s["site"]["permit"][field] = bad
+                    act(self.s, "start")
+                    task = self.s["task"]
+                    self.assertEqual(task["phase"], "skip")
+                    self.assertIsNone(task["plan"])
+                    self.assertFalse(any(e["kind"] == "ask" for e in task["events"]))
+                    self.count(0)
+
     def test_cannot_inject_an_authorization_or_cross_binding(self):
         for field, value in dict(
             task_id="stolen",
@@ -250,6 +271,9 @@ class Bedroom(unittest.TestCase):
             ("permit", "revision", 2),
             ("permit", "expires", START),
             ("permit", "member", "V"),
+            ("permit", "setpoint", 26.0),
+            ("permit", "revision", True),
+            ("permit", "version", True),
             ("permit", "registry", ("climate", "virtual", "other")),
             ("scenario", "device", "ambiguous"),
             ("scenario", "device", "ir"),
@@ -259,6 +283,12 @@ class Bedroom(unittest.TestCase):
             (state if where in state else state["site"])[where][field] = value
             self.do("execute")
             self.assertEqual(t["phase"], "blocked", field)
+            self.count(0)
+        for field, value in (("setpoint", 26.0), ("grant_revision", True), ("version", True)):
+            t = self.start(hold=True)
+            cmd, error = dispatch(t["plan"] | {field: value}, self.s)
+            self.assertIsNone(cmd)
+            self.assertTrue(error)
             self.count(0)
         t = self.start("confirm")
         t["phase"] = "ready"  # fabricated planner decision
