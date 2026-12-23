@@ -57,6 +57,22 @@ class Bedroom(unittest.TestCase):
         act(self.s, "start")
         self.count(1)
 
+    def test_observation_refresh_is_not_a_new_reply(self):
+        for response in ("normal", "cold", "temperature_only"):
+            task = self.start(response=response)
+            advance(self.s, 360)
+            claims = inspect(self.s["site"], self.s["now"])
+            self.assertFalse(claims.occupied.value)
+            self.assertTrue(claims.occupied.valid)
+            if response == "temperature_only":
+                self.assertFalse(claims.ac_mode.valid)
+                self.assertIsNone(task["device"])
+            else:
+                self.assertEqual(claims.ac_mode.value, "heat")
+                self.assertEqual(task["device"]["observed_at"], START + 5)
+                self.assertEqual(sum(e["kind"] == "device" for e in task["events"]), 1)
+            self.count(1)
+
     def test_comfort_and_hot(self):
         for c in (25, 25.5, 26, 27, 27.1, 30):
             t = self.start(temperature=c)

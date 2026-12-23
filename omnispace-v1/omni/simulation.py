@@ -283,6 +283,21 @@ def _emit(s, kind):
         )
 
 
+def _telemetry(s):
+    """Periodic lab sensor publications are separate from command acknowledgements."""
+    site, task, now = s["site"], s["task"], s["now"]
+    graph = house(site)
+    if site["scenario"]["occupancy"] == "empty":
+        site["samples"].append(reading(graph, MOVEMENT, False, now))
+    # Only the two normally connected climate fixtures publish periodic state.
+    if task["profile"] in ("normal", "cold") and (task["device"] or {}).get("matched"):
+        for attr, value in (
+            ("state", task["device"]["mode"]),
+            ("temperature", task["device"]["setpoint"]),
+        ):
+            site["samples"].append(reading(graph, site["entity"], value, now, attribute=attr))
+
+
 def _schedule(t, site):
     if t["phase"] != "tracking":
         return []
@@ -337,6 +352,7 @@ def advance(s, seconds):
         if s["now"] < at <= target:
             s["now"] = at
             if kind == "reading":
+                _telemetry(s)
                 _ambient(s, value)
             else:
                 _emit(s, kind)
