@@ -12,7 +12,7 @@ python start.py
 2. 切换「逐次确认」，用「改变现场」让家人进入，再同意制热。执行器应阻断发令。可测试取消、接管或超时。
 3. 在「更多条件」中更改绑定、温度质量与跟踪时限。选「手动注入回报」后可逐项尝试网关、空调、室温三类回报。
 
-卧室播放期间时钟由后端推进，关闭视图也会运行到任务结束。暂停时钟可逐步推进。演示会话索引保存在本浏览器，SQLite 数据在 `.local`。可用「数据与边界」清除当前会话。重启服务会中断旧任务。收集的均为虚拟数据。应用只保存最近 12 次历史任务和当前任务。
+卧室播放期间时钟由后端推进，关闭视图也会运行到任务结束。暂停时钟可逐步推进。演示会话索引保存在本浏览器，SQLite 数据在 `.local`。可用「数据与边界」清除当前会话。连续 48 小时没有操作的会话会过期，轮询不会延长保留时间。重启服务会中断旧任务。收集的均为虚拟数据。应用只保存最近 12 次历史任务和当前任务。
 
 ## 七晚回放与模型实测
 
@@ -36,6 +36,7 @@ python -m omni.inspect_world furniture:living-table
 python -m unittest discover -s tests -v
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
+python tools/clock_browser.py --out runs/clock-browser
 python tools/replay_browser.py --out runs/replay-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser

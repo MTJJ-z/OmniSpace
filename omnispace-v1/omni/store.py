@@ -10,6 +10,7 @@ from pathlib import Path
 from . import lab, predict, rare_panel, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
+MICROS = 1_000_000
 
 
 class StaleRequest(Exception):
@@ -55,10 +56,13 @@ def reduce_action(state, screen, action, payload):
 class Store:
     """One process owns the virtual clock. Restart never resumes an old command."""
 
-    def __init__(self, path, clock=time.time):
+    def __init__(self, path, clock=None, *, timer=None):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.clock = clock
+        # Retention must survive restarts. Time within a playing task must
+        # survive civil clock corrections. Restart cancels every active task.
+        self.clock = clock if clock is not None else time.time
+        self.timer = timer if timer is not None else (clock if clock is not None else time.monotonic)
         self.next_cleanup = 0
         with self.transaction() as db:
             db.execute("PRAGMA secure_delete=ON")
@@ -70,7 +74,8 @@ class Store:
             for row in db.execute("SELECT * FROM sessions").fetchall():
                 obj = json.loads(row["data"])
                 if simulation.interrupt(obj["bedroom"]):
-                    self._put(db, row["key"], row["revision"] + 1, obj, self.clock(), row["touched"])
+                    obj.pop("_micros", None)
+                    self._put(db, row["key"], row["revision"] + 1, obj, self.timer(), row["touched"])
 
     @contextmanager
     def transaction(self):
@@ -82,80 +87,99 @@ class Store:
                 yield db
 
     def _cleanup(self, db, now):
-        db.execute("DELETE FROM sessions WHERE touched < ?", (now - KEEP_SECONDS,))
-        self.next_cleanup = now + 3600
+        db.execute("DELETE FROM sessions WHERE touched <= ?", (now - KEEP_SECONDS,))
+        oldest = db.execute("SELECT min(touched) FROM sessions").fetchone()[0]
+        self.next_cleanup = now + 3600 if oldest is None else min(now + 3600, oldest + KEEP_SECONDS)
 
-    def _put(self, db, key, revision, obj, at, touched):
-        playing = int(bool(obj["bedroom"]["speed"]))
+    def _put(self, db, key, revision, obj, at, touched, remainder=0):
+        room = obj["bedroom"]
+        playing = int(bool(room["speed"]))
+        # Preserve fractional simulated seconds across writes, speed changes
+        # and deliberate clock pauses, but never across task boundaries.
+        task = room["task"]
+        if remainder and task and task["ended_at"] is None:
+            obj = obj | {"_micros": remainder}
         db.execute(
             "UPDATE sessions SET revision=?, touched=?, updated=?, playing=?, data=? WHERE key=?",
             (revision, touched, at, playing, encode(obj), key),
         )
 
     def create(self):
-        now = self.clock()
         key = secrets.token_urlsafe(32)
         with self.transaction() as db:
+            now = self.clock()
             self._cleanup(db, now)
             if db.execute("SELECT count(*) FROM sessions").fetchone()[0] >= 256:
                 raise ValueError("本机演示会话已满，请先清除旧会话")
             db.execute(
-                "INSERT INTO sessions VALUES(?,?,?,?,?,?)", (key, 0, now, now, 0, encode(fresh()))
+                "INSERT INTO sessions VALUES(?,?,?,?,?,?)",
+                (key, 0, now, self.timer(), 0, encode(fresh())),
             )
         return key
 
-    def _get(self, db, key):
+    def _get(self, db, key, now):
         row = db.execute("SELECT * FROM sessions WHERE key=?", (key,)).fetchone()
         if row is None:
             raise Gone
+        if row["touched"] <= now - KEEP_SECONDS:
+            db.execute("DELETE FROM sessions WHERE key=?", (key,))
+            db.commit()
+            raise Gone
         return row
 
-    def _tick(self, db, row, now):
+    def _tick(self, db, row, at):
         state = json.loads(row["data"])
         room = state["bedroom"]
-        speed = room["speed"]
-        elapsed = max(0, now - row["updated"])
-        amount = min(7200, int(speed * elapsed))
+        elapsed = max(0, round(at * MICROS) - round(row["updated"] * MICROS))
+        total = state.pop("_micros", 0) + room["speed"] * elapsed
+        amount, remainder = divmod(total, MICROS)
         if amount:
-            simulation.advance(room, amount)
-            self._put(
-                db, row["key"], row["revision"], state, row["updated"] + amount / speed, row["touched"]
-            )
-        return state
+            # All scenarios finish within one simulated hour.
+            simulation.advance(room, min(7200, amount))
+            self._put(db, row["key"], row["revision"], state, at, row["touched"], remainder)
+        return state, remainder
 
     def tick(self):
-        now = self.clock()
         with self.transaction() as db:
+            now = self.clock()
             if now >= self.next_cleanup:
                 self._cleanup(db, now)
+            at = self.timer()
             for row in db.execute("SELECT * FROM sessions WHERE playing=1").fetchall():
-                self._tick(db, row, now)
+                self._tick(db, row, at)
 
     def read(self, key, screen="bedroom"):
         with self.transaction() as db:
-            row = self._get(db, key)
-            state = self._tick(db, row, self.clock())
+            row = self._get(db, key, self.clock())
+            state, _ = self._tick(db, row, self.timer())
         return render(state, screen, row["revision"])
 
     def perform(self, key, screen, revision, action, payload):
         with self.transaction() as db:
-            row = self._get(db, key)
+            now = self.clock()
+            row = self._get(db, key, now)
             if type(revision) is not int or row["revision"] != revision:
                 raise StaleRequest
-            now = self.clock()
-            state = self._tick(db, row, now)
             if action == "wipe":
                 db.execute("DELETE FROM sessions WHERE key=?", (key,))
                 return {"removed": True}
-            reduce_action(state, screen, action, payload)
-            result = render(state, screen, revision + 1)
-            self._put(db, key, revision + 1, state, now, now)
+            at = self.timer()
+            state, remainder = self._tick(db, row, at)
+            try:
+                reduce_action(state, screen, action, payload)
+                result = render(state, screen, revision + 1)
+            except ValueError:
+                # Only the tick has reached SQLite. A rejected user action
+                # must not roll back expiry or persist its own partial changes.
+                db.commit()
+                raise
+            self._put(db, key, revision + 1, state, at, now, remainder)
         return result
 
     def export(self, key):
         with self.transaction() as db:
-            row = self._get(db, key)
-            state = self._tick(db, row, self.clock())
+            row = self._get(db, key, self.clock())
+            state, _ = self._tick(db, row, self.timer())
         return {
             "format": "omnispace-local/v1",
             "revision": row["revision"],
