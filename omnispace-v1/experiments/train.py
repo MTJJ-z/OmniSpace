@@ -120,6 +120,8 @@ def fit_baseline(root, folder, name, seed, train, cal, val):
 def run(root, names, seeds, **options):
     if (root / "selection.json").exists() or (root / "opened.json").exists():
         raise PermissionError("模型已锁定，请另用新的运行目录")
+    if not seeds or len(set(seeds)) != len(seeds) or any(v <= 0 for v in options.values()):
+        raise ValueError("训练配置无效")
     with threadpool_limits(limits=1):
         train = development(root, "fit")
         cal = development(root, "cal")
@@ -137,6 +139,10 @@ def run(root, names, seeds, **options):
                         "model"
                     ] != digest(folder / "weights.json.gz"):
                         raise ValueError("已有模型校验失败")
+                    if not deterministic and any(
+                        previous["config"].get(k) != v for k, v in options.items()
+                    ):
+                        raise ValueError("训练预算发生变化，请另用新的运行目录")
                     continue
                 if deterministic:
                     fit_baseline(root, folder, name, actual_seed, train, cal, val)

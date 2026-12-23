@@ -98,6 +98,19 @@ def score_light(model, x, action="quiet", *, drop=(), calibrated=True):
             values = vectors[view]
             if "linear" in spec:
                 p += sum(a * b for a, b in zip(spec["linear"], values, strict=True))
+            elif "grid" in spec:
+                # Monotone exceedance probabilities allow binary search for the median.
+                grid = spec["grid"]
+                lo, hi = 0, len(grid)
+                while lo < hi:
+                    mid = (lo + hi) // 2
+                    v = values + [grid[mid]]
+                    threshold = p + sum(tree_value(t, v) for t in spec["trees"])
+                    if threshold >= 0:
+                        lo = mid + 1
+                    else:
+                        hi = mid
+                p = lo / len(grid)
             else:
                 p += sum(tree_value(tree, values) for tree in spec["trees"])
             p = max(0.0, min(1.0, p)) if name in REGRESSION else logistic(p)

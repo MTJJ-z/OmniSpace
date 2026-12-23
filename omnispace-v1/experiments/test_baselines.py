@@ -8,6 +8,7 @@ from omni.light import flatten_one, score_light
 from omni.series import ACTION, FIELDS, HIDDEN_INDEX, NAMES, STEPS, TASKS, select_view
 
 from .baselines import BASELINES, Baseline
+from .inference import Predictor
 from .population import Design, population
 from .views import calibrate, fit_calibration, flatten
 
@@ -54,6 +55,8 @@ class Lightweight(unittest.TestCase):
                         ]
                     )
                     np.testing.assert_allclose(out, predicted, atol=1e-6)
+                    replay = Predictor(exported)(self.x, self.a, "raw", drop=drop)
+                    np.testing.assert_allclose(out, replay, atol=1e-6)
                 altered = self.x.copy()
                 altered[:, :, HIDDEN_INDEX] = 1
                 np.testing.assert_array_equal(

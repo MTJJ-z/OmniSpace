@@ -1,0 +1,3 @@
+-r twins-requirements.txt
+scipy==1.18.1
+torch==2.9.1

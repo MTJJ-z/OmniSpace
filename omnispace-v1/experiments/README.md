@@ -13,3 +13,27 @@
 - 校准方法、消融、策略候选和阈值在打开最终分区前固化。最终评估若出现反例，报告原结论及问题，不针对这个分区重新挑模型。
 
 `python -m experiments.seal --pilot --root runs/pilot` 使用不同家庭随机流，仅做脚本和性能检查。正式结果不混用小规模先导数据。配对意图压力测试由 `twins.py` 单独生成。
+
+## 从干净环境运行开发轮
+
+Python 3.12。下面是 Linux CPU 的复验命令，不下载家庭数据。可先运行小规模检查。任何新试验请另用空目录。对同一份代码和同一参数的中断，重复执行会校验并复用已完成的候选。
+
+```sh
+python -m venv .ml
+. .ml/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
+python -m pip install -r experiments/requirements.txt
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s experiments -t . -v
+python -m experiments.develop --pilot --root runs/check
+python -m experiments.develop --root runs/study
+```
+
+- `validation.json` 按预定九项状态指标对每种方法的原始输出和校准输出取较低值，再跨方法排名。先按任务、再按家庭分区和种子等权。没有重复拟合确定性基线。各任务均保留分母，不把缺失当成阴性。罕见分组可重叠。
+- `dev-ablations.json` 保存对动态 Object 图逐一移去单边、若干组边和输入通道后的损失差。正值代表遮挡后变差。为避免输入被重新加权，边的归一化常数保持不变。这些差值不证明因果作用。移去所有边仍保留节点特征。对验证优胜者也执行输入遮挡。
+- `audit.json` 重新加载各模型，逐行核对两份验证缓存，并抽样对照标准库推理。在同一设备上按单样本测已加载的标准库模型，另列原始训练运行时的数据。计时会受其他 CPU 工作影响。参数计数对树是节点加截距，对神经模型是可训练标量。
+- `models/<候选>/<种子>/report.json` 保留时序、跨家庭、换机、离线等各组指标。`weights.json.gz` 是参数，不包含样本、Python 对象或控制接口。配对置信区间在各分区按户重采样 1,000 次，每次保留该户所有天数。候选众多，区间是探索性比较，未作多重检验校正。
+
+神经模型每个种子使用相同的行顺序与 480 步更新预算。Entity 图将不同语义观测分开建点，Object 图将同组观测聚合，二者都保留通道特征。图是固定合成户型中的关系子集，不能证明任意拓扑泛化。每个训练批次中，意图、评价与时机头读取已截断梯度的表示。按家庭分层的比较先对每个种子计分，展示的单模型固定使用第一个种子。
+
+树模型初版用平方损失。直接改为绝对损失后有任务退化为恒零。第三版让同一棵树组学习持续时长超过各阈值的概率，再从单调曲线取中位数。每条样本总权重为一。两种回归都用 24 个五分钟区间的中点，增加了计算成本。测评保留这三种结果。
