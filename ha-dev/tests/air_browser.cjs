@@ -5,12 +5,23 @@ const exe=path.join(process.env.LOCALAPPDATA||require("node:os").homedir(),"ms-p
 const viewport={width:1440,height:960};
 const report={step,errors:[],shots:[],picks:[],cases:{}};
 async function run(){
+  assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
   const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"],executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH||(fs.existsSync(exe)?exe:undefined)});
   report.chrome=browser.version();
   const video=process.env.Q_NO_VIDEO!=="1";
-  const context=await browser.newContext({viewport,deviceScaleFactor:Number(process.env.Q_SCALE||1),
+  const context=await browser.newContext({viewport,serviceWorkers:"block",deviceScaleFactor:Number(process.env.Q_SCALE||1),
     ...(process.env.Q_REDUCE_MOTION==="1"?{reducedMotion:"reduce"}:{}),
     ...(video?{recordVideo:{dir:out,size:viewport}}:{})});
+  await context.route("**/*",route=>{
+    const url=new URL(route.request().url());
+    if(url.origin===base||url.protocol==="data:")return route.continue();
+    report.blockedRequests=(report.blockedRequests||0)+1;
+    return route.abort();
+  });
+  await context.routeWebSocket("**/*",ws=>{
+    if(ws.url()===base.replace("http:","ws:")+"/api/websocket")ws.connectToServer();
+    else { report.errors.push("unexpected websocket");ws.close(); }
+  });
   const page=await context.newPage();
   page.setDefaultTimeout(18000*Number(process.env.Q_BROWSER_SECOND||1));
   const app=page.locator("quanyu-devices");

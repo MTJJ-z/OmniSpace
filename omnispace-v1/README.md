@@ -54,6 +54,18 @@ PYTHONPATH="$PWD/tools/offline" python -m tools.ha_capture --out runs/ha-air.jso
 
 该实验仅在新建临时目录启动本机 Core 和 MQTT。运行器驱动虚拟场景，采集连接使用独立的 `system-read-only` 身份。按状态事件冻结快照，每条事件都重传一次，检查重复排除。回放时用只读 SQLite 重建并检查样本数、证据和游标。没有输入现存家庭地址或令牌的选项。
 
+完整的换灯、加湿、重启和只读采集复跑另需 Node 24、Chromium 和 Node 版 Playwright。以下在新的 Linux 原生环境运行，使用本次已离线重建过的 Python 依赖版本。命令只在新目录安装测试依赖，运行器复制临时工作树，避免覆盖旧的浏览器证据。安装依赖需要缓存或包源，复验不需要公网。
+
+```sh
+uv venv --python 3.14.10 .venv-ha
+uv pip install --python .venv-ha/bin/python -r tools/offline/requirements-linux-py314.txt
+uv pip check --python .venv-ha/bin/python
+npm install --prefix runs/lab-node --ignore-scripts --no-audit --no-fund playwright@1.62.1
+PYTHONPATH="$PWD/tools/offline" NODE_PATH="$PWD/runs/lab-node/node_modules" PLAYWRIGHT_EXECUTABLE_PATH="$(command -v chromium)" .venv-ha/bin/python -m tools.ha_baselines --out runs/core-first
+```
+
+`runs/core-first` 包含基线报告、浏览器证据、只读订阅记录和新生成的 `lab.json`。若要在本机查看，可把生成的文件放进一份全新解压的运行包，替换这份副本的 `omnispace-v1/data/lab.json`，再启动服务。不要覆盖已有实验的原始证据。
+
 如果已有同版本的换灯与加湿基线报告，可按以下命令重新核验并生成可回放数据。随包的 `data/lab.json` 保留本次记录，重跑的随机设备 ID 和墙钟时间会不同。
 
 ```sh
