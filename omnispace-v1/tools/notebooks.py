@@ -190,10 +190,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "runs/notebooks")
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--name", choices=["twins"], default="twins")
+    parser.add_argument("--name", choices=["twins", "study"], default="twins")
     args = parser.parse_args()
     DEST.mkdir(exist_ok=True)
-    notebook = twins()
+    if args.name == "twins":
+        notebook = twins()
+    else:
+        from studybook import build
+
+        notebook = build(pack, md, code, read, ROOT)
     nb.validate(notebook)
     name = "OmniSpace-" + args.name
     nb.write(notebook, DEST / (name + ".ipynb"))
