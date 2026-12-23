@@ -107,11 +107,31 @@ function advanced(c) {
  <button class="primary full" type="submit">应用到场景</button></form>`
 }
 
-function receipts(t) {
-  const gateway = t?.gateway?.result,
+function unknownReason(s) {
+  const why = s.environment?.reason
+  if (why === "binding_changed") return "绑定已变更"
+  if (why === "no_independent_sample") return "发令后暂无独立读数"
+  return errors[why] || "暂无可靠读数"
+}
+function receipts(s) {
+  const t = s.task,
+    gateway = t?.gateway?.result,
     device = t?.device,
-    ambient = t?.ambient
-  const sent = t?.command
+    sent = t?.command,
+    env = s.environment,
+    measured = env?.status === "reached" || env?.status === "outside",
+    before = s.active ? "尚未发令" : "未请求"
+  let temperature = before
+  let at
+  if (t?.phase === "comfortable") {
+    temperature = "已在舒适区"
+    at = t.started_at
+  } else if (sent && measured) {
+    temperature = `${env.value} ℃ · ${env.reached ? "已达标" : "未达标"}`
+    at = env.at
+  } else if (sent) {
+    temperature = env?.reason === "stale" && t.ambient ? "读数过期 · 未知" : "达标未知"
+  }
   return [
     ["send", "指令", sent ? "制热 26 ℃ · 1 次" : "未发令", sent?.sent_at],
     [
@@ -123,32 +143,36 @@ function receipts(t) {
           ? "仅输出电平"
           : sent
             ? "发射未知"
-            : "暂无回执",
+            : before,
       t?.gateway?.observed_at,
     ],
     [
       "air",
       "空调回报",
-      device ? (device.matched ? "制热 26 ℃" : "与计划不符") : sent ? "设备响应未知" : "等待回报",
+      device ? (device.matched ? "制热 26 ℃" : "与计划不符") : sent ? "设备响应未知" : before,
       device?.observed_at,
     ],
-    [
-      "temp",
-      "环境结果",
-      t?.phase === "comfortable"
-        ? "已在舒适区"
-        : ambient
-          ? `${ambient.value} ℃ · ${ambient.reached ? "已达标" : "未达标"}`
-          : sent
-            ? "达标未知"
-            : "等待测量",
-      ambient?.at || (t?.phase === "comfortable" ? t.started_at : null),
-    ],
+    ["temp", "环境结果", temperature, at],
   ]
+}
+function environmentDetail(s) {
+  const t = s.task
+  if (!t?.command || s.environment?.status !== "unknown") return ""
+  const last = t.ambient
+  return `${read("当前判断", unknownReason(s))}${last ? read("上次独立测量", time(last.at) + " · " + last.value + " ℃") + '<p class="note">保留上次测量供回查，当前结果仍未知。</p>' : ""}`
+}
+function currentReason(s) {
+  const t = s.task
+  if (t.phase !== "tracking") return t.reason
+  if (t.ambient && s.environment?.status === "unknown") {
+    return `${t.device?.matched ? "空调已回报" : "空调响应未知"}，${unknownReason(s)}，室温结果未知`
+  }
+  if (s.environment?.status === "reached" && !t.device) return "室温已在舒适区，空调是否响应仍未知"
+  return t.reason
 }
 function proof(s) {
   return `<div class="row"><h2>执行证据</h2>${info("log", "查看任务记录")}</div>
- <div class="proof">${receipts(s.task)
+ <div class="proof">${receipts(s)
    .map(
      ([ic, k, v, at], i) =>
        `<button data-proof="${i}" class="proofStep ${at ? "seen" : ""}"><span class="seal">${icon(ic, 22)}</span><span><small>${k}${at ? ` · ${time(at)}` : ""}</small><b>${v}</b></span>${icon("right", 16)}</button>`,
@@ -173,7 +197,7 @@ function workflow(s) {
   const t = s.task
   const remain = Math.max(0, t.deadline - s.now)
   const head = `<div class="row"><h2>${taskTitle(t)}</h2><small class="number">${t.id}</small></div>`
-  const explanation = t.events.findLast((e) => e.kind === "plan")?.message
+  const plan = t.events.findLast((e) => e.kind === "plan")
   const choices = {
     confirm: button("confirm", "仅同意本次制热", "primary full"),
     ready: button("execute", "复核并执行", "primary full"),
@@ -182,7 +206,7 @@ function workflow(s) {
       button("select", "主卧空调", "primary", 'data-node="ha/ac-01"') +
       button("select", "备用空调", "", "data-node='ha/other'"),
   }
-  let body = `<div class="decision"><strong>${esc(t.reason)}</strong>${explanation && t.reason !== explanation ? `<p>${esc(explanation)}</p>` : ""}</div>`
+  let body = `<div class="decision"><strong>${esc(currentReason(s))}</strong>${plan && t.reason !== plan.message ? `<p>计划依据 · ${time(plan.at)}<br>${esc(plan.message)}</p>` : ""}</div>`
   if (s.active) {
     body += `<div class="row timing"><span>${t.phase === "tracking" ? "剩余跟踪" : "有效期剩余"}</span><b>${Math.floor(remain / 60)} 分 ${remain % 60} 秒</b></div>
    <progress max="${t.deadline - (t.command?.sent_at || t.planned_at || t.started_at)}" value="${remain}"></progress>`
@@ -322,7 +346,7 @@ export async function mount(root, initial, send) {
       return configure({ temperature: Math.max(5, Math.min(c.temperature + Number(d.temperature), 40)) })
     if (d.fact) return sheet(factNames[d.fact], evidence(s, d.fact))
     if (d.proof) {
-      const [_, k, v, at] = receipts(t)[+d.proof],
+      const [_, k, v, at] = receipts(s)[+d.proof],
         raw = [t?.command, t?.gateway, t?.device, t?.ambient][+d.proof]
       const details = [
         "命令记录只能证明虚拟执行器已接收请求。没有硬件传输。",
@@ -332,7 +356,7 @@ export async function mount(root, initial, send) {
       ]
       return sheet(
         k,
-        `<h3>${v} ${at ? time(at) : ""}</h3><p>${details[+d.proof]}</p>${raw ? jsonBlock(raw) : ""}${info("log", "任务记录")}`,
+        `<h3>${v} ${at ? time(at) : ""}</h3><p>${details[+d.proof]}</p>${d.proof === "3" ? environmentDetail(s) : ""}${d.proof === "2" && t?.device ? read("当前模式读数", errors[s.evidence.mode.validity] || s.evidence.mode.validity) : ""}${raw ? `<details><summary>${d.proof === "3" && s.environment?.status === "unknown" ? "历史测量记录" : "原始记录"}</summary>${jsonBlock(raw)}</details>` : ""}${info("log", "任务记录")}`,
       )
     }
     switch (d.detail) {

@@ -37,6 +37,7 @@ python -m unittest discover -s tests -v
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
 python tools/clock_browser.py --out runs/clock-browser
+python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
