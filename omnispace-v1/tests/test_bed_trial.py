@@ -137,6 +137,14 @@ class Gate(unittest.TestCase):
         self.grant["mode"] = self.plan["mode"] = "other"
         self.assertEqual(self.result(), "out_of_scope")
 
+    def test_no_shortened_fractional_confirmation(self):
+        start = 101.967
+        self.grant.update(at=start, expires=start + 60, mode="confirm")
+        self.plan = g.expected(self.grant, "test")
+        self.grant["ack"] = dict(task="B001", revision=1, version=1, at=start + 59.8, by="U")
+        self.assertEqual(self.result(start + 59.9), "accepted")
+        self.assertEqual(self.result(start + 60), "expired")
+
     def test_changed_data_after_plan(self):
         for key in (g.TEMP, g.AC, g.PIR):
             for k, v in (

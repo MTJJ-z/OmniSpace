@@ -159,7 +159,7 @@ async def async_setup(hass, config):
                     return {"result": "binding_changed"}
                 started.append(case)
                 await log.async_save(list(started))
-                at = int(time.time())
+                at = time.time()
                 grant = dict(
                     task=case,
                     at=at,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass
 from typing import Literal
 
@@ -86,7 +87,7 @@ class Permit:
     mode: str
     revision: int
     version: int
-    expires: int
+    expires: int | float
 
 
 @dataclass(frozen=True)
@@ -102,7 +103,7 @@ class Plan:
     mode: str
     grant_revision: int
     version: int
-    expires: int
+    expires: int | float
 
 
 @dataclass(frozen=True)
@@ -120,7 +121,7 @@ class Scene:
     ac_mode: Fact
     permit: Permit
     paused: bool
-    now: int
+    now: int | float
     lower: int
     upper: int
 
@@ -372,7 +373,12 @@ def propose(task, scene: Scene):
         or type(permit.revision) is not int
         or permit.revision <= 0
         or type(permit.version) is not int
-        or type(permit.expires) is not int
+        or type(permit.expires) is not type(scene.now)
+        or type(scene.now) not in (int, float)
+        or (
+            type(scene.now) is float
+            and not (math.isfinite(scene.now) and math.isfinite(permit.expires))
+        )
         or permit.version != scene.graph.version
         or permit.expires <= scene.now
         or permit.node != b.node

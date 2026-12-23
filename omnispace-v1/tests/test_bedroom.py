@@ -1,8 +1,9 @@
 import json
 import unittest
 from copy import deepcopy
+from dataclasses import replace
 
-from omni.bedroom import AC, MASTER, START, Scenario, house, inspect
+from omni.bedroom import AC, MASTER, START, Scenario, house, inspect, propose
 from omni.executor import dispatch
 from omni.simulation import act, advance, interrupt, new_state, receive, view
 
@@ -219,6 +220,23 @@ class Bedroom(unittest.TestCase):
             if action == "swap":
                 self.assertNotEqual(house(self.s["site"]).lookup("climate.master").registry, old)
             self.assertTrue(t["ended_at"])
+
+    def test_keep_ha_clock_resolution_without_accepting_malformed_deadlines(self):
+        task = self.start("confirm")
+        site = self.s["site"]
+        point = START + 0.975
+        scene = inspect(site, point)
+        # Simulator time is integer. A mixed clock is invalid and must fail closed.
+        self.assertIsNone(propose(task, scene).plan)
+
+        def with_deadline(expires):
+            return replace(scene, permit=replace(scene.permit, expires=expires))
+
+        accepted = propose(task, with_deadline(point + 60))
+        self.assertEqual(accepted.choice, "confirm")
+        self.assertEqual(accepted.plan.expires - point, 60)
+        for bad in (point, False, float("inf"), float("nan"), int(point) + 60):
+            self.assertIsNone(propose(task, with_deadline(bad)).plan)
 
     def test_never_ask_for_actions_outside_the_grant(self):
         for mode in ("auto", "confirm"):

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import time
 from contextlib import closing
 from copy import deepcopy
 
@@ -200,5 +199,6 @@ def timeout(writer, ha, bed, logs):
     trial.observe_until(trial.plan["expires"])
     trial.set("confirm", "unavailable")
     trial.check("expired")
-    assert time.time() - trial.log["started"] >= g.WINDOW
+    assert trial.log["started"] >= trial.log["read_at"]
+    assert trial.log["controls"][-1]["at"] - trial.log["started"] >= g.WINDOW
     logs.append(trial.end("expired"))

@@ -71,7 +71,11 @@ def verify(raw):
     for case in cases:
         task = case["task"]["id"]
         assert task == case["grant"]["task"] and case["trigger"] == "explicit"
-        assert case["started"] <= case["read_at"] + 1 and case["ended"] >= case["read_at"]
+        assert case["read_at"] <= case["started"] <= case["ended"]
+        assert case["started"] == case["grant"]["at"] == case["snapshot"]["timestamp"]
+        assert case["started"] + g.WINDOW == case["grant"]["expires"]
+        if case["decision"]["plan"]:
+            assert case["decision"]["plan"]["expires"] == case["grant"]["expires"]
         assert case["snapshot"]["topology_version"] == case["grant"]["version"]
         issued = [x for x in case["reviews"] if x["result"] == "sent"]
         assert len(issued) == len(case["commands"]) <= 1
@@ -130,7 +134,9 @@ def verify(raw):
     assert all(row["result"] == "out_of_scope" for row in by_name["scope"]["reviews"])
     timeout = by_name["timeout"]
     assert (
-        timeout["ended"] >= timeout["grant"]["expires"]
+        timeout["ended"] >= timeout["controls"][-1]["at"] >= timeout["grant"]["expires"]
+        and timeout["controls"][-1]["at"] - timeout["read_at"] >= g.WINDOW
+        and timeout["controls"][-1]["status"] == "unavailable"
         and timeout["reviews"][-1]["result"] == "expired"
     )
     for key in ("move_return", "model_return"):

@@ -99,16 +99,16 @@ class Sample:
     entity: str
     registry: tuple
     value: Any
-    occurred_at: int
-    received_at: int
-    available_at: int | None
-    observed_at: int | None
+    occurred_at: int | float
+    received_at: int | float
+    available_at: int | float | None
+    observed_at: int | float | None
     unit: str | None = None
     quality: str = "valid"
     attribute: str = "state"
     baseline: bool = False
 
-    def visible(self, cutoff: int):
+    def visible(self, cutoff: int | float):
         return (
             self.available_at is not None
             and self.available_at <= cutoff

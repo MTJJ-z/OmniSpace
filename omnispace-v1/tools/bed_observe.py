@@ -56,7 +56,7 @@ def arm(ha, bed, case, mode, *, room=MASTER, member="U"):
     read_at = time.time()
     grant = control(ha, case, mode=mode)
     assert grant["result"] == "armed", grant
-    assert grant["at"] >= int(read_at)
+    assert grant["at"] >= read_at
     bindings = []
     snapshot = base["ha_snapshot"]["house"]
     for key, kind in ((g.TEMP, "temperature"), (g.PIR, "occupied"), (g.AC, "mode"), (g.SPARE, "mode")):
@@ -100,10 +100,10 @@ def arm(ha, bed, case, mode, *, room=MASTER, member="U"):
                 b.entity,
                 b.registry,
                 value,
-                int(attrs["reported"]),
-                int(read_at),
-                int(read_at),
-                int(observed) if observed else None,
+                attrs["reported"],
+                read_at,
+                read_at,
+                observed,
                 unit,
                 quality="assumed" if attrs.get("assumed_state") or attrs.get("restored") else "valid",
                 attribute=b.attribute,
