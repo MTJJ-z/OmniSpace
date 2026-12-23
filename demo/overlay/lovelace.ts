@@ -45,7 +45,6 @@ export const demoLovelaceQuanyu = (localize: LocalizeFunc): LovelaceConfig => {
       icon: undefined,
       max_columns: 3,
       header: { ...view.header, layout: "start" as const },
-      // Only localize section headings. Let HA keep the complete upstream card objects.
       sections: (view.sections ?? []).map((section) => {
         if (!("cards" in section)) return section;
         const labels: Record<string, [string, string, number]> = {

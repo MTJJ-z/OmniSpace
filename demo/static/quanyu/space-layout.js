@@ -1,6 +1,5 @@
 export const rooms = { "01": "客厅", "02": "书房", "03": "卧室", "04": "玄关", "05": "厨房" };
 
-// Existing furniture is kept at its original scale and placed farther from the hall.
 export const roomOffsets = { "01": [-1.25, 1.3], "02": [-1, -1.35], "03": [0, -1.35], "04": [-1.72, 1.36] };
 
 export const spaceDevices = [
