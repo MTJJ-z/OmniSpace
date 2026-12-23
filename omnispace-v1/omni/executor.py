@@ -38,14 +38,24 @@ def check(plan: Plan, site: dict, task: dict, now: int, interlock: dict):
         or plan.mode != p.mode
     ):
         return "当前任务与授权范围不符"
-    if p.mode == "confirm" and task["confirmation"] != {
-        "by": p.member,
-        "task": task["id"],
-        "version": plan.version,
-        "revision": p.revision,
-        "at": now,
-    }:
-        return "缺少本次有效确认"
+    if p.mode == "confirm":
+        ack = task["confirmation"]
+        stamp = ack.get("at") if isinstance(ack, dict) else None
+        # A held plan may be reviewed later. The approval belongs to the
+        # original, still live plan and never extends its deadline.
+        if (
+            type(stamp) is not int
+            or not task["planned_at"] <= stamp <= now
+            or ack
+            != {
+                "by": p.member,
+                "task": task["id"],
+                "version": plan.version,
+                "revision": p.revision,
+                "at": stamp,
+            }
+        ):
+            return "缺少本次有效确认"
     targets = scene.graph.targets(MASTER, COMMAND)
     if task.get("selection"):
         targets = tuple(b for b in targets if b.node == task["selection"])

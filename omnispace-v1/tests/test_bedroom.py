@@ -171,6 +171,34 @@ class Bedroom(unittest.TestCase):
         self.assertEqual(self.s["task"]["phase"], "expired")
         self.count(0)
 
+    def test_held_consent_rechecks_original_window(self):
+        t = self.start("confirm", hold=True)
+        advance(self.s, 10)
+        self.do("confirm", member="U")
+        advance(self.s, 49)
+        self.do("execute")
+        self.assertEqual(t["phase"], "tracking")
+        self.count(1)
+        t = self.start("confirm", hold=True)
+        advance(self.s, 59)
+        self.do("confirm", member="U")
+        advance(self.s, 1)
+        self.assertEqual(t["phase"], "expired")
+        self.count(0)
+        for bad in (START - 1, START + 2, True, None):
+            t = self.start("confirm", hold=True)
+            self.do("confirm", member="U")
+            t["confirmation"]["at"] = bad
+            self.do("execute")
+            self.assertEqual(t["phase"], "blocked")
+            self.count(0)
+        t = self.start("confirm", hold=True)
+        self.do("confirm", member="U")
+        self.do("enter")
+        self.do("execute")
+        self.assertIn("无人", t["reason"])
+        self.count(0)
+
     def test_recheck_after_change(self):
         for action, data in (("enter", {}), ("lost", {}), ("meter", dict(value=26))):
             t = self.start("confirm")
