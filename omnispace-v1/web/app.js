@@ -3,10 +3,12 @@ import { mount as bedroom, timeline } from "./bedroom.js"
 
 import { mount as replay } from "./replay.js"
 import { mount as study } from "./study.js"
+import { mount as lab } from "./lab.js"
 const pages = {
   bedroom: ["卧室准备", "bed", bedroom],
   replay: ["七晚回放", "moon", replay],
   study: ["模型实测", "report", study],
+  lab: ["隔离实验", "lab", lab],
 }
 const main = $("#main")
 let screen,
@@ -183,7 +185,7 @@ async function click(el) {
     case "boundary":
       return sheet(
         "数据与边界",
-        `<h3>仅限隔离演示</h3><p>房间来自 ha-dev 的 Mercado 样例。卧室与七晚场景中的成员、探头、命令和回报均为模拟。模型实测仅使用合成家庭。不会向真实设备发令，也不会给家人发送提醒。</p><h3>本地记录</h3><p>当前浏览器使用独立的演示会话。本机数据库保留最近的任务与证据，停止操作 48 小时后自动清理。服务重启将停止未结束任务，不重放旧命令。</p><p>仅用于研究与测试。未经实物验证，禁止用于无人值守或安全关键控制。</p><div class="row"><button data-global="export">导出记录</button><button class="danger" data-global="erase">清除本地记录</button></div>`,
+        `<h3>仅限隔离演示</h3><p>房间来自 ha-dev 的 Mercado 样例。卧室与七晚场景中的成员、探头、命令和回报均为模拟。模型实测仅使用合成家庭。隔离实验回放本机 Home Assistant Core 连接虚拟设备时的记录。不会向真实设备发令，也不会给家人发送提醒。</p><h3>本地记录</h3><p>当前浏览器使用独立的演示会话。本机数据库保留最近的任务与证据，停止操作 48 小时后自动清理。服务重启将停止未结束任务，不重放旧命令。</p><p>仅用于研究与测试。未经实物验证，禁止用于无人值守或安全关键控制。</p><div class="row"><button data-global="export">导出记录</button><button class="danger" data-global="erase">清除本地记录</button></div>`,
       )
     case "erase":
       return sheet(

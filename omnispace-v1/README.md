@@ -36,9 +36,29 @@ python -m unittest discover -s tests -v
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
 python tools/replay_browser.py --out runs/replay-browser
+python tools/lab_browser.py --out runs/lab-browser
 ```
 
 房间、物品和注册设备以同一种只读方式查询。没有设备绑定的家具仍有身份。连通只能证明有通道，不能用于推断目的地或控制权限。样例中所有家庭、人员、观测和设备均为模拟数据，禁止用于无人值守或安全关键控制。
+
+## 隔离 HA 实验
+
+打开 [隔离实验](http://127.0.0.1:3000/#lab)。在「加湿闭环」切换场景，点「起点」后按步前进。原始值分为虚拟采样、HA 变化、采集收到和提交可见。命令只在实验台单独记录。斜纹表示状态未知，旧读数不能证明命令是否生效。切到「茶几换灯」对照第 2 和第 4 轮，查看原始记录里的区域绑定与设备位置。此处是隔离 HA 实测的回放，模拟器不持有 HA 账户。
+
+复跑采集需完整主仓、Linux、Mosquitto、libturbojpeg、FFmpeg 和独立 Python 环境。版本按 `../ha-dev/examples/first_room/requirements.txt`。本次使用 CPython 3.14.10、Core 2026.12.2 和 Mosquitto 2.0.22。建议使用一次性、无外网的测试主机。额外的 Python 限制只约束 Python 套接字，不能约束所有原生进程。HA 的可选分析和市场组件可能因禁网报错。下列命令从 `omnispace-v1` 执行。输出应指定到新路径。
+
+```sh
+python -m pip install -r ../ha-dev/examples/first_room/requirements.txt
+PYTHONPATH="$PWD/tools/offline" python -m tools.ha_capture --out runs/ha-air.json
+```
+
+该实验仅在新建临时目录启动本机 Core 和 MQTT。运行器驱动虚拟场景，采集连接使用独立的 `system-read-only` 身份。按状态事件冻结快照，每条事件都重传一次，检查重复排除。回放时用只读 SQLite 重建并检查样本数、证据和游标。没有输入现存家庭地址或令牌的选项。
+
+如果已有同版本的换灯与加湿基线报告，可按以下命令重新核验并生成可回放数据。随包的 `data/lab.json` 保留本次记录，重跑的随机设备 ID 和墙钟时间会不同。
+
+```sh
+python -m tools.freeze_lab --relation baseline/relation.json --air baseline/air/air.json --capture runs/ha-air.json --out runs/lab.json
+```
 
 ## 洗澡时准备卧室
 
