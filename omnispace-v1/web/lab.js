@@ -1,4 +1,5 @@
 import { $, esc, icon, sheet, jsonBlock, request, toast } from "./common.js"
+import { mountBed } from "./corebed.js"
 
 const names = {
   dry: "正常闭环",
@@ -329,26 +330,32 @@ function footer(r, tab) {
  </div>${button("rule", icon("eye", 17) + "核对证据")}</div>`
 }
 
+function header(r, tab) {
+  const tabs = { air: ["加湿闭环", "droplet"], table: ["茶几换灯", "bulb"], bed: ["卧室制热", "air"] }
+  return `<div class="title"><div><h1>隔离实验</h1><p>HA Core ${esc(r.core)} · 虚拟设备 · 只读回放</p></div>
+   ${button("manifest", icon("shield", 17) + "实验来源")}</div>
+   <div class="labTabs">${Object.entries(tabs)
+     .map(
+       ([k, [v, ic]]) =>
+         `<button data-exhibit="${k}" aria-pressed="${k === tab}">${icon(ic, 17)}${v}</button>`,
+     )
+     .join("")}</div>`
+}
+
 export async function mount(root, initial) {
+  root.classList.add("labRoot")
+  const section = location.hash.split("/")[1]
+  if (section === "bed") return mountBed(root, initial.bed, header(initial, "bed"))
   let r = initial,
-    tab = "air",
+    tab = section === "table" ? "table" : "air",
     run = 0,
     data = null,
     requested = null,
     seq = 0,
     disposed = false
   const narrow = window.matchMedia("(max-width: 620px)")
-  root.classList.add("labRoot")
-  const tabs = { air: "加湿闭环", table: "茶几换灯" }
   const shell = () => {
-    root.innerHTML = `<div class="title"><div><h1>隔离实验</h1><p>HA Core ${esc(r.core)} · 虚拟设备 · 只读回放</p></div>
-   ${button("manifest", icon("shield", 17) + "实验来源")}</div>
-   <div class="labTabs">${Object.entries(tabs)
-     .map(
-       ([k, v]) =>
-         `<button data-exhibit="${k}" aria-pressed="${k === tab}">${icon(k === "air" ? "droplet" : "bulb", 17)}${v}</button>`,
-     )
-     .join("")}</div>
+    root.innerHTML = `${header(r, tab)}
    <div class="labCases">${
      tab === "air"
        ? Object.entries(names)
@@ -390,7 +397,12 @@ export async function mount(root, initial) {
   }
   function listener(el) {
     const d = el.dataset
+    if (d.exhibit === "bed") {
+      location.hash = "#lab/bed"
+      return
+    }
     if (d.exhibit) {
+      window.history.replaceState(null, "", d.exhibit === "table" ? "#lab/table" : "#lab")
       seq++
       tab = d.exhibit
       requested = { key: data.scenario, step: data.step }

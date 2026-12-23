@@ -49,7 +49,8 @@ async function mount() {
   app?.dispose?.()
   app = null
   state = null
-  const key = location.hash.slice(1)
+  const pageKey = location.hash.slice(1)
+  const key = pageKey.startsWith("lab/") ? "lab" : pageKey
   screen = Object.hasOwn(pages, key) ? key : "bedroom"
   const [name, , build] = pages[screen]
   document.title = name + " · OmniSpace"

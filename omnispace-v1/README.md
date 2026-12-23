@@ -37,6 +37,7 @@ python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
 python tools/replay_browser.py --out runs/replay-browser
 python tools/lab_browser.py --out runs/lab-browser
+python tools/core_browser.py --out runs/bed-browser
 ```
 
 房间、物品和注册设备以同一种只读方式查询。没有设备绑定的家具仍有身份。连通只能证明有通道，不能用于推断目的地或控制权限。样例中所有家庭、人员、观测和设备均为模拟数据，禁止用于无人值守或安全关键控制。
@@ -44,6 +45,8 @@ python tools/lab_browser.py --out runs/lab-browser
 ## 隔离 HA 实验
 
 打开 [隔离实验](http://127.0.0.1:3000/#lab)。在「加湿闭环」切换场景，点「起点」后按步前进。原始值分为虚拟采样、HA 变化、采集收到和提交可见。命令只在实验台单独记录。斜纹表示状态未知，旧读数不能证明命令是否生效。切到「茶几换灯」对照第 2 和第 4 轮，查看原始记录里的区域绑定与设备位置。此处是隔离 HA 实测的回放，模拟器不持有 HA 账户。
+
+[卧室复核](http://127.0.0.1:3000/#lab/bed) 逐步显示计划、模拟发令、网关回执、空调的模式与设定值、独立室温。可在下拉框选择「空调移走再移回」或「回报迟到」，点开记录查看授权失效与时间边界。记录中的读数由虚拟设备注入，无法证明空调的实际升温能力。
 
 复跑采集需完整主仓、Linux、Mosquitto、libturbojpeg、FFmpeg 和独立 Python 环境。版本按 `../ha-dev/examples/first_room/requirements.txt`。本次使用 CPython 3.14.10、Core 2026.12.2 和 Mosquitto 2.0.22。建议使用一次性、无外网的测试主机。额外的 Python 限制只约束 Python 套接字，不能约束所有原生进程。HA 的可选分析和市场组件可能因禁网报错。下列命令从 `omnispace-v1` 执行。输出应指定到新路径。
 
@@ -62,7 +65,11 @@ uv pip install --python .venv-ha/bin/python -r tools/offline/requirements-linux-
 uv pip check --python .venv-ha/bin/python
 npm install --prefix runs/lab-node --ignore-scripts --no-audit --no-fund playwright@1.62.1
 PYTHONPATH="$PWD/tools/offline" NODE_PATH="$PWD/runs/lab-node/node_modules" PLAYWRIGHT_EXECUTABLE_PATH="$(command -v chromium)" .venv-ha/bin/python -m tools.ha_baselines --out runs/core-first
+PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_bed --out runs/bed-core.json
+python -m tools.verify_bed runs/bed-core.json
 ```
+
+卧室实测约 11 分钟。只在临时 HA 目录加载测试组件，授权和执行复核相互独立，命令限于本机一次性 MQTT 主题。逐次确认和反馈窗口均为 60 秒。每次新任务单独建连，重启只保留已开始的任务标记。测试程序在临时配置中核验 HTTP 只绑定本机端口后才予以确认，以免 Core 在五分钟后自动回滚重启。只读账号尝试控制的两条拒绝属于测试内容。`--quick` 或 `--accelerated` 仅供开发排错，无法通过完整核验。用 `python -m tools.verify_bed data/bed-core.json` 可在运行包中单独验证归档。
 
 `runs/core-first` 包含基线报告、浏览器证据、只读订阅记录和新生成的 `lab.json`。若要在本机查看，可把生成的文件放进一份全新解压的运行包，替换这份副本的 `omnispace-v1/data/lab.json`，再启动服务。不要覆盖已有实验的原始证据。
 
@@ -113,6 +120,6 @@ python -m omni.check_h07 --case all > h07.json
 - `omni/journal.py` 接受枚举与规范化的观测。按注册来源和事件 ID 去重。无 ID 的事件保留疑似重复标记。队列溢出、断连和重启可记录缺口。入库不会延长采样有效期。
 - `omni/ingress.py` 只接受隔离实验的白名单状态字段。HA 上报时间不能充当实物采样时间。
 - `omni/replay.py` 给出决策游标、当时有效的拓扑和可见观测。状态预测、目标和策略用途的输出分离。提醒一旦送达，无干预窗口在这里截断。
-- 解除某一用途的授权会阻止该用途继续读取，并把登记的派生产物标为待复核。撤回全部授权会清除该作用域的事件和内存队列，保留最小禁用标识及复核清单。离线副本不受此删除机制控制。实验不采集真实家庭资料。
+- 解除某一用途的授权会阻止该用途继续读取，并把登记的派生产物标为待复核。撤回全部授权会清除该作用域的事件和内存队列，保留最小禁用标识及复核清单。同一进程内已打开的各采集队列一起清空。其他进程在下一次写入或提交队列时重新检查授权，无法跨进程即时清除内存。离线副本不受此删除机制控制。实验不采集真实家庭资料。
 
 设计依据参见 [采集层](https://chatgpt.com/space/page_e690d1f8c60881918f5d52fb87273ab4)、[特征工程](https://chatgpt.com/space/page_4dc821fdde8881919a5cd0bbc004a50e) 和 [七晚推演](https://chatgpt.com/space/page_ef748d2bf2d08191a0f7c3a989d70c82)。

@@ -153,7 +153,8 @@ function proof(s) {
      ([ic, k, v, at], i) =>
        `<button data-proof="${i}" class="proofStep ${at ? "seen" : ""}"><span class="seal">${icon(ic, 22)}</span><span><small>${k}${at ? ` · ${time(at)}` : ""}</small><b>${v}</b></span>${icon("right", 16)}</button>`,
    )
-   .join("")}</div>`
+   .join("")}</div>
+ <a class="coreLink" href="#lab/bed">${icon("lab", 17)}查看隔离 HA 的制热实验 ${icon("right", 15)}</a>`
 }
 function evidence(s, k) {
   const f = s.evidence[fKey[k]]

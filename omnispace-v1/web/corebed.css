@@ -1,0 +1,306 @@
+.coreLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: 7px;
+  color: var(--green);
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 550;
+}
+.coreLink:hover {
+  text-decoration: underline;
+}
+.proof + .coreLink {
+  margin: 17px auto 0;
+}
+.labFoot .coreLink {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.coreControl,
+.coreSelector,
+.coreFacts,
+.coreFacts > span,
+.coreTrack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.coreControl {
+  margin: 20px 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.coreControl .labCases {
+  margin: 0;
+}
+.coreSelector {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.coreSelector select {
+  max-width: 220px;
+  color: var(--ink);
+  background-color: #fff;
+}
+.coreLayout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(344px, 1fr);
+}
+.coreFacts {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 18px 0 6px;
+  font-weight: 550;
+}
+.coreFacts > span {
+  gap: 6px;
+}
+.coreFacts svg {
+  color: var(--green);
+}
+.coreSource {
+  font-size: 13px;
+  color: var(--muted);
+}
+.coreReadout {
+  border-block: 1px solid var(--line);
+  margin-top: 20px;
+  padding: 18px 0 5px;
+}
+.coreLedger {
+  margin-top: 6px;
+}
+.coreLedger button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  text-align: left;
+  gap: 13px;
+  background: transparent;
+  min-height: 72px;
+  padding: 12px 8px;
+}
+.coreLedger button:hover {
+  background: #f6f9f7;
+}
+.coreLedger button + button {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.coreLedger button span:nth-child(2) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(132px, 0.85fr) 1fr;
+  gap: 3px 10px;
+}
+.coreLedger button span:nth-child(2) > small:first-child {
+  grid-row: 1/3;
+  color: #3c5751;
+  font-size: 15px;
+}
+.coreLedger button span:nth-child(2) > small:last-child {
+  font-size: 12px;
+}
+.coreLedger button > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #6a7d79;
+  background: var(--quiet);
+}
+.coreLedger button.hasProof > span:first-child {
+  color: var(--green);
+  background: var(--mint);
+}
+.coreLedger b {
+  font-size: 17px;
+}
+.coreLedger .hasProof b {
+  color: var(--green);
+}
+.coreTrack {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0;
+}
+.coreTrack button {
+  padding: 6px 9px;
+  background: #f2f5f2;
+  font-size: 13px;
+  color: #486359;
+}
+.coreTrack button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.coreReview > h3 {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.coreReview p {
+  font-size: 14px;
+  color: #4e675e;
+  margin: 12px 0;
+  line-height: 1.65;
+}
+.coreReview .kv {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.coreReview small {
+  font-size: 14px;
+}
+.coreReview p.coreEnd {
+  margin: 21px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 1180px) {
+  .coreLayout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(310px, 1fr);
+  }
+  .coreLedger button {
+    gap: 8px;
+    padding: 9px 3px;
+  }
+  .coreLedger button span:nth-child(2) {
+    grid-template-columns: minmax(100px, 0.75fr) minmax(128px, 1fr);
+  }
+  .coreLedger button span:nth-child(2) > small:first-child {
+    font-size: 13px;
+  }
+  .coreLedger b {
+    font-size: 15px;
+  }
+  .coreControl .labCases button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1060px) {
+  .coreControl .labCases {
+    order: 2;
+  }
+  .coreSelector {
+    margin-left: 0;
+  }
+}
+@media (max-width: 940px) {
+  .coreLayout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .coreControl {
+    margin: 14px 0;
+    gap: 10px;
+  }
+  .coreControl .labCases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    gap: 5px;
+  }
+  .coreControl .labCases button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  .coreSelector {
+    width: 100%;
+    font-size: 13px;
+  }
+  .coreSelector select {
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .coreFacts {
+    gap: 7px 12px;
+    font-size: 13px;
+    margin-top: 13px;
+  }
+  .coreFacts > span {
+    gap: 4px;
+  }
+  .coreSource {
+    font-size: 12px;
+  }
+  .coreLedger button {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .coreLedger button > span:first-child {
+    width: 33px;
+    height: 33px;
+  }
+  .coreLedger button span:nth-child(2) {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .coreLedger button span:nth-child(2) > small:first-child {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .coreLedger button > small {
+    font-size: 12px;
+  }
+  .coreLedger b {
+    font-size: 16px;
+  }
+  .coreTrack button {
+    font-size: 12px;
+  }
+  .coreReadout {
+    margin-top: 13px;
+    padding-top: 14px;
+  }
+  .labFoot .coreLink {
+    margin-left: 0;
+  }
+}
+@media (max-width: 390px) {
+  .labTabs {
+    justify-content: space-around;
+    gap: 5px;
+  }
+  .labTabs button {
+    font-size: 14px;
+    gap: 4px;
+    padding-inline: 1px;
+  }
+  .labTabs svg {
+    width: 15px;
+  }
+  .coreControl .labCases {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .coreLedger button {
+    gap: 5px;
+  }
+  .coreLedger button > small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 340px) {
+  .labTabs svg {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  .coreTrial .labShort {
+    margin-top: 13px;
+  }
+}
