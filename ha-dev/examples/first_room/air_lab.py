@@ -1,4 +1,4 @@
-"""Run a disposable air demo on WSL. Add --verify for browser + headless checks."""
+"""Run a disposable air demo on Linux or WSL. Add --verify for browser + headless checks."""
 
 import argparse
 import json
@@ -142,6 +142,10 @@ def snapshot(ha, model):
     return dict(ids=ids, positions=positions, room=room, model=data["model"], query=ha.query(ROOM))
 
 
+def windows_browser():
+    return bool(shutil.which("wslpath") and shutil.which("node.exe"))
+
+
 def browser(base, password, step):
     out = ROOT / "dist/air"
     out.mkdir(parents=True, exist_ok=True)
@@ -151,13 +155,15 @@ def browser(base, password, step):
         Q_USER="lab",
         Q_PASSWORD=password,
         Q_STEP=step,
-        Q_OUT=subprocess.check_output(["wslpath", "-w", str(out)], text=True).strip(),
+        Q_OUT=(subprocess.check_output(["wslpath", "-w", str(out)], text=True).strip()
+               if windows_browser() else str(out)),
     )
     env.update(values)
-    env["WSLENV"] = ":".join([*values, env.get("WSLENV", "")]).rstrip(":")
+    if windows_browser():
+        env["WSLENV"] = ":".join([*values, env.get("WSLENV", "")]).rstrip(":")
     print(f"Browser {step}", file=sys.stderr)
     subprocess.run(
-        ["node.exe", "tests/air_browser.cjs"],
+        ["node.exe" if windows_browser() else "node", "tests/air_browser.cjs"],
         cwd=ROOT,
         env=env,
         stdout=sys.stderr,
@@ -249,7 +255,7 @@ def headless(ha, air):
 
 
 def exercise(folder, broker, air, verify):
-    port = lab.browser_port()
+    port = lab.browser_port() if windows_browser() else lab.free_port()
     base = f"http://{lab.HOST}:{port}"
     (folder / "configuration.yaml").write_text(f"""homeassistant:
   name: 模拟客厅
@@ -313,7 +319,8 @@ quanyu_zhilian:
             lab.wait(lambda: ha.call("get_config")["state"] == "RUNNING", 45)
             if ha.call("http/config")["pending"]:
                 ha.call("http/config/promote")
-            lab.wait_windows(base)
+            if windows_browser():
+                lab.wait_windows(base)
             report["core"] = ha.version
             report[step] = dict(pid=pid, **snapshot(ha, model))
             if not verify:
@@ -333,7 +340,14 @@ quanyu_zhilian:
                 lab.await_state(ha, MIST, "off")
                 lab.await_state(ha, STAGE, "done")
             command_index, feedback_index = len(air.commands), len(air.feedback)
+            # Keep simulated minutes (and every assertion) fixed. Software
+            # rendering can take longer than the one-second default interval.
+            air.seconds_per_minute = int(os.getenv("Q_BROWSER_SECOND", "1"))
+            if not 1 <= air.seconds_per_minute <= 3:
+                raise ValueError("Q_BROWSER_SECOND must be an integer from 1 to 3")
+            report[step]["seconds_per_minute"] = air.seconds_per_minute
             browser(base, password, step)
+            air.seconds_per_minute = 1
             report[step]["browser_commands"] = air.commands[command_index:]
             report[step]["browser_feedback"] = air.feedback[feedback_index:]
             if step == "first":

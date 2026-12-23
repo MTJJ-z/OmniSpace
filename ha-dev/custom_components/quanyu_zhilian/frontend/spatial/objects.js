@@ -341,16 +341,22 @@ export function mountObjects(container,{room,devices,selected,onPick}) {
     renderer.shadowMap.autoUpdate=false;
     renderer.shadowMap.needsUpdate=refreshShadows;
     renderer.render(scene,camera);
-    if(active && !frame) frame=requestAnimationFrame(animate);
+    if(active && !frame && !matchMedia("(prefers-reduced-motion: reduce)").matches) frame=requestAnimationFrame(animate);
   }
   function animate(time){
     frame=0;
     if(time-last<42) frame=requestAnimationFrame(animate);
     else {last=time;render(time,false);}
   }
+  let renderedState;
   function update(list){
     if(disposed) return;
     const items=list.filter(d=>Object.hasOwn(heights,d.kind) && (room?Array.isArray(d.position):d.id===(selected??list[0]?.id)));
+    // HA also publishes unrelated activity. On software WebGL those redraws
+    // can stall the UI long enough to hide a real, short-lived device report.
+    const next=JSON.stringify(items.map(d=>[d.id,d.kind,d.position,d.available,d.on,d.temperature,d.humidity]));
+    if(renderedState===next)return;
+    renderedState=next;
     for(const [id,m] of models) if(!items.some(d=>d.id===id && d.kind===m.kind)){
       free(m.root);
       models.delete(id);

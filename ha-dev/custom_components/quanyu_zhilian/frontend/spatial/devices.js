@@ -192,9 +192,10 @@ class Devices extends HTMLElement {
         <h2>环境模拟</h2><p>湿度低于 40% 启动，高于 55% 停止</p>
         <div id="notice" role="status"></div>
         <div class="modes">${Object.entries(modes).map(([k,v])=>`<button data-mode="${k}" class="${k==="dry"?"primary":""}">${v}</button>`).join("")}</div>
-        <small>每次选择从 48% 开始 · 1 秒模拟 1 分钟</small></article>
+        <small>每次选择从 48% 开始 · <span id="clock-scale"></span> 秒模拟 1 分钟</small></article>
         <article><h2>联动记录</h2><div id="events" aria-live="polite"></div></article></details>`;
     }
+    this.$("#clock-scale").textContent=stage?.attributes.seconds_per_minute||1;
     const members=list.filter(o=>o.area==="living");
     const online=members.filter(o=>o.available).length;
     const loads=members.filter(o=>o.control);

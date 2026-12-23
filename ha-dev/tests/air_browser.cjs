@@ -1,15 +1,18 @@
 const fs=require("node:fs"), path=require("node:path"),assert=require("node:assert/strict");
-const {chromium}=require(require.resolve("playwright",{paths:[process.cwd(),path.join(process.env.USERPROFILE,".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules")]}));
+const {chromium}=require(require.resolve("playwright",{paths:[process.cwd(),path.join(process.env.USERPROFILE||require("node:os").homedir(),".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules")]}));
 const {Q_URL:base,Q_STEP:step,Q_USER:user,Q_PASSWORD:password,Q_OUT:out}=process.env;
-const exe=path.join(process.env.LOCALAPPDATA,"ms-playwright/chromium-1248/chrome-win64/chrome.exe");
+const exe=path.join(process.env.LOCALAPPDATA||require("node:os").homedir(),"ms-playwright/chromium-1248/chrome-win64/chrome.exe");
 const viewport={width:1440,height:960};
 const report={step,errors:[],shots:[],picks:[],cases:{}};
 async function run(){
   const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"],executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH||(fs.existsSync(exe)?exe:undefined)});
   report.chrome=browser.version();
-  const context=await browser.newContext({viewport,recordVideo:{dir:out,size:viewport}});
+  const video=process.env.Q_NO_VIDEO!=="1";
+  const context=await browser.newContext({viewport,deviceScaleFactor:Number(process.env.Q_SCALE||1),
+    ...(process.env.Q_REDUCE_MOTION==="1"?{reducedMotion:"reduce"}:{}),
+    ...(video?{recordVideo:{dir:out,size:viewport}}:{})});
   const page=await context.newPage();
-  page.setDefaultTimeout(18000);
+  page.setDefaultTimeout(18000*Number(process.env.Q_BROWSER_SECOND||1));
   const app=page.locator("quanyu-devices");
   const q=sel=>app.locator(sel);
   const click=sel=>q(sel).first().click();
@@ -23,18 +26,28 @@ async function run(){
     report.shots.push({name,layout,time:new Date().toISOString()});
     await page.screenshot({path:path.join(out,name+".png")});
   };
-  const stage=s=>q('#events[data-stage="'+s+'"]').waitFor({state:"attached",timeout:30000});
+  const stage=s=>q('#events[data-stage="'+s+'"]').waitFor({state:"attached",timeout:30000*Number(process.env.Q_BROWSER_SECOND||1)});
   const scenario=async (mode,state)=>{
     if(!await q("#tools").evaluate(el=>el.open))await click("#tools summary");
     await click('[data-mode="'+mode+'"]');
     await stage(state);
-    await wait(230);
-    report.cases[mode]=await q("#side").innerText();
+    if(mode==="dry")await q("#climate").filter({hasText:/25 W/}).waitFor();
+    // Take one observation while the requested stage is present. On slow GPU
+    // backends a screenshot can finish *after* the simulated stop command.
+    const snapshot=await q('#events[data-stage="'+state+'"]').evaluate(el=>{
+      const side=el.closest("#side");
+      return {text:side.innerText,climate:side.querySelector("#climate").innerText};
+    });
+    report.cases[mode]=snapshot.text;
+    if(mode==="dry")assert.match(snapshot.climate,/25 W/);
+    if(mode==="offline")assert.match(snapshot.climate,/2 \/ 3 台[\s\S]+暂无数据/);
+    if(mode==="silent")assert.match(snapshot.climate,/模拟功率\s*0 W/);
+    if(mode==="delay"){
+      assert.match(snapshot.climate,/加湿器 · 已关闭/);
+      return; // Capture the pending detail page before the simulated six-minute reply.
+    }
     await shot(mode);
     await click("#tools summary");
-    if(mode==="dry")assert.match(await q("#climate").innerText(),/25 W/);
-    if(mode==="offline")assert.match(await q("#climate").innerText(),/2 \/ 3 台[\s\S]+暂无数据/);
-    if(mode==="silent")assert.match(await q("#climate").innerText(),/0 W/);
   };
   const enter=async()=>{await click("[data-room]");await q("#climate").waitFor();await canvas.waitFor();await wait(400)};
   page.on("pageerror",e=>{report.errors.push(e.message);console.error("page error",e.message)});
@@ -132,8 +145,10 @@ async function run(){
     await enter();
     await scenario("missing","missing");assert(report.cases.missing.includes("缺测"));
     await scenario("delay","delay");
-    assert.match(await q("#climate").innerText(),/已关闭/);
-    await click("[data-back]");await open(humid.id);await q('[data-action="turn_on"]').waitFor();await shot("pending");
+    await click("[data-back]");await open(humid.id);
+    await q('[data-action="turn_on"]').waitFor();
+    assert.match(await q("#side").innerText(),/等待设备回报/);
+    await shot("pending");
     await q('[data-action="turn_off"]').waitFor();await shot("delayed-on");await enter();
     await scenario("silent","silent");await wait(2300);await stage("silent");
     assert.match(await q("#climate").innerText(),/39.*%/);assert.match(await q("#climate").innerText(),/已关闭/);
@@ -147,7 +162,8 @@ async function run(){
   }finally{
     fs.writeFileSync(path.join(out,step+".json"),JSON.stringify(report,null,2));
     await context.close();
-    await page.video().saveAs(path.join(out,step+".webm"));await browser.close();
+    if(video)await page.video().saveAs(path.join(out,step+".webm"));
+    await browser.close();
   }
 }
 run().catch(e=>{console.error(e);process.exit(1)});

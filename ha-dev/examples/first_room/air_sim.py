@@ -1,4 +1,4 @@
-"""Loopback-only MQTT lab. One wall second models one minute in the living room."""
+"""Loopback-only MQTT lab. By default one wall second models one minute."""
 
 import json
 import time
@@ -24,6 +24,7 @@ class Air:
 
     def __init__(self, broker):
         self.start = time.monotonic()
+        self.seconds_per_minute = 1
         self.commands = []
         self.feedback = []
         self.events = Queue()
@@ -130,12 +131,13 @@ class Air:
         self.events.put((message.topic, value))
 
     def _stage(self, code, text):
-        elapsed = round(time.monotonic() - self.start)
+        elapsed = round((time.monotonic() - self.start) / self.seconds_per_minute)
         self.history.append(f"{elapsed} 分 · {text}")
         self.history = self.history[-20:]
         self.send(
             STAGE + "/attributes",
-            {"history": self.history, "scenario": self.scenario, "elapsed_minutes": elapsed},
+            {"history": self.history, "scenario": self.scenario, "elapsed_minutes": elapsed,
+             "seconds_per_minute": self.seconds_per_minute},
         )
         self.send(STAGE, code)
 
@@ -153,8 +155,8 @@ class Air:
         if scenario == "reset":
             self._stage("ready", "模拟客厅已复位 · 湿度 48%，加湿器关闭")
         else:
-            self._stage("drying", "开始变干 · 48%，每秒模拟 1 分钟")
-            self.tick = time.monotonic() + 1
+            self._stage("drying", f"开始变干 · 48%，{self.seconds_per_minute} 秒模拟 1 分钟")
+            self.tick = time.monotonic() + self.seconds_per_minute
 
     def _command(self, value):
         self.commands.append(record(MIST + "/set", value))
@@ -172,7 +174,7 @@ class Air:
             "delay" if delayed else ("waiting" if value == "ON" else "stopping"),
             f"收到{action}指令，等待设备回报（模拟 {wait} 分钟）",
         )
-        self.reply = time.monotonic() + wait, value
+        self.reply = time.monotonic() + wait * self.seconds_per_minute, value
 
     def _reported(self, value):
         self.send("lab/air_mist_power", 25 if value == "ON" else 0)
@@ -181,7 +183,7 @@ class Air:
         self.running = value == "ON"
         if self.running:
             self._stage("running", "加湿器回报运行，开始增湿")
-            self.tick = time.monotonic() + 1
+            self.tick = time.monotonic() + self.seconds_per_minute
         else:
             self.tick = None
             self._stage("done", f"加湿器回报停机，湿度 {self.rh}%")
@@ -203,7 +205,7 @@ class Air:
                 self._stage("waiting", f"湿度 {self.rh}% < 40%，等待 HA 启动指令")
         else:
             self._stage("running" if self.running else "drying", f"湿度 {self.rh}%")
-            self.tick = time.monotonic() + 1
+            self.tick = time.monotonic() + self.seconds_per_minute
 
     def _run(self):
         while True:
