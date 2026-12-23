@@ -44,7 +44,7 @@ def new_state():
         version=1,
         model=model,
         head=head,
-        budget=1,
+        budgets={},
         mask="none",
         edges=[],
         memory=memory.empty_memory(),
@@ -75,11 +75,20 @@ def cursor(s):
     }
 
 
+def question_budget(s):
+    if not scope(s).known:
+        return 0
+    return s.get("budgets", {}).get(s["member"], s.get("budget", 1))
+
+
 def preference_view(s):
     now = moment(s)
     identity = scope(s)
     m = s["memory"]
     active = memory.public_memory(m, identity, now)
+    for row in active["questions"]:
+        if active["preference"] and active["preference"]["at"] >= row["at"]:
+            row["open"] = False
     prior = [r for r in s["choices"] if r["member"] == s["member"] and r["version"] == s["version"]]
     latest = max((r["at"] for r in prior), default=0)
     remaining = sum(
@@ -91,8 +100,8 @@ def preference_view(s):
     )
     return active | {
         "editable": now >= latest and identity.known,
-        "budget": s["budget"],
-        "remaining": max(0, s["budget"] - remaining),
+        "budget": question_budget(s),
+        "remaining": max(0, question_budget(s) - remaining),
         "actions": [r for r in prior if r["at"] <= now],
     }
 
@@ -118,7 +127,7 @@ def advisory(s, when, repeats):
         exception=cfg["exception"] or cfg["paused"],
         repeat=repeats if s["member"] == "U" and s["version"] == 1 else 0,
         app_open=s["day"] == week.ASK_DAY,
-        budget=s["budget"],
+        budget=question_budget(s),
     )
 
 
@@ -165,14 +174,22 @@ def compare_paths(s, cfg, seen):
         if seen[k] is not False:
             reasons.append(title + "未排除")
     request = next(
-        (r for r in reversed(s["requests"]) if r["day"] == s["day"] and r["at"] <= moment(s)), None
+        (
+            r
+            for r in reversed(s["requests"])
+            if r["day"] == s["day"]
+            and r["at"] <= moment(s)
+            and r["member"] == s["member"]
+            and r["version"] == s["version"]
+        ),
+        None,
     )
     allowed = ["quiet"]
     pref = memory.lookup(s["memory"], scope(s), moment(s))
     if not reasons and not (pref and pref["remind"] is False):
         allowed.append("remind")
     stop = list(reasons)
-    if not request or request["member"] != s["member"] or request["version"] != s["version"]:
+    if not request:
         stop.append("没有本人对本绑定的当次关停请求")
     elif moment(s) - request["at"] >= 60:
         stop.append("当次请求已过期")
@@ -259,7 +276,10 @@ def view(s):
     record = replay_summary(s)
     day, cut = s["day"], s["now"]
     enabled = record["control"]["allowed"]
+    # The opening forecast is the same silent reference at every cursor, even
+    # when the interactive forecast offers other branches at the opening.
     opening = watch_model(s, day, 0)[1] if cut else record["forecast"]
+    opening = opening | {"future": {k: v for k, v in opening["future"].items() if k == "quiet"}}
     ticks = sorted(set(week.STOPS) | {q for q in (30, 90, 180, 240, 480, 3000) if 0 < q < week.SPAN})
     current = record["clock"]
     earlier = [
@@ -296,9 +316,12 @@ def _prior(s):
 
 
 def _edit(s, change):
-    if len(s["edits"]) >= 96:
+    private = "exception" in change
+    if len(s["edits"]) + (2 if private and len(change) > 1 else 1) > 96:
         raise ValueError("分支过多，请重置回放")
-    if any(e["day"] == s["day"] and e["time"] > s["now"] for e in s["edits"]):
+    if any(
+        e["day"] == s["day"] and e["time"] > s["now"] and week.relevant_edit(s, e) for e in s["edits"]
+    ):
         raise ValueError("本晚已有更晚的修改，请先回到该时刻或还原本晚。")
     labels = []
     for k, v in change.items():
@@ -314,15 +337,23 @@ def _edit(s, change):
         raise ValueError("未选择修改项")
     _prior(s)
     index = 1 + max((e["index"] for e in s["edits"]), default=0)
-    s["edits"].append(
-        {
+    # Room measurements are shared. An exception belongs only to the
+    # member and binding that supplied it, even in a mixed edit.
+    for personal in (False, True):
+        group = {k: v for k, v in change.items() if (k == "exception") == personal}
+        if not group:
+            continue
+        record = {
             "day": s["day"],
             "time": s["now"],
             "index": index,
-            "change": dict(change),
-            "note": "，".join(labels),
+            "change": group,
+            "note": "，".join(text for k, text in zip(change, labels, strict=True) if k in group),
         }
-    )
+        if personal:
+            record.update(member=s["member"], version=s["version"])
+        s["edits"].append(record)
+        index += 1
 
 
 def _personal(s, action, data):
@@ -335,8 +366,9 @@ def _personal(s, action, data):
         if data:
             raise ValueError("未识别的选项")
         memory.clear_person(m, current.home, current.member)
-        for key in ("choices", "cuts", "requests"):
-            s[key] = [e for e in s[key] if e["member"] != current.member]
+        for key in ("choices", "cuts", "requests", "edits"):
+            s[key] = [e for e in s[key] if e.get("member") != current.member]
+        s.get("budgets", {}).pop(current.member, None)
         return
     if not preference_view(s)["editable"]:
         raise ValueError("回看期间不可改写后来的回答，请回到最近的时点。")
@@ -347,7 +379,7 @@ def _personal(s, action, data):
         repeated = week.diary(s)["self"]
         if advisory(s, s["now"], repeated).choice != "clarify":
             raise ValueError("不满足本次询问条件")
-        q = memory.ask(m, current, now, "return-" + str(repeated), budget=s["budget"])
+        q = memory.ask(m, current, now, "return-" + str(repeated), budget=question_budget(s))
         if not q:
             raise ValueError("预算已用完或已有同类待答问题")
         details = {"question": q}
@@ -400,8 +432,8 @@ def act(s, action, payload):
             cursor(s) | {"index": max((e["index"] for e in s["edits"]), default=0)},
         ]
     elif action == "restore" and not d:
-        s["edits"] = [e for e in s["edits"] if e["day"] != s["day"]]
-        s["requests"] = [e for e in s["requests"] if e["day"] != s["day"]]
+        s["edits"] = [e for e in s["edits"] if e["day"] != s["day"] or not week.relevant_edit(s, e)]
+        s["requests"] = [e for e in s["requests"] if e["day"] != s["day"] or e["member"] != s["member"]]
     elif action == "focus" and set(d) == {"member"} and d["member"] in MEMBERS:
         s["member"] = d["member"]
     elif action == "replace" and not d:
@@ -412,7 +444,9 @@ def act(s, action, payload):
     elif (
         action == "budget" and set(d) == {"limit"} and type(d["limit"]) is int and d["limit"] in (0, 1)
     ):
-        s["budget"] = d["limit"]
+        if not scope(s).known:
+            raise ValueError("请先核实成员")
+        s.setdefault("budgets", {})[s["member"]] = d["limit"]
     elif action in ("ask", "answer", "save", "forget", "revoke"):
         _personal(s, action, d)
     elif action == "options" and d and set(d) <= {"model", "head", "edges", "mask", "fail"}:

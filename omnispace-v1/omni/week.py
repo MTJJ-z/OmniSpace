@@ -75,8 +75,12 @@ def at_day(s, day):
     return s["now"] if day == s["day"] else SPAN
 
 
+def relevant_edit(s, e):
+    return "member" not in e or (e["member"], e["version"]) == (s["member"], s["version"])
+
+
 def changes(s, day, cut):
-    return [e for e in s["edits"] if e["day"] == day and e["time"] <= cut]
+    return [e for e in s["edits"] if e["day"] == day and e["time"] <= cut and relevant_edit(s, e)]
 
 
 def changes_until(s, day, cut):
@@ -111,8 +115,8 @@ def trace(s, day, cut):
         event(FRIDAY_OFF, "requested_off", "虚拟设备回报取暖已关，换气保持。", True)
     if day == 6:
         event(SPAN, "untimed", SUNDAY_NOTE, True)
-    if day == 7:
-        event(SPAN, "untimed", SUNDAY_NOTE, True)
+    if day == ASK_DAY:
+        event(SPAN, "untimed", "U 随后手动关停，具体时间未知。未回答不代表偏好。", True)
     for e in edits:
         visible.append(dict(time=e["time"], kind="edit", text=e["note"], illustration=True))
     return visible
@@ -172,7 +176,6 @@ def controls(s, day, cut):
         "exception": False,
         "paused": False,
         "shared": False,
-        "requested": False,
         "end_age": NIGHTS[day].end_age,
         **values,
     }
@@ -244,7 +247,7 @@ def inputs(s, day, cut):
     for i in range(max(0, day - HISTORY), day):
         past = cut_frame(s, i, 0)
         earlier = summary(s, i, SPAN)
-        if earlier["within"] is not None:
+        if s["member"] == "U" and earlier["within"] is not None:
             past[NAMES.index("return30")] = [1.0 if earlier["within"] else -1.0, 1.0, 0.0, 0.0]
         if s["version"] != 1:
             for key in ("heating", "vent", "power", "drying", "return30"):
