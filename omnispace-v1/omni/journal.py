@@ -8,9 +8,11 @@ import re
 import sqlite3
 from collections import deque
 from dataclasses import asdict, dataclass, replace
+from functools import wraps
 from hashlib import sha256
 from pathlib import Path
 from threading import Lock
+from weakref import WeakSet
 from zoneinfo import ZoneInfo
 
 from .world import BATH, LIVING, Graph, Sample, normalize
@@ -173,15 +175,11 @@ def connect(path, *, read_only=False):
     return db
 
 
-def grant_for(db, id, now, purpose=None):
+def _stored_grant(db, id):
     row = db.execute("SELECT policy FROM grants WHERE id=?", (id,)).fetchone()
     if not row or not row[0]:
-        raise PermissionError("授权不存在或已撤回")
+        return None
     policy = json.loads(row[0])
-    if not (policy["start"] <= now < policy["expires"]) or (
-        purpose and purpose not in policy["purposes"]
-    ):
-        raise PermissionError("授权已过期或用途未经许可")
     return Grant(
         **(
             policy
@@ -192,6 +190,15 @@ def grant_for(db, id, now, purpose=None):
             }
         )
     )
+
+
+def grant_for(db, id, now, purpose=None):
+    policy = _stored_grant(db, id)
+    if policy is None:
+        raise PermissionError("授权不存在或已撤回")
+    if not policy.start <= now < policy.expires or (purpose and purpose not in policy.purposes):
+        raise PermissionError("授权已过期或用途未经许可")
+    return policy
 
 
 def topology(db, scope, at, seq, version=None):
@@ -216,6 +223,33 @@ def _previous(db, scope, kind, id):
     ).fetchone()
 
 
+# Local queues only need a short in-memory lock. SQLite is the authority
+# across connections and processes, checked again before a batch is consumed.
+_live = WeakSet()
+_readers = Lock()
+
+
+def _atomic(method):
+    @wraps(method)
+    def apply(self, *args, **kwargs):
+        if self.db.in_transaction:
+            # The same consumer may call ingest or gap inside flush.
+            return method(self, *args, **kwargs)
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                current = self._check()
+            except PermissionError:
+                self._discard(None)
+                raise
+            if current != self.policy:
+                self._discard(current)
+            self._refresh_topology()
+            return method(self, *args, **kwargs)
+
+    return apply
+
+
 class Collector:
     """Caller supplies a lab clock. Only allowed numeric and enumerated fields enter the queue."""
 
@@ -225,7 +259,7 @@ class Collector:
         self.clock = clock
         self.policy = grant
         self.scope = grant.id
-        self.path = Path(path)
+        self.path = Path(path).resolve()
         self.capacity = capacity
         self.messages = deque()
         self.dropped = None
@@ -240,19 +274,36 @@ class Collector:
                 )
                 if grant_for(self.db, self.scope, clock()) != grant:
                     raise PermissionError("授权版本不一致")
-                for row in self.db.execute(
-                    "SELECT version,data,occurred FROM events WHERE scope=? AND kind='topology'",
-                    (self.scope,),
-                ):
-                    self.graphs[row["version"]] = (
-                        row["occurred"],
-                        Graph.restore(json.loads(row["data"])),
-                    )
+                self._refresh_topology()
+                with _readers:
+                    _live.add(self)
         except Exception:
             self.db.close()
             raise
 
+    def _refresh_topology(self):
+        rows = self.db.execute(
+            "SELECT version,data,occurred FROM events WHERE scope=? AND kind='topology' AND version>?",
+            (self.scope, max(self.graphs, default=0)),
+        )
+        additional = {r["version"]: (r["occurred"], Graph.restore(json.loads(r["data"]))) for r in rows}
+        if additional:
+            with self.guard:
+                self.graphs.update(additional)
+
+    def _discard(self, policy):
+        with self.guard:
+            self.messages.clear()
+            self.dropped = None
+            if policy is None:
+                self.graphs.clear()
+            else:
+                self.policy = policy
+
     def close(self):
+        with _readers:
+            _live.discard(self)
+        self._discard(None)
         self.db.close()
 
     def __enter__(self):
@@ -283,6 +334,7 @@ class Collector:
         )
         return cursor.lastrowid
 
+    @_atomic
     def bind(self, graph, effective, received=None, visible=None):
         self._check()
         projection = restrict(graph, self.policy)
@@ -297,17 +349,17 @@ class Collector:
             for b in projection.bindings:
                 if b.trusted and old_ids.get((b.node, b.feature), b.registry) != b.registry:
                     raise ValueError("替换设备须建立新来源身份")
-        with self.db:
-            seq = self._append(
-                "topology",
-                str(graph.version),
-                effective,
-                projection.as_dict(),
-                version=graph.version,
-                received=received,
-                available=visible,
-            )
-        self.graphs[graph.version] = effective, projection
+        seq = self._append(
+            "topology",
+            str(graph.version),
+            effective,
+            projection.as_dict(),
+            version=graph.version,
+            received=received,
+            available=visible,
+        )
+        with self.guard:
+            self.graphs[graph.version] = effective, projection
         return seq
 
     def _clock_version(self, at):
@@ -363,10 +415,10 @@ class Collector:
 
     def offer(self, s: Sample, *, actor="unknown"):
         """Non-blocking producer. Only the consumer touches SQLite."""
-        entry = self._sanitize(s, actor)
         with self.guard:
             if self.clock() >= self.policy.expires or not self.graphs:
                 raise PermissionError("采集已停止")
+            entry = self._sanitize(s, actor)
             if len(self.messages) >= self.capacity:
                 if not self.dropped:
                     self.dropped = [s.occurred_at, s.received_at, 1]
@@ -378,6 +430,7 @@ class Collector:
             self.messages.append(entry)
             return True
 
+    @_atomic
     def flush(self):
         self._check()
         with self.guard:
@@ -390,6 +443,7 @@ class Collector:
             self.gap("backlog", *missing)
         return written
 
+    @_atomic
     def ingest(self, s: Sample, *, actor="unknown"):
         self._check()
         s, actor = self._sanitize(s, actor)
@@ -400,46 +454,43 @@ class Collector:
                 (source, s.event_id) if not weak else (source, s.observed_at, s.occurred_at, s.value)
             ).encode()
         ).hexdigest()
-        with self.db:
-            if weak:
-                s = replace(s, event_id="suspect-" + str(last_seq(self.db, self.scope) + 1))
-                eid = s.event_id
-            else:
-                eid = fingerprint
-            previous = _previous(self.db, self.scope, "sample", eid)
-            if previous:
-                stored = json.loads(previous["data"])["sample"]
-                if any(
-                    stored[k] != getattr(s, k)
-                    for k in ("occurred_at", "value", "entity", "observed_at", "unit")
-                ):
-                    self._note_gap("event_collision", s.occurred_at, s.received_at, 1)
-                return False
-            prior = self.db.execute(
-                """SELECT data FROM events
-               WHERE scope=? AND version=? AND kind='sample' AND occurred<? AND available<=?
-               AND json_extract(data,'$.sample.entity')=? AND json_extract(data,'$.sample.attribute')=?
-               ORDER BY occurred DESC,seq DESC LIMIT 1""",
-                (self.scope, s.version, s.occurred_at, s.received_at, s.entity, s.attribute),
-            ).fetchone()
-            before = json.loads(prior[0])["sample"] if prior else None
-            self._append(
-                "sample",
-                eid,
-                s.occurred_at,
-                dict(
-                    sample=asdict(s),
-                    actor=actor,
-                    suspect_duplicate=weak,
-                    fingerprint=fingerprint,
-                    previous={"event_id": before["event_id"], "value": before["value"]}
-                    if before
-                    else None,
-                ),
-                version=s.version,
-                received=s.received_at,
-                available=s.available_at,
-            )
+        if weak:
+            s = replace(s, event_id="suspect-" + str(last_seq(self.db, self.scope) + 1))
+            eid = s.event_id
+        else:
+            eid = fingerprint
+        previous = _previous(self.db, self.scope, "sample", eid)
+        if previous:
+            stored = json.loads(previous["data"])["sample"]
+            if any(
+                stored[k] != getattr(s, k)
+                for k in ("occurred_at", "value", "entity", "observed_at", "unit")
+            ):
+                self._note_gap("event_collision", s.occurred_at, s.received_at, 1)
+            return False
+        prior = self.db.execute(
+            """SELECT data FROM events
+           WHERE scope=? AND version=? AND kind='sample' AND occurred<? AND available<=?
+           AND json_extract(data,'$.sample.entity')=? AND json_extract(data,'$.sample.attribute')=?
+           ORDER BY occurred DESC,seq DESC LIMIT 1""",
+            (self.scope, s.version, s.occurred_at, s.received_at, s.entity, s.attribute),
+        ).fetchone()
+        before = json.loads(prior[0])["sample"] if prior else None
+        self._append(
+            "sample",
+            eid,
+            s.occurred_at,
+            dict(
+                sample=asdict(s),
+                actor=actor,
+                suspect_duplicate=weak,
+                fingerprint=fingerprint,
+                previous={"event_id": before["event_id"], "value": before["value"]} if before else None,
+            ),
+            version=s.version,
+            received=s.received_at,
+            available=s.available_at,
+        )
         return True
 
     def _note_gap(self, reason, start, end, count):
@@ -454,10 +505,11 @@ class Collector:
             available=self.clock(),
         )
 
+    @_atomic
     def gap(self, reason, start, end, count=1):
-        with self.db:
-            return self._note_gap(reason, start, end, count)
+        return self._note_gap(reason, start, end, count)
 
+    @_atomic
     def freeze(
         self,
         episode,
@@ -490,24 +542,24 @@ class Collector:
             raise ValueError("不能把家庭行为归给未知成员")
         if at != self.clock():
             raise ValueError("只能在当前决策点定格")
-        with self.db:
-            mark = last_seq(self.db, self.scope)
-            graph = topology(self.db, self.scope, at, mark)
-            data = dict(
-                episode=episode,
-                mark=mark,
-                trigger=trigger,
-                ran=choice is not None,
-                options=options,
-                choice=choice,
-                probability=probability,
-                policy=policy if choice else None,
-                prompt=prompt if choice else None,
-                transform="object-v1",
-            )
-            self._append("decision", decision, at, data, version=graph.version)
-            return mark
+        mark = last_seq(self.db, self.scope)
+        graph = topology(self.db, self.scope, at, mark)
+        data = dict(
+            episode=episode,
+            mark=mark,
+            trigger=trigger,
+            ran=choice is not None,
+            options=options,
+            choice=choice,
+            probability=probability,
+            policy=policy if choice else None,
+            prompt=prompt if choice else None,
+            transform="object-v1",
+        )
+        self._append("decision", decision, at, data, version=graph.version)
+        return mark
 
+    @_atomic
     def interaction(self, decision, action, at, delivery):
         """Record a synthetic interaction attempt. No message is transmitted."""
         if self.policy.origin != "simulation" or delivery not in DELIVERY:
@@ -523,17 +575,15 @@ class Collector:
         ):
             if json.loads(old[0])["episode"] == data["episode"]:
                 raise ValueError("本次活动已尝试过")
-        with self.db:
-            return self._append(
-                "attempt",
-                action,
-                at,
-                dict(
-                    decision=decision, episode=data["episode"], delivery=delivery, choice=data["choice"]
-                ),
-                version=row["version"],
-            )
+        return self._append(
+            "attempt",
+            action,
+            at,
+            dict(decision=decision, episode=data["episode"], delivery=delivery, choice=data["choice"]),
+            version=row["version"],
+        )
 
+    @_atomic
     def feedback(
         self,
         reply_id,
@@ -584,43 +634,42 @@ class Collector:
             raise ValueError("纠正必须准确指向上一条反馈")
         received = at if received is None else received
         available = received if available is None else available
-        with self.db:
-            seq = self._append(
-                "feedback",
-                reply_id,
-                at,
-                dict(
-                    reply_to=action,
-                    decision=data["decision"],
-                    episode=data["episode"],
-                    member=member,
-                    rating=rating,
-                    goal=goal,
-                    claimed_actor=actor,
-                    replaces=replaces,
-                ),
-                version=row["version"],
-                received=received,
-                available=available,
-            )
-            if replaces:
-                self._review(("goal", "policy"))
+        seq = self._append(
+            "feedback",
+            reply_id,
+            at,
+            dict(
+                reply_to=action,
+                decision=data["decision"],
+                episode=data["episode"],
+                member=member,
+                rating=rating,
+                goal=goal,
+                claimed_actor=actor,
+                replaces=replaces,
+            ),
+            version=row["version"],
+            received=received,
+            available=available,
+        )
+        if replaces:
+            self._review(("goal", "policy"))
         return seq
 
+    @_atomic
     def register_derivative(self, asset, purpose, kind):
         self._check(purpose)
         if purpose not in ("state", "goal", "policy") or kind not in ("dataset", "model"):
             raise ValueError("派生产物类型不符")
         uid(asset)
-        with self.db:
-            if self.db.execute(
-                "SELECT 1 FROM uses WHERE asset=? AND scope<>?", (asset, self.scope)
-            ).fetchone():
-                raise PermissionError("家庭隔离，不允许跨作用域合并")
-            self.db.execute(
-                "INSERT INTO uses(asset,scope,purpose,kind) VALUES(?,?,?,?)",
-                (asset, self.scope, purpose, kind),
-            )
+        if self.db.execute(
+            "SELECT 1 FROM uses WHERE asset=? AND scope<>?", (asset, self.scope)
+        ).fetchone():
+            raise PermissionError("家庭隔离，不允许跨作用域合并")
+        self.db.execute(
+            "INSERT INTO uses(asset,scope,purpose,kind) VALUES(?,?,?,?)",
+            (asset, self.scope, purpose, kind),
+        )
 
     def _review(self, purposes):
         self.db.executemany(
@@ -628,29 +677,39 @@ class Collector:
         )
 
     def revoke(self, purpose=None):
-        if purpose and purpose not in self.policy.purposes:
+        if purpose is not None and purpose not in PURPOSES:
             raise ValueError("用途不属于此授权")
-        with self.guard, self.db:
-            remaining = tuple(p for p in self.policy.purposes if purpose and p != purpose)
-            self._review((purpose,) if purpose else self.policy.purposes)
-            self.messages.clear()
-            self.dropped = None
-            if remaining:
-                self.policy = replace(self.policy, purposes=remaining)
-                self.db.execute(
-                    "UPDATE grants SET policy=? WHERE id=? AND policy IS NOT NULL",
-                    (dump(asdict(self.policy)), self.scope),
-                )
-                if not set(remaining) & {"goal", "policy", "replay"}:
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            # Read the committed grant under the same write lock as the
+            # narrowing update. A stale handle must never add purposes back.
+            current = _stored_grant(self.db, self.scope)
+            updated = None
+            if current is not None:
+                if purpose is not None and purpose not in current.purposes:
+                    self._discard(current)
+                    return
+                remaining = tuple(p for p in current.purposes if purpose is not None and p != purpose)
+                self._review((purpose,) if purpose is not None else current.purposes)
+                if remaining:
+                    updated = replace(current, purposes=remaining)
                     self.db.execute(
-                        "DELETE FROM events WHERE scope=? AND kind='feedback'", (self.scope,)
+                        "UPDATE grants SET policy=? WHERE id=?",
+                        (dump(asdict(updated)), self.scope),
                     )
-            else:
-                self.graphs.clear()
-                self.db.execute("DELETE FROM events WHERE scope=?", (self.scope,))
-                self.db.execute(
-                    "UPDATE grants SET policy=NULL,home='',person='' WHERE id=?", (self.scope,)
-                )
+                    if not set(remaining) & {"goal", "policy", "replay"}:
+                        self.db.execute(
+                            "DELETE FROM events WHERE scope=? AND kind='feedback'", (self.scope,)
+                        )
+                else:
+                    self.db.execute("DELETE FROM events WHERE scope=?", (self.scope,))
+                    self.db.execute(
+                        "UPDATE grants SET policy=NULL,home='',person='' WHERE id=?", (self.scope,)
+                    )
+            with _readers:
+                peers = [w for w in _live if w.scope == self.scope and w.path == self.path]
+            for peer in peers:
+                peer._discard(updated)
 
     def expire(self):
         if self.clock() >= self.policy.expires:

@@ -26,7 +26,10 @@ class Ingress:
         observed_at=None,
         baseline=False,
     ):
-        graph = self._writer.graphs[version][1]
+        binding = self._writer.graphs.get(version) if type(version) is int else None
+        if not binding:
+            raise PermissionError("采集已停止或该拓扑版本未经授权")
+        graph = binding[1]
         address = raw.get("entity_id")
         for b in graph.bindings:
             if b.entity != address or b.registry != tuple(registry):
