@@ -42,3 +42,16 @@ python -m omni.demo --permission auto --response cold
 每条虚拟指令等同于本机账本中的一次追加。没有可执行该账本的外部进程。网关输出、红外发射、空调模式及设定值回报、独立温度观测是不同证据。手动接管或取消后不重启同次任务，已经发出的指令不能撤回。到期提醒只记本地事件。
 
 演示采用合成的复温曲线。默认 22 ℃，启用自动制热后以每分钟一次的独立观测检查是否进入舒适区。使用 `--minutes` 调整跟踪时限不会改变升温速度。
+
+## 同观测、反意图的成对试验
+
+可直接在 Colab 或 Jupyter 打开 `notebooks/OmniSpace-twins.ipynb`，使用 CPU 全部运行。笔记本从源码生成，在空目录独立执行。不挂载 Drive，不读真实资料。也可以在隔离 Python 环境中用同一份脚本复验。
+
+```sh
+python -m pip install -r experiments/twins-requirements.txt
+python -m unittest experiments.test_twins
+python -m experiments.twins
+python tools/notebooks.py --name twins --execute
+```
+
+`runs/twins.json` 包含每个种子的合成普通家庭、成对压力测试结果与记忆消融。配对组只检查观测是否足以区分二元意图，不参与后续世界模型的选择。两户历史和当前输入逐项相同，标签相反。未知按 0.5 强制分类仅用于评分。真实产品保留未知，不能据此推断提醒价值或取得权限。脚本会断言无记忆方法逐对给出相同预测，反向测试会故意注入标签来检验拦截。
