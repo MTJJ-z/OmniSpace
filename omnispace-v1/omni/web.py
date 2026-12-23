@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import casebook, week
+from . import casebook, lab, week
 from .bedroom import house
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
@@ -28,7 +28,7 @@ LIBRARY = {
     "assets/mercado-type-a-p1-r4.glb",
     "THREE-LICENSE.txt",
 }
-PAGES = {"bedroom", "replay", "study"}
+PAGES = {"bedroom", "replay", "study", "lab"}
 
 
 class Simulator(ThreadingHTTPServer):
@@ -142,6 +142,12 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/watch-graph":
                 current = db.export(self.key())["state"].get("replay", {})
                 return self.reply(200, week.space(current.get("version", 1)).as_dict())
+            if path.startswith("/api/lab/air/"):
+                db.export(self.key())
+                parts = path.split("/")
+                if len(parts) != 6 or not parts[5].isascii() or not parts[5].isdecimal():
+                    raise ValueError("回放位置无效")
+                return self.reply(200, lab.inspect(parts[4], int(parts[5])))
             if path.startswith("/api/cases/"):
                 db.export(self.key())
                 parts = path.split("/")

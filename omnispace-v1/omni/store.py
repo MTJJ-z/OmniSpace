@@ -7,7 +7,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import predict, simulation, watching
+from . import lab, predict, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
 
@@ -33,6 +33,8 @@ def render(state, screen, revision):
         return simulation.view(state["bedroom"]) | {"revision": revision}
     if screen == "replay":
         return watching.view(state.get("replay") or watching.new_state()) | {"revision": revision}
+    if screen == "lab":
+        return lab.overview() | {"revision": revision}
     if screen == "study":
         try:
             return predict.study() | {"revision": revision}

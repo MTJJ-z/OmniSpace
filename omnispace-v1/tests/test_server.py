@@ -147,6 +147,21 @@ class HttpTests(unittest.TestCase):
         self.assertIn("spaces", self.call("/api/model"))
         self.assertGreater(len(self.call("/spatial/three.module.js")), 300000)
 
+    def test_isolated_lab_only_exports_evidence(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        self.call("/api/lab", 410)
+        self.call("/api/lab/air/dry/0", 410)
+        page = self.call("/api/lab", sid=sid)
+        self.assertEqual(page["collector"]["collector_writes"], 0)
+        data = self.call("/api/lab/air/delay/0", sid=sid)
+        self.assertEqual(len(data["rows"]), 1)
+        self.assertEqual(data["commands"], [])
+        for path in ("dry/-1", "dry/999", "unknown/1", "missing/0/1"):
+            self.call("/api/lab/air/" + path, 400, sid=sid)
+        self.call("/api/action", 400, dict(screen="lab", action="start", revision=0, payload={}), sid)
+        self.assertEqual(self.call("/api/bedroom", sid=sid)["revision"], 0)
+        self.assertIsNone(self.call("/api/bedroom", sid=sid)["task"])
+
     def test_invalid_requests(self):
         sid = self.call("/api/new", 201, {})["session"]
         body = dict(screen="bedroom", action="configure", revision=0, payload={})

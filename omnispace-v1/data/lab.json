@@ -1,0 +1,2225 @@
+{
+  "core": "2026.12.2",
+  "sources": {
+    "relation": "de384fe34b5c4d443982a3dba24e9ec1d677ea2069f7c7588fd0fdbffc266df9",
+    "air": "f78748c79f979c23a5887bb9d66e3c1810daab5880a6d699748611cd78096b31",
+    "capture": "67ddf1ae7a270199aa591d06766c1542a10bbcb976fd287bcfa07393f6fa8f56"
+  },
+  "table": {
+    "rows": [
+      {
+        "boot": 1,
+        "reason": "unique",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            -0.042629999999999946,
+            -0.6482650000000001
+          ],
+          "yaw": 1.570796,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.qyzl_desk",
+            "xz": [
+              0.09737005882307398,
+              -0.8282649542487049
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_a",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:04.568230+00:00",
+        "delivery": {
+          "entity": "light.qyzl_desk",
+          "payload": "ON",
+          "sent_at": "2026-12-23T15:00:04.617492+00:00",
+          "previous": "off",
+          "feedback": "on",
+          "reported_at": "2026-12-23T15:00:04.996230+00:00"
+        }
+      },
+      {
+        "boot": 1,
+        "reason": "unique",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.second",
+            "xz": [
+              0.23314067164010016,
+              -0.6162087396570017
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:06.292501+00:00",
+        "delivery": {
+          "entity": "light.second",
+          "payload": "ON",
+          "sent_at": "2026-12-23T15:00:06.415196+00:00",
+          "previous": "off",
+          "feedback": "on",
+          "reported_at": "2026-12-23T15:00:06.757668+00:00"
+        }
+      },
+      {
+        "boot": 1,
+        "reason": "no_light",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:07.352882+00:00"
+      },
+      {
+        "boot": 1,
+        "reason": "ambiguous",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.qyzl_desk",
+            "xz": [
+              0.23314067164010016,
+              -0.6162087396570017
+            ]
+          },
+          {
+            "id": "light.second",
+            "xz": [
+              -0.07927423304385378,
+              -0.4373318900332565
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:08.012655+00:00"
+      },
+      {
+        "boot": 1,
+        "reason": "unavailable",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.second",
+            "xz": [
+              0.23314067164010016,
+              -0.6162087396570017
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:08.788114+00:00"
+      },
+      {
+        "boot": 1,
+        "reason": "unbound_room",
+        "area": null,
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:09.379200+00:00"
+      },
+      {
+        "boot": 1,
+        "reason": "unique",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.second",
+            "xz": [
+              0.23314067164010016,
+              -0.6162087396570017
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:10.855148+00:00",
+        "delivery": {
+          "entity": "light.second",
+          "payload": "ON",
+          "sent_at": "2026-12-23T15:00:10.899912+00:00",
+          "previous": "off",
+          "feedback": "on",
+          "reported_at": "2026-12-23T15:00:11.281570+00:00"
+        }
+      },
+      {
+        "boot": 2,
+        "reason": "unique",
+        "area": "study",
+        "table": {
+          "id": "furniture:living-table",
+          "xz": [
+            0.007370000000000057,
+            -0.6482650000000001
+          ],
+          "yaw": 0.52,
+          "size": [
+            1.04,
+            0.68
+          ]
+        },
+        "lights": [
+          {
+            "id": "light.second",
+            "xz": [
+              0.23314067164010016,
+              -0.6162087396570017
+            ]
+          }
+        ],
+        "source": "sensor.qyzl_b",
+        "before": 23.0,
+        "after": 29.0,
+        "trigger_at": "2026-12-23T15:00:35.284113+00:00",
+        "delivery": {
+          "entity": "light.second",
+          "payload": "ON",
+          "sent_at": "2026-12-23T15:00:35.324332+00:00",
+          "previous": "off",
+          "feedback": "on",
+          "reported_at": "2026-12-23T15:00:35.758263+00:00"
+        }
+      }
+    ],
+    "boots": 2,
+    "commands": 4,
+    "rejected": [
+      "stale_observation",
+      "wrong_area",
+      "missing_temperature"
+    ],
+    "sha256": "a40869822bb40bb061146d9c2090b48f5dc913fd5ef586962de755d436dff47d",
+    "final_sha256": "a40869822bb40bb061146d9c2090b48f5dc913fd5ef586962de755d436dff47d"
+  },
+  "air": {
+    "sha256": "67d3c9a9ef76c538c73d0b19aebba8c2b9c6c4b2c017d02e051af6b68f367a0d",
+    "identity_retained": true,
+    "restart_commands": 0,
+    "closed_commands": [
+      "ON",
+      "OFF"
+    ],
+    "closed_feedback": [
+      "OFF",
+      "ON",
+      "OFF"
+    ],
+    "browser_seconds_per_minute": 3
+  },
+  "capture": {
+    "core": "2026.12.2",
+    "python": "3.14.10",
+    "origin": "isolated_ha",
+    "channels": [
+      "sensor.air_humidity",
+      "sensor.air_mist_power",
+      "switch.air_mist"
+    ],
+    "purposes": [
+      "replay",
+      "state"
+    ],
+    "scenarios": {
+      "dry": {
+        "cuts": [
+          {
+            "id": "cursor0",
+            "time": 1798045465,
+            "frozen": 1798045465.0202951,
+            "mark": 4,
+            "count": 3,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "21b1a9a892c17fa9b8f1f55ac292fe4ed2f9afb2f371cba6db6e43467b4e1847"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "5029d405528b2634b48aff01d8851f896c82f6e316b8f01f69fa367299c3ea63"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258"
+              }
+            }
+          },
+          {
+            "id": "cursor1",
+            "time": 1798045466,
+            "frozen": 1798045466.0588024,
+            "mark": 6,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "f1f63086c697af159b5189a899b871f12e0b04fe885f69b34d1413eda8ec48bd"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "5029d405528b2634b48aff01d8851f896c82f6e316b8f01f69fa367299c3ea63"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258"
+              }
+            }
+          },
+          {
+            "id": "cursor2",
+            "time": 1798045467,
+            "frozen": 1798045467.0879295,
+            "mark": 8,
+            "count": 5,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 42.0,
+                "validity": "valid",
+                "event": "dcd8dc46c56907d6b8dd18569a73c4ca533e76ad6f95bdafb4adb67443f8978e"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "5029d405528b2634b48aff01d8851f896c82f6e316b8f01f69fa367299c3ea63"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258"
+              }
+            }
+          },
+          {
+            "id": "cursor3",
+            "time": 1798045468,
+            "frozen": 1798045468.0823765,
+            "mark": 10,
+            "count": 6,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "d337ba092360d6a3728fd96f06551e605ce2e8e8dac61b419e85516606038a1b"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "5029d405528b2634b48aff01d8851f896c82f6e316b8f01f69fa367299c3ea63"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258"
+              }
+            }
+          },
+          {
+            "id": "cursor4",
+            "time": 1798045469,
+            "frozen": 1798045469.1410475,
+            "mark": 12,
+            "count": 7,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "d337ba092360d6a3728fd96f06551e605ce2e8e8dac61b419e85516606038a1b"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258"
+              }
+            }
+          },
+          {
+            "id": "cursor5",
+            "time": 1798045469,
+            "frozen": 1798045469.1770642,
+            "mark": 14,
+            "count": 8,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "d337ba092360d6a3728fd96f06551e605ce2e8e8dac61b419e85516606038a1b"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor6",
+            "time": 1798045470,
+            "frozen": 1798045470.1809387,
+            "mark": 16,
+            "count": 9,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 41.0,
+                "validity": "valid",
+                "event": "ea527e27a39299a85972ba975f383c1b1a1acd3424f2383bfc9d4bd6b74f9400"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor7",
+            "time": 1798045471,
+            "frozen": 1798045471.271726,
+            "mark": 18,
+            "count": 10,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 43.0,
+                "validity": "valid",
+                "event": "b07f2d169e3aaa549bba9e23e655db607a66a1c3672bb9471b8502c752e4189f"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor8",
+            "time": 1798045472,
+            "frozen": 1798045472.2227986,
+            "mark": 20,
+            "count": 11,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "a7698b03ceb77fc9f9430b2dbe005883512f4b53b4fa6a46afcdbb2caf7717e7"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor9",
+            "time": 1798045473,
+            "frozen": 1798045473.2678912,
+            "mark": 22,
+            "count": 12,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 47.0,
+                "validity": "valid",
+                "event": "11c0228b6e70b8a1a5b3d284436f1be9bf06955fe3e0194508545dda81ace708"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor10",
+            "time": 1798045474,
+            "frozen": 1798045474.2360148,
+            "mark": 24,
+            "count": 13,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 49.0,
+                "validity": "valid",
+                "event": "b89288ed4bfe177171deef737bf27fb8a5bbc5b47bd311cc670e62de0ee65c34"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor11",
+            "time": 1798045475,
+            "frozen": 1798045475.2292998,
+            "mark": 26,
+            "count": 14,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 51.0,
+                "validity": "valid",
+                "event": "b3e72857f30f0dbace1e1419f686e68372f382f4f90740b78a3ecea2d900ac23"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor12",
+            "time": 1798045476,
+            "frozen": 1798045476.2425385,
+            "mark": 28,
+            "count": 15,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 53.0,
+                "validity": "valid",
+                "event": "ff93bc47cd27eef18133d1305a12dab180958ec64f4f2dd66877deeb7572e6ed"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor13",
+            "time": 1798045477,
+            "frozen": 1798045477.2488976,
+            "mark": 30,
+            "count": 16,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 55.0,
+                "validity": "valid",
+                "event": "acbba4705d242740231deaa9aa41b1d19c02210c0e10d0f3e8d4998607ab082e"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor14",
+            "time": 1798045478,
+            "frozen": 1798045478.2480652,
+            "mark": 32,
+            "count": 17,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "dba9b504292f245d73282a7e9d46123ae795fc0017173e9d552f748ba2209217"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor15",
+            "time": 1798045479,
+            "frozen": 1798045479.298146,
+            "mark": 34,
+            "count": 18,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "dba9b504292f245d73282a7e9d46123ae795fc0017173e9d552f748ba2209217"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab"
+              }
+            }
+          },
+          {
+            "id": "cursor16",
+            "time": 1798045479,
+            "frozen": 1798045479.3487065,
+            "mark": 36,
+            "count": 19,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "dba9b504292f245d73282a7e9d46123ae795fc0017173e9d552f748ba2209217"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "entity": "sensor.air_humidity",
+            "state": "48",
+            "observed": 1798045462.624395,
+            "occurred": 1798045463.738642,
+            "received": 1798045464.9892385,
+            "journal_second": 1798045464,
+            "event": "21b1a9a892c17fa9b8f1f55ac292fe4ed2f9afb2f371cba6db6e43467b4e1847",
+            "baseline": true,
+            "available": 1798045465.0120595
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045462.631816,
+            "occurred": 1798045463.7408724,
+            "received": 1798045464.9892385,
+            "journal_second": 1798045464,
+            "event": "47f37599762316bc78cd6a0a8d738dee11a5da3e5e58e49b997dca522f816258",
+            "baseline": true,
+            "available": 1798045465.0120595
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045462.6157656,
+            "occurred": 1798045463.7449012,
+            "received": 1798045464.9892385,
+            "journal_second": 1798045464,
+            "event": "5029d405528b2634b48aff01d8851f896c82f6e316b8f01f69fa367299c3ea63",
+            "baseline": true,
+            "available": 1798045465.0120595
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045466.0400105,
+            "occurred": 1798045466.0407073,
+            "received": 1798045466.0420103,
+            "journal_second": 1798045466,
+            "event": "f1f63086c697af159b5189a899b871f12e0b04fe885f69b34d1413eda8ec48bd",
+            "baseline": false,
+            "available": 1798045466.0543346
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "42",
+            "observed": 1798045467.0564523,
+            "occurred": 1798045467.0617154,
+            "received": 1798045467.0655663,
+            "journal_second": 1798045467,
+            "event": "dcd8dc46c56907d6b8dd18569a73c4ca533e76ad6f95bdafb4adb67443f8978e",
+            "baseline": false,
+            "available": 1798045467.0724404
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "39",
+            "observed": 1798045468.067813,
+            "occurred": 1798045468.0692763,
+            "received": 1798045468.0710654,
+            "journal_second": 1798045468,
+            "event": "d337ba092360d6a3728fd96f06551e605ce2e8e8dac61b419e85516606038a1b",
+            "baseline": false,
+            "available": 1798045468.0791028
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "on",
+            "observed": 1798045469.1221216,
+            "occurred": 1798045469.1257024,
+            "received": 1798045469.1268988,
+            "journal_second": 1798045469,
+            "event": "7879a1ced3c48bcaa26714cf780cff62baf6e9b6cfae26e9f102aacc5369c14e",
+            "baseline": false,
+            "available": 1798045469.1323028
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "25",
+            "observed": 1798045469.1264472,
+            "occurred": 1798045469.1688342,
+            "received": 1798045469.1695366,
+            "journal_second": 1798045469,
+            "event": "e4bfbfd2f67ebed2eead55e5cc53a9638b387e725485ca7a3b3e13990c4cddab",
+            "baseline": false,
+            "available": 1798045469.1723483
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "41",
+            "observed": 1798045470.1690025,
+            "occurred": 1798045470.16997,
+            "received": 1798045470.1708992,
+            "journal_second": 1798045470,
+            "event": "ea527e27a39299a85972ba975f383c1b1a1acd3424f2383bfc9d4bd6b74f9400",
+            "baseline": false,
+            "available": 1798045470.1785543
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "43",
+            "observed": 1798045471.186101,
+            "occurred": 1798045471.202001,
+            "received": 1798045471.2128723,
+            "journal_second": 1798045471,
+            "event": "b07f2d169e3aaa549bba9e23e655db607a66a1c3672bb9471b8502c752e4189f",
+            "baseline": false,
+            "available": 1798045471.2501266
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045472.2040112,
+            "occurred": 1798045472.2049134,
+            "received": 1798045472.206686,
+            "journal_second": 1798045472,
+            "event": "a7698b03ceb77fc9f9430b2dbe005883512f4b53b4fa6a46afcdbb2caf7717e7",
+            "baseline": false,
+            "available": 1798045472.211343
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "47",
+            "observed": 1798045473.2091973,
+            "occurred": 1798045473.217364,
+            "received": 1798045473.2438154,
+            "journal_second": 1798045473,
+            "event": "11c0228b6e70b8a1a5b3d284436f1be9bf06955fe3e0194508545dda81ace708",
+            "baseline": false,
+            "available": 1798045473.254058
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "49",
+            "observed": 1798045474.21533,
+            "occurred": 1798045474.21631,
+            "received": 1798045474.2194324,
+            "journal_second": 1798045474,
+            "event": "b89288ed4bfe177171deef737bf27fb8a5bbc5b47bd311cc670e62de0ee65c34",
+            "baseline": false,
+            "available": 1798045474.2243657
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "51",
+            "observed": 1798045475.2206984,
+            "occurred": 1798045475.221558,
+            "received": 1798045475.222539,
+            "journal_second": 1798045475,
+            "event": "b3e72857f30f0dbace1e1419f686e68372f382f4f90740b78a3ecea2d900ac23",
+            "baseline": false,
+            "available": 1798045475.226448
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "53",
+            "observed": 1798045476.2253175,
+            "occurred": 1798045476.2272289,
+            "received": 1798045476.2288458,
+            "journal_second": 1798045476,
+            "event": "ff93bc47cd27eef18133d1305a12dab180958ec64f4f2dd66877deeb7572e6ed",
+            "baseline": false,
+            "available": 1798045476.2367027
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "55",
+            "observed": 1798045477.2286797,
+            "occurred": 1798045477.229504,
+            "received": 1798045477.2335107,
+            "journal_second": 1798045477,
+            "event": "acbba4705d242740231deaa9aa41b1d19c02210c0e10d0f3e8d4998607ab082e",
+            "baseline": false,
+            "available": 1798045477.243358
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "57",
+            "observed": 1798045478.234372,
+            "occurred": 1798045478.2353897,
+            "received": 1798045478.2381527,
+            "journal_second": 1798045478,
+            "event": "dba9b504292f245d73282a7e9d46123ae795fc0017173e9d552f748ba2209217",
+            "baseline": false,
+            "available": 1798045478.2430384
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045479.2841241,
+            "occurred": 1798045479.2850668,
+            "received": 1798045479.2854238,
+            "journal_second": 1798045479,
+            "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0",
+            "baseline": false,
+            "available": 1798045479.2893023
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045479.2849889,
+            "occurred": 1798045479.3283887,
+            "received": 1798045479.3287446,
+            "journal_second": 1798045479,
+            "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d",
+            "baseline": false,
+            "available": 1798045479.3388112
+          }
+        ],
+        "commands": [
+          {
+            "value": "ON",
+            "time": 1798045468.119143
+          },
+          {
+            "value": "OFF",
+            "time": 1798045478.280208
+          }
+        ],
+        "end": 1798045479.351314,
+        "duplicates_discarded": 19
+      },
+      "silent": {
+        "cuts": [
+          {
+            "id": "cursor0",
+            "time": 1798045479,
+            "frozen": 1798045479.5921018,
+            "mark": 4,
+            "count": 3,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "0bb28769575e95da5010cfeb38c249834915da7fb4236e58d7a2fe170e886c2f"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          },
+          {
+            "id": "cursor1",
+            "time": 1798045480,
+            "frozen": 1798045480.6087554,
+            "mark": 6,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "d56fc7986be860115d385f38f4ba1e8a4911dd4f03a38fec918a8d10f281a107"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          },
+          {
+            "id": "cursor2",
+            "time": 1798045481,
+            "frozen": 1798045481.625581,
+            "mark": 8,
+            "count": 5,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 42.0,
+                "validity": "valid",
+                "event": "670c5665657e4cbb2c14eaa47e44b40f7e1d002a0831a986d895dbbdbcd0931b"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          },
+          {
+            "id": "cursor3",
+            "time": 1798045482,
+            "frozen": 1798045482.62339,
+            "mark": 10,
+            "count": 6,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "e67397fbf0dffd2a47c74f491212cac18d04ab81840c32c2af72c7d0dab5802d"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          },
+          {
+            "id": "cursor4",
+            "time": 1798045489,
+            "frozen": 1798045489.7438722,
+            "mark": 11,
+            "count": 6,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "e67397fbf0dffd2a47c74f491212cac18d04ab81840c32c2af72c7d0dab5802d"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "entity": "sensor.air_humidity",
+            "state": "48",
+            "observed": 1798045479.4136097,
+            "occurred": 1798045479.4153533,
+            "received": 1798045479.5738857,
+            "journal_second": 1798045479,
+            "event": "0bb28769575e95da5010cfeb38c249834915da7fb4236e58d7a2fe170e886c2f",
+            "baseline": true,
+            "available": 1798045479.587537
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045479.2849889,
+            "occurred": 1798045479.3283887,
+            "received": 1798045479.5738857,
+            "journal_second": 1798045479,
+            "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d",
+            "baseline": true,
+            "available": 1798045479.587537
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045479.2841241,
+            "occurred": 1798045479.2850668,
+            "received": 1798045479.5738857,
+            "journal_second": 1798045479,
+            "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0",
+            "baseline": true,
+            "available": 1798045479.587537
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045480.5994098,
+            "occurred": 1798045480.6002827,
+            "received": 1798045480.6013408,
+            "journal_second": 1798045480,
+            "event": "d56fc7986be860115d385f38f4ba1e8a4911dd4f03a38fec918a8d10f281a107",
+            "baseline": false,
+            "available": 1798045480.6048074
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "42",
+            "observed": 1798045481.6058142,
+            "occurred": 1798045481.6073794,
+            "received": 1798045481.608219,
+            "journal_second": 1798045481,
+            "event": "670c5665657e4cbb2c14eaa47e44b40f7e1d002a0831a986d895dbbdbcd0931b",
+            "baseline": false,
+            "available": 1798045481.6124961
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "39",
+            "observed": 1798045482.609256,
+            "occurred": 1798045482.6100354,
+            "received": 1798045482.6120336,
+            "journal_second": 1798045482,
+            "event": "e67397fbf0dffd2a47c74f491212cac18d04ab81840c32c2af72c7d0dab5802d",
+            "baseline": false,
+            "available": 1798045482.618504
+          }
+        ],
+        "commands": [
+          {
+            "value": "ON",
+            "time": 1798045482.652093
+          }
+        ],
+        "end": 1798045489.7438838,
+        "duplicates_discarded": 6
+      },
+      "offline": {
+        "cuts": [
+          {
+            "id": "cursor0",
+            "time": 1798045489,
+            "frozen": 1798045489.9358354,
+            "mark": 4,
+            "count": 3,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "83a43ca54b11d9f3735f443995545d1a4c039314dca4e2c076f52b192e0fa682"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d"
+              }
+            }
+          },
+          {
+            "id": "cursor1",
+            "time": 1798045490,
+            "frozen": 1798045490.0559537,
+            "mark": 6,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "83a43ca54b11d9f3735f443995545d1a4c039314dca4e2c076f52b192e0fa682"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          },
+          {
+            "id": "cursor2",
+            "time": 1798045490,
+            "frozen": 1798045490.0682046,
+            "mark": 8,
+            "count": 5,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "83a43ca54b11d9f3735f443995545d1a4c039314dca4e2c076f52b192e0fa682"
+              },
+              "switch.air_mist": {
+                "value": null,
+                "validity": "missing",
+                "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          },
+          {
+            "id": "cursor3",
+            "time": 1798045490,
+            "frozen": 1798045490.9626522,
+            "mark": 10,
+            "count": 6,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "c126d89ed5542f3646b4266782ae6f7e7c5a0b0348bda18f60b75ded163509ca"
+              },
+              "switch.air_mist": {
+                "value": null,
+                "validity": "missing",
+                "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          },
+          {
+            "id": "cursor4",
+            "time": 1798045491,
+            "frozen": 1798045491.9583294,
+            "mark": 12,
+            "count": 7,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 42.0,
+                "validity": "valid",
+                "event": "93da0746b3a937bfea77af15f40269cf6bfec4b65a870d990f02c97e46180a46"
+              },
+              "switch.air_mist": {
+                "value": null,
+                "validity": "missing",
+                "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          },
+          {
+            "id": "cursor5",
+            "time": 1798045492,
+            "frozen": 1798045492.968404,
+            "mark": 14,
+            "count": 8,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "a10d30951fcf9daec1c333915b775008bd1591131a23518f3ae53380319cca88"
+              },
+              "switch.air_mist": {
+                "value": null,
+                "validity": "missing",
+                "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          },
+          {
+            "id": "cursor6",
+            "time": 1798045493,
+            "frozen": 1798045493.9743023,
+            "mark": 15,
+            "count": 8,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "a10d30951fcf9daec1c333915b775008bd1591131a23518f3ae53380319cca88"
+              },
+              "switch.air_mist": {
+                "value": null,
+                "validity": "missing",
+                "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d"
+              },
+              "sensor.air_mist_power": {
+                "value": null,
+                "validity": "missing",
+                "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "entity": "sensor.air_humidity",
+            "state": "48",
+            "observed": 1798045489.7581236,
+            "occurred": 1798045489.7586575,
+            "received": 1798045489.9059594,
+            "journal_second": 1798045489,
+            "event": "83a43ca54b11d9f3735f443995545d1a4c039314dca4e2c076f52b192e0fa682",
+            "baseline": true,
+            "available": 1798045489.9272633
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045479.2849889,
+            "occurred": 1798045479.3283887,
+            "received": 1798045489.9059594,
+            "journal_second": 1798045489,
+            "event": "f0aed3d38c57965751d229cfc44956ad229b2f811b639651e4ed43702593398d",
+            "baseline": true,
+            "available": 1798045489.9272633
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045479.2841241,
+            "occurred": 1798045479.2850668,
+            "received": 1798045489.9059594,
+            "journal_second": 1798045489,
+            "event": "07d9ca41b427b634a1e98b0ee3baf25452939178f446a911679aa99852b836c0",
+            "baseline": true,
+            "available": 1798045489.9272633
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "unavailable",
+            "observed": null,
+            "occurred": 1798045489.939662,
+            "received": 1798045490.0438194,
+            "journal_second": 1798045490,
+            "event": "07df01ed7862092c9d8d2e4573fe11871b20b05182c6412ba8361f2fc54dc5e8",
+            "baseline": false,
+            "available": 1798045490.0495079
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "unavailable",
+            "observed": null,
+            "occurred": 1798045489.9398525,
+            "received": 1798045490.05608,
+            "journal_second": 1798045490,
+            "event": "6cd2d2ff43a1fbd64f71c8d5745cbda73c38377946c05399313fa7dd1d78df1d",
+            "baseline": false,
+            "available": 1798045490.0636694
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045490.9441497,
+            "occurred": 1798045490.945061,
+            "received": 1798045490.946289,
+            "journal_second": 1798045490,
+            "event": "c126d89ed5542f3646b4266782ae6f7e7c5a0b0348bda18f60b75ded163509ca",
+            "baseline": false,
+            "available": 1798045490.9502685
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "42",
+            "observed": 1798045491.9457421,
+            "occurred": 1798045491.947381,
+            "received": 1798045491.9485781,
+            "journal_second": 1798045491,
+            "event": "93da0746b3a937bfea77af15f40269cf6bfec4b65a870d990f02c97e46180a46",
+            "baseline": false,
+            "available": 1798045491.9535902
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "39",
+            "observed": 1798045492.94782,
+            "occurred": 1798045492.9487324,
+            "received": 1798045492.949735,
+            "journal_second": 1798045492,
+            "event": "a10d30951fcf9daec1c333915b775008bd1591131a23518f3ae53380319cca88",
+            "baseline": false,
+            "available": 1798045492.9588554
+          }
+        ],
+        "commands": [],
+        "end": 1798045493.9743097,
+        "duplicates_discarded": 8
+      },
+      "missing": {
+        "cuts": [
+          {
+            "id": "cursor0",
+            "time": 1798045494,
+            "frozen": 1798045494.0777323,
+            "mark": 4,
+            "count": 3,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "9ce0c10d0be222f474a5db8714ff54f93ba2d96f998d366b3ebce22bbfdb93a0"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor1",
+            "time": 1798045495,
+            "frozen": 1798045495.1188378,
+            "mark": 6,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": null,
+                "validity": "missing",
+                "event": "059d3024d20a22cee7c0f91f0cad32c63f57d10be54b0bfce3492fe9bfc8a3e0"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor2",
+            "time": 1798045496,
+            "frozen": 1798045496.1372287,
+            "mark": 7,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": null,
+                "validity": "missing",
+                "event": "059d3024d20a22cee7c0f91f0cad32c63f57d10be54b0bfce3492fe9bfc8a3e0"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "entity": "sensor.air_humidity",
+            "state": "48",
+            "observed": 1798045493.9902322,
+            "occurred": 1798045493.991907,
+            "received": 1798045494.0520039,
+            "journal_second": 1798045494,
+            "event": "9ce0c10d0be222f474a5db8714ff54f93ba2d96f998d366b3ebce22bbfdb93a0",
+            "baseline": true,
+            "available": 1798045494.0742419
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045489.9439535,
+            "occurred": 1798045493.9916558,
+            "received": 1798045494.0520039,
+            "journal_second": 1798045494,
+            "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e",
+            "baseline": true,
+            "available": 1798045494.0742419
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045493.989137,
+            "occurred": 1798045493.99176,
+            "received": 1798045494.0520039,
+            "journal_second": 1798045494,
+            "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf",
+            "baseline": true,
+            "available": 1798045494.0742419
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "unknown",
+            "observed": null,
+            "occurred": 1798045495.0874438,
+            "received": 1798045495.0883694,
+            "journal_second": 1798045495,
+            "event": "059d3024d20a22cee7c0f91f0cad32c63f57d10be54b0bfce3492fe9bfc8a3e0",
+            "baseline": false,
+            "available": 1798045495.1079462
+          }
+        ],
+        "commands": [],
+        "end": 1798045496.1372526,
+        "duplicates_discarded": 4
+      },
+      "delay": {
+        "cuts": [
+          {
+            "id": "cursor0",
+            "time": 1798045496,
+            "frozen": 1798045496.244111,
+            "mark": 4,
+            "count": 3,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 48.0,
+                "validity": "valid",
+                "event": "f96948dc44dddb9f31c08ffc25ce7aafd1498fca91babeebfbce37e2b4be3eff"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor1",
+            "time": 1798045497,
+            "frozen": 1798045497.2619953,
+            "mark": 6,
+            "count": 4,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "0a6efdb95fa20a1f9acf1954f748f0a98e551fb3a1e31832aedccd19f668e0b1"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor2",
+            "time": 1798045498,
+            "frozen": 1798045498.265718,
+            "mark": 8,
+            "count": 5,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 42.0,
+                "validity": "valid",
+                "event": "2504493a31b9a71028619a92f3dda9b5324fedccfaf2ef0400529406d82bdb1d"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor3",
+            "time": 1798045499,
+            "frozen": 1798045499.273221,
+            "mark": 10,
+            "count": 6,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "556f5f1f1c0848bd41ae45af991249aae7ae7fa00f5d3098331ad26c67ac6203"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor4",
+            "time": 1798045505,
+            "frozen": 1798045505.3036652,
+            "mark": 12,
+            "count": 7,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "556f5f1f1c0848bd41ae45af991249aae7ae7fa00f5d3098331ad26c67ac6203"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e"
+              }
+            }
+          },
+          {
+            "id": "cursor5",
+            "time": 1798045505,
+            "frozen": 1798045505.30953,
+            "mark": 14,
+            "count": 8,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 39.0,
+                "validity": "valid",
+                "event": "556f5f1f1c0848bd41ae45af991249aae7ae7fa00f5d3098331ad26c67ac6203"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor6",
+            "time": 1798045506,
+            "frozen": 1798045506.313622,
+            "mark": 16,
+            "count": 9,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 41.0,
+                "validity": "valid",
+                "event": "bcadafc0090ab6f3b8a65a0d696b4f685741ed06de1370dd480eddf1409a21bf"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor7",
+            "time": 1798045507,
+            "frozen": 1798045507.3121357,
+            "mark": 18,
+            "count": 10,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 43.0,
+                "validity": "valid",
+                "event": "6e0d3f0d29330377659d0bc35a855bfd030bddb1d3cb789e31d13c804e8d19a9"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor8",
+            "time": 1798045508,
+            "frozen": 1798045508.3149753,
+            "mark": 20,
+            "count": 11,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 45.0,
+                "validity": "valid",
+                "event": "d91d88492d9e487af20bde4bb7c2dbad03e5a32d3423afd87b1855db78ca3dbf"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor9",
+            "time": 1798045509,
+            "frozen": 1798045509.3142145,
+            "mark": 22,
+            "count": 12,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 47.0,
+                "validity": "valid",
+                "event": "eea531acbfd64cc7e3cc088a51e5d9acabef45898e5b849885bd4c1dd0cbb703"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor10",
+            "time": 1798045510,
+            "frozen": 1798045510.313205,
+            "mark": 24,
+            "count": 13,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 49.0,
+                "validity": "valid",
+                "event": "1f4bf8e4e8d50c65f3c17fa0e1ebec3bfa9bb84672082831634a2c9f9bffa41c"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor11",
+            "time": 1798045511,
+            "frozen": 1798045511.3316035,
+            "mark": 26,
+            "count": 14,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 51.0,
+                "validity": "valid",
+                "event": "acae585879abef36a41715116e7bf3d4026522af1225f202c8af4c5816e8118d"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor12",
+            "time": 1798045512,
+            "frozen": 1798045512.338344,
+            "mark": 28,
+            "count": 15,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 53.0,
+                "validity": "valid",
+                "event": "2119926ddd1b2cd7b16a7ba3c338a77c03392bfb7448608db3515f928f65f1cd"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor13",
+            "time": 1798045513,
+            "frozen": 1798045513.3494315,
+            "mark": 30,
+            "count": 16,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 55.0,
+                "validity": "valid",
+                "event": "25b39293ec51a4e4e2eefd4c42848a6fd8b76bdcfae0851d2bbf496fbed0931b"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor14",
+            "time": 1798045514,
+            "frozen": 1798045514.3566713,
+            "mark": 32,
+            "count": 17,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "8ee65f5d0b342fac430f377db3dbb4d145ced414ac16c6dbab77579ee6df10ae"
+              },
+              "switch.air_mist": {
+                "value": true,
+                "validity": "valid",
+                "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor15",
+            "time": 1798045515,
+            "frozen": 1798045515.389353,
+            "mark": 34,
+            "count": 18,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "8ee65f5d0b342fac430f377db3dbb4d145ced414ac16c6dbab77579ee6df10ae"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "d5ee8bf45da3d885f256e6dc858199eeb68915abb5525b8fe423246941da1e7f"
+              },
+              "sensor.air_mist_power": {
+                "value": 25.0,
+                "validity": "valid",
+                "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66"
+              }
+            }
+          },
+          {
+            "id": "cursor16",
+            "time": 1798045515,
+            "frozen": 1798045515.4394507,
+            "mark": 36,
+            "count": 19,
+            "readings": {
+              "sensor.air_humidity": {
+                "value": 57.0,
+                "validity": "valid",
+                "event": "8ee65f5d0b342fac430f377db3dbb4d145ced414ac16c6dbab77579ee6df10ae"
+              },
+              "switch.air_mist": {
+                "value": false,
+                "validity": "valid",
+                "event": "d5ee8bf45da3d885f256e6dc858199eeb68915abb5525b8fe423246941da1e7f"
+              },
+              "sensor.air_mist_power": {
+                "value": 0.0,
+                "validity": "valid",
+                "event": "20aba20b3fc75d30556b68c296386eb12c309a394eb7735c8b1e7f4752ee0ffa"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "entity": "sensor.air_humidity",
+            "state": "48",
+            "observed": 1798045496.1542833,
+            "occurred": 1798045496.155044,
+            "received": 1798045496.21809,
+            "journal_second": 1798045496,
+            "event": "f96948dc44dddb9f31c08ffc25ce7aafd1498fca91babeebfbce37e2b4be3eff",
+            "baseline": true,
+            "available": 1798045496.2403064
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045489.9439535,
+            "occurred": 1798045493.9916558,
+            "received": 1798045496.21809,
+            "journal_second": 1798045496,
+            "event": "edde1125513610d8cb829bfd3a8adc88c9fcb7e9db20296cb2a4a13b8611d33e",
+            "baseline": true,
+            "available": 1798045496.2403064
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045493.989137,
+            "occurred": 1798045493.99176,
+            "received": 1798045496.21809,
+            "journal_second": 1798045496,
+            "event": "2baa294bbd1bc1da3e21016e75af99cda87815320a2c6ffe23ad7c1d7eb073cf",
+            "baseline": true,
+            "available": 1798045496.2403064
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045497.2468407,
+            "occurred": 1798045497.2478285,
+            "received": 1798045497.248951,
+            "journal_second": 1798045497,
+            "event": "0a6efdb95fa20a1f9acf1954f748f0a98e551fb3a1e31832aedccd19f668e0b1",
+            "baseline": false,
+            "available": 1798045497.2566657
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "42",
+            "observed": 1798045498.2480915,
+            "occurred": 1798045498.2487895,
+            "received": 1798045498.2497444,
+            "journal_second": 1798045498,
+            "event": "2504493a31b9a71028619a92f3dda9b5324fedccfaf2ef0400529406d82bdb1d",
+            "baseline": false,
+            "available": 1798045498.2623138
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "39",
+            "observed": 1798045499.2490296,
+            "occurred": 1798045499.2498212,
+            "received": 1798045499.251816,
+            "journal_second": 1798045499,
+            "event": "556f5f1f1c0848bd41ae45af991249aae7ae7fa00f5d3098331ad26c67ac6203",
+            "baseline": false,
+            "available": 1798045499.263924
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "on",
+            "observed": 1798045505.2928123,
+            "occurred": 1798045505.294442,
+            "received": 1798045505.295045,
+            "journal_second": 1798045505,
+            "event": "c0fadc10adb05390de5d8eaf2bb45d3a96c0851a1da7f8a1395ae8f88965008a",
+            "baseline": false,
+            "available": 1798045505.3004973
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "25",
+            "observed": 1798045505.2941391,
+            "occurred": 1798045505.2947557,
+            "received": 1798045505.3038208,
+            "journal_second": 1798045505,
+            "event": "5f7b5f0121f4dab14aaf9c62571c5a397ed2570df9206573713a8c0171338f66",
+            "baseline": false,
+            "available": 1798045505.3066359
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "41",
+            "observed": 1798045506.2947583,
+            "occurred": 1798045506.295656,
+            "received": 1798045506.2984223,
+            "journal_second": 1798045506,
+            "event": "bcadafc0090ab6f3b8a65a0d696b4f685741ed06de1370dd480eddf1409a21bf",
+            "baseline": false,
+            "available": 1798045506.3073559
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "43",
+            "observed": 1798045507.2972536,
+            "occurred": 1798045507.2982008,
+            "received": 1798045507.2998304,
+            "journal_second": 1798045507,
+            "event": "6e0d3f0d29330377659d0bc35a855bfd030bddb1d3cb789e31d13c804e8d19a9",
+            "baseline": false,
+            "available": 1798045507.3041348
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "45",
+            "observed": 1798045508.298213,
+            "occurred": 1798045508.2991347,
+            "received": 1798045508.300482,
+            "journal_second": 1798045508,
+            "event": "d91d88492d9e487af20bde4bb7c2dbad03e5a32d3423afd87b1855db78ca3dbf",
+            "baseline": false,
+            "available": 1798045508.311211
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "47",
+            "observed": 1798045509.3000789,
+            "occurred": 1798045509.3023093,
+            "received": 1798045509.3046522,
+            "journal_second": 1798045509,
+            "event": "eea531acbfd64cc7e3cc088a51e5d9acabef45898e5b849885bd4c1dd0cbb703",
+            "baseline": false,
+            "available": 1798045509.311327
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "49",
+            "observed": 1798045510.3040261,
+            "occurred": 1798045510.3048224,
+            "received": 1798045510.3057718,
+            "journal_second": 1798045510,
+            "event": "1f4bf8e4e8d50c65f3c17fa0e1ebec3bfa9bb84672082831634a2c9f9bffa41c",
+            "baseline": false,
+            "available": 1798045510.3094418
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "51",
+            "observed": 1798045511.3088324,
+            "occurred": 1798045511.3102677,
+            "received": 1798045511.3143644,
+            "journal_second": 1798045511,
+            "event": "acae585879abef36a41715116e7bf3d4026522af1225f202c8af4c5816e8118d",
+            "baseline": false,
+            "available": 1798045511.3225167
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "53",
+            "observed": 1798045512.320447,
+            "occurred": 1798045512.3212328,
+            "received": 1798045512.32479,
+            "journal_second": 1798045512,
+            "event": "2119926ddd1b2cd7b16a7ba3c338a77c03392bfb7448608db3515f928f65f1cd",
+            "baseline": false,
+            "available": 1798045512.3309019
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "55",
+            "observed": 1798045513.3275137,
+            "occurred": 1798045513.3289814,
+            "received": 1798045513.3301218,
+            "journal_second": 1798045513,
+            "event": "25b39293ec51a4e4e2eefd4c42848a6fd8b76bdcfae0851d2bbf496fbed0931b",
+            "baseline": false,
+            "available": 1798045513.3403776
+          },
+          {
+            "entity": "sensor.air_humidity",
+            "state": "57",
+            "observed": 1798045514.3373277,
+            "occurred": 1798045514.3381937,
+            "received": 1798045514.341019,
+            "journal_second": 1798045514,
+            "event": "8ee65f5d0b342fac430f377db3dbb4d145ced414ac16c6dbab77579ee6df10ae",
+            "baseline": false,
+            "available": 1798045514.347458
+          },
+          {
+            "entity": "switch.air_mist",
+            "state": "off",
+            "observed": 1798045515.3819454,
+            "occurred": 1798045515.3828764,
+            "received": 1798045515.383294,
+            "journal_second": 1798045515,
+            "event": "d5ee8bf45da3d885f256e6dc858199eeb68915abb5525b8fe423246941da1e7f",
+            "baseline": false,
+            "available": 1798045515.3866293
+          },
+          {
+            "entity": "sensor.air_mist_power",
+            "state": "0",
+            "observed": 1798045515.3828018,
+            "occurred": 1798045515.42461,
+            "received": 1798045515.4255683,
+            "journal_second": 1798045515,
+            "event": "20aba20b3fc75d30556b68c296386eb12c309a394eb7735c8b1e7f4752ee0ffa",
+            "baseline": false,
+            "available": 1798045515.4354968
+          }
+        ],
+        "commands": [
+          {
+            "value": "ON",
+            "time": 1798045499.292021
+          },
+          {
+            "value": "OFF",
+            "time": 1798045514.380926
+          }
+        ],
+        "end": 1798045515.4415054,
+        "duplicates_discarded": 19
+      }
+    },
+    "topology": 1,
+    "bindings": [
+      {
+        "entity": "sensor.air_humidity",
+        "registry": [
+          "sensor",
+          "mqtt",
+          "air_humidity"
+        ],
+        "node": "ha/520f72bb56cfc6dd57bff4f6aa196951",
+        "feature": "humidity",
+        "target": "room:living",
+        "unit": "%",
+        "ttl": 120
+      },
+      {
+        "entity": "switch.air_mist",
+        "registry": [
+          "switch",
+          "mqtt",
+          "air_mist"
+        ],
+        "node": "ha/76cf1709d80c9d488e23b40b27934afb",
+        "feature": "mist",
+        "target": null,
+        "unit": null,
+        "ttl": 120
+      },
+      {
+        "entity": "sensor.air_mist_power",
+        "registry": [
+          "sensor",
+          "mqtt",
+          "air_mist_power"
+        ],
+        "node": "ha/76cf1709d80c9d488e23b40b27934afb",
+        "feature": "power",
+        "target": null,
+        "unit": "W",
+        "ttl": 120
+      }
+    ],
+    "rule_sha256": "67d3c9a9ef76c538c73d0b19aebba8c2b9c6c4b2c017d02e051af6b68f367a0d",
+    "subscriptions": "subscribe_entities",
+    "collector_role": "system-read-only",
+    "collector_writes": 0,
+    "optional_errors": [
+      "homeassistant.components.analytics",
+      "homeassistant.components.marketplace"
+    ]
+  }
+}
