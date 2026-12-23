@@ -1,0 +1,261 @@
+.rareGrid {
+  align-items: stretch;
+}
+.rareGrid p,
+.rareLive p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 12px 0;
+}
+.rareGrid p.note,
+.rareLive p.note {
+  font-size: 13px;
+}
+.rareMode {
+  margin-block: 18px 14px;
+}
+.rareMeasure {
+  padding: 18px;
+  background: #f3f7f4;
+  border-radius: 14px;
+}
+.rareFit,
+.rareSummary {
+  display: grid;
+  gap: 16px 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 15px;
+}
+.rareSummary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rareGrid strong,
+.rareCurrent strong {
+  display: block;
+  font-weight: 650;
+  font-size: clamp(22px, 2vw, 28px);
+  margin: 5px 0;
+  letter-spacing: -0.035em;
+}
+.rareFit strong {
+  font-size: 20px;
+}
+.rareGrid small {
+  line-height: 1.4;
+}
+.rareStack {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 5px;
+  display: flex;
+  margin-top: 18px;
+}
+.rareGrid i.tp {
+  background: #178075;
+}
+.rareGrid i.fp {
+  background: #dba05c;
+}
+.rareGrid i.missed_evidence {
+  background: repeating-linear-gradient(-45deg, #c2ccce 0 4px, #d8dedf 4px 7px);
+}
+.rareLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+  font-size: 13px;
+}
+.rareLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 6px;
+}
+.rareEmpty {
+  margin-top: 14px;
+  color: #855528;
+  font-size: 14px;
+}
+.rareMethod {
+  margin-block: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.rareRank button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  display: grid;
+  grid-template-columns: minmax(148px, 1.45fr) minmax(52px, 1fr) 74px;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.rareRank button[aria-pressed="true"] {
+  background: #ebf5f1;
+  border-color: #abd5c9;
+}
+.rareRank button:hover {
+  background: #f0f6f3;
+}
+.rareRank button > i {
+  border-radius: 10px;
+  height: 9px;
+  overflow: hidden;
+  background: #e4ece9;
+}
+.rareRank button > i > i {
+  display: block;
+  background: #76ab9e;
+  height: 100%;
+  border-radius: 10px;
+}
+.rareRank button[aria-pressed="true"] > i > i {
+  background: #16796e;
+}
+.rareRank button > b {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rareRank em {
+  font-size: 11px;
+  font-style: normal;
+  display: inline-block;
+  padding: 3px 6px;
+  background: #236e63;
+  color: white;
+  border-radius: 4px;
+}
+.rareLive {
+  margin-top: 20px;
+}
+.rareLive a {
+  color: #12665c;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.rareCurrent {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  margin-bottom: 20px;
+}
+.rareCurrent > div:first-child {
+  min-width: 160px;
+}
+.rareCurrent p.note {
+  margin: 6px 0;
+}
+.rareNights {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+}
+.rareNights li {
+  border: 1px solid var(--line);
+  padding: 15px 12px;
+  border-radius: 10px;
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.rareNights strong {
+  font-size: 19px;
+}
+.rareNights .picked {
+  color: #12665c;
+  border-color: #90caba;
+  background: #ebf6f2;
+}
+.rareNights .pending {
+  background: #f7f9f7;
+  color: var(--muted);
+  border-style: dashed;
+  align-content: start;
+}
+@media (max-width: 1050px) {
+  .rareNights {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .rareCurrent {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rareNights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .rareFit strong {
+    font-size: 18px;
+  }
+  .rareGrid .studyLine {
+    align-items: flex-start;
+  }
+  .rareGrid .filter {
+    max-width: 100%;
+    gap: 7px;
+  }
+  .rareGrid .filter span {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 520px) {
+  .rareNights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rareData .rareFit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rareRank button {
+    padding: 9px 6px;
+    gap: 6px;
+    grid-template-columns: minmax(99px, 1.3fr) minmax(24px, 1fr) 58px;
+    font-size: 13px;
+  }
+  .rareRank button > b {
+    font-size: 13px;
+  }
+  .rareMeasure {
+    padding: 12px;
+  }
+  .rareGrid .studyLine {
+    flex-wrap: wrap;
+  }
+  .rareGrid .studyLine h2 {
+    font-size: 19px;
+  }
+  .rareGrid .note {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 355px) {
+  .rareMeasure small {
+    font-size: 12px;
+  }
+  .rareGrid .rareMode select {
+    padding-left: 6px;
+    font-size: 13px;
+  }
+  .rareData .rareFit strong {
+    font-size: 17px;
+  }
+}

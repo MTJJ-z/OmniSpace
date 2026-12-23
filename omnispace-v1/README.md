@@ -22,6 +22,7 @@ python start.py
 2. 点「看完七晚」，进入第二周。模拟询问一次，次日补答并勾选本人确认。周三开播时距洗完已 6 分钟，周四为 2 分钟。可选择「这次不用」，或到点复查。影子建议只留在界面，不对外发送。
 3. 点成员按钮可更换身份、设置提问预算、撤销或清除个人记忆。点「H-07 证据」独立比较送达、未答和次日评价。例子中的时间、设备回报和家庭均为合成数据。
 4. 在 [模型实测](http://127.0.0.1:3000/#study) 选择候选、任务和家庭分组。可把模型或部分遮挡带回当前回放。模型不能更改事实、权限和实际分支。
+5. 打开[两小时专题](http://127.0.0.1:3000/#study/rare)，查看取暖持续或中途重开的预测。切到 0.5 门槛，看漏报怎样变化。再对照每户每七晚一个名额的离线复核。在七晚回放中改变取暖状态，再回来比较各模型当前的估计。晚些时候的改动不能倒写开播判断。专题不会发送提醒。独立划分、封存和复跑见[实验协议](experiments/rare/README.md)。
 
 可直接使用随包参数和最终评估摘要，无需训练。完整复验见 [合成时序协议](experiments/README.md) 和 [自包含训练笔记本](notebooks/OmniSpace-study.ipynb)。开封后的分数只用于报告，后续新实验须另留新的测试家庭和时间。
 
@@ -38,6 +39,7 @@ python tools/race_browser.py --out runs/fast-click
 python tools/replay_browser.py --out runs/replay-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
+python tools/rare_browser.py --out runs/rare-browser
 ```
 
 房间、物品和注册设备以同一种只读方式查询。没有设备绑定的家具仍有身份。连通只能证明有通道，不能用于推断目的地或控制权限。样例中所有家庭、人员、观测和设备均为模拟数据，禁止用于无人值守或安全关键控制。

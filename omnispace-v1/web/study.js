@@ -1,8 +1,10 @@
 import { $, esc, icon, sheet, jsonBlock } from "./common.js"
 import { duration, edges, names, options, policyNames, prob, row, tasks } from "./learning.js"
 
+import { rareBoard, rareProtocol, rareListener } from "./rare.js"
+
 const splits = { test_time: "同户 · 后续日期", test_unseen: "全新家庭" }
-const tabs = { state: "状态预测", mask: "关系与遮挡", agent: "询问与记忆" }
+const tabs = { state: "状态预测", mask: "关系与遮挡", agent: "询问与记忆", rare: "两小时" }
 const segments = {
   all: "全部时点",
   first_night: "首晚",
@@ -325,7 +327,10 @@ function policy(r, c) {
 export async function mount(root, initial, send) {
   let r = initial
   const c = {
-    view: "state",
+    view: location.hash === "#study/rare" ? "rare" : "state",
+    rareMode: "review",
+    rareMetric: "hit",
+    rareModel: r.rare?.choice?.selected ?? "compact",
     split: "test_unseen",
     model: r.default,
     pair: "ordinal_trees - object_gate",
@@ -341,13 +346,22 @@ export async function mount(root, initial, send) {
   }
   root.classList.add("studyRoot")
   function draw() {
-    const partition = r.partitions[c.split]
+    const rare = c.view === "rare"
+    const group = r.rare?.results?.[c.split]?.overall[c.rareModel]
+    const subtitle = rare
+      ? "两小时专题 · 独立合成家庭 · 仅做离线复核"
+      : `${r.order.length} 种方法 · 合成时序 · 验证后锁定选择，最终测试只做评估`
+    const partition = rare
+      ? group
+        ? { families: r.rare.households[c.split], count: group.known + group.missing }
+        : null
+      : r.partitions[c.split]
     const active = document.activeElement
     const focus = active instanceof HTMLElement && root.contains(active) ? active : null
-    root.innerHTML = `<div class="title"><div><h1>模型实测</h1><p>${r.order.length} 种方法 · 合成时序 · 验证后锁定选择，最终测试只做评估</p></div>
+    root.innerHTML = `<div class="title"><div><h1>模型实测</h1><p>${subtitle}</p></div>
    <button class="outline" data-study="protocol">${icon("info", 16)}实验方法</button></div>
-   <div class="reportBar">${choice("view", tabs, c.view)}<div><small>${partition.families} 户 · ${integer(partition.count)} 个时点</small>${choice("split", splits, c.split)}</div></div>
-   ${{ state: board, mask: probe, agent: policy }[c.view](r, c)}`
+   <div class="reportBar">${choice("view", tabs, c.view)}<div><small>${partition ? integer(partition.families) + " 户 · " + integer(partition.count) + " 个时点" : ""}</small>${choice("split", splits, c.split)}</div></div>
+   ${rare ? rareBoard(r.rare, c) : { state: board, mask: probe, agent: policy }[c.view](r, c)}`
     if (focus?.id) $("#" + focus.id, root)?.focus({ preventScroll: true })
     else if (focus?.dataset) {
       const attr = Object.keys(focus.dataset)[0]
@@ -356,7 +370,14 @@ export async function mount(root, initial, send) {
   }
   async function listener(el) {
     const d = el.dataset
-    if (d.study === "protocol") return protocol(r)
+    if (d.study === "protocol") return c.view === "rare" ? rareProtocol(r.rare) : protocol(r)
+    if (d.study === "rare-detail") return rareListener(r.rare, c)
+    if (d.rare) {
+      c.rareModel = d.rare
+      draw()
+      return
+    }
+    if (d.view) window.history.replaceState(null, "", d.view === "rare" ? "#study/rare" : "#study")
     if (d.study === "model") return modelSheet(r, c)
     if (d.study === "apply") {
       const mask = c.view === "mask"
@@ -374,7 +395,19 @@ export async function mount(root, initial, send) {
       }
   }
   function change(el) {
-    if (["sort", "pair", "task", "axis", "algorithm", "question"].includes(el.id)) {
+    if (
+      [
+        "sort",
+        "pair",
+        "task",
+        "axis",
+        "algorithm",
+        "question",
+        "rareMode",
+        "rareModel",
+        "rareMetric",
+      ].includes(el.id)
+    ) {
       c[el.id] = el.value
       draw()
     }
