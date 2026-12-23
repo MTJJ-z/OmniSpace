@@ -147,6 +147,26 @@ class HttpTests(unittest.TestCase):
         self.assertIn("spaces", self.call("/api/model"))
         self.assertGreater(len(self.call("/spatial/three.module.js")), 300000)
 
+    def test_gateway_evidence_cannot_cross_view_or_run_commands(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        self.call("/api/lab/cyd/ha/0", 410)
+        self.call("/api/lab/cyd/bench/0", 410)
+        lab = self.call("/api/lab", sid=sid)
+        self.assertEqual(lab["cyd"]["steps"], 22)
+        for path in ("act/1", "bench/-1", "ha/22", "ha/1.0", "bench/1/extra"):
+            self.call("/api/lab/cyd/" + path, 400, sid=sid)
+        self.call("/api/lab/cyd/ha/1", 404, {}, sid)
+        a = self.call("/api/lab/cyd/ha/9", sid=sid)
+        b = self.call("/api/lab/cyd/bench/9", sid=sid)
+        self.assertNotIn("trace", a)
+        self.assertEqual(a["services"], b["services"])
+        self.assertEqual(a["services"][-1]["outcome"], "unknown")
+        self.assertEqual(a["readings"], b["readings"])
+        self.assertEqual(a["readings"][-1]["label"], "timeout")
+        self.assertEqual(b["trace"][-1]["kind"], "read")
+        self.assertFalse(any(e["kind"] == "ack" and e["release"] for e in b["trace"]))
+        self.assertEqual(self.call("/api/record", sid=sid)["revision"], 0)
+
     def test_isolated_lab_only_exports_evidence(self):
         sid = self.call("/api/new", 201, {})["session"]
         self.call("/api/lab", 410)
