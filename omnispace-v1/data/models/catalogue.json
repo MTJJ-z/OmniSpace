@@ -1,0 +1,70 @@
+{
+  "default": "ordinal_trees",
+  "diagnostic": "compact",
+  "evidence": "a5ab30d34633c7449bbd1f96aa61fd8d56dbb4b362f59ac96c441be542d4b816",
+  "heads": "9f28aea679e20d7cc6d4f9e58165aa10d984475497d399227345f6069d7ddb84",
+  "models": {
+    "dense": {
+      "mode": "calibrated",
+      "sha256": "4be2478bf53b4ff243e4ad6e76869431778e0f265d313fff32138772f879c0cf"
+    },
+    "entity_gate": {
+      "mode": "raw",
+      "sha256": "18bd6d17737d7166fd0447ebf11ba487b4b94223609a9f8a84ece68135b16dad"
+    },
+    "entity_static": {
+      "mode": "raw",
+      "sha256": "d2f7462cf136029a94d6d2c5b10baf61127f421ac54f1aaed39434254b839320"
+    },
+    "history": {
+      "mode": "calibrated",
+      "sha256": "73c117bfbf77036565a419ab36125cdd2238b19356d4c040987bd0b574d9f65c"
+    },
+    "mean": {
+      "mode": "raw",
+      "sha256": "66409e5fcba72f37dd9f854bb1bb772c751e977ca0e2401a1f002f47262a5ffc"
+    },
+    "median_trees": {
+      "mode": "raw",
+      "sha256": "e66b6a5345d5063fd3240fe9197283f1ad01ab87e5df84f0ff90dedd14338b1d"
+    },
+    "object_gate": {
+      "mode": "raw",
+      "sha256": "a3d3826dd68923662bf4874a6ff193f6134e565318e491fb767fbab44136e740"
+    },
+    "object_local": {
+      "mode": "raw",
+      "sha256": "37fb714b138ab56a0c5aed9a727217151f5953f73fdc7c1c4b4b735ec7612395"
+    },
+    "object_static": {
+      "mode": "raw",
+      "sha256": "4a34f4cb002bbcb003a494764abe90d35be934a72b5bc4562a16742169bb0de4"
+    },
+    "object_weight": {
+      "mode": "raw",
+      "sha256": "9de62b0b276b0288a13fb66f7ecaa94e43b716ecd02770b0b6746a750ecd4d47"
+    },
+    "ordinal_trees": {
+      "mode": "raw",
+      "sha256": "01c1989bd2d081127044308a59868121172bb0a19ca347bafec55ea28629130b"
+    },
+    "persist": {
+      "mode": "calibrated",
+      "sha256": "4bf86b3a222d5846f8faff2519b1380283b9cb47813477bf22fe75c5023c7a2f"
+    },
+    "snapshot": {
+      "mode": "raw",
+      "sha256": "1c59556568c17c8a5e628d9a42b4e2aa78be676d9b64d5edc78abea965318ebf"
+    },
+    "summary": {
+      "mode": "calibrated",
+      "sha256": "a6af9f104a24c28e0889bab763676141508cbad9ae0b189c19c7be329d28a3f4"
+    },
+    "trees": {
+      "mode": "raw",
+      "sha256": "770424460897a0b22f77360a2742f287a5260bb8a95144db21ca5f80c13f6eb2"
+    }
+  },
+  "seed": 37,
+  "selection": "05360ba9db9ac2f4612dfa303c103dc700f521d5c0fe6df2947209587ce511b0"
+}
