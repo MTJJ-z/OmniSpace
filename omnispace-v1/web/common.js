@@ -62,6 +62,7 @@ export const tool = (name, text, attr) =>
   `<button class="icon" ${attr} title="${esc(text)}" aria-label="${esc(text)}">${icon(name, 18)}</button>`
 export function sheet(title, markup) {
   const dlg = $("#sheet")
+  if (dlg.contains($("#toast"))) document.body.append($("#toast"))
   dlg.innerHTML = `<div class="sheetTop"><h2 id="sheet-title">${esc(title)}</h2>${tool("close", "关闭", "data-close")}</div><section class="sheetContent">${markup}</section>`
   if (!dlg.open) dlg.showModal()
   dlg.scrollTop = 0
@@ -71,6 +72,8 @@ export const close = () => $("#sheet").close()
 let messageTimer
 export function toast(text) {
   const el = $("#toast")
+  const host = $("#sheet").open ? $("#sheet") : document.body
+  if (el.parentNode !== host) host.append(el)
   el.textContent = text
   el.hidden = false
   clearTimeout(messageTimer)

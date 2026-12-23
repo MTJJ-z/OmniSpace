@@ -227,9 +227,25 @@ function decorate(g, model) {
   return { back, left, led, ac, aura }
 }
 
+export { assembly, part, box, pot, greenery, shade, color, clamp }
+
+export function makeRenderer(canvas) {
+  const properties = { alpha: true, antialias: true, powerPreference: "low-power" }
+  const context = canvas.getContext("webgl2", properties) || canvas.getContext("webgl", properties)
+  if (!context) throw Error("当前环境不支持三维视图")
+  return new T.WebGLRenderer({ canvas, context, ...properties })
+}
+
+export async function furnitureAsset() {
+  return new GLTFLoader().loadAsync("/spatial/assets/mercado-type-a-p1-r4.glb")
+}
+
 async function addFurniture(g, model) {
-  const asset = await new GLTFLoader().loadAsync("/spatial/assets/mercado-type-a-p1-r4.glb")
-  const selected = model.metadata.plan_geometry.furniture_reference.filter((r) => r.space_id === master)
+  return furnish(g, model, master, await furnitureAsset())
+}
+
+export function furnish(g, model, id, asset) {
+  const selected = model.metadata.plan_geometry.furniture_reference.filter((r) => r.space_id === id)
   for (const r of selected) {
     const node = asset.scene.children.find(
       (n) => n.name === r.asset_node && n.userData.quanyu_object_id === r.id,
@@ -373,7 +389,7 @@ export function mountScene(host, model, first) {
     schedule()
   })
   try {
-    renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" })
+    renderer = makeRenderer(canvas)
   } catch {
     useMap()
     return { update() {}, dispose }
