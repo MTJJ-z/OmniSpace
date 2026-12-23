@@ -42,6 +42,7 @@ def new_state():
         now=0,
         member="U",
         version=1,
+        replacements=[],
         model=model,
         head=head,
         budgets={},
@@ -147,6 +148,8 @@ def shadow(s, repeats):
     for t in sorted(ticks):
         if t > now:
             break
+        if week.version_at(s, day, t) != s["version"]:
+            continue
         check = advisory(s, t, repeats)
         if check.choice == "suggest" and check.due is not None and check.due == base + t:
             records.append({"at": base + t, "due": check.due, "member": s["member"], "virtual": True})
@@ -195,7 +198,9 @@ def compare_paths(s, cfg, seen):
         stop.append("当次请求已过期")
     elif any(e["index"] > request["index"] for e in week.changes(s, s["day"], s["now"])):
         stop.append("请求后现场已变化，请重新核对")
-    if cfg["shared"]:
+    if cfg["shared"] is None:
+        stop.append("尚未核实新设备是否可单独关取暖")
+    elif cfg["shared"]:
         stop.append("无法单独关取暖")
     if not stop:
         allowed.append("heat_only")
@@ -295,7 +300,7 @@ def view(s):
         "branches": enabled,
         "saved": earlier,
         "study_default": predict.defaults()[0],
-        "modified": bool(week.changes(s, day, cut)),
+        "modified": any(week.relevant_edit(s, e) for e in week.changes(s, day, cut)),
         "origin": week.HOME,
         "research_only": True,
     }
@@ -327,6 +332,8 @@ def _edit(s, change):
     for k, v in change.items():
         if k in SENSORS and isinstance(v, str) and v in READINGS:
             labels.append(SENSORS[k] + " · " + READINGS[v])
+        elif k == "shared" and v is None:
+            labels.append("取暖分路未核实")
         elif k in SWITCHES and type(v) is bool:
             labels.append(SWITCHES[k] + ("开启" if v else "解除"))
         elif k == "end_age" and (v is None or type(v) is int and 0 <= v <= 120):
@@ -347,11 +354,12 @@ def _edit(s, change):
             "day": s["day"],
             "time": s["now"],
             "index": index,
+            "version": s["version"],
             "change": group,
             "note": "，".join(text for k, text in zip(change, labels, strict=True) if k in group),
         }
         if personal:
-            record.update(member=s["member"], version=s["version"])
+            record["member"] = s["member"]
         s["edits"].append(record)
         index += 1
 
@@ -417,7 +425,7 @@ def act(s, action, payload):
             or not 0 <= offset <= week.SPAN
         ):
             raise ValueError("时间越界")
-        s.update(day=day, now=offset)
+        s.update(day=day, now=offset, version=week.version_at(s, day, offset))
     elif action == "bookmark" and not d:
         _prior(s)
     elif action == "edit":
@@ -433,14 +441,19 @@ def act(s, action, payload):
         ]
     elif action == "restore" and not d:
         s["edits"] = [e for e in s["edits"] if e["day"] != s["day"] or not week.relevant_edit(s, e)]
-        s["requests"] = [e for e in s["requests"] if e["day"] != s["day"] or e["member"] != s["member"]]
+        s["requests"] = [
+            e for e in s["requests"] if e["day"] != s["day"] or not week.relevant_edit(s, e)
+        ]
     elif action == "focus" and set(d) == {"member"} and d["member"] in MEMBERS:
         s["member"] = d["member"]
     elif action == "replace" and not d:
         if s["version"] >= 99:
             raise ValueError("请重置回放")
+        replacements = s.setdefault("replacements", [])
+        if replacements and moment(s) <= replacements[-1]["at"]:
+            raise ValueError("已有同一时刻或更晚的换机记录，请前往换机之后再更换")
         s["version"] += 1
-        s["requests"] = []
+        replacements.append(dict(at=moment(s), day=s["day"], time=s["now"], version=s["version"]))
     elif (
         action == "budget" and set(d) == {"limit"} and type(d["limit"]) is int and d["limit"] in (0, 1)
     ):

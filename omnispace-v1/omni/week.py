@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import lru_cache
 
 from .h07 import HEATER, START, TV, living_graph, sample
 from .memory import DAY
 from .replay import Snapshot
 from .series import HISTORY, NAMES, OFFSETS, frame, observation, sequence
-from .world import BATH, LIVING
+from .world import BATH, LIVING, Edge, Node
 
 HOME = "watch-demo"
 SPAN = 7200
@@ -75,18 +75,53 @@ def at_day(s, day):
     return s["now"] if day == s["day"] else SPAN
 
 
+DEVICE_FIELDS = ("heating", "drying", "vent")
+DEVICE_INPUTS = (*DEVICE_FIELDS, "power", "return30")
+
+
+def version_at(s, day, cut):
+    """Select a binding by simulated time. Older saves only have their current epoch."""
+    swaps = s.get("replacements", ())
+    if not swaps:
+        return s["version"]
+    at = start(day) + cut
+    return next((r["version"] for r in reversed(swaps) if r["at"] <= at), swaps[0]["version"] - 1)
+
+
+def replacements(s, day, cut):
+    return [r for r in s.get("replacements", ()) if r["day"] == day and r["time"] <= cut]
+
+
 def relevant_edit(s, e):
-    return "member" not in e or (e["member"], e["version"]) == (s["member"], s["version"])
+    return (
+        e.get("member", s["member"]) == s["member"] and e.get("version", s["version"]) == s["version"]
+    )
 
 
 def changes(s, day, cut):
-    return [e for e in s["edits"] if e["day"] == day and e["time"] <= cut and relevant_edit(s, e)]
+    # Keep the member's older observations in the timeline. A later switch
+    # changes which fields are usable, never which member made an exception.
+    return [
+        e
+        for e in s["edits"]
+        if e["day"] == day and e["time"] <= cut and e.get("member", s["member"]) == s["member"]
+    ]
 
 
 def changes_until(s, day, cut):
+    version = version_at(s, day, cut)
+    # A new unit does not inherit channel values, the old relay wiring or
+    # the scripted remainder of this night. Room observations can survive.
     config = {}
+    if replacements(s, day, cut):
+        config.update(dict.fromkeys(DEVICE_FIELDS, "missing"))
+    if version > 1:
+        config["shared"] = None
     for event in changes(s, day, cut):
-        config.update(event["change"])
+        source = event.get("version", version_at(s, day, event["time"]))
+        for key, value in event["change"].items():
+            if source == version or key not in (*DEVICE_FIELDS, "shared", "exception"):
+                config[key] = value
     return config
 
 
@@ -94,7 +129,8 @@ def trace(s, day, cut):
     """Return only the prefix. Forking a night censors the scripted continuation."""
     night = NIGHTS[day]
     edits = changes(s, day, cut)
-    stop = edits[0]["time"] if edits else SPAN + 1
+    swaps = replacements(s, day, cut)
+    stop = min((e["time"] for e in edits + swaps), default=SPAN + 1)
     visible = []
 
     def event(t, kind, text, approx=False):
@@ -117,9 +153,27 @@ def trace(s, day, cut):
         event(SPAN, "untimed", SUNDAY_NOTE, True)
     if day == ASK_DAY:
         event(SPAN, "untimed", "U 随后手动关停，具体时间未知。未回答不代表偏好。", True)
+    for e in swaps:
+        visible.append(
+            dict(
+                time=e["time"],
+                kind="replace",
+                version=e["version"],
+                text=f"浴霸更换为第 {e['version']} 台，等待独立新读数。",
+                illustration=True,
+            )
+        )
     for e in edits:
-        visible.append(dict(time=e["time"], kind="edit", text=e["note"], illustration=True))
-    return visible
+        visible.append(
+            dict(
+                time=e["time"],
+                kind="edit",
+                text=e["note"],
+                version=e.get("version", version_at(s, day, e["time"])),
+                illustration=True,
+            )
+        )
+    return sorted(visible, key=lambda e: (e["time"], e.get("version", 0)))
 
 
 def summary(s, day, cut):
@@ -132,7 +186,7 @@ def summary(s, day, cut):
     actual = "remind" if "remind" in kinds else "quiet"
     if "request" in kinds:
         actual = "request"
-    if "edit" in kinds:
+    if "edit" in kinds or "replace" in kinds:
         actual = "fork"
     return {
         "day": day,
@@ -183,11 +237,26 @@ def controls(s, day, cut):
 
 @lru_cache(maxsize=4)
 def space(version):
-    return living_graph(HOME, version)
+    # The appliance slot is stable. A replacement may reuse its entity
+    # addresses, but the HA source, registry IDs and measurement chains change.
+    graph = living_graph(HOME, version)
+    source = f"ha/bath-unit-{version}"
+    slot = replace(graph.node(HEATER), kind="appliance", name="浴霸")
+    unit = Node(source, "ha_device", f"浴霸设备 · 第 {version} 台", BATH)
+    nodes = tuple(slot if n.id == HEATER else n for n in graph.nodes) + (unit,)
+    links = (*graph.edges, Edge(source, "in", BATH), Edge(source, "measures", HEATER))
+
+    def channel(b):
+        if b.node != HEATER:
+            return b
+        suffix = f"/unit-{version}" if version > 1 else ""
+        return replace(b, node=source, target=HEATER, uid=b.uid + suffix, lineage=b.lineage + suffix)
+
+    return replace(graph, nodes=nodes, edges=links, bindings=tuple(map(channel, graph.bindings)))
 
 
 def snapshot(s, day, cut):
-    graph = space(s["version"])
+    graph = space(version_at(s, day, cut))
     at = start(day) + cut
     if cut < 0:
         # No invented pre-roll of the target. No future events are queried.
@@ -219,7 +288,9 @@ def snapshot(s, day, cut):
                 for status in (True, False)
             )
         elif v == "stale":
-            rows.append(sample(graph, entity, True, at - 200))
+            old = at - 200
+            if graph.lookup(entity).target != HEATER or version_at(s, day, cut - 200) == graph.version:
+                rows.append(sample(graph, entity, True, old))
         else:
             rows.append(sample(graph, entity, v, at))
     return Snapshot(graph, at, len(rows), tuple(rows), ())
@@ -242,18 +313,26 @@ def cut_frame(s, day, cut):
 
 
 def inputs(s, day, cut):
-    # Build history only from fully elapsed evenings in this household.
+    version = version_at(s, day, cut)
+
+    def mask_if_replaced(values, i, offset):
+        # Legacy saves lack a trustworthy switch time.
+        swaps = s.get("replacements")
+        legacy = i < day and version > 1 and (not swaps or version < swaps[0]["version"])
+        if legacy or version_at(s, i, offset) != version:
+            for key in DEVICE_INPUTS:
+                values[NAMES.index(key)] = [0.0] * 4
+        return values
+
     history = []
     for i in range(max(0, day - HISTORY), day):
         past = cut_frame(s, i, 0)
         earlier = summary(s, i, SPAN)
         if s["member"] == "U" and earlier["within"] is not None:
             past[NAMES.index("return30")] = [1.0 if earlier["within"] else -1.0, 1.0, 0.0, 0.0]
-        if s["version"] != 1:
-            for key in ("heating", "vent", "power", "drying", "return30"):
-                past[NAMES.index(key)] = [0.0] * 4
-        history.append(past)
-    return sequence(history, [cut_frame(s, day, cut + offset) for offset in OFFSETS])
+        history.append(mask_if_replaced(past, i, 0))
+    now = [mask_if_replaced(cut_frame(s, day, cut + offset), day, cut + offset) for offset in OFFSETS]
+    return sequence(history, now)
 
 
 def evidence(snap):
