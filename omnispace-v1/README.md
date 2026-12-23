@@ -81,6 +81,22 @@ python -m tools.verify_bed runs/bed-core.json
 python -m tools.freeze_lab --relation baseline/relation.json --air baseline/air/air.json --capture runs/ha-air.json --out runs/lab.json
 ```
 
+## CYD 网关隔离复验
+
+用 `python -m tools.verify_gateway data/cyd-core.json` 可以直接在运行包核对 22 个检查点。重新运行链路需要上述 HA 环境、完整主仓和锁定子模块或含网关源码的实验包。实验包另附 ArduinoJson 6.21.5 头文件与许可。使用 Linux 和支持 C++17 的 g++，编译和运行都不访问现有家庭。
+
+```sh
+headers="$PWD/../third_party/ArduinoJson-6.21.5/src"
+# 主仓可改用从相同版本源码包解压的 src 绝对路径
+python -m tools.cyd_host --headers "$headers"
+PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_gateway --headers "$headers" --out runs/cyd-new.json
+python -m tools.verify_gateway runs/cyd-new.json
+```
+
+此实验单独加载 `integrations/ha-quanyu-zhilian` 的 0.3.3 集成。临时账号通过 HA 原有配置流程绑定虚拟网关，另一账号仅观察状态。设备端直接编译 `firmware/cyd/src` 中的消息、会话、组件描述、指示灯和红外分派代码。网络用回环 MQTT 与主机进程管道替代板载网络，按测试步骤注入遥测。输出由进程计数，未验证 GPIO、电波或物理设备。实验中静默失效和回执超时均按实际时间等待。
+
+本次只读取离线红外码库的搜索结果及首项详情。红外指令只使用一组固定合成输入，未测试具体品牌或空调制热码。收到发射回执后仍无法判断空调状态。断开时发出的命令即使后来读到对应状态，也只保留结果未知。后续测试操作有独立请求，程序不会补发上一条命令。
+
 ## 洗澡时准备卧室
 
 `python -m omni.demo` 表示明确开启一次洗澡模式。默认仅观察。以下命令都只在各自的模拟家庭中运行，省略 `--json` 可读简要时间线。

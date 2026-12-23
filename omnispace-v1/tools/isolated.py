@@ -7,7 +7,7 @@ import secrets
 import shutil
 import sys
 import tempfile
-from contextlib import closing, contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
@@ -30,6 +30,26 @@ def require_lab():
         raise RuntimeError("缺少 Mosquitto")
     if not (HERE / "verify_core.py").is_file():
         raise RuntimeError("请从包括 ha-dev 的完整工作树运行隔离实验")
+
+
+@contextmanager
+def local_broker(lab, port, folder):
+    with ExitStack() as child:
+
+        def start():
+            child.enter_context(lab.process(["mosquitto", "-c", "mosquitto.conf"], port, folder))
+
+        @contextmanager
+        def outage():
+            # This stack contains only the child process created in this lab.
+            child.close()
+            try:
+                yield
+            finally:
+                start()
+
+        start()
+        yield outage
 
 
 @contextmanager
@@ -62,8 +82,9 @@ def disposable(rule=None):
             broker = lab.free_port()
             (folder / "mosquitto.conf").write_text(
                 f"listener {broker} {lab.HOST}\nallow_anonymous true\npersistence false\n"
+                + ("log_type subscribe\n" if rule == "gateway" else "")
             )
-            with lab.process(["mosquitto", "-c", "mosquitto.conf"], broker, folder):
+            with local_broker(lab, broker, folder) as outage:
                 port = lab.free_port()
                 config = f"""homeassistant:
   name: OmniSpace Lab
@@ -78,9 +99,18 @@ http:
   server_port: {port}
 frontend:
 automation: !include automations.yaml
-quanyu_zhilian:
 """
                 core = Core(lab, folder, broker, port)
+                component = lab.COMPONENT
+                if rule == "gateway":
+                    from .cyd_host import COMPONENT, COMPONENT_SHA, check_sources
+
+                    check_sources(COMPONENT, COMPONENT_SHA)
+                    component = COMPONENT
+                    core.gateway_lab = True
+                    core.broker_outage = outage
+                else:
+                    config += "quanyu_zhilian:\n"
                 if rule == "bed":
                     config += "omni_trial:\n"
                     core.trial = secrets.token_hex(12)
@@ -95,7 +125,7 @@ quanyu_zhilian:
                     for name in ("__init__.py", "gate.py", "manifest.json", "services.yaml"):
                         shutil.copy2(sources / name, unit / name)
                 (folder / "configuration.yaml").write_text(config)
-                if rule in (None, "bed"):
+                if rule in (None, "bed", "gateway"):
                     (folder / "automations.yaml").write_text("[]\n")
                 elif rule == "air":
                     shutil.copy(HERE / "air.yaml", folder / "automations.yaml")
@@ -103,10 +133,12 @@ quanyu_zhilian:
                     raise ValueError("实验规则无效")
                 target = folder / "custom_components/quanyu_zhilian"
                 shutil.copytree(
-                    lab.COMPONENT,
+                    component,
                     target,
                     ignore=shutil.ignore_patterns("__pycache__", "*.blend*", "*.glb"),
                 )
+                if core.gateway_lab:
+                    check_sources(target, COMPONENT_SHA)
                 yield core
 
 
@@ -142,6 +174,7 @@ class Core:
         self.base = f"http://127.0.0.1:{port}"
         self._token = None
         self.trial = None
+        self.gateway_lab = False
         self.loopback_checks = []
 
     @contextmanager
@@ -162,7 +195,7 @@ class Core:
                 self._token = lab.authorize(self.base, user["auth_code"])
             with closing(self.client()) as ha:
                 lab.wait(lambda: ha.call("get_config")["state"] == "RUNNING", 45)
-                if self.trial:
+                if self.trial or self.gateway_lab:
                     self.loopback_checks.append(confirm_loopback(ha, self.port))
                 yield ha
 
