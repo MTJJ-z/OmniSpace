@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>OmniSpace · 全域智联</title>
+    <link rel="icon" href="/assets/brand.svg" />
+    <link rel="stylesheet" href="/assets/base.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="#bedroom" class="brand"
+          ><img src="/assets/brand.svg" alt="" width="36" height="36" /><strong>OmniSpace</strong
+          ><span>全域智联</span></a
+        >
+        <nav id="nav" aria-label="页面"></nav>
+        <div class="actions">
+          <button data-global="boundary" class="badge" title="查看隔离范围"><i></i>隔离模拟</button
+          ><button data-global="history" class="icon" title="任务记录" aria-label="任务记录"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main"><p class="loading" role="status">正在载入本地场景…</p></main>
+    <footer>
+      <span>OmniSpace <b>·</b> 本地模拟环境</span><button data-global="boundary">数据与边界</button
+      ><button data-global="export">导出记录</button>
+    </footer>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>请启用 JavaScript 运行模拟器。</noscript>
+  </body>
+</html>
