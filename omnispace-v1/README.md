@@ -39,6 +39,7 @@ python tools/race_browser.py --out runs/fast-click
 python tools/replay_browser.py --out runs/replay-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
+python tools/cyd_browser.py --out runs/cyd-browser
 python tools/rare_browser.py --out runs/rare-browser
 ```
 
@@ -82,6 +83,8 @@ python -m tools.freeze_lab --relation baseline/relation.json --air baseline/air/
 ```
 
 ## CYD 网关隔离复验
+
+打开[回执超时](http://127.0.0.1:3000/#lab/cyd/10)，在「HA 所见」与「实验台」之间切换，点击列表中的红外发射，再向后走一步，查看迟到回执。位置按检查点排列，时间从实验进程启动算起。实验台的未送达记录不进入 HA 视角。
 
 用 `python -m tools.verify_gateway data/cyd-core.json` 可以直接在运行包核对 22 个检查点。重新运行链路需要上述 HA 环境、完整主仓和锁定子模块或含网关源码的实验包。实验包另附 ArduinoJson 6.21.5 头文件与许可。使用 Linux 和支持 C++17 的 g++，编译和运行都不访问现有家庭。
 

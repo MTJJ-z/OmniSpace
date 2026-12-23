@@ -410,7 +410,7 @@ export async function mountBed(root, report, header) {
   function listener(el) {
     const d = el.dataset
     if (d.exhibit && d.exhibit !== "bed") {
-      location.hash = d.exhibit === "table" ? "#lab/table" : "#lab"
+      location.hash = d.exhibit === "air" ? "#lab" : "#lab/" + d.exhibit
       return
     }
     if (d.lab === "manifest") return sheet("隔离卧室实验", details(report))
