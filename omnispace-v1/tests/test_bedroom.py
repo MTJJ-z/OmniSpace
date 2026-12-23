@@ -357,6 +357,7 @@ class Bedroom(unittest.TestCase):
         event = {
             "action_id": t["command"]["action_id"],
             "node": AC,
+            "home": "lab",
             "version": 1,
             "observed_at": START + 1,
             "kind": "device",

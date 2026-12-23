@@ -47,6 +47,8 @@ def _finish(s, phase, why):
     task = s["task"]
     if task["ended_at"] is not None:
         return
+    if task["command"]:
+        task["environment"] = _environment(task, inspect(s["site"], s["now"]))
     task.update(phase=phase, ended_at=s["now"])
     s["speed"] = 0
     s["lock"]["stopped"].append(task["id"])
@@ -140,16 +142,37 @@ def _begin(s):
 def _accept(s, event):
     t, now, site = s["task"], s["now"], s["site"]
     cmd = t["command"]
+    if t["phase"] != "tracking" or not cmd or not isinstance(event, dict):
+        return False
+    plan = cmd["plan"]
+    allowed = {
+        "home",
+        "kind",
+        "source",
+        "action_id",
+        "node",
+        "version",
+        "observed_at",
+        "assumed",
+        "baseline",
+    }
+    if event.get("kind") == "gateway":
+        allowed.add("result")
+    elif event.get("kind") == "device":
+        allowed.update(("mode", "setpoint", "registry"))
+    else:
+        return False
     return (
-        t["phase"] == "tracking"
-        and cmd
-        and site["version"] == cmd["plan"]["version"]
+        set(event) <= allowed
+        and event.get("home") == plan["home"]
         and event.get("action_id") == cmd["action_id"]
-        and event.get("node") == cmd["plan"]["node"]
+        and event.get("node") == site["device_id"] == plan["node"]
         and type(event.get("observed_at")) is int
         and cmd["sent_at"] < event["observed_at"] <= now <= t["deadline"]
-        and event.get("version") == site["version"]
-        and not event.get("baseline")
+        and type(event.get("version")) is int
+        and event["version"] == site["version"] == plan["version"]
+        and event.get("baseline", False) is False
+        and event.get("assumed", False) is False
     )
 
 
@@ -158,16 +181,29 @@ def receive(s, event):
     t, site = s["task"], s["site"]
     if not t or not _accept(s, event):
         return False
-    if event.get("kind") == "gateway":
-        if event.get("result") not in ("output_level_only", "transmitted_only") or t["gateway"]:
+    event = event | {"received_at": s["now"]}
+    if event["kind"] == "gateway":
+        previous = t["gateway"]
+        if (
+            event.get("source") != "virtual_gateway"
+            or event.get("result") not in ("output_level_only", "transmitted_only")
+            or previous
+            and not (
+                previous["result"] == "output_level_only"
+                and event["result"] == "transmitted_only"
+                and previous["observed_at"] < event["observed_at"]
+            )
+        ):
             return False
-        t["gateway"] = dict(event)
+        t["gateway"] = event
         _log(
             s,
             "gateway",
             "网关仅报告红外已发射，未证明空调执行"
             if event["result"] == "transmitted_only"
             else "网关仅报告输出电平，尚未证明红外发射",
+            result=event["result"],
+            observed_at=event["observed_at"],
         )
     elif event.get("kind") == "device":
         b = house(site).lookup(site["entity"])
@@ -176,8 +212,10 @@ def receive(s, event):
             or not b.trusted
             or not b.online
             or event.get("source") != "climate_report"
-            or tuple(event.get("registry") or ()) != b.registry
-            or event.get("assumed")
+            or not isinstance(event.get("registry"), (list, tuple))
+            or tuple(event["registry"]) != b.registry
+            or b.registry != tuple(t["command"]["plan"]["registry"])
+            or s["now"] - event["observed_at"] > b.ttl
             or not {"mode", "setpoint"} <= set(b.verifies)
             or (t["device"] and event["observed_at"] <= t["device"]["observed_at"])
         ):
@@ -191,9 +229,9 @@ def receive(s, event):
             return False
         graph = house(site)
         for key, value in (("state", mode), ("temperature", target)):
-            site["samples"].append(
-                reading(graph, site["entity"], value, event["observed_at"], attribute=key)
-            )
+            sample = reading(graph, site["entity"], value, event["observed_at"], attribute=key)
+            sample.update(received_at=s["now"], available_at=s["now"])
+            site["samples"].append(sample)
         ok = mode == "heat" and target == t["command"]["setpoint"]
         t["device"] = event | {"matched": ok}
         _log(
@@ -211,14 +249,61 @@ def receive(s, event):
     return True
 
 
+def _environment(t, scene):
+    """Rejoin the latest independent fact at the evaluation cut, never a cached success."""
+    if not t or not t["command"]:
+        return {"status": "not_requested"}
+    cmd = t["command"]
+    fact = scene.temperature
+    if cmd["plan"]["version"] != scene.graph.version:
+        return {"status": "unknown", "reason": "binding_changed"}
+    if not fact.valid:
+        return {"status": "unknown", "reason": fact.validity}
+    independent = [
+        e
+        for e in fact.evidence
+        if e["source_ref"] == THERM
+        and e["validity"] == "valid"
+        and e["baseline"] is False
+        and e["observed_at"] > cmd["sent_at"]
+    ]
+    if not independent:
+        return {"status": "unknown", "reason": "no_independent_sample"}
+    reached = scene.lower <= fact.value <= scene.upper
+    return {
+        "status": "reached" if reached else "outside",
+        "at": max(e["observed_at"] for e in independent),
+        "value": fact.value,
+        "source": THERM,
+        "reached": reached,
+        "evidence": independent,
+    }
+
+
+def _current_measurement(s):
+    t = s["task"]
+    report = _environment(t, inspect(s["site"], s["now"]))
+    # The historical receipt remains inspectable after its TTL expires.
+    if report["status"] in ("reached", "outside") and (
+        not t["ambient"]
+        or (t["ambient"]["at"], t["ambient"]["value"]) != (report["at"], report["value"])
+    ):
+        t["ambient"] = report
+        _log(
+            s,
+            "temperature",
+            f"独立温度计 {report['value']:g} ℃，" + ("室温已达标" if report["reached"] else "尚未达标"),
+            observed_at=report["at"],
+        )
+    return report
+
+
 def _complete(s):
     t = s["task"]
-    if (
-        t["phase"] == "tracking"
-        and (t["device"] or {}).get("matched")
-        and (t["ambient"] or {}).get("reached")
-        and inspect(s["site"], s["now"]).temperature.valid
-    ):
+    if t["phase"] != "tracking":
+        return
+    report = _current_measurement(s)
+    if (t["device"] or {}).get("matched") and report["status"] == "reached":
         _finish(s, "done", "设备已响应，独立温度计确认室温达标")
 
 
@@ -226,32 +311,10 @@ def _ambient(s, value):
     t, site, now = s["task"], s["site"], s["now"]
     if type(value) not in (int, float) or not 5 <= value <= 40:
         raise ValueError("温度超出模拟范围")
-    graph = house(site)
-    site["samples"].append(reading(graph, TEMP, value, now))
-    fact = inspect(site, now).temperature
+    site["samples"].append(reading(house(site), TEMP, value, now))
     if t["phase"] != "tracking":
         _log(s, "temperature", f"独立温度计新读数 {value:g} ℃")
         return
-    cmd = t["command"]
-    independent = [
-        e
-        for e in fact.evidence
-        if e["source_ref"] == THERM
-        and e["validity"] == "valid"
-        and not e["baseline"]
-        and e["observed_at"] > cmd["sent_at"]
-    ]
-    if not fact.valid or not independent or cmd["plan"]["version"] != site["version"]:
-        return
-    reached = site["scenario"]["lower"] <= fact.value <= site["scenario"]["upper"]
-    t["ambient"] = {
-        "at": now,
-        "value": fact.value,
-        "source": THERM,
-        "reached": reached,
-        "evidence": independent,
-    }
-    _log(s, "temperature", f"独立温度计 {fact.value:g} ℃，" + ("室温已达标" if reached else "尚未达标"))
     _complete(s)
 
 
@@ -259,6 +322,7 @@ def _emit(s, kind):
     t, site = s["task"], s["site"]
     event = dict(
         action_id=t["command"]["action_id"],
+        home=t["command"]["plan"]["home"],
         observed_at=s["now"],
         node=site["device_id"],
         version=site["version"],
@@ -267,7 +331,11 @@ def _emit(s, kind):
         receive(
             s,
             event
-            | dict(kind="gateway", result="transmitted_only" if kind == "ir" else "output_level_only"),
+            | dict(
+                kind="gateway",
+                source="virtual_gateway",
+                result="transmitted_only" if kind == "ir" else "output_level_only",
+            ),
         )
     else:
         receive(
@@ -324,13 +392,13 @@ def _due(s):
     if t["phase"] in ("ask_room", "ask_target", "confirm", "ready"):
         _finish(s, "expired", "等待超时，本次退出，不补发指令")
     elif t["phase"] == "tracking":
-        fact = inspect(s["site"], s["now"]).temperature
+        result = _current_measurement(s)
         device = "设备已响应" if (t["device"] or {}).get("matched") else "设备响应未知"
-        environment = "室温结果未知"
-        if fact.valid and t["ambient"]:
-            environment = "室温已达标" if t["ambient"]["reached"] else "室温未达标"
+        environment = {"reached": "室温已达标", "outside": "室温未达标", "unknown": "室温结果未知"}[
+            result["status"]
+        ]
         message = f"{device}，{environment}。跟踪到期，不重试。"
-        if environment != "室温已达标":
+        if result["status"] != "reached":
             t["notice"] = {
                 "at": s["now"],
                 "text": message,
@@ -452,10 +520,24 @@ def act(s, action, payload=None):
     # A transition and its UI clock change must commit together. A delayed
     # network reply may otherwise try to restart a task after a takeover.
     auto = p.get("autoplay", False)
-    if type(auto) is not bool or (
-        auto and action not in ("start", "confirm", "choose", "select", "execute")
-    ):
-        raise ValueError("不能在本次操作中启动模拟时钟")
+    if action != "configure":
+        fields = {
+            "advance": "seconds",
+            "meter": "value",
+            "speed": "value",
+            "choose": "room",
+            "select": "node",
+            "confirm": "member",
+        }
+        allowed = {"task"}
+        if action in fields:
+            allowed.add(fields[action])
+        if action in ("start", "confirm", "choose", "select", "execute"):
+            allowed.add("autoplay")
+        if type(auto) is not bool or set(p) - allowed:
+            raise ValueError("操作包含不支持的参数")
+        if "task" in p and p["task"] != (s["task"] or {}).get("id"):
+            raise ValueError("操作不属于本次任务")
     duplicate = action == "start" and s["task"] is not None
     _transition(s, action, p)
     if auto and not duplicate:
@@ -565,5 +647,6 @@ def view(s):
         "scenario": s["site"]["scenario"],
         "speed": s["speed"],
         "evidence": scene.evidence(),
+        "environment": _environment(t, scene),
         "active": bool(t and t["phase"] in ACTIVE),
     }
