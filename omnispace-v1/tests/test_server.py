@@ -1,0 +1,161 @@
+import json
+import tempfile
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPConnection
+from pathlib import Path
+from unittest.mock import Mock
+
+from omni.store import Gone, StaleRequest, Store
+from omni.web import Simulator
+
+
+class StorageTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "test.db"
+        self.time = Mock(return_value=100)
+        self.store = Store(self.path, self.time)
+        self.sid = self.store.create()
+
+    def act(self, rev, action, **payload):
+        return self.store.perform(self.sid, "bedroom", rev, action, payload)
+
+    def test_competing_tabs_and_invalid_inputs(self):
+        self.act(0, "configure", permission="auto")
+
+        def click(_):
+            try:
+                return self.act(1, "start")["revision"]
+            except StaleRequest:
+                return "ignored"
+
+        with ThreadPoolExecutor(6) as pool:
+            r = list(pool.map(click, range(12)))
+        self.assertEqual(r.count(2), 1)
+        self.assertEqual(r.count("ignored"), 11)
+        self.assertEqual(self.store.export(self.sid)["state"]["bedroom"]["lock"]["sent"], ["S001"])
+        with self.assertRaises(ValueError):
+            self.act(2, "meter", task="S001", value=170)
+        self.assertEqual(self.store.read(self.sid)["revision"], 2)
+        self.assertEqual(self.store.read(self.sid)["evidence"]["temperature"]["value"], 22)
+
+    def test_reopen_and_erase(self):
+        self.act(0, "configure", permission="auto")
+        self.act(1, "start")
+        self.act(2, "speed", task="S001", value=60)
+        self.store = Store(self.path, self.time)
+        r = self.store.read(self.sid)
+        self.assertEqual(r["task"]["phase"], "interrupted")
+        self.assertEqual(r["speed"], 0)
+        with self.assertRaises(StaleRequest):
+            self.act(3, "start")
+        self.act(4, "start")
+        self.assertEqual(self.store.export(self.sid)["state"]["bedroom"]["lock"]["sent"], ["S001"])
+        self.act(5, "wipe")
+        with self.assertRaises(Gone):
+            self.store.read(self.sid)
+        self.assertNotIn(b"S001/heat", self.path.read_bytes())
+
+    def test_timer_without_open_view(self):
+        self.act(0, "configure", permission="auto")
+        self.act(1, "start")
+        self.act(2, "speed", task="S001", value=30)
+        self.time.return_value = 100.5
+        self.store.tick()
+        self.assertTrue(self.store.read(self.sid)["task"]["device"]["matched"])
+        self.time.return_value = 139
+        self.store.tick()
+        r = self.store.read(self.sid)
+        self.assertEqual(r["speed"], 0)
+        self.assertEqual(r["task"]["phase"], "done")
+        self.time.return_value = 200000
+        self.store.tick()
+        with self.assertRaises(Gone):
+            self.store.read(self.sid)
+
+    def test_timeout_checked_on_write(self):
+        self.act(0, "configure", permission="confirm")
+        self.act(1, "start")
+        self.act(2, "speed", task="S001", value=1)
+        self.time.return_value = 160
+        with self.assertRaises(ValueError):
+            self.act(3, "confirm", task="S001", member="U")
+        self.assertEqual(self.store.read(self.sid)["task"]["phase"], "expired")
+        self.assertIsNone(self.store.read(self.sid)["task"]["command"])
+
+
+class HttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.server = Simulator(("127.0.0.1", 0), Store(Path(cls.tmp.name) / "test.db"))
+        cls.worker = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.worker.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.worker.join()
+        cls.tmp.cleanup()
+
+    def call(self, path, code=200, body=None, sid=None, mime="application/json"):
+        client = HTTPConnection(*self.server.server_address, timeout=5)
+        try:
+            method = "GET" if body is None else "POST"
+            headers = {"Content-Type": mime}
+            if sid:
+                headers["X-Omni-Session"] = sid
+            client.request(method, path, json.dumps(body) if body is not None else None, headers)
+            r = client.getresponse()
+            data = r.read()
+            self.assertEqual(r.status, code, (path, data[:160]))
+            if r.headers.get_content_type() == "application/json":
+                self.assertEqual(r.getheader("Cache-Control"), "no-store")
+                return json.loads(data)
+            return data
+        finally:
+            client.close()
+
+    def test_isolated_state_and_path_allowlist(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        other = self.call("/api/new", 201, {})["session"]
+        body = dict(screen="bedroom", action="start", revision=0, payload={})
+        self.call("/api/action", 410, body)
+        self.call("/api/action", 410, body, "x" * 43)
+        self.call("/api/action", 400, body, sid, "text/plain")
+        first = self.call("/api/action", 200, body, sid)
+        self.assertEqual(first["task"]["phase"], "skip")
+        self.call("/api/action", 409, body, sid)
+        self.assertIsNone(self.call("/api/bedroom", sid=other)["task"])
+        self.assertEqual(self.call("/api/record", sid=sid)["state"]["bedroom"]["task"], first["task"])
+        self.assertTrue(self.call("/api/health")["isolated"])
+        self.assertGreater(len(self.call("/api/graph", sid=sid)["nodes"]), 50)
+        for path in (
+            "/.git/config",
+            "/assets/../start.py",
+            "/assets/../web/index.html",
+            "/assets/%2E%2E%2Fomni/web.py",
+            "/spatial/../__init__.py",
+            "/api/ha",
+            "/.local/sessions.sqlite3",
+        ):
+            self.call(path, 404)
+        self.assertIn("spaces", self.call("/api/model"))
+        self.assertGreater(len(self.call("/spatial/three.module.js")), 300000)
+
+    def test_invalid_requests(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        body = dict(screen="bedroom", action="configure", revision=0, payload={})
+        for update in (
+            dict(screen=[]),
+            dict(action="trigger_ha"),
+            dict(payload=None),
+            dict(payload=dict(temperature=float("nan"))),
+            dict(payload=dict(master=1)),
+            dict(payload=dict(long="1" * 8193)),
+        ):
+            self.call("/api/action", 400, body | update, sid)
