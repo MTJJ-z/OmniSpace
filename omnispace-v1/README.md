@@ -16,7 +16,7 @@ python start.py
 
 ## 七晚回放与模型实测
 
-打开 [七晚回放](http://127.0.0.1:3000/#replay)。拖动时间，或按前后按钮逐点查看。点「改变现场」可制造缺测、读数冲突、有人用水或接管。修改后的本晚不再接续故事里的关停。可用「还原本晚」回到原轨迹。
+打开 [七晚回放](http://127.0.0.1:3000/#replay)。拖动时间，或按前后按钮逐点查看。点「改变现场」可制造缺测、读数冲突、有人用水或接管。修改后的本晚不再接续故事里的关停。可用「还原本段修改」撤掉本晚当前绑定下的编辑。模拟换机从当前时刻生效，回看之前的时刻仍能查到旧设备。新绑定的当晚取暖、换气和干燥均待回报，取暖分路须重新核实。重置回放才会清除换机记录。
 
 1. 周一先点「保存当前判断」。回放到 21:30 才能核对自行关闭。周五的合成提示会截断静默观察，周日没有准确关停时刻。
 2. 点「看完七晚」，进入第二周。模拟询问一次，次日补答并勾选本人确认。周三开播时距洗完已 6 分钟，周四为 2 分钟。可选择「这次不用」，或到点复查。影子建议只留在界面，不对外发送。
@@ -39,6 +39,7 @@ python tools/race_browser.py --out runs/fast-click
 python tools/clock_browser.py --out runs/clock-browser
 python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser
+python tools/binding_browser.py --out runs/binding-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
 python tools/cyd_browser.py --out runs/cyd-browser

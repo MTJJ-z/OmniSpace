@@ -240,7 +240,7 @@ function archive(s) {
   ${a.rows.map(rowHistory).join("")}
   <p class="note">只统计已到达的记录。第三项仅含可核实耗时的自行关闭，含第 30 分钟。${a.prompted ? "提示后请求不计入自行关闭。" : ""}</p></section>
   <section class="card watchBox"><div class="row"><h2>当晚记录</h2>${jump("保存的判断", "data-detail=bookmarks")}</div>
-  <ol class="nightEvents">${s.events.map((v) => `<li><b>${v.kind === "untimed" ? "事后补记" : time(s.start + v.time)}</b><span>${esc(v.text)}${v.illustration && v.kind !== "edit" ? "<small>演示补充</small>" : ""}</span></li>`).join("")}
+  <ol class="nightEvents">${s.events.map((v) => `<li><b>${v.kind === "untimed" ? "事后补记" : time(s.start + v.time)}</b><span>${esc(v.text)}${v.version ? `<small>绑定 v${v.version}</small>` : ""}${v.illustration && !v.version ? "<small>演示补充</small>" : ""}</span></li>`).join("")}
   ${s.recommendations.map((v) => `<li><b>${time(v.at)}</b>记录一次影子建议，未对外发送。</li>`).join("")}</ol>
   <div class="chosenState">${row("开播时对 30 分钟的预测", metric("self30m", s.opening.future.quiet?.self30m))}
   ${row("可核对的结果", s.actual.within == null ? (s.actual.prompted ? "有提示，无法核对安静分支" : "待确认") : s.actual.within ? "半小时内自行关闭" : "超过半小时才自行关")}</div>
@@ -273,17 +273,23 @@ function showEdit(s) {
     )
     .join("")
   const switches =
-    toggle("exception", "这次留着，不打扰", cfg.exception) +
-    toggle("paused", "本次已手动接管", cfg.paused) +
-    toggle("shared", "取暖与照明共用电源", cfg.shared)
+    toggle("exception", "这次留着，不打扰", cfg.exception) + toggle("paused", "本次已手动接管", cfg.paused)
+  const wiring = field(
+    "取暖分路",
+    'name="shared"',
+    options(
+      { unknown: "未核实", separate: "已核实可单独关闭", shared: "与照明共用电源" },
+      cfg.shared == null ? "unknown" : cfg.shared ? "shared" : "separate",
+    ),
+  )
   sheet(
     "改变当前现场",
     `<p class="note">从 ${time(s.clock.at)} 分叉。之前的观测保留，之后不再沿用故事中的关停和答复。</p>
- <form id="changeNight">${fields}
+ <form id="changeNight">${fields}${wiring}
  <label class="field">开播前几分钟洗完<input type="number" name="end_age" min="0" max="120" step="1" placeholder="未知" value="${cfg.end_age ?? ""}"></label>
  <div class="checks">${switches}</div><button class="primary full">应用到本晚</button></form>
- <div class="dialogBtns">${s.modified ? `<button data-run="restore">还原本晚</button>` : ""}<button data-run="replace">模拟更换设备</button></div>
- <p class="note">更换设备会增加绑定版本，旧偏好与当次请求不再适用。</p>`,
+ <div class="dialogBtns">${s.modified ? `<button data-run="restore">还原本段修改</button>` : ""}<button data-run="replace">模拟更换设备</button></div>
+ <p class="note">当前浴霸绑定 v${s.clock.version}。换机从此刻生效，旧偏好与请求仅在原绑定下可查。新设备当晚无初始回报，分路待核实。还原修改会保留换机记录。</p>`,
   )
 }
 function showModels(s) {
@@ -570,10 +576,10 @@ export async function mount(root, initial, send) {
     }
     if (d.run) {
       const text = {
-        restore: "本晚已还原",
+        restore: "已还原当前绑定下的本晚修改",
         ask: "已问一次，可以稍后补答",
         revoke: "偏好已撤销",
-        replace: "已更换绑定，旧记录不再适用",
+        replace: "已换机，请核实新回报和分路能力",
         reset: "七晚回放已重置",
         forget: "已清除本人记忆与判断",
         cancel: "当次建议已取消，保存的设置不变",
@@ -641,7 +647,8 @@ export async function mount(root, initial, send) {
     switch (form.getAttribute("id")) {
       case "changeNight": {
         const edit = { ...values, end_age: values.end_age === "" ? null : Number(values.end_age) }
-        for (const key of ["shared", "paused", "exception"]) edit[key] = data.has(key)
+        edit.shared = values.shared === "unknown" ? null : values.shared === "shared"
+        for (const key of ["paused", "exception"]) edit[key] = data.has(key)
         for (const k in edit) if (s.settings[k] === edit[k]) delete edit[k]
         if (!Object.keys(edit).length) return close()
         return update("edit", edit, "已进入本晚的独立分支")
