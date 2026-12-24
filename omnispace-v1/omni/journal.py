@@ -82,6 +82,13 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def timestamps(*times):
+    # SQLite keeps nonintegral seconds as REAL even in the legacy INTEGER-affinity
+    # columns. Never round a late arrival down to an earlier decision time.
+    if not all(type(n) in (int, float) and 0 <= n < 2**50 for n in times):
+        raise ValueError("事件时间须为有限的 UTC 秒数")
+
+
 def seconds(*times):
     if not all(type(n) is int and 0 <= n < 2**50 for n in times):
         raise ValueError("时间须为 UTC 整秒")
@@ -328,9 +335,9 @@ class Collector:
         uid(eid)
         if received is None:
             received = available = at
-        seconds(at, received)
+        timestamps(at, received)
         if available is not None:
-            seconds(available)
+            timestamps(available)
             if available < received:
                 raise ValueError("可见时间早于接收时间")
         if at < self.policy.start or received < at or received > self.clock():
@@ -374,7 +381,7 @@ class Collector:
         return max((v for v, (start, _) in self.graphs.items() if start <= at), default=0)
 
     def _sanitize(self, s, actor):
-        seconds(s.occurred_at, s.received_at)
+        timestamps(s.occurred_at, s.received_at)
         if (
             s.home != self.policy.home
             or type(s.version) is not int
@@ -389,13 +396,13 @@ class Collector:
         if s.quality not in QUALITY or type(s.baseline) is not bool or actor not in AGENTS:
             raise ValueError("来源未登记")
         if s.observed_at is not None:
-            seconds(s.observed_at)
+            timestamps(s.observed_at)
             if s.observed_at > s.occurred_at:
                 raise ValueError("采样时间错误")
             if s.observed_at < self.graphs[s.version][0]:
                 raise PermissionError("当前绑定生效前的观测")
         if s.available_at is not None:
-            seconds(s.available_at)
+            timestamps(s.available_at)
             if s.available_at < s.received_at:
                 raise ValueError("可见时间错误")
         if (
@@ -512,6 +519,7 @@ class Collector:
         return True
 
     def _note_gap(self, reason, start, end, count):
+        timestamps(start, end)
         if reason not in GAPS or start > end or count < 1 or end > self.clock():
             raise ValueError("缺口无效")
         return self._append(
@@ -528,6 +536,12 @@ class Collector:
         return self._note_gap(reason, start, end, count)
 
     @_atomic
+    def checkpoint(self, episode, decision, trigger):
+        """Pin a passive observation using one live reading under the writer lock."""
+        at = self.clock()
+        return at, self._record(episode, decision, at, trigger, {}, None, None, None, None)
+
+    @_atomic
     def freeze(
         self,
         episode,
@@ -541,9 +555,19 @@ class Collector:
         prompt="rules-v1",
     ):
         """Fix the input cursor before a choice. No choice means no policy ran."""
+        if at != self.clock():
+            raise ValueError("只能在当前决策点定格")
+        return self._record(
+            episode, decision, at, trigger, options, choice, probability, policy, prompt
+        )
+
+    def _record(self, episode, decision, at, trigger, options, choice, probability, policy, prompt):
         self._check()
-        for token in (episode, decision, trigger, policy, prompt):
+        for token in (episode, decision, trigger):
             uid(token)
+        if choice is not None:
+            uid(policy)
+            uid(prompt)
         if options is None:
             options = {}
         if not isinstance(options, dict) or set(options) - DECISIONS or set(options.values()) - REASONS:
@@ -558,8 +582,6 @@ class Collector:
             raise ValueError("选择或概率不合法")
         if choice in ("remind", "ask", "suggest") and self.policy.person == "unknown":
             raise ValueError("不能把家庭行为归给未知成员")
-        if at != self.clock():
-            raise ValueError("只能在当前决策点定格")
         mark = last_seq(self.db, self.scope)
         graph = topology(self.db, self.scope, at, mark)
         data = dict(

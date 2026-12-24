@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
-from .journal import PURPOSES, RATINGS, connect, grant_for, last_seq, seconds, topology
+from .journal import PURPOSES, RATINGS, connect, grant_for, last_seq, seconds, timestamps, topology
 from .world import Fact, Graph, Sample
 
 # Whole chains are excluded, even in earlier hidden-state inputs. Power can
@@ -16,7 +16,7 @@ LEAKY_FEATURES = frozenset({"heating", "mode", "power", "setpoint"})
 @dataclass(frozen=True)
 class Snapshot:
     graph: Graph
-    at: int
+    at: int | float
     mark: int
     samples: tuple[Sample, ...]
     gaps: tuple[dict, ...]
@@ -75,7 +75,7 @@ class Replay:
         self.close()
 
     def _rows(self, kind, at, mark=None):
-        seconds(at)
+        timestamps(at)
         if at > self.clock():
             raise ValueError("不能读取未来")
         mark = last_seq(self.db, self.scope) if mark is None else mark
@@ -86,7 +86,7 @@ class Replay:
         )
 
     def _snapshot(self, at, mark=None, version=None):
-        seconds(at)
+        timestamps(at)
         if at > self.clock():
             raise ValueError("不能读取未来")
         mark = last_seq(self.db, self.scope) if mark is None else mark
