@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import unittest
+from dataclasses import replace
 
 import numpy as np
 
 from .asking.branches import STATES, branch, derive
+from .asking.models import Logged, fit, fit_head
+from .asking.policy import ARMS, replay
 from .asking.population import (
     CONTEXT,
     DEV,
@@ -174,3 +178,79 @@ class Attribution(unittest.TestCase):
         self.assertEqual(self.select(), old)
         self.assertEqual(self.select(1), ("confirmed", 4, 4, 4, 0))
         self.assertEqual(self.select(), old)
+
+
+class Timing(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.design = Design(1109, True)
+
+        def logged(part):
+            return Logged.join(*generate(cls.design.split(part)))
+
+        cls.model = fit(logged("fit"), logged("cal"), generate(cls.design.split("wait"))[0], 1109)
+        cls.model = json.loads(json.dumps(cls.model, allow_nan=False))
+
+    def test_cannot_train_on_the_potential_outcomes_or_missing_ratings(self):
+        p, a = generate(self.design.split("dev_new"))
+        with self.assertRaises(ValueError):
+            Logged.join(p, a)
+        p, a = generate(self.design.split("fit"))
+        train = Logged.join(p, a)
+        self.assertEqual(
+            set(("confirmed", "disrupted", "goal", "value", "delay10")),
+            set(self.model["heads"]["linear"]),
+        )
+        for name, _, y in train.labels():
+            self.assertEqual(self.model["heads"]["trees"][name]["n"], int((y >= 0).sum()))
+        fake = np.full(len(train.event), -1)
+        empty = fit_head("linear", train.x, fake, train.x, fake, 3)
+        self.assertEqual(empty["kind"], "missing")
+        self.assertEqual(empty["n"], 0)
+        self.assertEqual(empty["head"]["rate"], 0.5)
+
+    def test_chronological_stop_is_invariant_to_unseen_future(self):
+        p, _ = generate(self.design.split("dev_new"))
+        full = replay(p, self.model)
+        self.assertTrue(np.all(full.choice[:, 1:] >= 0))
+        np.testing.assert_array_equal(full.chosen("uniform"), p.randomized)
+        for j, label in enumerate(("first", "middle", "last")):
+            self.assertTrue(np.all(full.chosen(label) == j))
+        for through in range(3):
+            # Poison the unvisited suffix. Only an opportunity present at this
+            # exact time is allowed to influence an early decision.
+            alt = replace(p, x=p.x.astype(float), gate=p.gate.copy())
+            alt.x[:, through:] = np.nan
+            alt.gate[:, through:] = 0
+            prefix = replay(alt, self.model, through=through)
+            np.testing.assert_array_equal(
+                prefix.choice, np.where(full.choice < through, full.choice, -1)
+            )
+            self.assertTrue(np.isnan(prefix.forecast[:, through:]).all())
+
+    def test_gates_take_precedence_over_budget_and_score(self):
+        p, _ = generate(self.design.split("dev_open"))
+        p.gate[0] = GATES.index("revoked")
+        p.gate[1, :2] = 0
+        p.gate[1, 2] = GATES.index("no_consent")
+        p = replace(p, x=p.x.astype(float))
+        p.x[p.gate != 0] = np.nan
+        chosen = replay(p, self.model)
+        self.assertTrue(np.all(chosen.choice[0] == -1))
+        self.assertEqual(chosen.chosen("last")[1], -1)
+        self.assertTrue(np.isnan(chosen.forecast[p.gate != 0]).all())
+        for arm in ARMS:
+            slots = chosen.chosen(arm)
+            used = slots >= 0
+            self.assertFalse(p.gate[used, slots[used]].any())
+
+    def test_no_cross_member_signal_or_household_normalization(self):
+        p, _ = generate(self.design.split("dev_new"))
+        all_members = replay(p, self.model)
+        only_one = replay(replace(p, **{k: v[0:1] for k, v in p.arrays().items()}), self.model)
+        np.testing.assert_array_equal(only_one.choice[0], all_members.choice[0])
+        np.testing.assert_allclose(only_one.forecast[0], all_members.forecast[0], atol=1e-10)
+        np.testing.assert_allclose(only_one.threshold[0], all_members.threshold[0], atol=1e-10)
+        p.home[:] = -1
+        p.member[:] = 1
+        np.testing.assert_array_equal(replay(p, self.model).choice, all_members.choice)
