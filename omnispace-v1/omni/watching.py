@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import asdict
 
-from . import memory, predict, week
+from . import memory, predict, verification, week
 from .preference import history_counts, hypothesize
 from .series import RELATIONS
 
@@ -319,24 +319,21 @@ def view(s):
     opening = watch_model(s, day, 0)[1] if cut else record["forecast"]
     opening = opening | {"future": {k: v for k, v in opening["future"].items() if k == "quiet"}}
     ticks = sorted(set(week.STOPS) | {q for q in (30, 90, 180, 240, 480, 3000) if 0 < q < week.SPAN})
-    current = record["clock"]
-    earlier = [
-        {key: value for key, value in v.items() if key != "_path"}
-        for v in sorted(s["cuts"], key=lambda v: v["at"])
-        if v["at"] <= current["at"] and v["member"] == s["member"] and v["version"] == s["version"]
-    ]
-    return record | {
-        "opening": opening,
-        "days": [n.title for n in week.NIGHTS],
-        "ticks": ticks,
-        "models": predict.identifiers(),
-        "branches": enabled,
-        "saved": deepcopy(earlier),
-        "study_default": predict.defaults()[0],
-        "modified": any(week.relevant_edit(s, e) for e in week.changes(s, day, cut)),
-        "origin": week.HOME,
-        "research_only": True,
-    }
+    return (
+        record
+        | verification.panel(s)
+        | {
+            "opening": opening,
+            "days": [n.title for n in week.NIGHTS],
+            "ticks": ticks,
+            "models": predict.identifiers(),
+            "branches": enabled,
+            "study_default": predict.defaults()[0],
+            "modified": any(week.relevant_edit(s, e) for e in week.changes(s, day, cut)),
+            "origin": week.HOME,
+            "research_only": True,
+        }
+    )
 
 
 def _prior(s):
