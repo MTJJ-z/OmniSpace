@@ -153,6 +153,33 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(record["lock"]["sent"], ["S001"])
             self.assertEqual(sum(r["kind"] == "probe" for r in record["task"]["events"]), 2)
 
+    def test_d2_is_a_separate_read_only_lab(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        self.call("/api/d2", 410)
+        before = self.call("/api/record", sid=sid)
+        data = dict(
+            item=4,
+            prior=[],
+            gate="open",
+            arm="linear",
+            peer="agent",
+            choice="quiet",
+            minute=4319,
+            compare=False,
+        )
+        path = "/api/d2/play"
+        self.call(path, 410, data)
+        self.assertEqual(self.call("/api/d2", sid=sid)["examples"], 160)
+        self.assertIsNone(self.call(path, 200, data, sid)["record"]["feedback"])
+        self.call(path, 400, data | {"compare": True}, sid)
+        final = self.call(path, 200, data | {"minute": 4320, "compare": True}, sid)
+        self.assertEqual(final["record"]["feedback"]["hour"], 72)
+        self.assertEqual(final["commands"] + final["sent"], 0)
+        self.assertIn("pair", final)
+        self.call("/api/d2/cases", 400, sid=sid)
+        self.assertEqual(self.call("/api/d2/test_new", sid=sid)["observed"]["homes"], 6400)
+        self.assertEqual(before, self.call("/api/record", sid=sid))
+
     def test_download_uses_server_cursor_and_rejects_stale_exports(self):
         sid = self.call("/api/new", 201, {})["session"]
         req = {"screen": "replay", "revision": 0}

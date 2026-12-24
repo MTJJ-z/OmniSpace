@@ -16,6 +16,7 @@ from . import (
     bed_archive,
     casebook,
     cyd_archive,
+    d2_archive,
     feedback_archive,
     lab,
     order_archive,
@@ -143,6 +144,9 @@ class Handler(BaseHTTPRequestHandler):
             data = self.request_body()
             if path == "/api/new":
                 return self.reply(201, {"session": db.create()})
+            if path == "/api/d2/play":
+                db.research(self.key())
+                return self.reply(200, d2_archive.play(data))
             if path == "/api/asking/play":
                 db.research(self.key())
                 return self.reply(200, ask_archive.play(data))
@@ -172,6 +176,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/rooms" or path.startswith("/api/rooms/"):
                 db.research(self.key())
                 return self.reply(200, room_archive.ACTIVE.route(path.split("/")[3:]))
+            if path == "/api/d2" or path.startswith("/api/d2/"):
+                db.research(self.key())
+                return self.reply(200, d2_archive.route(path.split("/")[3:]))
             if path == "/api/asking":
                 db.research(self.key())
                 return self.reply(200, ask_archive.archive("study"))
