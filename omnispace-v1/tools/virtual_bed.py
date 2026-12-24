@@ -102,9 +102,13 @@ class Devices:
         self._publish("homeassistant/" + domain + "/" + uid + "/config", json.dumps(info))
         self.availability(key, True)
 
-    def publish(self, key, value, *, age=0, cause="fixture", target=None):
+    def publish(self, key, value, *, age=0, cause="fixture", target=None, sampled=None):
+        if sampled is not None and age:
+            raise ValueError("请指定采样时刻或样本年龄中的一项")
         self.counter += 1
-        attrs = dict(sampled=time.time() - age, serial=self.counter, cause=cause)
+        attrs = dict(
+            sampled=time.time() - age if sampled is None else sampled, serial=self.counter, cause=cause
+        )
         if key in (g.AC, g.SPARE):
             attrs.update(mode=value, setpoint=target)
         else:
