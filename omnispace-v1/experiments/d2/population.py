@@ -13,6 +13,7 @@ import numpy as np
 from scipy.special import expit
 
 from omni.d2 import DELIVERY, FEATURES, FOLLOW, RATING_HOURS, REASONS, SLOTS
+from omni.d2_policy import CAPS
 
 PILOT = (8117, 9539)
 SEEDS = (12539, 14323, 15359, 17837, 19429)
@@ -399,7 +400,7 @@ def check_panel(panel, design, part):
         or (part != "test_open" and panel.gate.any())
         or np.any((panel.uniform < 0) | (panel.uniform >= SLOTS))
         or np.any(panel.x < 0)
-        or np.any(panel.x > np.array([7, 7, 3, 1, 3] + [1] * (len(FEATURES) - 5)))
+        or np.any(panel.x > np.array(CAPS))
     ):
         raise ValueError("非法状态或预算")
 
