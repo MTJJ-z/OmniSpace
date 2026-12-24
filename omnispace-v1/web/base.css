@@ -1548,3 +1548,59 @@ pre {
     scroll-behavior: auto !important;
   }
 }
+
+.presenceConflict {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fcf5e8;
+  color: #6b4419;
+  font-variant-numeric: tabular-nums;
+}
+.sheetContent .presenceConflict h3 {
+  font-size: 15px;
+  margin: 0 0 9px;
+  color: inherit;
+}
+.presenceConflict table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.presenceConflict thead th {
+  font-weight: 500;
+  font-size: 13px;
+}
+.presenceConflict th,
+.presenceConflict td {
+  padding: 5px 0;
+}
+.presenceConflict td,
+.presenceConflict thead th:nth-child(n + 2) {
+  text-align: right;
+}
+.presenceConflict tbody tr {
+  border-top: 1px solid #ecdcc4;
+}
+.sheetContent .presenceConflict p {
+  color: inherit;
+  margin: 9px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 410px) {
+  .presenceConflict {
+    padding: 11px;
+  }
+  .presenceConflict table {
+    font-size: 13px;
+  }
+  .events .presenceConflict {
+    margin-left: -10px;
+    margin-right: -4px;
+  }
+  .events .presenceConflict table {
+    font-size: 12px;
+  }
+}

@@ -89,6 +89,8 @@ def check(plan: Plan, site: dict, task: dict, now: int, interlock: dict):
         or not {"mode", "setpoint"} <= set(b.verifies)
     ):
         return "设备身份、在线状态或回报能力不满足"
+    if scene.occupied.validity == "conflict":
+        return "复查时占用读数冲突，未能确认主卧无人"
     if scene.occupied.value is not False or not scene.occupied.valid:
         return "复查未能确认主卧无人"
     if not scene.temperature.valid or not 5 <= scene.temperature.value < scene.lower:

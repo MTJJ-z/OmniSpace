@@ -61,7 +61,7 @@ const permissions = {
   auto: "仅允许主卧无人且偏冷时，制热至 26 ℃。",
 }
 const factNames = { air: "空调状态", meter: "独立温度", presence: "占用判断" }
-const errors = { ...quality, invalid: "读数无效" }
+const errors = { ...quality, invalid: "读数无效", conflict: "读数冲突" }
 const taskTitle = (t) => (t ? phaseLabels[t.phase] || "处理中" : "尚未开启")
 const fKey = { air: "mode", meter: "temperature", presence: "occupied" }
 const button = (key, label, cl = "", attrs = "") =>
@@ -180,16 +180,34 @@ function proof(s) {
    .join("")}</div>
  <a class="coreLink" href="#lab/bed">${icon("lab", 17)}查看隔离 HA 的制热实验 ${icon("right", 15)}</a>`
 }
+function contested(f) {
+  if (f?.validity !== "conflict") return ""
+  const reports = f.evidence.filter((r) => r.validity === "valid")
+  if (reports.length < 2 || reports.some((r) => typeof r.value !== "boolean")) return ""
+  const same = reports.every(
+    (r) => r.lineage === reports[0].lineage && r.observed_at === reports[0].observed_at,
+  )
+  const reason = same
+    ? "同一探头在同一时刻的两条读数相互矛盾。后到的读数不能证明现场发生了变化。"
+    : "占用来源的读数相互矛盾，当前无法确认无人。"
+  return `<section class="presenceConflict">
+    <h3>${same ? "同刻采样，读数相反" : "占用读数冲突"}</h3>
+    <table><thead><tr><th scope="col">回报</th><th scope="col">采样</th><th scope="col">到达</th></tr></thead>
+    <tbody>${reports.map((r) => `<tr><th scope="row">${r.value ? "有人" : "无人"}</th><td>${time(r.observed_at)}</td><td>${time(r.received_at)}</td></tr>`).join("")}</tbody></table>
+    <p>${reason}需要新的有效读数。</p>
+  </section>`
+}
+
 function evidence(s, k) {
   const f = s.evidence[fKey[k]]
-  return `<h3>${esc(readouts(s)[k])}</h3>${read("当前有效性", errors[f.validity] || f.validity)}${read("场景时刻", time(s.now))}${read("拓扑版本", s.evidence.topology_version)}
+  return `<h3>${esc(readouts(s)[k])}</h3>${k === "presence" ? contested(f) : ""}${read("当前有效性", errors[f.validity] || f.validity)}${read("场景时刻", time(s.now))}${read("拓扑版本", s.evidence.topology_version)}
  ${f.evidence.map((r) => `<div class="block"><strong>${esc(r.entity)}</strong>${read("对象身份", r.source_ref)}${read("注册身份", r.registry.join(" / "))}${read("原始值", r.value === null ? "未知" : String(r.value) + (r.unit || ""))}${read("采样", time(r.observed_at))}${read("发生 / 到达 / 可见", [r.occurred_at, r.received_at, r.available_at].map((t) => time(t)).join(" / "))}${read("测量来源", r.lineage)}${read("有效期", r.ttl + " 秒")}${read("状态", errors[r.validity] || r.validity)}</div>`).join("")}
  ${k === "air" ? `<h3>候选设备 · ${s.evidence.targets.length}</h3>${jsonBlock(s.evidence.targets)}` : ""}`
 }
 export function timeline(t) {
   if (!t) return '<p class="empty">开启洗澡模式后，这里会按时间记录判断、动作和结果。</p>'
   return `<div class="row"><strong>任务 ${t.id}</strong>${status(t, !t.ended_at)}</div>${read("目标", t.room ? "主卧" : "待确认")}${read("开始时间", time(t.started_at))}${read("结束时间", time(t.ended_at))}
- <ol class="events">${t.events.map((e) => `<li><small>${time(e.at)}</small><div>${esc(e.message)}${e.snapshot ? `<details><summary>查看当时的证据</summary>${jsonBlock(e.snapshot)}</details>` : ""}</div></li>`).join("")}</ol>
+ <ol class="events">${t.events.map((e) => `<li><small>${time(e.at)}</small><div>${esc(e.message)}${e.kind === "occupancy" ? contested(e.snapshot?.occupied) : ""}${e.snapshot ? `<details><summary>查看当时的证据</summary>${jsonBlock(e.snapshot)}</details>` : ""}</div></li>`).join("")}</ol>
  ${t.notice ? `<p class="note">到期提醒已留在本地，未对外发送。</p>` : ""}
  <details><summary>查看完整任务数据</summary>${jsonBlock(t)}</details>`
 }
@@ -207,6 +225,8 @@ function workflow(s) {
       button("select", "备用空调", "", "data-node='ha/other'"),
   }
   let body = `<div class="decision"><strong>${esc(currentReason(s))}</strong>${plan && t.reason !== plan.message ? `<p>计划依据 · ${time(plan.at)}<br>${esc(plan.message)}</p>` : ""}</div>`
+  if (s.evidence.occupied.validity === "conflict")
+    body += `<button class="link" data-fact="presence">查看冲突读数 ${icon("right", 16)}</button>`
   if (s.active) {
     body += `<div class="row timing"><span>${t.phase === "tracking" ? "剩余跟踪" : "有效期剩余"}</span><b>${Math.floor(remain / 60)} 分 ${remain % 60} 秒</b></div>
    <progress max="${t.deadline - (t.command?.sent_at || t.planned_at || t.started_at)}" value="${remain}"></progress>`
@@ -231,6 +251,8 @@ function changes(s) {
     ["revoke", "撤销授权"],
     ["reboot", "模拟服务重启"],
   ]
+  if (["confirm", "ready"].includes(t.phase))
+    items.splice(2, 0, ["disagree", "同刻占用冲突"], ["leave", "再测为无人"])
   if (t.profile === "manual" && t.phase === "tracking")
     items.unshift(
       ["ir", "红外已发射"],

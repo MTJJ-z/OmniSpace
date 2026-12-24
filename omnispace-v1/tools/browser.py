@@ -83,12 +83,14 @@ class Check:
         self.log["assertions"].append(text)
         print("PASS", text, flush=True)
 
-    def shot(self, name):
+    def shot(self, name, *, viewport=False):
         p = self.page
         layout = p.evaluate("""() => ({width:document.documentElement.clientWidth,
         scroll:document.documentElement.scrollWidth, height:document.body.scrollHeight})""")
+        if viewport:
+            layout["viewport_height"] = p.viewport_size["height"]
         self.log["captures"].append(dict(name=name, **layout))
-        p.screenshot(path=self.out / (name + ".png"), full_page=True, animations="disabled")
+        p.screenshot(path=self.out / (name + ".png"), full_page=not viewport, animations="disabled")
         assert layout["width"] + 1 >= layout["scroll"], (name, layout)
         print(name, layout, flush=True)
 

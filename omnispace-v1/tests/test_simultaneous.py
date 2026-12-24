@@ -87,6 +87,62 @@ class Simultaneous(Harness):
         self.assertIsNone(t["command"])
         self.assertEqual(state["lock"]["sent"], [])
 
+    def test_interactive_review_preserves_both_sides(self):
+        for mode, final in (("confirm", "confirm"), ("auto", "execute")):
+            state = simulation.new_state(Scenario(permission=mode, hold=mode == "auto"))
+            simulation.act(state, "start")
+            task = state["task"]
+            ctx = {"task": task["id"]}
+            deadline = task["deadline"]
+            simulation.act(state, "disagree", ctx)
+            self.assertEqual(task["deadline"], deadline)
+            facts = simulation.view(state)["evidence"]["occupied"]
+            self.assertEqual(facts["validity"], "conflict")
+            first, last = facts["evidence"]
+            self.assertEqual(first["observed_at"], last["observed_at"])
+            self.assertEqual(first["received_at"] + 1, last["received_at"])
+            self.assertEqual([first["value"], last["value"]], [True, False])
+            simulation.act(state, final, ctx | ({"member": "U"} if mode == "confirm" else {}))
+            self.assertEqual(task["phase"], "blocked")
+            check = next(e for e in task["events"] if e["kind"] == "check")
+            self.assertEqual(check["snapshot"]["occupied"]["validity"], "conflict")
+            self.assertIsNone(task["command"])
+            self.assertIn("冲突", task["reason"])
+            simulation.act(state, "start")
+            self.assertEqual(state["lock"]["sent"], [])
+
+    def test_new_measurement_within_the_original_window(self):
+        state = simulation.new_state(Scenario(permission="confirm"))
+        simulation.act(state, "start")
+        task = state["task"]
+        ctx = {"task": task["id"]}
+        simulation.act(state, "disagree", ctx)
+        simulation.act(state, "leave", ctx)
+        self.assertIs(simulation.view(state)["evidence"]["occupied"]["value"], False)
+        simulation.act(state, "confirm", ctx | {"member": "U"})
+        self.assertEqual(state["lock"]["sent"], [ctx["task"]])
+        self.assertEqual(sum(e["kind"] == "ask" for e in task["events"]), 1)
+        with self.assertRaises(ValueError):
+            simulation.act(state, "disagree", ctx)
+        check = next(e for e in task["events"] if e["kind"] == "check")
+        self.assertEqual(check["snapshot"]["occupied"]["validity"], "valid")
+        snapshots = [e["snapshot"]["occupied"] for e in task["events"] if e.get("snapshot")]
+        self.assertIn("conflict", [r["validity"] for r in snapshots])
+
+    def test_deadline_cannot_be_extended_by_injecting_reports(self):
+        for n in (58, 59):
+            state = simulation.new_state(Scenario(permission="confirm"))
+            simulation.act(state, "start")
+            task = state["task"]
+            ctx = {"task": task["id"]}
+            simulation.advance(state, n)
+            with self.assertRaises(ValueError):
+                simulation.act(state, "disagree", ctx | {"value": False})
+            simulation.act(state, "disagree", ctx)
+            self.assertEqual(task["phase"], "expired")
+            self.assertEqual(task["ended_at"], task["deadline"])
+            self.assertIsNone(task["command"])
+
 
 if __name__ == "__main__":
     unittest.main()

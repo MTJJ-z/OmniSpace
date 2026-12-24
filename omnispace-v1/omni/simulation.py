@@ -458,6 +458,30 @@ def _next(s):
     s["lock"]["sent"] = s["lock"]["sent"][-32:]
 
 
+def _disagreement(s):
+    """An isolated fixture reports opposite values for one presence sample."""
+    t, site = s["task"], s["site"]
+    advance(s, 1)
+    if t["ended_at"] is not None:
+        return
+    graph = house(site)
+    when = s["now"]
+    site["samples"].append(reading(graph, MOVEMENT, True, when))
+    _log(s, "occupancy", "主卧探头报告有人")
+    advance(s, 1)
+    if t["ended_at"] is not None:
+        return
+    delayed = reading(graph, MOVEMENT, False, when, event_id=f"{MOVEMENT}/late/{when}")
+    delayed.update(received_at=s["now"], available_at=s["now"])
+    site["samples"].append(delayed)
+    _log(
+        s,
+        "occupancy",
+        "同一探头在相同采样时刻给出了相反读数。当前占用未知，不满足制热条件。",
+        snapshot=inspect(site, s["now"]).evidence(),
+    )
+
+
 def _change(s, action, value):
     t, site = s["task"], s["site"]
     if action == "pause":
@@ -597,6 +621,8 @@ def _transition(s, action, p):
         "lost",
     ):
         _change(s, action, p.get("value"))
+    elif action == "disagree" and t["phase"] in ("confirm", "ready"):
+        _disagreement(s)
     elif action == "choose" and t["phase"] == "ask_room" and p.get("room") == MASTER:
         t["room"] = MASTER
         _log(s, "answer", "家人指定本次准备主卧")
