@@ -99,6 +99,40 @@ class EntityStreamTests(unittest.TestCase):
         with self.assertRaises(NeedResync):
             self.stream.read({"a": {}})
 
+    def test_quantity_change_ends_subscription_even_before_next_state(self):
+        initial = baseline()
+        initial["a"][HUM]["a"].update(device_class="humidity", state_class="measurement")
+        for delta in (
+            {"+": {"a": {"device_class": "battery"}}},
+            {"+": {"a": {"state_class": "total"}}},
+            {"+": {"s": "39", "lc": 110, "a": {"device_class": "battery"}}},
+            {"+": {"s": "39", "lc": 110, "a": {"state_class": "total_increasing"}}},
+            {"+": {"lu": 106}, "-": {"a": ["device_class"]}},
+            {"+": {"lu": 106}, "-": {"a": ["state_class"]}},
+        ):
+            stream = EntityStream(GRANT)
+            stream.read(initial)
+            with self.subTest(delta=delta), self.assertRaises(NeedResync):
+                stream.read({"c": {HUM: delta}})
+            self.assertTrue(stream.stopped)
+            self.assertEqual(stream.meta, {})
+
+    def test_class_metadata_is_allowlisted_not_interpreted_from_label(self):
+        initial = baseline()
+        initial["a"][HUM]["a"].update(device_class="humidity", state_class="measurement")
+        self.stream.read(initial)
+        update = {"c": {HUM: {"+": {"s": "46", "lc": 113}}}}
+        reading = self.stream.read(update)[0]
+        attrs = reading.payload()["attributes"]
+        self.assertEqual(attrs["device_class"], "humidity")
+        self.assertEqual(attrs["state_class"], "measurement")
+        self.assertNotIn("private", str(attrs))
+        for field in ("device_class", "state_class", "unit_of_measurement"):
+            initial["a"][HUM]["a"][field] = "private"
+        stream = EntityStream(GRANT)
+        readings = stream.read(initial)
+        self.assertNotIn("private", str(readings) + str(stream.meta))
+
     def test_guard_loaded_and_denies_nonloopback_without_networking(self):
         root = Path(__file__).resolve().parents[1]
         env = dict(os.environ, PYTHONPATH=str(root / "tools/offline"))

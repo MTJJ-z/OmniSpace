@@ -78,6 +78,19 @@ class LiveFeed(Harness):
         self.assertEqual(feed.repeated, 1)
         self.assertEqual(feed.discarded, 3)
 
+    def test_unchanged_address_and_boolean_do_not_authorize_another_domain_class(self):
+        w = self.writer()
+        raw = first()
+        raw["a"][HEAT]["a"]["device_class"] = "occupancy"
+        client = Wire(raw, change(START + 1.1))
+        stream = StateFeed(client, w, lambda e: e.changed)
+        with self.assertRaises(NeedResync):
+            stream.read()
+        self.assertTrue(stream.reader.stopped)
+        self.assertEqual(len(client.events), 1)
+        self.assertEqual(self.read().evidence(self.now), [])
+        self.assertEqual(len(self.read().live(self.now).gaps), 1)
+
     def test_terminal_gap_and_recovery_drop_old_baseline(self):
         w = self.writer()
         client = Wire(first(), {"r": [HEAT]}, change(START + 0.1))

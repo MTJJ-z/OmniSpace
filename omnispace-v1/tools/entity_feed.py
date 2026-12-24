@@ -9,6 +9,7 @@ from math import isfinite
 from omni.ha_stream import EntityStream, NeedResync
 from omni.ingress import Ingress
 from omni.journal import Collector, grant_for, last_seq, topology
+from omni.native import compatible
 from omni.replay import Replay
 
 
@@ -72,6 +73,10 @@ class StateFeed:
                 data = msg["event"]
                 baseline = not self.reader.ready
                 changes = self.reader.read(data)
+                for item in changes:
+                    binding = self.graph.lookup(item.entity)
+                    if not binding or not compatible(binding, item.metadata):
+                        raise NeedResync("实体含义与已授权的通道不符")
                 for key in ("a", "c", "r"):
                     self.filtered += len(set(data.get(key, ())) - self.reader.addresses)
                 reason = "invalid_clock"

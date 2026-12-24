@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .journal import Collector
+from .native import Metadata, compatible
 from .world import Sample
 
 
@@ -34,11 +35,32 @@ class Ingress:
         for b in graph.bindings:
             if b.entity != address or b.registry != tuple(registry):
                 continue
-            attrs = raw.get("attributes") or {}
+            attrs = raw.get("attributes", {})
+            if not isinstance(attrs, dict):
+                raise ValueError("属性必须为对象")
             # Never forward the attributes object, last_reported, context user
             # or media metadata. Physical measurement time may be unknown.
             value = raw.get("state") if b.attribute == "state" else attrs.get(b.attribute)
-            unit = attrs.get("unit_of_measurement", b.unit) if b.attribute == "state" else b.unit
+            domain = b.registry[0]
+            meta = Metadata().update(attrs, climate=domain == "climate")
+            unit = (
+                meta.unit
+                if domain == "sensor" or b.attribute in ("temperature", "current_temperature")
+                else None
+            )
+            assumed = attrs.get("assumed_state", False)
+            quality = "assumed" if assumed else "valid"
+            if (
+                type(assumed) is not bool
+                or attrs.get("restored", False) is not False
+                or not compatible(b, meta)
+                or (
+                    domain == "media_player"
+                    and value
+                    not in ("playing", "paused", "idle", "off", None, "unknown", "unavailable")
+                )
+            ):
+                quality = "invalid"
             yield Sample(
                 event_id,
                 graph.home,
@@ -51,7 +73,7 @@ class Ingress:
                 available_at,
                 observed_at,
                 unit,
-                "assumed" if attrs.get("assumed_state") else "valid",
+                quality,
                 b.attribute,
                 baseline,
             )

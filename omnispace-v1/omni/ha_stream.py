@@ -7,15 +7,20 @@ import math
 from dataclasses import dataclass
 
 from .journal import Grant
+from .native import Metadata
 
 
 @dataclass(frozen=True)
 class StateReading:
     entity: str
     state: str
-    unit: str | None
+    metadata: Metadata
     assumed: bool
     changed: float
+
+    @property
+    def unit(self):
+        return self.metadata.unit
 
     @property
     def event_id(self):
@@ -26,7 +31,14 @@ class StateReading:
         return {
             "entity_id": self.entity,
             "state": self.state,
-            "attributes": {"unit_of_measurement": self.unit, "assumed_state": self.assumed},
+            "attributes": {
+                "temperature_unit"
+                if self.entity.startswith("climate.")
+                else "unit_of_measurement": self.unit,
+                "assumed_state": self.assumed,
+                "device_class": self.metadata.device_class,
+                "state_class": self.metadata.state_class,
+            },
         }
 
 
@@ -65,36 +77,45 @@ class EntityStream:
             raise ValueError("观测通道已变化")
         items = []
         for address in sorted(self.addresses):
-            unit, assumed = self.meta.get(address, (None, False))
+            prior, assumed = self.meta.get(address, (Metadata(), False))
+            removed = ()
             if address in new:
                 update = new[address]
             elif address in changed:
                 delta = changed[address]
                 update = delta["+"]
                 removed = delta.get("-", {}).get("a", ())
-                if "unit_of_measurement" in removed:
-                    unit = None
                 if "assumed_state" in removed:
                     assumed = False
             else:
                 continue
             attrs = update.get("a", {})
-            units = attrs.get("unit_of_measurement", unit)
-            unit = units if units in ("°C", "°F", "K", "W", "kW", "%", None) else None
+            if not isinstance(attrs, dict) or not isinstance(removed, (list, tuple)):
+                raise ValueError("无效属性")
+            if attrs.get("restored", False) is not False:
+                raise ValueError("还原值不能作为新样本")
+            meta = prior.update(attrs, removed, climate=address.startswith("climate."))
+            # A class edit can arrive without a state. No later delta is
+            # entitled to the previous interpretation, even if units match.
+            if address in changed and (meta.device_class, meta.state_class) != (
+                prior.device_class,
+                prior.state_class,
+            ):
+                raise ValueError("观测含义已变化")
             assumed = attrs.get("assumed_state", assumed)
             if type(assumed) is not bool:
                 raise ValueError("无效状态标记")
             if address not in new and "s" not in update:
                 # Never treat a context/attribute update as a fresh measurement.
-                if self.meta[address] != (unit, assumed):
+                if self.meta[address] != (meta, assumed):
                     raise ValueError("观测元数据变化")
                 continue
-            self.meta[address] = (unit, assumed)
+            self.meta[address] = (meta, assumed)
             t = update["lc"]
             if type(t) not in (int, float) or not math.isfinite(t) or t < 0:
                 raise ValueError("缺少事件时间")
             if not isinstance(update["s"], str):
                 raise ValueError("非标量状态")
-            items.append(StateReading(address, update["s"], unit, assumed, float(t)))
+            items.append(StateReading(address, update["s"], meta, assumed, float(t)))
         self.ready = True
         return items
