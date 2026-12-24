@@ -77,10 +77,33 @@ def cursor(s):
     }
 
 
-def question_budget(s):
+def budget_at(s, at):
+    """The weekly quota belongs to the person and survives a device swap."""
     if not scope(s).known:
-        return 0
-    return s.get("budgets", {}).get(s["member"], s.get("budget", 1))
+        return 0, None
+    member = s["member"]
+    # A legacy limit is a starting setting, not a timestamped event.
+    default = s.get("budget", 1) if member == "U" else 1
+    limit = s.get("budgets", {}).get(member, default)
+    changes = s.get("budget_changes", {}).get(member, [])
+    visible = max((r for r in changes if r["at"] <= at), key=lambda r: r["at"], default=None)
+    return (visible["limit"], visible["at"]) if visible else (limit, None)
+
+
+def question_budget(s):
+    return budget_at(s, moment(s))[0]
+
+
+def _set_budget(s, value):
+    rows = s.setdefault("budget_changes", {}).setdefault(s["member"], [])
+    now = moment(s)
+    for row in rows:
+        if row["at"] == now:
+            row["limit"] = value
+            return
+    if len(rows) >= 96:
+        raise ValueError("本人的预算记录已满，请先清理本次演示的个人记录")
+    rows.append({"at": now, "limit": value})
 
 
 def preference_view(s):
@@ -100,10 +123,12 @@ def preference_view(s):
         and q["scope"]["member"] == s["member"]
         and now - memory.WEEK < q["at"] <= now
     )
+    budget, since = budget_at(s, now)
     return active | {
         "editable": now >= latest and identity.known,
-        "budget": question_budget(s),
-        "remaining": max(0, question_budget(s) - remaining),
+        "budget": budget,
+        "budget_from": since,
+        "remaining": max(0, budget - remaining),
         "actions": [r for r in prior if r["at"] <= now],
     }
 
@@ -129,7 +154,7 @@ def advisory(s, when, repeats):
         exception=cfg["exception"] or cfg["paused"],
         repeat=repeats if s["member"] == "U" and s["version"] == 1 else 0,
         app_open=s["day"] == week.ASK_DAY,
-        budget=question_budget(s),
+        budget=budget_at(s, week.start(s["day"]) + when)[0],
     )
 
 
@@ -416,6 +441,9 @@ def _personal(s, action, data):
         for key in ("choices", "cuts", "requests", "edits"):
             s[key] = [e for e in s[key] if e.get("member") != current.member]
         s.get("budgets", {}).pop(current.member, None)
+        s.get("budget_changes", {}).pop(current.member, None)
+        if current.member == "U":
+            s.pop("budget", None)
         return
     if not preference_view(s)["editable"]:
         raise ValueError("回看期间不可改写后来的回答，请回到最近的时点。")
@@ -493,7 +521,7 @@ def act(s, action, payload):
     ):
         if not scope(s).known:
             raise ValueError("请先核实成员")
-        s.setdefault("budgets", {})[s["member"]] = d["limit"]
+        _set_budget(s, d["limit"])
     elif action in ("ask", "answer", "save", "forget", "revoke"):
         _personal(s, action, d)
     elif action == "options" and d and set(d) <= {"model", "head", "edges", "mask", "fail"}:
