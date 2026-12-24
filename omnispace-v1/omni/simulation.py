@@ -177,7 +177,15 @@ def _accept(s, event):
 
 
 def receive(s, event):
-    """Correlate only observations from the simulated transport, never UI acknowledgements."""
+    """Receive one transport observation outside the timed fixture scheduler."""
+    if not _record(s, event):
+        return False
+    _complete(s)
+    return True
+
+
+def _record(s, event):
+    """Record a transport observation, leaving the verdict to the end of the time step."""
     t, site = s["task"], s["site"]
     if not t or not _accept(s, event):
         return False
@@ -245,7 +253,6 @@ def receive(s, event):
             _finish(s, "mismatch", "设备模式或设定值不符，停止跟踪，不重发")
     else:
         return False
-    _complete(s)
     return True
 
 
@@ -307,15 +314,23 @@ def _complete(s):
         _finish(s, "done", "设备已响应，独立温度计确认室温达标")
 
 
-def _ambient(s, value):
+def _ambient(s, value, *, injected=False):
     t, site, now = s["task"], s["site"], s["now"]
     if type(value) not in (int, float) or not 5 <= value <= 40:
         raise ValueError("温度超出模拟范围")
-    site["samples"].append(reading(house(site), TEMP, value, now))
+    identifier = f"{TEMP}/injected/{now}" if injected else None
+    site["samples"].append(reading(house(site), TEMP, value, now, event_id=identifier))
     if t["phase"] != "tracking":
         _log(s, "temperature", f"独立温度计新读数 {value:g} ℃")
-        return
-    _complete(s)
+    elif injected:
+        scene = inspect(site, now)
+        if scene.temperature.validity == "conflict":
+            _log(
+                s,
+                "temperature_conflict",
+                "同一时刻的独立测温不一致，等待新采样。",
+                snapshot=scene.evidence(),
+            )
 
 
 def _emit(s, kind):
@@ -328,7 +343,7 @@ def _emit(s, kind):
         version=site["version"],
     )
     if kind in ("ir", "level"):
-        receive(
+        _record(
             s,
             event
             | dict(
@@ -338,7 +353,7 @@ def _emit(s, kind):
             ),
         )
     else:
-        receive(
+        _record(
             s,
             event
             | dict(
@@ -409,26 +424,59 @@ def _due(s):
         _finish(s, "timeout", message)
 
 
-def advance(s, seconds):
+def _presence(s, action):
+    site, t, now = s["site"], s["task"], s["now"]
+    occupied = {"enter": True, "leave": False, "lost": None}[action]
+    site["samples"].append(
+        reading(house(site), MOVEMENT, occupied, now, event_id=f"{MOVEMENT}/injected/{now}")
+    )
+    _log(s, "occupancy", {"enter": "家人进入主卧", "leave": "主卧无人", "lost": "占用读数缺测"}[action])
+    if t["phase"] == "tracking" and occupied is not False:
+        _finish(s, "blocked", "无法继续确认无人，停止本次跟踪，不追加指令")
+
+
+def _advance(s, seconds, injection=None):
     if type(seconds) is not int or not 1 <= seconds <= 7200:
         raise ValueError("请以秒推进模拟时钟")
     t = s["task"]
     if not t or t["ended_at"] is not None:
         return
     target = min(s["now"] + seconds, t["deadline"])
+    timeline = {}
     for at, kind, value in _schedule(t, s["site"]):
         if s["now"] < at <= target:
-            s["now"] = at
+            timeline.setdefault(at, []).append((kind, value))
+    if injection is not None:
+        timeline.setdefault(target, []).append(injection)
+    # A synthetic user intervention and scheduled samples in the same tick
+    # share a visibility cut. Never decide success between them.
+    for at in sorted(timeline):
+        s["now"] = at
+        if t["phase"] != "tracking" and at >= t["deadline"]:
+            _due(s)
+            return
+        for kind, value in timeline[at]:
             if kind == "reading":
                 _telemetry(s)
                 _ambient(s, value)
+            elif kind == "meter":
+                _ambient(s, value, injected=True)
+            elif kind in ("enter", "leave", "lost"):
+                _presence(s, kind)
             else:
                 _emit(s, kind)
             if t["ended_at"] is not None:
                 return
+        _complete(s)
+        if t["ended_at"] is not None:
+            return
     s["now"] = target
     if target >= t["deadline"]:
         _due(s)
+
+
+def advance(s, seconds):
+    _advance(s, seconds)
 
 
 def interrupt(s, reason="服务重新启动，旧任务已结束，不补发、不重放"):
@@ -516,22 +564,7 @@ def _change(s, action, value):
         site["online"] = False
         _finish(s, "blocked", "空调已离线，停止跟踪，不补发指令")
     elif action in ("enter", "leave", "meter", "lost"):
-        # A new simulated sample occurs strictly after the previous one.
-        advance(s, 1)
-        if t["ended_at"] is not None:
-            return
-        if action == "meter":
-            _ambient(s, value)
-        else:
-            occupied = {"enter": True, "leave": False, "lost": None}[action]
-            site["samples"].append(reading(house(site), MOVEMENT, occupied, s["now"]))
-            _log(
-                s,
-                "occupancy",
-                {"enter": "家人进入主卧", "leave": "主卧无人", "lost": "占用读数缺测"}[action],
-            )
-            if t["phase"] == "tracking" and occupied is not False:
-                _finish(s, "blocked", "无法继续确认无人，停止本次跟踪，不追加指令")
+        _advance(s, 1, (action, value))
 
 
 def act(s, action, payload=None):
@@ -653,9 +686,7 @@ def _transition(s, action, p):
         and t["phase"] == "tracking"
         and t["profile"] == "manual"
     ):
-        advance(s, 1)
-        if t["phase"] == "tracking":
-            _emit(s, action)
+        _advance(s, 1, (action, None))
     else:
         raise ValueError("当前阶段不允许此操作")
 
