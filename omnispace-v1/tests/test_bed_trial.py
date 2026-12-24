@@ -52,6 +52,13 @@ class Gate(unittest.TestCase):
         self.scene = dict(
             model_changed=False, ids=deepcopy(self.ids), targets=[g.AC], values=self.values, epoch=1
         )
+        self.values[g.PIR]["attributes"].update(value="OFF", serial=1)
+        self.values[g.TEMP]["attributes"].update(value=22, serial=2)
+        self.values[g.AC]["attributes"]["serial"] = 3
+        self.order = g.SampleOrder()
+        for key, row in self.values.items():
+            self.order.observe(key, row["attributes"], 101)
+        self.scene["order"] = self.order.check(self.values)
         self.plan = g.expected(self.grant, "test")
         self.cmd = {
             "retained": False,
@@ -61,6 +68,58 @@ class Gate(unittest.TestCase):
 
     def result(self, now=110):
         return g.decide(self.grant, self.plan, "test", self.scene, now)
+
+    def test_out_of_order_or_conflict_must_not_use_last_arrival(self):
+        for key, change in [
+            (g.TEMP, {"value": 27}),
+            (g.PIR, {"value": "ON"}),
+            (g.AC, {"mode": "heat", "setpoint": 26}),
+        ]:
+            with self.subTest(key=key):
+                row = self.values[key]
+                attrs = row["attributes"]
+                book = g.SampleOrder()
+                book.observe(key, attrs | change | {"sampled": 105}, 106)
+                book.observe(key, attrs, 107)
+                self.scene["order"] = self.order.check(self.values)
+                self.scene["order"][key] = book.inspect(key, row)
+                self.assertEqual(self.result(), "late_sample")
+                tied = dict(row, attributes=attrs | {"sampled": 105, "reported": 108})
+                for _ in range(3):
+                    book.observe(key, tied["attributes"], 108)
+                    self.scene["order"][key] = book.inspect(key, tied)
+                    self.assertEqual(self.result(), "sample_conflict")
+                later = dict(row, attributes=attrs | {"sampled": 108, "reported": 109})
+                self.assertEqual(book.inspect(key, later)["status"], "unseen")
+                book.observe(key, later["attributes"], 109)
+                self.assertEqual(book.inspect(key, later)["status"], "current")
+
+    def test_no_reliable_observation_sequence_is_not_a_grant(self):
+        valid = self.scene.pop("order")
+        self.assertEqual(self.result(), "unconfirmed_sample")
+        for status, stamp in (
+            ("current", 99),
+            ("current", True),
+            ("inconsistent", 100),
+            ("unseen", None),
+        ):
+            self.scene["order"] = valid | {g.PIR: dict(status=status, latest=stamp)}
+            self.assertEqual(self.result(), "unconfirmed_sample")
+
+    def test_contradictory_attributes_do_not_override_state(self):
+        for key, change in [
+            (g.TEMP, {"value": True}),
+            (g.PIR, {"value": "ON"}),
+            (g.AC, {"mode": "heat"}),
+            (g.AC, {"setpoint": 25}),
+            (g.PIR, {"serial": False}),
+        ]:
+            with self.subTest(key=key):
+                row = deepcopy(self.values[key])
+                row["attributes"].update(change)
+                tracker = g.SampleOrder()
+                tracker.observe(key, row["attributes"], 101)
+                self.assertEqual(tracker.inspect(key, row)["status"], "inconsistent")
 
     def test_only_confirm_checked_loopback_config(self):
         current = {"server_host": ["127.0.0.1"], "server_port": 4510, "error": None}

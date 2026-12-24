@@ -56,6 +56,7 @@ async def async_setup(hass, config):
     paused = False
 
     epoch = 1
+    order = g.SampleOrder()
 
     @callback
     def changed_binding(event):
@@ -73,17 +74,21 @@ async def async_setup(hass, config):
         hass.bus.async_listen(event, changed_binding)
 
     @callback
-    def manual_override(event):
-        if grant is None or event.data.get("entity_id") != g.AC:
+    def observed(event):
+        key = event.data.get("entity_id")
+        if key not in g.ORDERED:
             return
         state = event.data.get("new_state")
-        if not state or state.attributes.get("cause") != "manual":
+        if not state:
+            return
+        order.observe(key, state.attributes, state.last_updated.timestamp())
+        if key != g.AC or grant is None or state.attributes.get("cause") != "manual":
             return
         sampled = state.attributes.get("sampled")
         if type(sampled) in (int, float) and grant["at"] <= sampled <= time.time():
             grant["stopped"] = "takeover"
 
-    hass.bus.async_listen("state_changed", manual_override)
+    hass.bus.async_listen("state_changed", observed)
 
     def is_lab():
         entries = hass.config_entries.async_entries("mqtt")
@@ -132,7 +137,14 @@ async def async_setup(hass, config):
         for source in hass.states.async_entity_ids("climate"):
             if belongs(hass, source, "master"):
                 targets.append(source)
-        return model, dict(ids=ids, values=values, model_changed=changed, targets=targets, epoch=epoch)
+        return model, dict(
+            ids=ids,
+            values=values,
+            model_changed=changed,
+            targets=targets,
+            epoch=epoch,
+            order=order.check(values),
+        )
 
     async def control(call):
         nonlocal grant, paused
@@ -222,6 +234,7 @@ async def async_setup(hass, config):
                 at=now,
                 identity_changed=scene["model_changed"],
                 live_binding=scene["epoch"],
+                order=scene["order"],
                 units=scene["targets"],
                 readings={
                     k: {"state": v["state"], "sampled": v["attributes"].get("sampled")}
@@ -239,6 +252,9 @@ async def async_setup(hass, config):
                         "not_empty",
                         "unit_not_off",
                         "expired",
+                        "sample_conflict",
+                        "late_sample",
+                        "unconfirmed_sample",
                     )
                     and grant is not None
                 ):

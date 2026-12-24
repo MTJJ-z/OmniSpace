@@ -21,6 +21,86 @@ TTL = 120
 MODES = ("auto", "confirm", "observe", "ir")
 
 
+# Only these three instruments can establish the conditions for heating.
+ORDERED = (TEMP, PIR, AC)
+
+
+def _number(v):
+    return type(v) in (float, int) and math.isfinite(v)
+
+
+def _channel(key, attrs):
+    # The disposable MQTT fixture publishes a single scalar/tuple, serial and
+    # sample clock together. HA may update the displayed state separately.
+    serial = attrs.get("serial")
+    if type(serial) is not int or serial < 1:
+        return None
+    value = attrs.get("value")
+    if key == TEMP and _number(value):
+        return value
+    if key == PIR and value in ("ON", "OFF"):
+        return value.lower()
+    if key == AC and attrs.get("mode") in ("off", "heat", "cool") and _number(attrs.get("setpoint")):
+        return attrs["mode"], attrs["setpoint"]
+    return None
+
+
+def _matches(key, row, claim):
+    if claim is None:
+        return False
+    state = row.get("state")
+    if key == TEMP:
+        try:
+            return type(state) is str and float(state) == claim
+        except (TypeError, ValueError, OverflowError):
+            return False
+    if key == AC:
+        target = row["attributes"].get("temperature")
+        return _number(target) and (state, target) == claim
+    return state == claim
+
+
+class SampleOrder:
+    """Cache only the most recent measurement per fixture, never command intent."""
+
+    def __init__(self):
+        self.latest = {}
+
+    def observe(self, key, attrs, reported):
+        if key not in ORDERED:
+            return
+        instant = attrs.get("sampled")
+        if not (_number(instant) and _number(reported) and 0 <= instant <= reported):
+            return
+        if attrs.get("assumed_state") or attrs.get("restored"):
+            return
+        claim = _channel(key, attrs)
+        previous = self.latest.get(key)
+        if previous is None or instant > previous[0]:
+            self.latest[key] = (instant, claim, False)
+        elif instant == previous[0] and claim != previous[1]:
+            self.latest[key] = (instant, previous[1], True)
+
+    def inspect(self, key, row):
+        instant, claim, conflict = self.latest.get(key, (None, None, False))
+        attrs = (row or {}).get("attributes", {})
+        t = attrs.get("sampled")
+        if instant is None or not _number(t) or t > instant:
+            status = "unseen"
+        elif t < instant:
+            status = "late"
+        elif conflict:
+            status = "conflict"
+        elif claim != _channel(key, attrs) or not _matches(key, row, claim):
+            status = "inconsistent"
+        else:
+            status = "current"
+        return dict(status=status, latest=instant)
+
+    def check(self, values):
+        return {k: self.inspect(k, values.get(k)) for k in ORDERED}
+
+
 def scoped(nonce, key):
     return "trial_" + nonce + "_" + TAGS[key]
 
@@ -115,4 +195,17 @@ def decide(grant, plan, nonce, scene, now):
         or attr.get("temperature") != attr["setpoint"]
     ):
         return "cannot_verify"
+    for key in ORDERED:
+        evidence = scene.get("order", {}).get(key) or {}
+        if evidence.get("status") == "late":
+            return "late_sample"
+        if evidence.get("status") == "conflict":
+            return "sample_conflict"
+        latest = evidence.get("latest")
+        if (
+            evidence.get("status") != "current"
+            or not _number(latest)
+            or latest != values[key]["attributes"]["sampled"]
+        ):
+            return "unconfirmed_sample"
     return "accepted"
