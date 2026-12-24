@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 from . import gate as g
+from . import receipt
 
 DOMAIN = "omni_trial"
 
@@ -57,6 +58,7 @@ async def async_setup(hass, config):
 
     epoch = 1
     order = g.SampleOrder(time.time())
+    feedback = receipt.ReceiptOrder(order.since)
 
     @callback
     def changed_binding(event):
@@ -65,6 +67,7 @@ async def async_setup(hass, config):
         # registry edit as a new binding, even if an old value is restored.
         epoch += 1
         order.rebind(time.time())
+        feedback.rebind(order.since)
 
     for event in (
         "entity_registry_updated",
@@ -77,17 +80,25 @@ async def async_setup(hass, config):
     @callback
     def observed(event):
         key = event.data.get("entity_id")
-        if key not in g.ORDERED:
+        if key not in g.ORDERED and key not in feedback.keys:
             return
         state = event.data.get("new_state")
         if not state:
             return
-        order.observe(key, state.attributes, state.last_updated.timestamp())
-        if key != g.AC or grant is None or state.attributes.get("cause") != "manual":
+        reported = state.last_updated.timestamp()
+        order.observe(key, state.attributes, reported)
+        feedback.observe(key, state.attributes, reported)
+        if (
+            key != g.AC
+            or grant is None
+            or grant["stopped"]
+            or state.attributes.get("cause") != "manual"
+        ):
             return
         sampled = state.attributes.get("sampled")
         if type(sampled) in (int, float) and grant["at"] <= sampled <= time.time():
             grant["stopped"] = "takeover"
+            grant["manual"] = (sampled, state.attributes.get("serial"))
 
     hass.bus.async_listen("state_changed", observed)
 
@@ -213,12 +224,27 @@ async def async_setup(hass, config):
                 return {"result": "confirmed"}
             if op == "pause":
                 paused = True
+            if grant["stopped"] and op != "revoke":
+                return {"result": grant["stopped"]}
             if op == "revise":
                 grant["revision"] += 1
             if op == "rebind":
                 grant["version"] += 1
             grant["stopped"] = op
             return {"result": op}
+
+    async def evidence(call):
+        if not await owner(call):
+            return {"result": "not_owner"}
+        async with lock:
+            if not is_lab() or not grant or call.data["task"] != grant["task"] or not grant["consumed"]:
+                return {"result": "not_current"}
+            scene = None
+            reason = receipt.stopped(grant, paused)
+            if reason is None or (reason == "takeover" and grant.get("manual")):
+                _, scene = await snapshot()
+            # No await between this snapshot, the order check and its timestamp.
+            return receipt.snapshot(grant, paused, scene, feedback, nonce, time.time())
 
     async def review(call):
         nonlocal grant
@@ -229,9 +255,21 @@ async def async_setup(hass, config):
                 return {"result": "broker_mismatch"}
             if paused:
                 return {"result": "paused"}
-            _, scene = await snapshot()
-            now = time.time()
             plan = call.data["plan"]
+
+            def closed():
+                now = time.time()
+                if reason := g.decline_without_reading(grant, plan, nonce, now):
+                    return {"result": reason, "at": now}
+                return None
+
+            if refusal := closed():
+                return refusal
+            _, scene = await snapshot()
+            # Manual input and expiry can also happen while the model loads.
+            if refusal := closed():
+                return refusal
+            now = time.time()
             result = g.decide(grant, plan, nonce, scene, now)
             audit = dict(
                 at=now,
@@ -302,6 +340,14 @@ async def async_setup(hass, config):
                 vol.Optional("mode", default="observe"): vol.In(g.MODES),
             }
         ),
+        supports_response=SupportsResponse.ONLY,
+    )
+    async_register_admin_service(
+        hass,
+        DOMAIN,
+        "evidence",
+        evidence,
+        vol.Schema({vol.Required("task"): vol.All(str, vol.Match(r"^B[0-9]{3}$"))}),
         supports_response=SupportsResponse.ONLY,
     )
     async_register_admin_service(

@@ -11,6 +11,8 @@ from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
+from . import bed_protocol
+
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT.parent / "ha-dev/examples/first_room"
 GUARD = ROOT / "tools/offline"
@@ -121,9 +123,8 @@ automation: !include automations.yaml
                     )
                     unit = folder / "custom_components/omni_trial"
                     unit.mkdir(parents=True)
-                    sources = ROOT / "tools/bed_trial"
-                    for name in ("__init__.py", "gate.py", "manifest.json", "services.yaml"):
-                        shutil.copy2(sources / name, unit / name)
+                    for name in bed_protocol.FILES:
+                        shutil.copy2(bed_protocol.COMPONENT / name, unit / name)
                 (folder / "configuration.yaml").write_text(config)
                 if rule in (None, "bed", "gateway"):
                     (folder / "automations.yaml").write_text("[]\n")

@@ -77,6 +77,10 @@ def _matches(key, row, claim):
 class SampleOrder:
     """Cache only the most recent measurement per fixture, never command intent."""
 
+    keys = ORDERED
+    claim = staticmethod(_channel)
+    agrees = staticmethod(_matches)
+
     def __init__(self, since=0):
         self.latest = {}
         self.since = since
@@ -86,14 +90,14 @@ class SampleOrder:
         self.latest.clear()
 
     def observe(self, key, attrs, reported):
-        if key not in ORDERED:
+        if key not in self.keys:
             return
         instant = attrs.get("sampled")
         if not (_number(instant) and _number(reported) and self.since <= instant <= reported):
             return
         if attrs.get("assumed_state") or attrs.get("restored"):
             return
-        claim = _channel(key, attrs)
+        claim = self.claim(key, attrs)
         previous = self.latest.get(key)
         if previous is None or instant > previous[0]:
             self.latest[key] = (instant, claim, False)
@@ -112,14 +116,14 @@ class SampleOrder:
             status = "late"
         elif conflict:
             status = "conflict"
-        elif claim != _channel(key, attrs) or not _matches(key, row, claim):
+        elif claim != self.claim(key, attrs) or not self.agrees(key, row, claim):
             status = "inconsistent"
         else:
             status = "current"
         return dict(status=status, latest=instant)
 
     def check(self, values):
-        return {k: self.inspect(k, values.get(k)) for k in ORDERED}
+        return {k: self.inspect(k, values.get(k)) for k in self.keys}
 
 
 def scoped(nonce, key):
@@ -158,6 +162,25 @@ def expected(grant, nonce):
     )
 
 
+def decline_without_reading(grant, plan, nonce, now):
+    """A revoked, stale or unrelated request gets no current household data."""
+    if not grant:
+        return "not_armed"
+    if grant["stopped"] in ("cancel", "revoke", "pause", "takeover", "revise", "rebind"):
+        return grant["stopped"]
+    if not grant["at"] <= now < grant["expires"]:
+        return grant["stopped"] or ("duplicate" if grant["consumed"] else "expired")
+    if grant["mode"] in ("observe", "ir"):
+        return "observe" if grant["mode"] == "observe" else "cannot_verify"
+    if not same_scope(plan, expected(grant, nonce)):
+        return "out_of_scope"
+    return None
+
+
+def same_scope(plan, required):
+    return plan == required and all(type(plan[k]) is type(v) for k, v in required.items())
+
+
 def decide(grant, plan, nonce, scene, now):
     if grant is None:
         return "not_armed"
@@ -183,7 +206,7 @@ def decide(grant, plan, nonce, scene, now):
         ):
             return "no_confirmation"
     required = expected(grant, nonce)
-    if plan != required or any(type(plan[k]) is not type(v) for k, v in required.items()):
+    if not same_scope(plan, required):
         return "out_of_scope"
     if scene["model_changed"] or scene["ids"] != grant["ids"]:
         return "binding_changed"

@@ -272,6 +272,25 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.result(start + 59.9), "accepted")
         self.assertEqual(self.result(start + 60), "expired")
 
+    def test_no_diagnostic_read_without_live_scope(self):
+        def decline(plan=None, at=106):
+            return g.decline_without_reading(
+                self.grant, self.plan if plan is None else plan, "test", at
+            )
+
+        self.assertIsNone(decline())
+        for k in ("cancel", "pause", "takeover", "revoke", "revise", "rebind"):
+            self.grant["stopped"] = k
+            self.assertEqual(decline(), k)
+        self.grant["stopped"] = None
+        self.assertEqual(decline({"task_id": "B000"}), "out_of_scope")
+        for k, bad in (("member", "V"), ("task_id", "B000"), ("version", True), ("setpoint", 24)):
+            self.assertEqual(decline(self.plan | {k: bad}), "out_of_scope")
+        self.assertEqual(decline(at=self.grant["expires"]), "expired")
+        self.grant["consumed"] = True
+        self.assertEqual(decline(at=self.grant["expires"]), "duplicate")
+        self.assertEqual(g.decline_without_reading(None, self.plan, "test", 106), "not_armed")
+
     def test_changed_data_after_plan(self):
         for key in (g.TEMP, g.AC, g.PIR):
             for k, v in (

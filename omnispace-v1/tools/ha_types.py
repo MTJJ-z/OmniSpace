@@ -14,11 +14,11 @@ from omni.journal import Collector
 from omni.replay import Replay
 from omni.world import BATH
 
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
 from .entity_feed import StateFeed
 from .ha_bed import Trial
 from .isolated import disposable
-from .order_protocol import source_digest
 from .signal_log import grant
 from .type_fixture import inventory, prepare
 from .virtual_bed import Devices, review

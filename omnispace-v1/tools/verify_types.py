@@ -11,8 +11,8 @@ from pathlib import Path
 
 from omni.type_archive import MASKS, compare
 
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
-from .order_protocol import source_digest
 from .type_fixture import EXPECTED, EXTRA
 from .verify_order import exact, keys, num, stamp
 from .virtual_signals import HUM, LAMP, PIR, WATER

@@ -9,8 +9,9 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
-from .order_protocol import ORDER_SEED, PROFILES, schedule, source_digest
+from .order_protocol import ORDER_SEED, PROFILES, schedule
 
 DENY = {
     "same": "sample_conflict",

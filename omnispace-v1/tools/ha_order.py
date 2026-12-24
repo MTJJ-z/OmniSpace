@@ -10,10 +10,11 @@ from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
 from .ha_bed import Trial
 from .isolated import disposable
-from .order_protocol import ORDER_SEED, schedule, source_digest
+from .order_protocol import ORDER_SEED, schedule
 from .virtual_bed import Devices, review
 
 # All trials end up with the same visible HA states. Sample clocks, instrument

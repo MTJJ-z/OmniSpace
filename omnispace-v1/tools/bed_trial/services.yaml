@@ -21,3 +21,11 @@ review:
       required: true
       selector:
         object:
+evidence:
+  name: Disposable test evidence
+  description: Reads the binding and current feedback for one existing lab command.
+  fields:
+    task:
+      required: true
+      selector:
+        text:

@@ -10,7 +10,7 @@ from pathlib import Path
 from .native import Metadata, describe
 
 DATA = Path(__file__).resolve().parents[1] / "data/types.json"
-DIGEST = "e33cb7ce2d15acefff0f1b0ec11935c4a05664d32a4044caef6a49c8ca3e5747"
+DIGEST = "20b0cc1ff59b2f18b42aeffb0192d08c48ffd73b8b2b9c181c3d37d531122883"
 MASKS = {
     "full": (),
     "class": ("device_class",),
