@@ -180,6 +180,37 @@ class HttpTests(unittest.TestCase):
         edit(2, "seek", day=0, offset=0)
         self.assertEqual(old | {"revision": 3}, read())
 
+    def test_timing_demo_cannot_change_state_or_read_other_replies(self):
+        body = dict(arm="trees", peer="first", item=1, hour=95, blocks=["open"] * 3, stop=None)
+        self.call("/api/asking", 410)
+        self.call("/api/asking/play", 410, body)
+        sid = self.call("/api/new", 201, {})["session"]
+        record = self.call("/api/record", sid=sid)
+        self.call("/api/asking/play", 404, sid=sid)
+        self.call("/api/asking", 404, {}, sid)
+        data = self.call("/api/asking", sid=sid)
+        self.assertEqual(data["examples"], 10)
+        self.assertTrue({"model", "cases", "delivery", "lag", "reply"}.isdisjoint(data))
+        a = self.call("/api/asking/play", 200, body, sid)
+        self.assertIsNone(a["paths"][0]["question"]["response"])
+        self.assertEqual(len(a["paths"][0]["openings"]), 2)
+        for update in [
+            dict(arm="send"),
+            dict(item=0),
+            dict(item=True),
+            dict(stop=False),
+            dict(hour=265),
+            dict(hour=1.5),
+            dict(blocks=["open"]),
+            dict(blocks=["fake"] * 3),
+            dict(action="start"),
+            dict(acknowledge=True),
+            dict(peer=[]),
+        ]:
+            with self.subTest(update=update):
+                self.call("/api/asking/play", 400, body | update, sid)
+        self.assertEqual(self.call("/api/record", sid=sid), record)
+
     def test_room_changes_are_a_separate_read_only_experiment(self):
         self.call("/api/lab/moves", 410)
         sid = self.call("/api/new", 201, {})["session"]

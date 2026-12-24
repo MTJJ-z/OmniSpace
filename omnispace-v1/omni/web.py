@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import bed_archive, casebook, cyd_archive, lab
+from . import ask_archive, bed_archive, casebook, cyd_archive, lab
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -122,6 +122,9 @@ class Handler(BaseHTTPRequestHandler):
             data = self.request_body()
             if path == "/api/new":
                 return self.reply(201, {"session": db.create()})
+            if path == "/api/asking/play":
+                db.export(self.key())
+                return self.reply(200, ask_archive.play(data))
             if path == "/api/action":
                 if set(data) != {"screen", "revision", "action", "payload"} or not isinstance(
                     data["payload"], dict
@@ -137,6 +140,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, seed())
             if path in ("/api/graph", "/api/watch-graph"):
                 return self.reply(200, db.read(self.key(), path[5:]))
+            if path == "/api/asking":
+                db.export(self.key())
+                return self.reply(200, ask_archive.archive("study"))
             if path == "/api/lab/moves":
                 db.export(self.key())
                 return self.reply(200, cyd_archive.moves())
