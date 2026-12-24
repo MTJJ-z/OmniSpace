@@ -1,0 +1,371 @@
+.tyTools,
+.tyStep,
+.tyLegend,
+.tyLegend span,
+.tyRate,
+.tySelect,
+.tyShort,
+.tyStats,
+.tyRow > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tyTools,
+.tyStep,
+.tyShort {
+  justify-content: space-between;
+}
+.tyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(346px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.tyPanel {
+  font-variant-numeric: tabular-nums;
+}
+.tyPanel .card {
+  padding: clamp(18px, 2vw, 28px);
+}
+.tyPanel p,
+.tyItem code {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 8px 0;
+  line-height: 1.65;
+}
+.tyPanel p:last-child {
+  margin-bottom: 0;
+}
+.tyRate,
+.tyStats {
+  margin: 22px 0 14px;
+  color: var(--green);
+  flex-wrap: wrap;
+}
+.tyRate b {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.tyLegend,
+.tyShort {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.tyLegend span {
+  font-size: 13px;
+  gap: 5px;
+}
+.tyLegend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.ty-auto {
+  background: #197263;
+}
+.ty-manual {
+  background: #cea452;
+}
+.ty-reject {
+  background: #c9d3d0;
+}
+.tyBars {
+  display: grid;
+  gap: 5px;
+  margin: 18px 0;
+}
+.tyBars button {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr) 24px;
+  text-align: left;
+  border: 1px solid transparent;
+  padding: 11px;
+  gap: 12px;
+  background: none;
+}
+.tyBars button:hover,
+.tyLog button:not(.primary):hover,
+.tyRow button:hover {
+  background: #f0f5f2;
+}
+.tyPanel button[aria-pressed="true"] {
+  border-color: #8bb7a9;
+  color: var(--green);
+  background: #eef7f2;
+}
+.tyStack {
+  display: flex;
+  border-radius: 5px;
+  height: 15px;
+  overflow: hidden;
+  gap: 2px;
+}
+.tyBars strong {
+  text-align: right;
+}
+.tyBars button > span:first-child {
+  white-space: nowrap;
+}
+.tySelect {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 7px;
+  margin: 20px 0 10px;
+}
+.tySelect button,
+.tySelect select {
+  height: 41px;
+}
+.tySelect select {
+  padding: 6px 8px;
+  min-width: 0;
+  background: white;
+}
+.tyItem code {
+  font-size: 13px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.tyItem dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 9px;
+  margin: 18px 0;
+}
+.tyItem dt,
+.tyRow > b {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.tyItem dd {
+  font-weight: 600;
+  margin: 4px 0 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.tyHint {
+  padding: 17px;
+  border-radius: 14px;
+  margin: 17px 0 9px;
+  background: #f5f6f6;
+}
+.tyHint p {
+  color: var(--ink);
+}
+.tyHint.auto {
+  background: #e9f5ee;
+  color: var(--green);
+}
+.tyHint.manual {
+  background: #fcf4e7;
+  color: #854519;
+}
+.tyShort {
+  margin-top: 14px;
+  gap: 0 3px;
+}
+.tyShort button,
+.tyItem > button.link {
+  min-height: 37px;
+}
+.tyStep {
+  margin: 20px 0 16px;
+}
+.tyLog ol {
+  padding: 0;
+  list-style: none;
+}
+.tyLog li + li {
+  margin-top: 6px;
+}
+.tyLog li button {
+  display: grid;
+  text-align: left;
+  grid-template-columns: 24px 1fr 32px 50px 102px;
+  gap: 7px;
+  width: 100%;
+  padding: 13px;
+  background: #f6f8f6;
+  border: 1px solid transparent;
+}
+.tyLog small {
+  font-size: 13px;
+  text-align: right;
+  color: var(--muted);
+}
+.tyStats {
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 11px 17px;
+  background: #f2f6f3;
+  border-radius: 12px;
+}
+.tyStats span {
+  font-size: 14px;
+}
+.tyStats b {
+  font-size: 16px;
+}
+.tyRow {
+  margin: 14px 0;
+}
+.tyRow:last-child {
+  margin-bottom: 0;
+}
+.tyRow > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 7px;
+}
+.tyRow button {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  width: 100%;
+  padding: 8px 3px;
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.tyRow button span,
+.tyRow button small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.tyJump.link {
+  display: none;
+}
+.tyCase a {
+  padding: 10px 0;
+}
+@media (max-width: 1060px) {
+  .tyGrid {
+    gap: 12px;
+  }
+  .tyPanel .card {
+    padding: 18px;
+  }
+  .tyRow > div {
+    gap: 4px;
+  }
+  .tyRow button {
+    padding: 7px 2px;
+  }
+}
+@media (max-width: 900px) {
+  .tyGrid {
+    grid-template-columns: 1fr;
+  }
+  .tyCase {
+    scroll-margin-block: 16px 88px;
+  }
+  .tyJump.link {
+    display: flex;
+    margin: 8px 0;
+  }
+  .tyRow button {
+    scroll-margin-block: 16px 88px;
+  }
+}
+@media (max-width: 500px) {
+  .tyTools {
+    gap: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tyTools .labCases {
+    margin: 12px 0 3px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .tyTools .labCases button {
+    padding: 8px 0;
+  }
+  .tyTools > .link {
+    margin-left: auto;
+    min-height: 32px;
+  }
+  .tyPanel .card {
+    padding: 15px;
+  }
+  .tyPanel h2 {
+    font-size: 17px;
+  }
+  .tyPanel p {
+    font-size: 13px;
+  }
+  .tyBars {
+    margin: 12px 0;
+    gap: 1px;
+  }
+  .tyBars button {
+    padding: 10px 7px;
+    grid-template-columns: 80px minmax(0, 1fr) 19px;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .tyRate {
+    margin: 14px 0;
+    font-size: 13px;
+  }
+  .tyRate b {
+    font-size: 26px;
+  }
+  .tyLegend {
+    gap: 6px 9px;
+  }
+  .tyLegend span {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .tyStack {
+    height: 12px;
+    gap: 1px;
+  }
+  .tyShort button {
+    font-size: 12px;
+    padding-inline: 0;
+  }
+  .tyShort button svg {
+    width: 11px;
+  }
+  .tyItem dd {
+    font-size: 14px;
+  }
+  .tyHint {
+    padding: 12px;
+  }
+  .tyStep button {
+    padding-inline: 10px;
+  }
+  .tyLog li button {
+    grid-template-columns: 17px 1fr 26px 38px;
+    gap: 2px 6px;
+    padding: 10px;
+  }
+  .tyLog li small {
+    grid-column: 2/-1;
+    text-align: left;
+  }
+  .tyRow > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tyStats {
+    padding: 11px 8px;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .tyStats span {
+    font-size: 12px;
+  }
+  .tyStats b {
+    display: block;
+    font-size: 15px;
+  }
+}

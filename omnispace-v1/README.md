@@ -56,6 +56,7 @@ python tools/objects_browser.py --out runs/objects-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
 python tools/order_browser.py --out runs/order-browser
+python tools/types_browser.py --out runs/types-browser
 python tools/cyd_browser.py --out runs/cyd-browser
 python tools/moves_browser.py --out runs/moves-browser
 python tools/signals_browser.py --out runs/signals-browser
@@ -72,6 +73,10 @@ python tools/asking_browser.py --out runs/asking-browser
 [卧室复核](http://127.0.0.1:3000/#lab/bed) 逐步显示计划、模拟发令、网关回执、空调的模式与设定值、独立室温。可在下拉框选择「空调移走再移回」或「回报迟到」，点开记录查看授权失效与时间边界。记录中的读数由虚拟设备注入，无法证明空调的实际升温能力。
 
 在[采样顺序盲测](http://127.0.0.1:3000/#lab/bed/order)点「随机盲测」。先看当前读数，再按采样和 HA 更新时间判断，最后对比两次复核。要直接对照，可切换[旧值迟到](http://127.0.0.1:3000/#lab/bed/order/motion-late-1/1)和[重新采样](http://127.0.0.1:3000/#lab/bed/order/motion-fresh-1/1)。三种设备各八种条件，五轮乱序。只比对虚拟接收器收到的命令，刻意安排的边界比例不能推断实际误报率。用 `python -m tools.verify_order data/order.json` 核对归档和实验组件指纹，重新采集时用下方 `ha_order` 命令。
+
+[字段复核](http://127.0.0.1:3000/#lab/types)展示同一 HA 实例的 23 个虚拟实体、25 个通道。点条形去掉设备类别、统计类型或单位。完整字段能识别 17 个通道的类型，其中 16 个有当前值。只用领域和属性能识别 2 个。未改变识别数的统计类型仍有用途，累计电量不能当瞬时功率。此处不根据实体名推断用途，也不能据此建立授权。
+
+点[订阅变化](http://127.0.0.1:3000/#lab/types/stream/2)，在占用探头被改成门磁后逐步复查。只读端重连后会等类别恢复，并等到新采样才再次判断占用。另看[制热复核第 12 组](http://127.0.0.1:3000/#lab/types/checks/12)，即使界面覆盖成占用，注册来源仍是门磁。所有 15 组都返回 off，6 组因类别不符拦截，6 组因授权期间版本变动拦截，仅 3 组正对照各接收 1 条虚拟命令。为测独立防线，实验台在规划跳过的 6 组中也刻意提交了确认请求。样本是人为构造的边界条件。用 `python -m tools.verify_types data/types.json` 离线核对。
 
 在[浴室信号第 21 步](http://127.0.0.1:3000/#lab/signals/21/bench)核对持续用水和湿度变化。点击左侧「水流」查看采样、HA 变更、收到、交给本地日志和提交时间。第 26 步断连，第 35 步水流通道移出授权范围，第 37 步移回，等到第 38 步才有新读数。第 48 步实验端模拟本人明确开启，第 49 步接收端收到一条命令，实际制热效果未知。切换[只读采集](http://127.0.0.1:3000/#lab/signals/49/room)，相同浴室观测看不到上述任务和命令。相邻截点时距不同。可用 `python -m tools.verify_signals data/ambient.json` 离线核对归档，单独复跑用下方 `ha_signals` 命令。撤权试验使用另一份临时授权，只保留计数。
 
@@ -96,6 +101,8 @@ PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_bed --out runs/b
 python -m tools.verify_bed runs/bed-core.json
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_order --rounds 5 --out runs/order-new.json
 python -m tools.verify_order runs/order-new.json
+PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_types --out runs/types-new.json
+python -m tools.verify_types runs/types-new.json
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_signals --out runs/ambient-new.json
 python -m tools.verify_signals runs/ambient-new.json
 ```

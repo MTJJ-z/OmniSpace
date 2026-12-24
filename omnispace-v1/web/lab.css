@@ -469,13 +469,6 @@
     padding: 8px 10px;
     font-size: 13px;
   }
-  .labTabs {
-    gap: 16px;
-  }
-  .labTabs button {
-    font-size: 15px;
-    padding: 4px 3px 10px;
-  }
   .labCases {
     gap: 6px;
     margin: 14px 0;
@@ -713,5 +706,44 @@
   }
   .labShort {
     font-size: 12px;
+  }
+}
+
+/* Shared experiment navigation after the sixth tab. */
+@media (max-width: 920px) {
+  .labTabs {
+    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .labTabs button {
+    padding: 4px 0 10px;
+    min-height: 42px;
+    white-space: nowrap;
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 740px) {
+  .labTabs svg {
+    display: none;
+  }
+}
+@media (max-width: 490px) {
+  .labTabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding-bottom: 12px;
+  }
+  .labTabs button {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 5px 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .labTabs button[aria-pressed="true"] {
+    background: var(--mint);
+    border-color: var(--green);
   }
 }

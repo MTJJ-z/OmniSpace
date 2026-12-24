@@ -271,18 +271,6 @@
   }
 }
 @media (max-width: 390px) {
-  .labTabs {
-    justify-content: space-around;
-    gap: 5px;
-  }
-  .labTabs button {
-    font-size: 14px;
-    gap: 4px;
-    padding-inline: 1px;
-  }
-  .labTabs svg {
-    width: 15px;
-  }
   .coreControl .labCases {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -293,12 +281,6 @@
     font-size: 11px;
   }
 }
-@media (max-width: 340px) {
-  .labTabs svg {
-    display: none;
-  }
-}
-
 @media (max-width: 940px) {
   .coreTrial .labShort {
     margin-top: 13px;

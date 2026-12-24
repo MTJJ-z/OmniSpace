@@ -389,21 +389,6 @@
   }
 }
 @media (max-width: 690px) {
-  .labTabs {
-    gap: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .labTabs button {
-    gap: 0;
-    font-size: 14px;
-    white-space: nowrap;
-    min-height: 42px;
-    padding: 4px 0 10px;
-  }
-  .labTabs svg {
-    display: none;
-  }
   .sigTransport {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -558,9 +543,6 @@
   }
 }
 @media (max-width: 350px) {
-  .labTabs button {
-    font-size: 13px;
-  }
   .sigGrid {
     grid-template-columns: 45px repeat(var(--size), minmax(0, 1fr));
   }

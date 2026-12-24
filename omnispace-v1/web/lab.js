@@ -338,6 +338,7 @@ function header(r, tab) {
     bed: ["卧室制热", "air"],
     cyd: ["网关回执", "signal"],
     signals: ["浴室信号", "wave"],
+    types: ["字段复核", "graph"],
   }
   return `<div class="title"><div><h1>隔离实验</h1><p>HA Core ${esc(r.core)} · 虚拟设备 · 只读回放</p></div>
    ${button("manifest", icon("shield", 17) + "实验来源")}</div>
@@ -352,6 +353,10 @@ function header(r, tab) {
 export async function mount(root, initial) {
   root.classList.add("labRoot")
   const section = location.hash.split("/")[1]
+  if (section === "types") {
+    const { mountTypes } = await import("./types.js")
+    return root.isConnected ? mountTypes(root, header(initial, "types")) : {}
+  }
   if (section === "signals") {
     const { mountSignals } = await import("./signals.js")
     return root.isConnected ? mountSignals(root, initial.signals, header(initial, "signals")) : {}
@@ -413,7 +418,7 @@ export async function mount(root, initial) {
   }
   function listener(el) {
     const d = el.dataset
-    if (["bed", "cyd", "signals"].includes(d.exhibit)) {
+    if (["bed", "cyd", "signals", "types"].includes(d.exhibit)) {
       location.hash = "#lab/" + d.exhibit
       return
     }

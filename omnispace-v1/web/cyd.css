@@ -374,17 +374,6 @@
   }
 }
 @media (max-width: 620px) {
-  .labTabs {
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .labTabs button {
-    font-size: 14px;
-    gap: 4px;
-    min-height: 40px;
-    white-space: nowrap;
-    padding-inline: 1px;
-  }
   .cydTrack {
     padding: 14px;
     gap: 12px;
@@ -486,9 +475,6 @@
   }
 }
 @media (max-width: 455px) {
-  .labTabs svg {
-    display: none;
-  }
   .cydControl .labCases {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
