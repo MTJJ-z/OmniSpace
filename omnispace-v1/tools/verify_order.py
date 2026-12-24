@@ -98,24 +98,20 @@ def check_profile(row, previous, serial):
     return serial
 
 
-def check_review(r, row, repeated):
+def check_review(r, row):
     key, p = row["key"], row["profile"]
     expected = DENY.get(p, "sent")
     sends = int(expected == "sent")
-    status = (
-        "current"
-        if repeated
-        else {
-            "late": "late",
-            "same": "conflict",
-            "before": "conflict",
-            "moved": "previous_binding",
-        }.get(p, "current")
-    )
+    status = {
+        "late": "late",
+        "same": "conflict",
+        "before": "conflict",
+        "moved": "previous_binding",
+    }.get(p, "current")
     keys(r, "result at verified version since identity_changed targets order readings count types")
     exact(
         r,
-        result="duplicate" if repeated and sends else expected,
+        result=expected,
         count=sends,
         version=row["version"],
         identity_changed=False,
@@ -126,15 +122,13 @@ def check_review(r, row, repeated):
     assert stamp(r["since"]) <= row["armed"]
     assert row["confirmed"] <= stamp(r["at"]) <= stamp(r["verified"]) < row["expires"]
     assert set(r["order"]) == set(r["readings"]) == set(g.ORDERED)
-    reports = [row["refreshed"]] if repeated else row["samples"]
+    reports = row["samples"]
     for k in g.ORDERED:
         sample = r["readings"][k]
         keys(sample, "state sampled")
         exact(sample, state=EXPECTED[k][1])
         t = stamp(sample["sampled"])
         assert 0 <= r["at"] - t <= g.TTL
-        if repeated:
-            assert row["first"]["verified"] <= t
         if k == key:
             assert t == reports[-1]["sampled"]
         known = r["order"][k]
@@ -168,13 +162,14 @@ def check_trial(row, i, cycle, key, profile, previous, serial):
     assert row["armed"] + g.WINDOW == row["expires"]
     first, follow = row["first"], row["follow"]
     serial = check_profile(row, previous, serial)
-    check_review(first, row, False)
+    check_review(first, row)
     assert all(previous < x["sampled"] for x in first["readings"].values())
     refresh = row["refreshed"]
     observation(refresh, key, EXPECTED[key][1], first["verified"], serial)
     assert first["verified"] <= refresh["sampled"] <= refresh["seen"] <= follow["at"]
-    assert first["since"] == follow["since"]
-    check_review(follow, row, True)
+    keys(follow, "result at verified count")
+    exact(follow, result="duplicate" if first["count"] else first["result"], count=first["count"])
+    assert stamp(follow["at"]) <= stamp(follow["verified"]) < row["expires"]
     assert type(row["commands"]) is list and len(row["commands"]) == first["count"] == follow["count"]
     for cmd in row["commands"]:
         keys(cmd, "command received retained qos")
@@ -194,7 +189,7 @@ def verify(data, *, pilot=False):
     )
     exact(
         data,
-        schema=1,
+        schema=2,
         origin="isolated_ha",
         role="test_owner",
         trigger="explicit",

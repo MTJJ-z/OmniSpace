@@ -63,12 +63,15 @@ def observe(ha, bed, key, profile):
     return samples, None
 
 
-def check(ha, bed, trial):
+def check(ha, bed, trial, *, repeated=False):
     answer = review(ha, trial.plan)
     trial.records.append(answer)
     if answer["result"] == "sent":
         bed.core.lab.wait(lambda: len(bed.commands) > trial.offset, 3)
     bed.barrier()
+    if repeated:
+        assert set(answer) == {"result", "at"}
+        return dict(**answer, verified=time.time(), count=len(bed.commands) - trial.offset)
     return dict(
         result=answer["result"],
         at=answer["at"],
@@ -98,7 +101,7 @@ def test_case(ha, bed, n, cycle, key, profile):
     # Even if all sensors recover after refusal, the old review must stay closed.
     bed.reset(ha)
     refreshed = publish(ha, bed, key, CHANGES[key][1])
-    follow = check(ha, bed, trial)
+    follow = check(ha, bed, trial, repeated=True)
     grant = trial.log["grant"]
     return dict(
         task=trial.case,
@@ -139,7 +142,7 @@ def run(rounds):
         bed.barrier()
         assert [c for r in results for c in r["commands"]] == bed.commands
         return dict(
-            schema=1,
+            schema=2,
             origin="isolated_ha",
             core=ha.version,
             python=sys.version.split()[0],

@@ -166,10 +166,12 @@ def decline_without_reading(grant, plan, nonce, now):
     """A revoked, stale or unrelated request gets no current household data."""
     if not grant:
         return "not_armed"
-    if grant["stopped"] in ("cancel", "revoke", "pause", "takeover", "revise", "rebind"):
+    if grant["stopped"]:
         return grant["stopped"]
+    if grant["consumed"]:
+        return "duplicate"
     if not grant["at"] <= now < grant["expires"]:
-        return grant["stopped"] or ("duplicate" if grant["consumed"] else "expired")
+        return "expired"
     if grant["mode"] in ("observe", "ir"):
         return "observe" if grant["mode"] == "observe" else "cannot_verify"
     if not same_scope(plan, expected(grant, nonce)):

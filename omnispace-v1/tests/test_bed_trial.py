@@ -280,7 +280,17 @@ class Gate(unittest.TestCase):
             )
 
         self.assertIsNone(decline())
-        for k in ("cancel", "pause", "takeover", "revoke", "revise", "rebind"):
+        for k in (
+            "cancel",
+            "pause",
+            "takeover",
+            "revoke",
+            "revise",
+            "rebind",
+            "sample_conflict",
+            "not_cold",
+            "binding_changed",
+        ):
             self.grant["stopped"] = k
             self.assertEqual(decline(), k)
         self.grant["stopped"] = None
@@ -290,6 +300,7 @@ class Gate(unittest.TestCase):
         self.assertEqual(decline(at=self.grant["expires"]), "expired")
         self.grant["consumed"] = True
         self.assertEqual(decline(at=self.grant["expires"]), "duplicate")
+        self.assertEqual(decline(at=106), "duplicate")
         self.assertEqual(g.decline_without_reading(None, self.plan, "test", 106), "not_armed")
 
     def test_changed_data_after_plan(self):

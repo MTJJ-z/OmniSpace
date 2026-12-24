@@ -55,6 +55,13 @@ class Trial:
 
     def end(self, result, n=0):
         self.sent(n)
+        if n:
+            seal = control(self.ha, self.case, "seal")
+            expired = self.log["events"][-1]["proof"].get("result") == "closed"
+            assert seal["result"] == ("not_current" if expired else "sealed")
+            after = service(self.ha, "evidence", task=self.case)
+            assert after == {"result": "not_current"}
+            self.log["closure"] = {"seal": seal, "after": after, "at": time.time()}
         self.log.update(result=result, ended=time.time())
         print("PASS", self.log["name"], self.choice, result, n, flush=True)
         return self.log
@@ -85,9 +92,13 @@ class Trial:
 
     def observe(self, kind):
         response = service(self.ha, "evidence", task=self.case)
-        if response.get("result") != "observed":
+        if response.get("result") == "closed" and kind == "deadline":
+            assert set(response) == {"result", "at", "due"}
+            event = dict(kind=kind, at=time.time(), states={}, proof=response)
+        elif response.get("result") == "observed":
+            event = dict(kind=kind, at=time.time(), states=response["states"], proof=response["proof"])
+        else:
             raise RuntimeError("无法确认任务和回报的对应关系")
-        event = dict(kind=kind, at=time.time(), states=response["states"], proof=response["proof"])
         events = self.log["events"]
         events.append(event)
         status, source_at = status_at(
@@ -170,11 +181,18 @@ def exercise_response(ha, bed, idx, name, seconds):
         if name == "late_reply":
             # Inject both positive answers AFTER the actual deadline, before
             # polling HA. Neither can amend the expired observation window.
-            bed.report(ha, g.AC, "heat", target=26, cause=trial.case)
-            bed.report(ha, g.TEMP, 26, cause="independent")
+            responses = {
+                g.AC: bed.report(ha, g.AC, "heat", target=26, cause=trial.case),
+                g.TEMP: bed.report(ha, g.TEMP, 26, cause="independent"),
+            }
+            # Separate bench evidence, never fed to the task observer.
+            trial.log["bench_late"] = {
+                k: {"state": r["state"], "sampled": r["attributes"]["sampled"], "seen": time.time()}
+                for k, r in responses.items()
+            }
         status = trial.observe("deadline")
         if name == "late_reply":
-            late = trial.log["events"][-1]["states"]
+            late = trial.log["bench_late"]
             assert late[g.AC]["state"] == "heat" and float(late[g.TEMP]["state"]) == 26
             assert status["reached"] is None and status["device"] is None
         terminal = finish(status, time.time(), deadline)

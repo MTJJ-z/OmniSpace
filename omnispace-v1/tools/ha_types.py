@@ -148,7 +148,18 @@ def gate_trial(ha, bed):
             if change is not None and phase != "returned":
                 assert category(ha, g.PIR, None) == "occupancy"
             bed.reset(ha)
+            # The bench, never the old request, independently checks the reset.
+            restored_entry = ha.call("config/entity_registry/get", entity_id=g.PIR)
+            restored = g.matches_sensor(
+                g.PIR,
+                dict(
+                    native_class=restored_entry["original_device_class"],
+                    class_override=restored_entry["device_class"],
+                    attributes=bed.states(ha)[g.PIR]["attributes"],
+                ),
+            )
             follow = review(ha, draft)
+            assert set(follow) == {"result", "at"}
             bed.barrier()
             results.append(
                 dict(
@@ -172,7 +183,7 @@ def gate_trial(ha, bed):
                     matched=first["types"][g.PIR],
                     initial_count=before,
                     again=follow["result"],
-                    restored=follow["types"][g.PIR],
+                    restored=restored,
                     again_at=follow["at"],
                     commands=bed.commands[trial.offset :],
                 )

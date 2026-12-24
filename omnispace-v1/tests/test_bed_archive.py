@@ -1,5 +1,8 @@
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from omni import bed_archive as archive
 from tools.verify_bed import verify
@@ -44,6 +47,25 @@ class BedArchive(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archive.inspect(key, step)
 
+    def test_late_reports_stay_on_the_bench(self):
+        count = self.report["steps"]["late_reply"]
+        for step in range(count):
+            row = archive.inspect("late_reply", step)
+            self.assertEqual("closure" in row, step == count - 1)
+            self.assertEqual("bench_late" in row, step >= count - 2)
+            if "bench_late" in row:
+                self.assertEqual(row["events"][-1]["states"], {})
+                self.assertTrue(all(x["seen"] <= row["at"] for x in row["bench_late"].values()))
+                row["bench_late"].clear()
+        self.assertTrue(archive.inspect("late_reply", count - 1)["bench_late"])
+        with TemporaryDirectory() as tmp, patch.object(archive, "DATA", Path(tmp) / "bad.json"):
+            archive._load.cache_clear()
+            archive.DATA.write_text("{}")
+            self.assertEqual(archive.overview(), {"available": False})
+            with self.assertRaises(ValueError):
+                archive.inspect("auto", 0)
+        self.assertTrue(archive.overview()["available"])
+
     def test_reject_untrusted_or_mislabeled_reports(self):
         for mode in (
             "fast",
@@ -59,6 +81,11 @@ class BedArchive(unittest.TestCase):
             "earlier_epoch",
             "late_sample",
             "current_after_move",
+            "repeated_data",
+            "after_close",
+            "unsealed",
+            "early_late_reply",
+            "late_leak",
         ):
             with self.subTest(mode=mode):
                 report = json.loads(archive.DATA.read_bytes())
@@ -94,6 +121,18 @@ class BedArchive(unittest.TestCase):
                     cases["move_return"]["reviews"][0]["order"]["climate.omni_bed_unit"]["status"] = (
                         "current"
                     )
+                elif mode == "repeated_data":
+                    normal["reviews"][1]["readings"] = {}
+                elif mode == "after_close":
+                    normal["closure"]["after"]["states"] = {}
+                elif mode == "unsealed":
+                    normal["closure"]["seal"]["result"] = "not_current"
+                elif mode == "early_late_reply":
+                    late = cases["late_reply"]
+                    late["bench_late"]["climate.omni_bed_unit"]["sampled"] = late["deadline"]
+                elif mode == "late_leak":
+                    late = cases["late_reply"]
+                    late["events"][-1]["states"] = late["bench_late"]
                 elif mode == "overclaim":
                     cases["temperature_only"]["result"] = "done"
                 with self.assertRaises(AssertionError):

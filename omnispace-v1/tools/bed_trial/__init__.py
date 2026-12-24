@@ -114,7 +114,7 @@ async def async_setup(hass, config):
         actor = await hass.auth.async_get_user(identifier) if identifier else None
         return bool(actor and actor.is_active and actor.is_owner)
 
-    async def snapshot():
+    async def snapshot(*, for_result=False):
         model = await hass.data[SPATIAL_STORE_KEY].async_get()
         house = project_house(hass, model)
         room = house["rooms"].get(g.ROOM) or {}
@@ -138,6 +138,8 @@ async def async_setup(hass, config):
                 changed = True
                 continue
             ids[key] = entry.device_id
+            if for_result and epoch != grant["version"]:
+                continue
             state = hass.states.get(key)
             if state:
                 values[key] = dict(
@@ -208,6 +210,11 @@ async def async_setup(hass, config):
                 }
             if grant is None or case != grant["task"]:
                 return {"result": "not_armed"}
+            if op == "seal":
+                if not grant["consumed"] or grant.get("sealed"):
+                    return {"result": "not_current"}
+                grant["sealed"] = True
+                return {"result": "sealed", "at": time.time()}
             if op == "confirm":
                 if (
                     grant["mode"] != "confirm"
@@ -237,14 +244,38 @@ async def async_setup(hass, config):
         if not await owner(call):
             return {"result": "not_owner"}
         async with lock:
-            if not is_lab() or not grant or call.data["task"] != grant["task"] or not grant["consumed"]:
+            if (
+                not is_lab()
+                or not grant
+                or call.data["task"] != grant["task"]
+                or not grant["consumed"]
+                or grant.get("sealed")
+            ):
                 return {"result": "not_current"}
+
+            # Open for at most one window from reservation, even when the
+            # observing process disconnects without explicitly sealing it.
+            def closed(at):
+                if (
+                    at >= grant["feedback_until"]
+                    or time.monotonic() >= grant["stop_clock"]
+                    or at < grant["reserved"]
+                ):
+                    grant["sealed"] = True
+                    return {"result": "closed", "at": at, "due": grant["feedback_until"]}
+                return None
+
+            if expired := closed(time.time()):
+                return expired
             scene = None
             reason = receipt.stopped(grant, paused)
             if reason is None or (reason == "takeover" and grant.get("manual")):
-                _, scene = await snapshot()
+                _, scene = await snapshot(for_result=True)
             # No await between this snapshot, the order check and its timestamp.
-            return receipt.snapshot(grant, paused, scene, feedback, nonce, time.time())
+            now = time.time()
+            if expired := closed(now):
+                return expired
+            return receipt.snapshot(grant, paused, scene, feedback, nonce, now)
 
     async def review(call):
         nonlocal grant
@@ -284,6 +315,16 @@ async def async_setup(hass, config):
                     for k, v in scene["values"].items()
                 },
             )
+            if (
+                scene["epoch"] != grant["version"]
+                or scene["model_changed"]
+                or scene["ids"] != grant["ids"]
+            ):
+                # A refusal may explain the binding/version change. Do not
+                # export observations or their timestamps from a different scope.
+                audit.pop("readings")
+                audit["order"] = {k: {"status": v["status"]} for k, v in scene["order"].items()}
+                audit["units"] = [k for k in scene["targets"] if k == g.AC]
             if result != "accepted":
                 if (
                     result
@@ -306,7 +347,12 @@ async def async_setup(hass, config):
                 return {"result": result, **audit}
             # Reserve synchronously after reading the current HA state and
             # before the first await. An uncertain send consumes the attempt.
-            grant["consumed"] = True
+            grant.update(
+                consumed=True,
+                reserved=now,
+                feedback_until=now + g.WINDOW,
+                stop_clock=time.monotonic() + g.WINDOW,
+            )
             cmd = dict(task=grant["task"], mode="heat", setpoint=26)
             try:
                 await mqtt.async_publish(
@@ -335,6 +381,7 @@ async def async_setup(hass, config):
                         "revise",
                         "rebind",
                         "revoke",
+                        "seal",
                     )
                 ),
                 vol.Optional("mode", default="observe"): vol.In(g.MODES),

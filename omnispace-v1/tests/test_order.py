@@ -86,7 +86,7 @@ class TrialEvidence(unittest.TestCase):
             self.reject(("cases", self.at[profile], "first", "readings", key, "sampled"), 0)
         replay = deepcopy(self.trial("echo"))
         replay["version"] += 2
-        replay["first"]["version"] = replay["follow"]["version"] = replay["version"]
+        replay["first"]["version"] = replay["version"]
         self.reject(("cases", self.at["echo"]), replay)
 
     def test_wire_oracle(self):
@@ -94,6 +94,8 @@ class TrialEvidence(unittest.TestCase):
         self.tamper("same", "first.result", "sent")
         self.reject(("cases", 0, "first", "types", "sensor.omni_bed_meter"), 1)
         self.tamper("before", "follow.count", 1)
+        self.tamper("echo", "follow.readings", {})
+        self.tamper("moved", "follow.order", {})
         self.tamper("late", "commands", self.trial("echo")["commands"])
         self.tamper("restored", "follow.result", "sent")
         self.tamper("fresh", "first.count", True)

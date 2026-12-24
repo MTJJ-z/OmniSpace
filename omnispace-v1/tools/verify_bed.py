@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .bed_protocol import source_digest
+from .bed_protocol import check_closure, source_digest
 from .bed_trial import gate as g
 from .bed_trial.receipt import ReceiptOrder, boundary
 from .bed_trial.trace import finish, status_at
@@ -86,6 +86,7 @@ def verify(raw):
             assert not case["notices"] and not case["events"]
             continue
         count += 1
+        check_closure(case)
         assert case["name"] in (
             "auto",
             "confirm",
@@ -130,10 +131,13 @@ def verify(raw):
             assert cursor <= event["at"] <= case["ended"]
             cursor = event["at"]
             assert event["proof"]["at"] <= cursor
-            stopped = boundary(event["proof"], case["grant"], task, cmd, cursor)
-            assert stopped == ("takeover" if event["kind"] == "manual" else None)
-            assert set(event["states"]) == ({g.AC} if stopped else set(ReceiptOrder.keys))
-            assert set(event["proof"]["order"]) == set(event["states"])
+            if event["kind"] == "deadline":
+                assert event is case["events"][-1]
+            else:
+                stopped = boundary(event["proof"], case["grant"], task, cmd, cursor)
+                assert stopped == ("takeover" if event["kind"] == "manual" else None)
+                assert set(event["states"]) == ({g.AC} if stopped else set(ReceiptOrder.keys))
+                assert set(event["proof"]["order"]) == set(event["states"])
             seen.append(event)
             state, source_at = status_at(seen, case["grant"], task, cmd, case["deadline"])
             assert event["source_at"] == source_at
@@ -163,7 +167,8 @@ def verify(raw):
         assert review["live_binding"] > entry["grant"]["version"]
         assert entry["started"] <= review["binding_since"] <= review["at"]
         assert set(review["order"]) == set(g.ORDERED)
-        assert all(x["status"] == "previous_binding" for x in review["order"].values())
+        assert all(x == {"status": "previous_binding"} for x in review["order"].values())
+        assert "readings" not in review
     assert [r["result"] for r in by_name["auto"]["reviews"][:4]].count("duplicate") == 3
     assert by_name["auto"]["snapshot"]["temperature"]["value"] == 22
     assert by_name["auto"]["snapshot"]["occupied"]["value"] is False
@@ -181,10 +186,14 @@ def verify(raw):
     late = by_name["late_reply"]
     event = late["events"][-1]
     assert event["source_at"] < late["deadline"] < event["at"]
+    assert [c["name"] for c in cases if "bench_late" in c] == ["late_reply"]
+    bench = late["bench_late"]
+    assert set(bench) == {g.AC, g.TEMP}
     for key in (g.AC, g.TEMP):
-        assert event["states"][key]["attributes"]["sampled"] > late["deadline"]
-    assert event["states"][g.AC]["state"] == "heat"
-    assert float(event["states"][g.TEMP]["state"]) == 26
+        r = bench[key]
+        assert set(r) == {"state", "seen", "sampled"}
+        assert late["deadline"] < r["sampled"] <= r["seen"] <= event["at"]
+    assert bench[g.AC]["state"] == "heat" and float(bench[g.TEMP]["state"]) == 26
     assert event["status"]["device"] is None and event["status"]["reached"] is None
     return {
         "core": report["core"],
