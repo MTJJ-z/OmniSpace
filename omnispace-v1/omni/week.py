@@ -232,14 +232,15 @@ def diary(s):
 
 def controls(s, day, cut):
     values = changes_until(s, day, cut)
-    heat = NIGHTS[day].heating
+    mode = "on" if NIGHTS[day].heating else "off"
     for e in trace(s, day, cut):
         if e["kind"] == "untimed":
-            heat = False
+            # An overnight note establishes a behaviour, not a reading at this instant.
+            mode = "missing"
         elif e["kind"] in MODE_CHANGES:
-            heat = MODE_CHANGES[e["kind"]]
+            mode = "on" if MODE_CHANGES[e["kind"]] else "off"
     return {
-        "heating": "on" if heat else "off",
+        "heating": mode,
         "occupied": "off",
         "water": "off",
         "drying": "off",

@@ -39,6 +39,17 @@ class ControlNight(unittest.TestCase):
             self.assertEqual(data["facts"]["meter"]["value"], 1170 if state else 14)
             self.assertEqual(data["control"]["commands"], 0)
 
+    def test_sleep_note_is_not_a_timestamped_mode_or_power_report(self):
+        for day in (6, week.ASK_DAY):
+            watching.act(self.s, "seek", dict(day=day, offset=week.SPAN))
+            observed = watching.view(self.s)
+            self.assertTrue(observed["actual"]["self"])
+            self.assertIsNone(observed["actual"]["timed"])
+            self.assertIsNone(observed["actual"]["within"])
+            for key in ("heating", "meter"):
+                self.assertEqual(observed["facts"][key]["validity"], "missing")
+                self.assertIsNone(observed["facts"][key]["value"])
+
     def test_fork_censors_second_period_without_changing_first_stop(self):
         self.seek(1900)
         watching.act(self.s, "edit", dict(occupied="on"))
