@@ -54,3 +54,18 @@ def inspect(view, step):
     if view == "bench":
         result["trace"] = prefix
     return deepcopy(result)
+
+
+MOVES = DATA.with_name("cyd-moves.json")
+MOVES_SHA = "19c4a474c95c60a3bf620b3c8de14770f9bc98b7a97e59f23ad4cd058acf8b51"
+
+
+def moves():
+    """Independent repeated trials. Never added to a single-run HA or bench prefix."""
+    try:
+        raw = MOVES.read_bytes()
+    except OSError as exc:
+        raise ValueError("找不到换房复验记录") from exc
+    if hashlib.sha256(raw).hexdigest() != MOVES_SHA:
+        raise ValueError("换房复验记录与版本不符")
+    return json.loads(raw) | {"sha256": MOVES_SHA}

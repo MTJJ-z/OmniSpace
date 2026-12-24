@@ -180,6 +180,18 @@ class HttpTests(unittest.TestCase):
         edit(2, "seek", day=0, offset=0)
         self.assertEqual(old | {"revision": 3}, read())
 
+    def test_room_changes_are_a_separate_read_only_experiment(self):
+        self.call("/api/lab/moves", 410)
+        sid = self.call("/api/new", 201, {})["session"]
+        self.call("/api/lab/moves", 404, {}, sid)
+        lab = self.call("/api/lab", sid=sid)
+        self.assertNotIn("moves", lab["cyd"])
+        report = self.call("/api/lab/moves", sid=sid)
+        self.assertEqual(len(report["moves"]), 60)
+        self.assertFalse(report["physical"])
+        self.assertEqual(report["commands"], 0)
+        self.assertEqual(self.call("/api/record", sid=sid)["revision"], 0)
+
     def test_gateway_evidence_cannot_cross_view_or_run_commands(self):
         sid = self.call("/api/new", 201, {})["session"]
         self.call("/api/lab/cyd/ha/0", 410)

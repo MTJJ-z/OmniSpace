@@ -137,6 +137,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, seed())
             if path in ("/api/graph", "/api/watch-graph"):
                 return self.reply(200, db.read(self.key(), path[5:]))
+            if path == "/api/lab/moves":
+                db.export(self.key())
+                return self.reply(200, cyd_archive.moves())
             if path.startswith(("/api/lab/air/", "/api/lab/bed/", "/api/lab/cyd/")):
                 db.export(self.key())
                 parts = path.split("/")

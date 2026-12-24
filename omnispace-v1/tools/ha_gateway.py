@@ -220,7 +220,7 @@ def paused_config(gw, room):
     gw.flush(release=True)
 
 
-def start_lab(gw, ha, reader):
+def paired_observer(gw, ha, reader):
     assert count(gw) == 0
     with paused_config(gw, "主卧"):
         gw.emit()
@@ -240,6 +240,11 @@ def start_lab(gw, ha, reader):
         capture="off",
         slot="1",
     )
+    return obs
+
+
+def start_lab(gw, ha, reader):
+    obs = paired_observer(gw, ha, reader)
     inventory(gw, ha)
     assert count(gw) == 0
     assert invoke(gw, ha, "green")[0] == "completed"
