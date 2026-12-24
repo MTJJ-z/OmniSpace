@@ -89,7 +89,8 @@ def order(task, event):
     channel, at = event["kind"], event["observed_at"]
     cursors = task.setdefault("response_order", {})
     cursor = cursors.get(channel)
-    claim = [event["result"]] if channel == "gateway" else [event["mode"], event["setpoint"]]
+    fields = {"gateway": ("result",), "meter": ("value",), "device": ("mode", "setpoint")}[channel]
+    claim = [event[key] for key in fields]
     if channel == "gateway":
         # A new read of the same physical emission can be weaker than an
         # earlier one. Keep its time for collision detection but count only
@@ -122,7 +123,7 @@ def order(task, event):
                 prior
                 and prior["kind"] == channel
                 and prior["observed_at"] == at
-                and all(prior.get(k) == event.get(k) for k in ("result", "mode", "setpoint"))
+                and all(prior.get(k) == event.get(k) for k in fields)
             ):
                 return "duplicate"
     reason = "conflict" if at == cursor["latest"] else "late"

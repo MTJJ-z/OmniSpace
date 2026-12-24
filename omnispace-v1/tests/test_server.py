@@ -120,6 +120,39 @@ class HttpTests(unittest.TestCase):
         finally:
             client.close()
 
+    def test_batch_retries_and_clock_boundary_through_sqlite(self):
+        for age in (120, 121):
+            sid = self.call("/api/new", 201, {})["session"]
+            other = self.call("/api/new", 201, {})["session"]
+
+            def op(rev, action, code=200, session=sid, **kwargs):
+                data = dict(screen="bedroom", revision=rev, action=action, payload=kwargs)
+                return self.call("/api/action", code, data, session)
+
+            op(0, "configure", permission="auto", response="manual")
+            start = op(1, "start")
+            payload = dict(task="S001", channel="device", pattern="late")
+            op(2, "probe", 400, **payload, home="elsewhere")
+            op(2, "probe", 400, **(payload | {"task": "S002"}))
+            current = op(2, "probe", **payload)
+            self.assertEqual(current["now"], start["now"] + 2)
+            self.assertEqual(current["device_state"]["reason"], "late")
+            op(2, "probe", 409, **payload)
+            self.assertEqual(current, self.call("/api/bedroom", sid=sid))
+            self.assertIsNone(self.call("/api/bedroom", sid=other)["task"])
+            fresh = op(3, "report", task="S001")
+            op(4, "advance", task="S001", seconds=age - 2)
+            checked = op(5, "probe", task="S001", channel="meter", pattern="echo")
+            self.assertEqual(checked["now"] - fresh["now"], age)
+            self.assertEqual(checked["task"]["phase"], "done" if age == 120 else "tracking")
+            if age == 121:
+                self.assertEqual(checked["device_state"]["reason"], "stale")
+                op(6, "cancel", task="S001")
+                op(7, "probe", 400, **payload)
+            record = self.call("/api/record", sid=sid)["state"]["bedroom"]
+            self.assertEqual(record["lock"]["sent"], ["S001"])
+            self.assertEqual(sum(r["kind"] == "probe" for r in record["task"]["events"]), 2)
+
     def test_isolated_state_and_path_allowlist(self):
         sid = self.call("/api/new", 201, {})["session"]
         other = self.call("/api/new", 201, {})["session"]

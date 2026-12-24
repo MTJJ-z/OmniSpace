@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from . import command_feedback, executor
+from . import command_feedback, executor, response_probe
 from .bedroom import (
     AC,
     ACTIVE,
@@ -224,6 +224,13 @@ def _environment(t, scene):
     ]
     if not independent:
         return {"status": "unknown", "reason": "no_independent_sample"}
+    cursor = t.get("response_order", {}).get("meter")
+    if (
+        cursor
+        and cursor["status"] != "current"
+        and max(e["observed_at"] for e in independent) <= cursor["latest"]
+    ):
+        return {"status": "unknown", "reason": cursor["status"]}
     reached = scene.lower <= fact.value <= scene.upper
     return {
         "status": "reached" if reached else "outside",
@@ -272,12 +279,25 @@ def _complete(s):
         _finish(s, "done", "设备已响应，独立温度计确认室温达标")
 
 
+def _record_meter(s, event, identifier):
+    site, t = s["site"], s["task"]
+    status = "current"
+    if t["phase"] == "tracking" and t["profile"] == "manual":
+        status = command_feedback.order(t, event)
+        if status == "duplicate":
+            return False
+    sample = reading(house(site), TEMP, event["value"], event["observed_at"], event_id=identifier)
+    sample.update(received_at=s["now"], available_at=s["now"])
+    site["samples"].append(sample)
+    return status == "current"
+
+
 def _ambient(s, value, *, injected=False):
     t, site, now = s["task"], s["site"], s["now"]
     if type(value) not in (int, float) or not 5 <= value <= 40:
         raise ValueError("温度超出模拟范围")
     identifier = f"{TEMP}/injected/{now}" if injected else None
-    site["samples"].append(reading(house(site), TEMP, value, now, event_id=identifier))
+    _record_meter(s, dict(kind="meter", value=value, observed_at=now), identifier)
     if t["phase"] != "tracking":
         _log(s, "temperature", f"独立温度计新读数 {value:g} ℃")
     elif injected:
@@ -291,37 +311,25 @@ def _ambient(s, value, *, injected=False):
             )
 
 
-def _emit(s, kind):
-    t, site = s["task"], s["site"]
-    event = dict(
-        action_id=t["command"]["action_id"],
-        home=t["command"]["plan"]["home"],
-        observed_at=s["now"],
-        node=site["device_id"],
-        version=site["version"],
+def _probe(s, channel, pattern):
+    t, now = s["task"], s["now"]
+    arrivals = []
+    for i, packet in enumerate(response_probe.pair(s["site"], t["command"], channel, pattern, now)):
+        if channel == "meter":
+            accepted = _record_meter(s, packet, f"{TEMP}/pair/{now}/{i}")
+        else:
+            accepted = _record(s, packet)
+        arrivals.append(packet | dict(received_at=now, accepted=accepted))
+    order = t["response_order"][channel]["status"]
+    _log(
+        s,
+        "probe",
+        response_probe.CHANNELS[channel] + " · " + response_probe.PATTERNS[pattern],
+        channel=channel,
+        pattern=pattern,
+        arrivals=arrivals,
+        status=order,
     )
-    if kind in ("ir", "level"):
-        _record(
-            s,
-            event
-            | dict(
-                kind="gateway",
-                source="virtual_gateway",
-                result="transmitted_only" if kind == "ir" else "output_level_only",
-            ),
-        )
-    else:
-        _record(
-            s,
-            event
-            | dict(
-                kind="device",
-                source="climate_report",
-                mode="heat",
-                setpoint=GOAL if kind == "report" else 24,
-                registry=house(site).lookup(site["entity"]).registry,
-            ),
-        )
 
 
 def _telemetry(s):
@@ -425,8 +433,10 @@ def _advance(s, seconds, injection=None):
                 _ambient(s, value, injected=True)
             elif kind in ("enter", "leave", "lost"):
                 _presence(s, kind)
+            elif kind == "probe":
+                _probe(s, *value)
             else:
-                _emit(s, kind)
+                _record(s, response_probe.reply(s["site"], t["command"], kind, at))
             if t["ended_at"] is not None:
                 return
         _complete(s)
@@ -549,6 +559,8 @@ def act(s, action, payload=None):
             "confirm": "member",
         }
         allowed = {"task"}
+        if action == "probe":
+            allowed.update(("channel", "pattern"))
         if action in fields:
             allowed.add(fields[action])
         if action in ("start", "confirm", "choose", "select", "execute"):
@@ -643,6 +655,9 @@ def _transition(s, action, p):
             _execute(s)
     elif action == "execute" and t["phase"] == "ready":
         _execute(s)
+    elif action == "probe" and t["phase"] == "tracking" and t["profile"] == "manual":
+        choice = response_probe.validate(t, s["now"], p)
+        _advance(s, response_probe.STEP, ("probe", choice))
     elif (
         action in ("ir", "level", "report", "wrong")
         and t["phase"] == "tracking"
