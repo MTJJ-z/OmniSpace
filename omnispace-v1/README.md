@@ -39,6 +39,12 @@ python start.py
 
 ## 21:05 的一次提醒尝试
 
+在[试验页](http://127.0.0.1:3000/#study/d2)选一个片段，先看现场再做选择。每组四次独立机会，共有一次模拟尝试名额。选择后先显示原记录抽到的分支，走到 72 小时再主动揭晓两条模拟路径。点「改变现场」可暂停或模拟换机。网址保留本次练习的进度，不写入模拟家庭。
+
+- 片段 001 对比两种策略，留意预测和模拟结果不一致的地方。选择「这次不提醒」也不会改写已读未答的历史分支。
+- [片段 004](http://127.0.0.1:3000/#study/d2/play/4/-/4319/quiet/open/linear/agent/0/0) 再向前走一分钟，核对迟到的答复，回退后应重新显示未答。
+- 在[策略实测](http://127.0.0.1:3000/#study/d2/results/test_new/linear/agent/effect/72)切换均值差、校正估计和模拟留底。机会受阻组的尝试次数不等。再看[评价与缺测](http://127.0.0.1:3000/#study/d2/feedback/test_new/linear/agent/effect/0)，比较当时与 72 小时后的未知人数。
+
 [实验方案与命令](experiments/d2/README.md)和[独立笔记本](notebooks/OmniSpace-d2.ipynb)使用与 H-07 相同的固定等待时间。H-07 十条示意分支没有随机覆盖，不能用于估计提醒效果。新生成的合成试验用已知选择概率对照安静和一次尝试，先看实际抽到的单一分支，再核验模拟器中的两种可能结果。两小时累计取暖可以直接比较，家人是否欢迎只看明确答复。试验不改变七晚回放的偏好，也没有对外发送通道。
 
 ## 复验
@@ -73,6 +79,7 @@ python tools/moves_browser.py --out runs/moves-browser
 python tools/signals_browser.py --out runs/signals-browser
 python tools/rare_browser.py --out runs/rare-browser
 python tools/asking_browser.py --out runs/asking-browser
+python tools/d2_browser.py --out runs/d2-browser
 python tools/rooms_browser.py --out runs/rooms-browser
 ```
 

@@ -85,7 +85,7 @@ async function mount() {
   const pageKey = location.hash.slice(1)
   const key = pageKey.startsWith("lab/")
     ? "lab"
-    : pageKey === "study/rare" || /^study\/(asking|rooms)(\/|$)/.test(pageKey)
+    : pageKey === "study/rare" || /^study\/(asking|rooms|d2)(\/|$)/.test(pageKey)
       ? "study"
       : pageKey
   screen = Object.hasOwn(pages, key) ? key : "bedroom"

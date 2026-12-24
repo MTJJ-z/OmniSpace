@@ -1,0 +1,1067 @@
+.trialRoot {
+  --heat: #bc673d;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.trialRoot .title,
+.trialNav,
+.trialTools,
+.trialGroup,
+.trialTop,
+.trialWhen,
+.trialSceneFoot,
+.trialBottom,
+.trialTail,
+.trialActions,
+.trialSelect,
+.trialChips,
+.trialTotals,
+.trialRow,
+.trialAdvice h2,
+.trialTrace > div:first-child,
+.trialScale,
+.trialNumber,
+.trialTime {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.trialNav,
+.trialTools,
+.trialTop,
+.trialWhen,
+.trialSceneFoot,
+.trialBottom,
+.trialTail,
+.trialRow,
+.trialTrace > div:first-child,
+.trialScale {
+  justify-content: space-between;
+}
+.trialRoot .title {
+  row-gap: 16px;
+}
+.trialNav {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.trialNav > span,
+.trialTools > span,
+.trialTop > span,
+.trialRow > span,
+.trialFine,
+.trialRoot p:not(.trialWarn),
+.trialSelect span,
+.trialTrace .trialScale,
+.trialWhen,
+.trialTotals span,
+.trialTotals small,
+.trialBottom > span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.trialRoot p {
+  margin-top: 8px;
+}
+.trialFine,
+.trialRoot p.trialFine {
+  font-size: 13px;
+  margin-block: 14px;
+}
+.trialNav > span,
+.trialSceneFoot span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.trialNav > span {
+  font-size: 13px;
+}
+.trialTabs,
+.trialToggle,
+.trialJumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.trialTabs {
+  padding: 4px;
+  background: #e7ece7;
+  border-radius: 13px;
+}
+.trialTabs button,
+.trialToggle button,
+.trialJumps button {
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 7px 16px;
+  font-size: 14px;
+  background: transparent;
+  color: #466259;
+}
+.trialTabs button:hover,
+.trialToggle button:hover,
+.trialJumps button:hover {
+  background: #dce8e1;
+}
+.trialTabs [aria-pressed="true"] {
+  color: var(--green);
+  background: white;
+  box-shadow: 0 2px 4px #2237330d;
+  font-weight: 600;
+}
+.trialTools {
+  margin-block: 16px;
+}
+.trialTools select,
+.trialStrategy select {
+  background: var(--paper);
+}
+.trialTools > .trialGroup {
+  gap: 12px;
+}
+.trialSelect {
+  gap: 8px;
+  min-width: 0;
+}
+.trialTools .link {
+  min-height: 36px;
+  padding-inline: 8px;
+}
+.trialRounds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.trialRounds button {
+  justify-content: start;
+  gap: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--green);
+  padding: 11px 16px;
+  border-radius: 13px;
+  min-width: 0;
+}
+.trialRounds button:not(:disabled):hover {
+  border-color: #74ad95;
+}
+.trialRounds span {
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--mint);
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.trialRounds small {
+  margin-left: auto;
+  font-size: 13px;
+  color: #537168;
+}
+.trialRounds button[aria-current] {
+  border-color: #7cb1a0;
+  box-shadow: inset 0 0 0 1px #7cb1a0;
+  background: #e6f4eb;
+  cursor: default;
+}
+.trialRounds [aria-current] span {
+  background: var(--green);
+  color: white;
+}
+.trialRounds :disabled {
+  opacity: 1;
+  color: #6c7f79;
+  background: #f1f3f1;
+}
+.trialRounds :disabled span {
+  color: #6c7f79;
+  background: #e7ece8;
+}
+.trialRounds :disabled small {
+  color: #6c7f79;
+}
+.trialRoot .card {
+  padding: clamp(18px, 2vw, 28px);
+  scroll-margin-top: 20px;
+}
+.trialPrompt,
+.trialReports,
+.trialGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+}
+.trialScene {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #102e30;
+  color: white;
+}
+.trialScene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trialSceneFoot {
+  padding: 13px 18px;
+  color: #c6e1da;
+  gap: 5px;
+  font-size: 14px;
+}
+.trialSceneFoot span:last-child {
+  color: #ffda9e;
+}
+.trialWhen {
+  font-size: 13px;
+  margin-top: 16px;
+  gap: 7px;
+  padding: 0 3px;
+}
+.trialWhen i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.trialWhen b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.trialTime {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--green);
+  letter-spacing: -0.025em;
+  gap: 6px;
+}
+.trialTop .trialTag {
+  color: var(--green);
+  background: var(--mint);
+  padding: 4px 10px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.trialQuestion h2 {
+  font-size: clamp(21px, 1.7vw, 26px);
+  margin: 16px 0 0;
+  scroll-margin-top: 120px;
+}
+.trialChips {
+  gap: 6px;
+  margin: 14px 0 4px;
+}
+.trialChips span {
+  padding: 5px 9px;
+  font-size: 13px;
+  color: #455d54;
+  background: var(--quiet);
+  border-radius: 7px;
+}
+.trialChips button {
+  margin-left: 3px;
+}
+.trialActions {
+  margin-top: 21px;
+}
+.trialActions button {
+  min-height: 44px;
+  padding-inline: 19px;
+}
+.trialQuestion > .link {
+  margin-top: 11px;
+  gap: 5px;
+  color: var(--muted);
+}
+.trialRoot .trialAdvice {
+  margin-top: 14px;
+  padding-block: 18px;
+}
+.trialAdvice h2 {
+  font-size: 17px;
+  gap: 7px;
+}
+.trialAdvice h2 svg {
+  color: var(--green);
+}
+.trialGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+.trialStrategy,
+.trialReply,
+.trialEvents,
+.trialInset,
+.trialTotals > div {
+  padding: 18px;
+  border-radius: 14px;
+  background: #f4f7f4;
+  min-width: 0;
+}
+.trialStrategy strong,
+.trialReply h3 {
+  color: var(--green);
+}
+.trialStrategy strong.warm {
+  color: var(--orange);
+}
+.trialStrategy p {
+  min-height: 48px;
+}
+.trialStrategy p,
+.trialRow + p,
+.trialRow:first-of-type {
+  margin-bottom: 6px;
+}
+.trialRow {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.trialRow b {
+  margin-left: auto;
+  text-align: right;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.trialRow:last-child {
+  border-bottom: 0;
+}
+.trialHash {
+  word-break: break-all;
+  font-family: monospace;
+  font-size: 12px;
+}
+#trialConditions select {
+  width: 100%;
+}
+.trialRoot:has(.trialStrategy) .trialFine {
+  margin-bottom: 0;
+}
+.trialPlayback h3,
+.trialPair h2 {
+  margin-bottom: 6px;
+}
+.trialScrub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.trialScrub input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.trialScrub button {
+  min-height: 38px;
+  padding: 10px;
+}
+.trialJumps {
+  justify-content: center;
+}
+.trialToggle button,
+.trialJumps button {
+  background: var(--quiet);
+  font-size: 13px;
+  padding-inline: 14px;
+}
+.trialToggle [aria-pressed="true"],
+.trialJumps [aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.trialToggle [aria-pressed="true"]:hover,
+.trialJumps [aria-pressed="true"]:hover {
+  background: #0c594b;
+}
+.trialTrace {
+  --active: #167467;
+  --inactive: #c5dbd2;
+  margin-top: 16px;
+}
+.trialTrace.secondary {
+  --active: #a95526;
+  --inactive: #f1d7c1;
+}
+.trialTrace > div:first-child {
+  font-size: 14px;
+  gap: 4px;
+}
+.trialTrace strong {
+  color: var(--active);
+  font-size: 17px;
+}
+.trialTrack {
+  position: relative;
+  height: 15px;
+  margin: 9px 2px;
+  background: repeating-linear-gradient(135deg, #e2e8e3 0 3px, #eef1ed 3px 6px);
+  border-radius: 4px;
+}
+.trialTrack b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.trialTrack i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-left: 2px solid var(--ink);
+}
+.trialTrack .on {
+  background: var(--active);
+}
+.trialTrack .off {
+  background: var(--inactive);
+}
+.trialTrace .trialScale {
+  font-size: 12px;
+}
+.trialBottom,
+.trialTail {
+  margin-top: 16px;
+}
+.trialPair,
+.trialTotal {
+  margin-top: 16px;
+}
+.trialPair .trialFine,
+.trialAdvice .trialFine {
+  margin-bottom: 0;
+}
+.trialTotals {
+  margin: 16px 0;
+  align-items: stretch;
+}
+.trialTotals > div {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.trialTotals > div:first-child {
+  background: var(--mint);
+}
+.trialTotals b {
+  font-size: 22px;
+}
+.trialReports {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.trialFocus,
+.trialChart {
+  display: flex;
+  flex-direction: column;
+}
+.trialFocus .trialBottom {
+  margin-top: auto;
+  padding-top: 22px;
+}
+.trialToggle {
+  margin: 14px 0 12px;
+}
+.trialBar {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 88px;
+  gap: 14px;
+  align-items: center;
+  min-height: 41px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  background: transparent;
+  font-size: 14px;
+}
+.trialBar b {
+  font-weight: 500;
+}
+.trialBar strong,
+.trialBar b:last-child {
+  text-align: right;
+}
+.trialBar > span {
+  position: relative;
+  height: 100%;
+  min-height: 22px;
+  align-self: stretch;
+}
+.trialBar > span:before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--line);
+}
+.trialBar:hover {
+  background: #eff6f1;
+}
+.trialBar[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--mint);
+}
+.trialBar[aria-pressed="true"] b {
+  font-weight: 650;
+}
+.trialAxis {
+  min-height: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.trialAxis > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.trialAxis i {
+  font-style: normal;
+}
+.trialAxis > span:before {
+  display: none;
+}
+.trialZero,
+.trialDot,
+.trialCI {
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.trialZero {
+  height: calc(100% + 14px);
+  border-left: 1px dashed #8aa196;
+}
+.trialCI {
+  height: 3px;
+  border-radius: 2px;
+  background: #68a597;
+}
+.trialDot {
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: #137769;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+.trialBar[aria-pressed="true"] .trialCI,
+.trialBar[aria-pressed="true"] .trialDot {
+  background: var(--heat);
+}
+.trialChart .trialFine {
+  margin-bottom: 0;
+}
+.trialNumber {
+  margin-top: 18px;
+  gap: 3px 10px;
+  align-items: baseline;
+}
+.trialNumber strong,
+.trialRange {
+  font-size: clamp(35px, 3.4vw, 46px);
+  letter-spacing: -0.045em;
+  color: var(--green);
+  line-height: 1.2;
+}
+.trialNumber span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.trialNumber.long strong,
+.trialRange {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.trialRange {
+  font-weight: 600;
+  margin-top: 14px;
+}
+.trialFocus > p + .trialRow {
+  margin-top: 12px;
+}
+.trialInset {
+  margin-top: 20px;
+  border-left: 3px solid #d39364;
+  background: #fdf5ed;
+  border-radius: 4px 12px 12px 4px;
+}
+.trialInset strong {
+  color: #944724;
+}
+.trialInset p {
+  margin-top: 4px;
+}
+.trialWarn {
+  border-radius: 10px;
+  background: #fff0e0;
+  color: #8c431f;
+  font-size: 14px;
+  padding: 12px 14px;
+}
+.trialRoot > .trialWarn {
+  margin-bottom: 14px;
+}
+.trialReached {
+  margin-top: 24px;
+}
+.trialReached strong {
+  font-size: 19px;
+}
+.trialStack {
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  height: 23px;
+  margin: 14px 0;
+}
+.trialStack .helpful,
+.trialLegend .helpful {
+  background: #157869;
+}
+.trialStack .bothered,
+.trialLegend .bothered {
+  background: #c4774f;
+}
+.trialStack .unknown,
+.trialLegend .unknown {
+  background: repeating-linear-gradient(135deg, #c2d0ca 0 3px, #e2eaea 3px 6px);
+}
+.trialLegend > div {
+  display: grid;
+  grid-template-columns: 11px 1fr auto 58px;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  min-height: 36px;
+}
+.trialLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.trialLegend b {
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+}
+.trialFinal {
+  margin-top: 15px;
+}
+
+@media (max-width: 1040px) {
+  .trialPrompt {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .trialReports {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .trialRounds {
+    gap: 7px;
+  }
+  .trialRounds button {
+    padding: 10px;
+    gap: 6px;
+  }
+  .trialBar {
+    grid-template-columns: 80px minmax(0, 1fr) 84px;
+    gap: 8px;
+    padding: 7px 8px;
+  }
+  .trialToggle button,
+  .trialJumps button {
+    padding-inline: 10px;
+  }
+  .trialSceneFoot {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 870px) {
+  .trialReports,
+  .trialPrompt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trialContext {
+    max-width: 630px;
+    width: 100%;
+    margin: auto;
+  }
+  .trialPrompt {
+    gap: 18px;
+  }
+  .trialQuestion h2 {
+    margin-top: 10px;
+  }
+  .trialRounds button {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  .trialRounds small {
+    width: 100%;
+    text-align: center;
+  }
+  .trialToggle button {
+    flex: 1;
+  }
+  .trialNav {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+  .trialTabs {
+    padding: 3px;
+  }
+  .trialTabs button {
+    padding-inline: 12px;
+  }
+  .trialNumber strong {
+    font-size: 38px;
+  }
+  .trialNav > span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .trialRoot .title {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .trialRoot .card {
+    padding: 16px;
+  }
+  .trialReports,
+  .trialGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trialRounds span {
+    display: none;
+  }
+  .trialRounds button {
+    font-size: 13px;
+    gap: 3px;
+    padding: 7px 3px;
+  }
+  .trialRounds small {
+    font-size: 12px;
+  }
+  .trialRoot .title p {
+    font-size: 14px;
+  }
+  .trialTools,
+  .trialNav {
+    gap: 6px;
+  }
+  .trialTools {
+    margin-block: 10px;
+  }
+  .trialTools > .trialGroup {
+    gap: 8px;
+  }
+  .trialTabs {
+    width: 100%;
+  }
+  .trialTabs button,
+  .trialToggle button,
+  .trialJumps button {
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  .trialTabs button {
+    flex: 1;
+  }
+  .trialSelect span {
+    font-size: 13px;
+  }
+  .trialSelect {
+    gap: 5px;
+  }
+  .trialSelect select {
+    font-size: 15px;
+    padding: 7px;
+  }
+  .trialTools button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .trialGroup {
+    gap: 6px;
+  }
+  .trialTime {
+    font-size: 19px;
+  }
+  .trialJumps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trialJumps button {
+    min-width: 0;
+    padding-inline: 2px;
+  }
+  .trialJumps button:last-child {
+    grid-column: span 2;
+  }
+  .trialGrid {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .trialStrategy,
+  .trialReply,
+  .trialEvents,
+  .trialInset,
+  .trialTotals > div {
+    padding: 14px;
+  }
+  .trialStrategy p {
+    min-height: 0;
+  }
+  .trialSceneFoot {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .trialSceneFoot span {
+    gap: 4px;
+  }
+  .trialWhen,
+  .trialWhen b {
+    font-size: 12px;
+  }
+  .trialWhen {
+    margin-top: 10px;
+  }
+  .trialActions {
+    margin-top: 15px;
+    gap: 8px;
+  }
+  .trialActions button {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .trialChips {
+    margin-top: 10px;
+  }
+  .trialTop {
+    gap: 8px;
+  }
+  .trialTop .trialTag {
+    font-size: 12px;
+  }
+  .trialTotals > div {
+    padding: 10px;
+  }
+  .trialTotals b {
+    font-size: 18px;
+  }
+  .trialTotals span,
+  .trialTotals small {
+    font-size: 12px;
+  }
+  .trialStrategy .trialSelect {
+    flex-wrap: nowrap;
+  }
+  .trialBar {
+    grid-template-columns: 72px minmax(0, 1fr) 84px;
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .trialChart .trialAxis {
+    font-size: 12px;
+  }
+  .trialChart .trialToggle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .trialToggle button {
+    padding: 7px 1px;
+  }
+}
+@media (max-width: 400px) {
+  .trialTabs {
+    gap: 0;
+  }
+  .trialTabs button {
+    padding-inline: 2px;
+  }
+  .trialRoot .card {
+    padding: 13px;
+  }
+  .trialSceneFoot {
+    padding: 9px;
+  }
+  .trialWhen {
+    gap: 3px;
+  }
+  .trialSceneFoot svg,
+  .trialActions svg {
+    display: none;
+  }
+  .trialRounds {
+    gap: 4px;
+  }
+  .trialRounds small {
+    font-size: 11px;
+  }
+  .trialChips span {
+    padding: 4px 6px;
+  }
+  .trialActions button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .trialTools .trialSelect:has(#trialArm),
+  .trialTools .trialSelect:has(#trialGroup) {
+    display: grid;
+    gap: 1px;
+  }
+  .trialTotals {
+    gap: 5px;
+  }
+  .trialTotals > div {
+    padding: 7px;
+    text-align: center;
+  }
+  .trialTotals b {
+    font-size: 15px;
+  }
+  .trialToggle button {
+    font-size: 12px;
+  }
+  .trialBar {
+    grid-template-columns: 66px minmax(0, 1fr) 74px;
+    font-size: 12px;
+    gap: 8px;
+    padding-inline: 2px;
+  }
+}
+
+/* Keep the decision above the fold without replacing the four-step indicator. */
+@media (max-width: 680px) {
+  .trialRoot .title {
+    position: relative;
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+  .trialRoot .title p {
+    margin-top: 6px;
+  }
+  .trialRoot .studyActions {
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: auto;
+  }
+  .trialRoot .studyActions .coreLink,
+  .trialNav > span {
+    display: none;
+  }
+  .trialRoot .studyActions button {
+    padding: 6px;
+    min-height: 35px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .trialNav {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .trialTools > .trialGroup {
+    gap: 5px;
+  }
+  .trialTools button {
+    min-height: 38px;
+    gap: 4px;
+    padding: 7px 8px;
+  }
+  .trialTools button[data-trial="reset"] {
+    font-size: 0;
+    gap: 0;
+    width: 38px;
+  }
+  .trialTools button[data-trial="reset"] svg {
+    width: 18px;
+    height: 18px;
+  }
+  .trialTools #trialItem {
+    font-size: 14px;
+  }
+  .trialRounds {
+    margin-bottom: 10px;
+  }
+  .trialPrompt {
+    gap: 13px;
+  }
+  .trialQuestion:has(.firstChoice) .trialTime {
+    display: none;
+  }
+  .trialQuestion:has(.firstChoice) .trialTop {
+    float: right;
+    margin-left: 6px;
+  }
+  .trialQuestion .firstChoice {
+    margin-top: 0;
+    font-size: 19px;
+    line-height: 29px;
+  }
+  .trialQuestion p {
+    clear: both;
+    margin-top: 6px;
+  }
+  .trialChips {
+    gap: 5px;
+  }
+  .trialChips span {
+    font-size: 12px;
+    padding: 4px 5px;
+  }
+  .trialChips button {
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .trialActions {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 362px) {
+  .trialTools button[data-trial="random"] {
+    font-size: 0;
+    gap: 0;
+    width: 35px;
+  }
+  .trialTools button[data-trial="gate"] {
+    padding-inline: 5px;
+  }
+  .trialTools > .trialGroup {
+    gap: 3px;
+  }
+  .trialTools #trialItem {
+    padding-inline: 3px;
+  }
+  .trialRoot .studyActions button {
+    font-size: 0;
+    gap: 0;
+    min-width: 35px;
+  }
+  .trialRoot .title p {
+    font-size: 13px;
+  }
+}
