@@ -77,6 +77,32 @@ def timeline(c, url):
     c.note("还原当前修改不会撤销换机，刷新后按时间选回对应设备")
 
 
+def backdated_request(c):
+    page = c.page
+    c.seek(519)
+    c.detail("edit")
+    page.locator('#changeNight select[name="vent"]').select_option("off")
+    c.act("#changeNight .primary")
+    c.seek(500)
+    c.click('[data-branch="heat_only"]')
+    c.act('[data-run="request"]')
+    assert "heat_only" in c.now()["branches"]
+    c.seek(518)
+    assert "heat_only" in c.now()["branches"]
+    c.seek(519)
+    state = c.now()
+    assert "heat_only" not in state["branches"] and "heat_only" not in state["forecast"]["future"]
+    c.click('[data-branch="heat_only"]')
+    expect(page.locator("#sheet")).to_contain_text("请求后现场已变化")
+    c.shot("changed-after-request")
+    c.act('[data-run="request"]')
+    assert "heat_only" in c.now()["branches"]
+    c.seek(579)
+    assert "heat_only" not in c.now()["branches"]
+    assert c.now()["control"]["commands"] == 0
+    c.note("先在 519 秒改现场，再在 500 秒发起假设请求，回到 519 秒必须重新核对")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "runs/binding-browser")
@@ -92,6 +118,7 @@ def main():
         c = ReplayCheck(b, args.out)
         try:
             timeline(c, url)
+            backdated_request(c)
             assert not c.log["errors"], c.log["errors"]
         finally:
             c.finish()

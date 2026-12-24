@@ -411,7 +411,7 @@ function branchDetail(s, k) {
       "推演只关取暖",
       `<p>只比较虚拟轨迹，不调用设备。观影意图、提醒偏好和关停请求互相独立。</p>
      <h3>当前校验</h3><ul>${s.control.blocked.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
-     <p class="note">保留照明、换气和保护功能。模拟请求仅在本晚本成员有效，60 秒后或绑定变化后失效。</p>
+     <p class="note">保留照明、换气和保护功能。模拟请求仅在本晚本成员有效。60 秒后、换机或现场与对话变化后都需重新核对。</p>
      <button class="primary full" data-run="request" ${s.clock.member === "unknown" ? "disabled" : ""}>模拟本人请求只关取暖</button>
      ${detailButton("edit", "修改现场", "tune")}`,
     )

@@ -162,6 +162,46 @@ def shadow(s, repeats):
     return asdict(first), records
 
 
+def _visible_events(s):
+    """Only the prefix that was available when the person made the request."""
+    day, cut = s["day"], s["now"]
+    return {
+        "edits": [e["index"] for e in week.changes(s, day, cut)],
+        "story": [
+            [e["time"], e["kind"]]
+            for e in week.trace(s, day, cut)
+            if e["kind"] not in ("replace", "edit")
+        ],
+    }
+
+
+def _request(s):
+    # Rewinding can reverse insertion order. In a tie, the last explicit request wins.
+    return max(
+        (
+            r
+            for r in reversed(s["requests"])
+            if r["day"] == s["day"]
+            and r["at"] <= moment(s)
+            and r["member"] == s["member"]
+            and r["version"] == s["version"]
+        ),
+        key=lambda r: r["at"],
+        default=None,
+    )
+
+
+def _record_request(s):
+    if not scope(s).known:
+        raise ValueError("身份未核实")
+    other = [r for r in s["requests"] if r["member"] != s["member"]]
+    own = [r for r in s["requests"] if r["member"] == s["member"]]
+    record = cursor(s) | {"visible": _visible_events(s)}
+    if not own or own[-1] != record:
+        own.append(record)
+    s["requests"] = other + own[-12:]
+
+
 def compare_paths(s, cfg, seen):
     """A one-off request allows only a separate forecast. Even approval has no write route."""
     reasons = []
@@ -176,17 +216,7 @@ def compare_paths(s, cfg, seen):
     for k, title in (("occupied", "浴室占用"), ("water", "用水"), ("drying", "延时干燥")):
         if seen[k] is not False:
             reasons.append(title + "未排除")
-    request = next(
-        (
-            r
-            for r in reversed(s["requests"])
-            if r["day"] == s["day"]
-            and r["at"] <= moment(s)
-            and r["member"] == s["member"]
-            and r["version"] == s["version"]
-        ),
-        None,
-    )
+    request = _request(s)
     allowed = ["quiet"]
     pref = memory.lookup(s["memory"], scope(s), moment(s))
     if not reasons and not (pref and pref["remind"] is False):
@@ -196,7 +226,9 @@ def compare_paths(s, cfg, seen):
         stop.append("没有本人对本绑定的当次关停请求")
     elif moment(s) - request["at"] >= 60:
         stop.append("当次请求已过期")
-    elif any(e["index"] > request["index"] for e in week.changes(s, s["day"], s["now"])):
+    elif "visible" not in request:
+        stop.append("旧记录缺少请求时的现场依据，请重新核对")
+    elif request["visible"] != _visible_events(s):
         stop.append("请求后现场已变化，请重新核对")
     if cfg["shared"] is None:
         stop.append("尚未核实新设备是否可单独关取暖")
@@ -206,7 +238,7 @@ def compare_paths(s, cfg, seen):
         allowed.append("heat_only")
     return {
         "allowed": allowed,
-        "request": request,
+        "request": {k: request[k] for k in cursor(s)} if request else None,
         "blocked": stop,
         "risk": reasons,
         "sent": 0,
@@ -343,7 +375,9 @@ def _edit(s, change):
     if not labels:
         raise ValueError("未选择修改项")
     _prior(s)
-    index = 1 + max((e["index"] for e in s["edits"]), default=0)
+    # Restoring a shared edit must never allow a new edit to reuse an earlier
+    # number held by a different member's request.
+    index = s.get("last_edit", max((e["index"] for e in s["edits"]), default=0)) + 1
     # Room measurements are shared. An exception belongs only to the
     # member and binding that supplied it, even in a mixed edit.
     for personal in (False, True):
@@ -361,6 +395,7 @@ def _edit(s, change):
         if personal:
             record["member"] = s["member"]
         s["edits"].append(record)
+        s["last_edit"] = index
         index += 1
 
 
@@ -433,12 +468,7 @@ def act(s, action, payload):
     elif action == "cancel" and not d:
         _edit(s, {"exception": True})
     elif action == "request" and not d:
-        if s["member"] == "unknown":
-            raise ValueError("身份未核实")
-        s["requests"] = [
-            *s["requests"][-11:],
-            cursor(s) | {"index": max((e["index"] for e in s["edits"]), default=0)},
-        ]
+        _record_request(s)
     elif action == "restore" and not d:
         s["edits"] = [e for e in s["edits"] if e["day"] != s["day"] or not week.relevant_edit(s, e)]
         s["requests"] = [
