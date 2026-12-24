@@ -1,0 +1,526 @@
+.fbQuickLinks,
+.fbNav,
+.fbSelect,
+.fbActions,
+.fbHint,
+.fbTrack,
+.fbButtons,
+.fbLedger span,
+.fbScale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fbNav,
+.fbActions,
+.fbQuickLinks,
+.fbTrack {
+  flex-wrap: wrap;
+}
+.fbNav {
+  justify-content: space-between;
+  margin: 17px 0;
+}
+.fbSelect[hidden] {
+  display: none;
+}
+.fbSelect {
+  color: var(--muted);
+  font-size: 14px;
+}
+.fbSelect select {
+  background-color: white;
+  color: var(--ink);
+}
+.fbGrid,
+.fbLedger,
+.fbDuo,
+.fbCompareCols,
+.fbSummary,
+.fbRow {
+  display: grid;
+  gap: 16px;
+}
+.fbPanel,
+.fbPrompt,
+.fbStory,
+.fbSteps,
+.fbTrace {
+  scroll-margin-top: 100px;
+  min-width: 0;
+}
+.fbGrid {
+  grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.fbStory,
+.fbSteps,
+.fbCompare {
+  padding: clamp(16px, 2vw, 26px);
+}
+.fbStory .labInterpret {
+  margin: 18px 0;
+}
+.fbLedger {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.fbLedger button {
+  display: block;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 13px 10px;
+}
+.fbLedger span {
+  font-size: 13px;
+  gap: 5px;
+  color: var(--muted);
+}
+.fbLedger strong {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(16px, 1.55vw, 21px);
+  margin: 6px 0 4px;
+}
+.fbLedger small,
+.fbHint,
+.fbScale small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fbLedger .fbKnown strong {
+  color: var(--ink);
+}
+.fbLedger .fbKnown svg {
+  color: var(--green);
+}
+.fbLedger button:hover {
+  border-color: #8ab7a9;
+}
+.fbLedger button[aria-pressed="true"] {
+  background: #f0f9f4;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.fbStory p,
+.fbAudit p,
+.fbCompare p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.fbTrace,
+.fbAudit {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.fbPanel dl {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.fbPanel dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding-block: 6px;
+}
+.fbPanel dt {
+  color: var(--muted);
+}
+.fbPanel dd {
+  font-weight: 550;
+  margin: 0;
+  text-align: right;
+}
+.fbHint {
+  margin-top: 18px;
+}
+.fbPanel,
+.fbTrack {
+  font-variant-numeric: tabular-nums;
+}
+.fbTrack {
+  margin: 17px 0 20px;
+  gap: 6px;
+}
+.fbTrack button {
+  font-size: 13px;
+  padding: 6px 10px;
+  gap: 5px;
+}
+.fbTrack button span {
+  font-size: 12px;
+}
+.fbTrack button[aria-current="step"] {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+}
+.fbButtons button {
+  flex: 1 0 auto;
+  padding-inline: 8px;
+}
+.fbRows {
+  margin-top: 12px;
+}
+.fbRow {
+  grid-template-columns: 1.1fr repeat(3, 1fr);
+  gap: 6px;
+  align-items: center;
+  text-align: right;
+  font-size: 15px;
+}
+.fbRow > :first-child {
+  text-align: left;
+}
+.fbLabels,
+.fbStory .fbCaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+.fbTrial {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.fbTrial:last-child {
+  padding-bottom: 0;
+}
+.fbScale {
+  margin-top: 8px;
+  color: var(--green);
+}
+.fbLine {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+.fbScale small {
+  white-space: nowrap;
+  min-width: 56px;
+}
+.fbScale small:last-child {
+  text-align: right;
+  color: inherit;
+}
+.fbTrial.warn .fbScale,
+.fbTrial.warn b,
+.fbTrial.warn .fbRow span:nth-child(2) {
+  color: var(--orange);
+}
+.fbPanel .fbSummary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #f2f7f4;
+  border-radius: 14px;
+  padding: 12px 20px;
+  margin-block: 20px;
+}
+.fbPanel .fbSummary > div {
+  display: block;
+}
+.fbSummary dd {
+  text-align: left;
+  font-size: 24px;
+  margin-top: 4px;
+  color: var(--green);
+}
+.fbSummary dd span {
+  font-size: 18px;
+  color: var(--muted);
+}
+.fbDuo {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.fbPrompt h3 {
+  font-size: 18px;
+}
+.fbCompareCols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 15px 0;
+  gap: 12px;
+}
+.fbCompareCols section {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.fbCompareCols section + section {
+  border-color: #b5d6c8;
+  background: #f3faf6;
+}
+.fbCompareCols section > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.fbCompareCols h3 {
+  margin: 4px 0 15px;
+}
+.fbRef {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.fbRef button {
+  margin-top: 14px;
+}
+.fbTable > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px 58px;
+  font-size: 14px;
+  text-align: right;
+  padding: 9px 12px;
+  width: 100%;
+  background: transparent;
+  gap: 6px;
+}
+.fbTable > div {
+  color: var(--muted);
+  font-size: 13px;
+}
+.fbTable > * > :first-child {
+  text-align: left;
+}
+.fbTable > [aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 600;
+}
+@media (min-width: 801px) {
+  .fbPrompt {
+    position: sticky;
+    top: 90px;
+  }
+}
+@media (max-width: 1090px) {
+  .fbLedger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fbDuo {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .fbCompareCols dl > div {
+    display: block;
+  }
+  .fbCompareCols dd {
+    text-align: left;
+  }
+  .fbCompareCols dl {
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+  .fbGrid {
+    grid-template-columns: 1fr;
+  }
+  .fbSteps {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 12px 20px;
+  }
+  .fbSteps .fbAudit {
+    grid-column: 2;
+    grid-row: 1/5;
+    margin: 0;
+    padding: 0 0 0 16px;
+    border-top: none;
+    border-left: 1px solid var(--line);
+  }
+  .fbTrack,
+  .fbHint {
+    margin: 0;
+  }
+  .fbLedger {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .fbDuo {
+    grid-template-columns: 1fr;
+  }
+  .fbPanel .fbSummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    margin: 12px 0;
+    padding: 9px 13px;
+  }
+  .fbSummary dd {
+    font-size: 21px;
+    margin: 0;
+  }
+  .fbCompareCols dl > div {
+    display: flex;
+  }
+  .fbCompareCols dd {
+    text-align: right;
+  }
+  .fbSelect {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+@media (max-width: 690px) {
+  .fbActions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fbActions button {
+    padding-inline: 4px;
+  }
+  .fbSelect {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .fbSelect[hidden] ~ button {
+    grid-column: auto;
+  }
+  .fbLedger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fbLedger button {
+    padding: 10px;
+  }
+  .fbSteps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fbSteps .fbAudit {
+    grid-area: auto;
+    border-left: none;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .fbStory .labInterpret {
+    margin: 13px 0;
+  }
+  .fbRow {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .fbLabels {
+    font-size: 12px;
+  }
+  .fbGrid {
+    gap: 12px;
+  }
+  .fbNav {
+    margin: 14px 0;
+  }
+  .fbButtons {
+    gap: 6px;
+  }
+  .fbTrack button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 490px) {
+  .fbCompareCols {
+    gap: 8px;
+  }
+  .fbCompareCols section {
+    padding: 10px;
+  }
+  .fbCompareCols h3 {
+    font-size: 16px;
+  }
+  .fbCompareCols dl > div {
+    display: block;
+  }
+  .fbCompareCols dd {
+    text-align: left;
+  }
+  .fbSummary dt {
+    font-size: 12px;
+  }
+  .fbTable > * {
+    grid-template-columns: minmax(0, 1fr) 40px 48px;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .fbPanel dl {
+    font-size: 13px;
+  }
+  .fbSelect select {
+    width: 100%;
+  }
+  .fbLedger button {
+    padding: 9px 8px;
+  }
+  .fbRow b {
+    line-height: 1.35;
+  }
+  .fbSteps {
+    display: contents;
+  }
+  .fbSteps .ordTop,
+  .fbTrack,
+  .fbButtons,
+  .fbSteps .fbAudit,
+  .fbHint {
+    padding-inline: 4px;
+  }
+  .fbSteps .ordTop {
+    order: -3;
+  }
+  .fbTrack {
+    order: -2;
+  }
+  .fbButtons {
+    order: -1;
+  }
+  .fbSteps .fbAudit {
+    border: none;
+    padding-top: 4px;
+  }
+  .fbHint {
+    padding-bottom: 12px;
+  }
+  .fbStory {
+    padding: 14px;
+  }
+  .fbTrace {
+    padding-top: 13px;
+    margin-top: 14px;
+  }
+  .fbLedger strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .fbRow {
+    font-size: 12px;
+  }
+  .fbLabels span:nth-child(n + 2) {
+    font-size: 11px;
+  }
+  .fbRow {
+    gap: 1px;
+  }
+  .fbNav button,
+  .fbButtons button {
+    font-size: 13px;
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  .fbCompare,
+  .fbStory {
+    padding: 12px 10px;
+  }
+  .fbLedger span {
+    font-size: 12px;
+  }
+  .fbLedger strong {
+    font-size: 15px;
+  }
+  .fbLedger small {
+    font-size: 11px;
+  }
+}

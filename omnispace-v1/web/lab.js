@@ -362,6 +362,10 @@ export async function mount(root, initial) {
     return root.isConnected ? mountSignals(root, initial.signals, header(initial, "signals")) : {}
   }
   if (section === "cyd") return mountGateway(root, initial.cyd, header(initial, "cyd"))
+  if (section === "bed" && location.hash.split("/")[2] === "feedback") {
+    const { mountFeedback } = await import("./feedback.js")
+    return root.isConnected ? mountFeedback(root, initial.feedback, header(initial, "bed")) : {}
+  }
   if (section === "bed" && location.hash.split("/")[2] === "order") {
     const { mountOrder } = await import("./order.js")
     return root.isConnected ? mountOrder(root, initial.order, header(initial, "bed")) : {}

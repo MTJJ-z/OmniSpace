@@ -304,6 +304,36 @@ class HttpTests(unittest.TestCase):
         self.assertNotIn("inventory", checks)
         self.assertEqual(self.call("/api/record", sid=sid), before)
 
+    def test_feedback_endpoints_only_expose_the_chosen_time(self):
+        root = "/api/lab/feedback/"
+        self.call(root + "valid/0", 410)
+        sid = self.call("/api/new", 201, {})["session"]
+        before = self.call("/api/record", sid=sid)
+        meta = self.call("/api/lab", sid=sid)["feedback"]
+        self.assertTrue(meta["available"])
+        self.assertEqual(len(meta["choices"]), 28)
+        for bad in (
+            "compare/1",
+            "B000/0",
+            "late_unit/6",
+            "valid/-1",
+            "valid/0/1",
+            "cancel/act",
+            "ir/0",
+        ):
+            self.call(root + bad, 400, sid=sid)
+        self.call(root + "valid/1", 404, {}, sid)
+        previous = self.call(root + "late_temp/3", sid=sid)
+        self.assertNotIn("result", previous)
+        self.assertFalse(previous["notices"])
+        self.assertIsNone(previous["events"][-1]["status"]["reached"])
+        end = self.call(root + "late_temp/5", sid=sid)
+        self.assertEqual(end["result"], "room_unknown")
+        self.assertEqual(len(end["notices"]), 1)
+        self.assertEqual(len(self.call(root + "compare/0", sid=sid)["rows"]), 15)
+        self.assertEqual(previous, self.call(root + "B002/3", sid=sid))
+        self.assertEqual(self.call("/api/record", sid=sid), before)
+
     def test_bath_stream_never_runs_a_task(self):
         prefix = "/api/lab/signals/"
         self.call(prefix + "room/0", 410)

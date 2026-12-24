@@ -16,6 +16,7 @@ from . import (
     bed_archive,
     casebook,
     cyd_archive,
+    feedback_archive,
     lab,
     order_archive,
     room_archive,
@@ -44,6 +45,7 @@ ARCHIVES = {
     "cyd": cyd_archive,
     "signals": ambient,
     "order": order_archive,
+    "feedback": feedback_archive,
     "types": type_archive,
 }
 ARCHIVE_PATHS = tuple("/api/lab/" + k + "/" for k in ARCHIVES)

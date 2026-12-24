@@ -57,6 +57,7 @@ python tools/objects_browser.py --out runs/objects-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
 python tools/order_browser.py --out runs/order-browser
+python tools/feedback_browser.py --out runs/feedback-browser
 python tools/types_browser.py --out runs/types-browser
 python tools/cyd_browser.py --out runs/cyd-browser
 python tools/moves_browser.py --out runs/moves-browser
@@ -73,6 +74,8 @@ python tools/rooms_browser.py --out runs/rooms-browser
 打开 [隔离实验](http://127.0.0.1:3000/#lab)。在「加湿闭环」切换场景，点「起点」后按步前进。原始值分为虚拟采样、HA 变化、采集收到和提交可见。命令只在实验台单独记录。斜纹表示状态未知，旧读数不能证明命令是否生效。切到「茶几换灯」对照第 2 和第 4 轮，查看原始记录里的区域绑定与设备位置。此处是隔离 HA 实测的回放，模拟器不持有 HA 账户。
 
 [卧室复核](http://127.0.0.1:3000/#lab/bed) 逐步显示计划、模拟发令、网关回执、空调的模式与设定值、独立室温。可在下拉框选择「空调移走再移回」或「回报迟到」，点开记录查看授权失效与时间边界。记录中的读数由虚拟设备注入，无法证明空调的实际升温能力。
+
+在[发令后的回报](http://127.0.0.1:3000/#lab/bed/feedback/late_temp/3)选择任一证据。对照采样时刻、HA 更新时间和首次可见时间，逐步回看 28 个情形。到期后任务不读取新值，实验台另存的迟到记录只用于核验。切到[同一脚本的版本对照](http://127.0.0.1:3000/#lab/bed/feedback/compare/late_temp)查看 M21 与修订版分别运行的 15 组边界情形。两次实验都在命令送达后先读取一次，中途改变条件，最后再读取一次。短试验中的等待不视为失败。
 
 在[采样顺序盲测](http://127.0.0.1:3000/#lab/bed/order)点「随机盲测」。先看当前读数，再按采样和 HA 更新时间判断，最后对比两次复核。要直接对照，可切换[旧值迟到](http://127.0.0.1:3000/#lab/bed/order/motion-late-1/1)和[重新采样](http://127.0.0.1:3000/#lab/bed/order/motion-fresh-1/1)。三种设备各八种条件，五轮乱序。只比对虚拟接收器收到的命令，刻意安排的边界比例不能推断实际误报率。用 `python -m tools.verify_order data/order.json` 核对归档和实验组件指纹，重新采集时用下方 `ha_order` 命令。
 
@@ -101,6 +104,8 @@ npm install --prefix runs/lab-node --ignore-scripts --no-audit --no-fund playwri
 PYTHONPATH="$PWD/tools/offline" NODE_PATH="$PWD/runs/lab-node/node_modules" PLAYWRIGHT_EXECUTABLE_PATH="$(command -v chromium)" .venv-ha/bin/python -m tools.ha_baselines --out runs/core-first
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_bed --out runs/bed-core.json
 python -m tools.verify_bed runs/bed-core.json
+PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_feedback --out runs/feedback-new.json
+python -m tools.verify_feedback runs/feedback-new.json
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_order --rounds 5 --out runs/order-new.json
 python -m tools.verify_order runs/order-new.json
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_types --out runs/types-new.json
@@ -112,6 +117,18 @@ python -m tools.verify_signals runs/ambient-new.json
 卧室实测约 11 分钟。只在临时 HA 目录加载测试组件，授权和执行复核相互独立，命令限于本机一次性 MQTT 主题。逐次确认和反馈窗口均为 60 秒。每次新任务单独建连，重启只保留已开始的任务标记。测试程序在临时配置中核验 HTTP 只绑定本机端口后才予以确认，以免 Core 在五分钟后自动回滚重启。只读账号尝试控制的两条拒绝属于测试内容。`--quick` 或 `--accelerated` 仅供开发排错，无法通过完整核验。用 `python -m tools.verify_bed data/bed-core.json` 可在运行包中单独验证归档。
 
 `runs/core-first` 包含基线报告、浏览器证据、只读订阅记录和新生成的 `lab.json`。若要在本机查看，可把生成的文件放进一份全新解压的运行包，替换这份副本的 `omnispace-v1/data/lab.json`，再启动服务。不要覆盖已有实验的原始证据。
+
+用 `python -m tools.verify_feedback data/feedback.json` 和 `python -m tools.verify_pairs data/feedback-contrast.json` 离线复核回报与版本对照。单独复跑版本对照时，解压 M21 的隔离实验包至单独目录。把下方 `BASE` 设为其中的 `omnispace-v1` 绝对路径。两个实验均使用当前目录的同一份驱动，只传入脚本，不从当前目录导入基线的实现。输出路径须未占用。
+
+```bash
+ROOT="$PWD"
+BASE=/path/to/M21/OmniSpace/omnispace-v1
+PY="$ROOT/.venv-ha/bin/python"
+mkdir -p runs
+(cd "$BASE" && PYTHONPATH="$BASE/tools/offline" "$PY" - --out "$ROOT/runs/paired-old.json" < "$ROOT/tools/result_pairs.py")
+PYTHONPATH="$ROOT/tools/offline" "$PY" - --out "$ROOT/runs/paired-new.json" < tools/result_pairs.py
+python -m tools.verify_pairs runs/pairs.json --create runs/paired-old.json runs/paired-new.json --baseline "$BASE"
+```
 
 如果已有同版本的换灯与加湿基线报告，可按以下命令重新核验并生成可回放数据。随包的 `data/lab.json` 保留本次记录，重跑的随机设备 ID 和墙钟时间会不同。
 

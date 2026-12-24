@@ -246,7 +246,7 @@ function explain(d) {
           temperature_only: "温度计已达标，但没有本任务的空调回报。两个结果分别保留。",
           gateway: "只有网关的发射回执。缺少模式与设定值，无法确认空调是否响应。",
           level: "只看到了输出电平，无法确认红外是否发射，也无法判断空调是否响应。",
-          late_reply: "空调和温度计都在时限之后才回报。点开原始记录可查迟到的数值，它们不能改变到期结论。",
+          late_reply: "空调和温度计都在时限之后才回报。任务已关闭读取。实验台另存迟到的数值，仅供对照。",
           silent: "观察窗口内没有新的设备回报。没有凭旧状态推断成败。",
           stale_reply: "设备报告了制热，但采样时间过早，不能作为本次响应。",
           foreign_reply: "回报来自另一条任务，不能用来判定这次制热。",
@@ -320,6 +320,7 @@ function showProof(d, index) {
       : d.events.map((v) => ({
           at: v.at,
           ...v.states[key],
+          ...(d.bench_late?.[key]?.seen <= v.at ? { separate_bench_observation: d.bench_late[key] } : {}),
           ...(d.deadline && v.at > d.deadline
             ? { observation_cutoff: d.deadline, used_snapshot_at: v.source_at, late_read: true }
             : {}),
@@ -348,6 +349,18 @@ function details(r) {
 }
 
 export async function mountBed(root, report, header) {
+  if (!report?.available) {
+    root.innerHTML =
+      header +
+      '<div class="card ordProblem">卧室记录缺失或校验未通过。<a class="coreLink" href="#lab/bed/feedback">查看发令后的实验</a></div>'
+    return {
+      listener(el) {
+        if (el.dataset.exhibit)
+          location.hash = el.dataset.exhibit === "air" ? "#lab" : "#lab/" + el.dataset.exhibit
+      },
+      render() {},
+    }
+  }
   const counts = report.steps
   let state,
     seq = 0,
@@ -368,7 +381,8 @@ export async function mountBed(root, report, header) {
    .filter((k) => k in counts)
    .map((k) => `<button data-condition="${k}">${names[k]}</button>`)
    .join("")}</div>
- <a href="#lab/bed/order" class="coreLink">对照采样顺序 ${icon("right", 15)}</a>
+ <div class="fbQuickLinks"><a href="#lab/bed/order" class="coreLink">对照采样顺序 ${icon("right", 15)}</a>
+ <a href="#lab/bed/feedback" class="coreLink">发令后的回报 ${icon("right", 15)}</a></div>
  <label class="coreSelector">全部 ${size} 组<select name="coreCase" aria-label="选择卧室实验">${select}</select></label>
  </div>
  <div class="labLayout coreLayout"></div>
