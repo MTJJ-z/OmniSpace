@@ -12,12 +12,11 @@ from datetime import datetime
 from pathlib import Path
 from threading import Lock
 
-from omni.ha_stream import EntityStream, NeedResync
-from omni.ingress import Ingress
 from omni.journal import Collector, Grant
 from omni.replay import Replay
 from omni.world import LIVING, Binding, project
 
+from .entity_feed import StateFeed
 from .isolated import disposable
 
 HUM = "sensor.air_humidity"
@@ -97,70 +96,6 @@ def graph_for(ha, model):
     return graph
 
 
-def subscribe(client, writer, policy, graph, air, readout):
-    """Read-only connection. Scenario selection happens in a separate client."""
-    feed = EntityStream(policy)
-    port = Ingress(writer)
-    client.call("subscribe_entities", entity_ids=sorted(feed.addresses))
-    while True:
-        message = json.loads(client.ws.recv())
-        arrived = time.time()
-        if message.get("type") != "event" or message["id"] != client.seq:
-            raise ValueError("订阅消息不匹配")
-        baseline = not feed.ready
-        try:
-            changes = feed.read(message["event"])
-        except NeedResync:
-            writer.gap("identity", now(), now())
-            raise
-        records = []
-        for item in changes:
-            source_at = air.sampled(item)
-            if item.state not in ("unknown", "unavailable"):
-                assert source_at is not None, (item.entity, item.state, "missing producer timestamp")
-            evidence = dict(
-                registry=graph.lookup(item.entity).registry,
-                version=graph.version,
-                event_id=item.event_id,
-                observed_at=int(source_at) if source_at else None,
-                occurred_at=int(item.changed),
-                received_at=int(arrived),
-                available_at=now(),
-            )
-            row = item.payload()
-            records.append((row, evidence))
-            readout.append(
-                dict(
-                    entity=item.entity,
-                    state=item.state,
-                    observed=source_at,
-                    occurred=item.changed,
-                    received=arrived,
-                    journal_second=evidence["available_at"],
-                    event=item.event_id,
-                    baseline=baseline,
-                )
-            )
-        if not records:
-            continue
-        if baseline:
-            assert port.baseline(records) == len(records) == len(CHANNELS)
-        else:
-            for row, evidence in records:
-                port.push(row, **evidence)
-            assert port.drain() == len(records)
-        # Journal keys are UTC whole seconds. Preserve subsecond arrival and
-        # the first wall time at which the committed batch can be consumed.
-        committed = time.time()
-        for item in readout[-len(records) :]:
-            item["available"] = committed
-            assert item["occurred"] <= item["received"] <= item["available"]
-        for row, evidence in records:
-            port.push(row, **evidence)
-        assert port.drain() == 0, "retransmitted event must not count twice"
-        yield {r["entity_id"]: r["state"] for r, _ in records}
-
-
 def record(core, ha, reader, air, graph, policy, scenario):
     import air_lab as spec
 
@@ -182,27 +117,26 @@ def record(core, ha, reader, air, graph, policy, scenario):
     lab.await_state(ha, spec.STAGE, "ready")
     for key, value in ((HUM, 48), (MIST, "off"), (POWER, 0)):
         lab.await_state(ha, key, value)
-    readout = []
     cuts = []
     graph_channels = {b.entity: b.slot for b in graph.bindings}
-    with Collector(path, policy, now) as writer, closing(reader()) as client:
-        writer.bind(graph, policy.start, received=now(), visible=now())
-        messages = subscribe(client, writer, policy, graph, air, readout)
-        current = next(messages)
+    with Collector(path, policy, time.time) as writer, closing(reader()) as client:
+        writer.bind(graph, policy.start, received=time.time(), visible=time.time())
+        feed = StateFeed(client, writer, air.sampled)
+        readout = feed.readout
+        current = feed.read()
         start = len(air.commands)
         assert current[MIST] == "off" and float(current[HUM]) == 48
 
         def freeze():
             id = f"cursor{len(cuts)}"
-            cut = now()
-            mark = writer.freeze(scenario, id, cut, "observed")
+            cut, mark = writer.checkpoint(scenario, id, "observed")
             cuts.append(dict(id=id, time=cut, frozen=time.time(), mark=mark, count=len(readout)))
 
         freeze()
         select(scenario)
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
-            update = next(messages)
+            update = feed.read()
             current.update(update)
             freeze()
             if scenario == "missing" and current[HUM] in ("unknown", "unavailable"):
@@ -232,7 +166,7 @@ def record(core, ha, reader, air, graph, policy, scenario):
                 raise ValueError("观察窗口内出现额外的设备变化")
             freeze()
         end_time = time.time()
-        final = now()
+        final = time.time()
         commands = [
             {"value": x["payload"], "time": datetime.fromisoformat(x["time"]).timestamp()}
             for x in air.commands[start:]
@@ -240,12 +174,25 @@ def record(core, ha, reader, air, graph, policy, scenario):
         ]
         expected = {"missing": [], "offline": [], "silent": ["ON"]}.get(scenario, ["ON", "OFF"])
         assert [q["value"] for q in commands] == expected
-    with Replay(path, SCOPE, "replay", now) as replay, Replay(path, SCOPE, "state", now) as training:
+    with (
+        Replay(path, SCOPE, "replay", time.time) as replay,
+        Replay(path, SCOPE, "state", time.time) as training,
+    ):
         journal = replay.evidence(final)
-        assert len(journal) == len(readout)
+        assert len(journal) == len(readout) == feed.discarded
+        assert feed.outdated == feed.filtered == 0
+        for event, entry in zip(readout, journal, strict=True):
+            sample = entry["sample"]
+            assert sample["event_id"] == event["event"]
+            if event["state"] not in {"unknown", "unavailable"}:
+                assert event["observed"] is not None
+            for field in ("observed", "occurred", "received"):
+                assert sample[field + "_at"] == event[field]
+            assert sample["available_at"] == event["accepted"] <= event["available"]
         for cut in cuts:
             past = training.before(cut["id"], final)
             assert len(past.samples) == cut["count"] and past.mark == cut["mark"]
+            assert tuple(past.samples) == replay.live(cut["time"]).samples
             readings = {}
             for entity, slot in graph_channels.items():
                 fact = past.fact(*slot)
@@ -259,7 +206,9 @@ def record(core, ha, reader, air, graph, policy, scenario):
         assert not any(b.actions for b in past.graph.bindings)
         assert all(q["choice"] is None for q in replay.episodes(final))
     assert b"friendly_name" not in path.read_bytes()
-    assert all(r["available"] <= cut["frozen"] for cut in cuts for r in readout[: cut["count"]])
+    assert all(
+        r["available"] <= cut["time"] <= cut["frozen"] for cut in cuts for r in readout[: cut["count"]]
+    )
     assert cuts[0]["readings"][MIST]["value"] is False
     if scenario in {"dry", "delay"}:
         on = next(r for r in readout if r["entity"] == MIST and r["state"] == "on")
