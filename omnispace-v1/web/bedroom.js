@@ -1,5 +1,6 @@
 import { $, $$, time, icon, tool, esc, sheet, close, jsonBlock, request } from "./common.js"
 import { mountScene, readouts } from "./scene.js"
+import { uncertain, shortReason, liveClaim, deviceDetail, guide, probePanel, trail } from "./probes.js"
 
 const phaseLabels = {
   tracking: "跟踪中",
@@ -109,6 +110,7 @@ function advanced(c) {
 
 function unknownReason(s) {
   const why = s.environment?.reason
+  if (why === "late") return "旧样本后到"
   if (why === "binding_changed") return "绑定已变更"
   if (why === "no_independent_sample") return "发令后暂无独立读数"
   return errors[why] || "暂无可靠读数"
@@ -116,7 +118,6 @@ function unknownReason(s) {
 function receipts(s) {
   const t = s.task,
     gateway = t?.gateway?.result,
-    device = t?.device,
     sent = t?.command,
     env = s.environment,
     measured = env?.status === "reached" || env?.status === "outside",
@@ -130,7 +131,11 @@ function receipts(s) {
     temperature = `${env.value} ℃ · ${env.reached ? "已达标" : "未达标"}`
     at = env.at
   } else if (sent) {
-    temperature = env?.reason === "stale" && t.ambient ? "读数过期 · 未知" : "达标未知"
+    temperature = uncertain(env?.reason)
+      ? shortReason(env.reason) + " · 达标未知"
+      : env?.reason === "stale" && t.ambient
+        ? "读数过期 · 未知"
+        : "达标未知"
   }
   return [
     ["send", "指令", sent ? "制热 26 ℃ · 1 次" : "未发令", sent?.sent_at],
@@ -142,16 +147,13 @@ function receipts(s) {
         : gateway === "output_level_only"
           ? "仅输出电平"
           : sent
-            ? "发射未知"
+            ? (uncertain(t.response_order?.gateway?.status)
+                ? shortReason(t.response_order.gateway.status) + " · "
+                : "") + "发射未知"
             : before,
       t?.gateway?.observed_at,
     ],
-    [
-      "air",
-      "空调回报",
-      device ? (device.matched ? "制热 26 ℃" : "与计划不符") : sent ? "设备响应未知" : before,
-      device?.observed_at,
-    ],
+    ["air", "空调回报", sent ? liveClaim(s) : before, s.device_state?.at],
     ["temp", "环境结果", temperature, at],
   ]
 }
@@ -164,8 +166,19 @@ function environmentDetail(s) {
 function currentReason(s) {
   const t = s.task
   if (t.phase !== "tracking") return t.reason
-  if (t.ambient && s.environment?.status === "unknown") {
-    return `${t.device?.matched ? "空调已回报" : "空调响应未知"}，${unknownReason(s)}，室温结果未知`
+  const d = s.device_state,
+    e = s.environment
+  if ((t.ambient || uncertain(e?.reason)) && e?.status === "unknown") {
+    return `${d.status === "matched" ? "空调已回报" : "空调响应未知"}，${unknownReason(s)}，室温结果未知`
+  }
+  if (d.status === "unknown" && (t.device || uncertain(d.reason))) {
+    const reason =
+      d.reason === "stale"
+        ? "空调回报已过期"
+        : uncertain(d.reason)
+          ? "空调回报" + shortReason(d.reason)
+          : "空调状态待核实"
+    return (e.status === "reached" ? "室温已达标，" : "") + reason + "，等待新采样"
   }
   if (s.environment?.status === "reached" && !t.device) return "室温已在舒适区，空调是否响应仍未知"
   return t.reason
@@ -178,7 +191,8 @@ function proof(s) {
        `<button data-proof="${i}" class="proofStep ${at ? "seen" : ""}"><span class="seal">${icon(ic, 22)}</span><span><small>${k}${at ? ` · ${time(at)}` : ""}</small><b>${v}</b></span>${icon("right", 16)}</button>`,
    )
    .join("")}</div>
- <a class="coreLink" href="#lab/bed">${icon("lab", 17)}查看隔离 HA 的制热实验 ${icon("right", 15)}</a>`
+ <div class="proofLinks">${!s.task && location.hash !== "#bedroom/probe" ? `<a class="coreLink" href="#bedroom/probe">${icon("wave", 17)}试试回报冲突 ${icon("right", 15)}</a>` : ""}
+ <a class="coreLink" href="#lab/bed">${icon("lab", 17)}查看隔离 HA 的制热实验 ${icon("right", 15)}</a></div>`
 }
 function contested(f) {
   if (f?.validity !== "conflict") return ""
@@ -208,7 +222,7 @@ function evidence(s, k) {
 export function timeline(t) {
   if (!t) return '<p class="empty">开启洗澡模式后，这里会按时间记录判断、动作和结果。</p>'
   return `<div class="row"><strong>任务 ${t.id}</strong>${status(t, !t.ended_at)}</div>${read("目标", t.room ? "主卧" : "待确认")}${read("开始时间", time(t.started_at))}${read("结束时间", time(t.ended_at))}
- <ol class="events">${t.events.map((e) => `<li><small>${time(e.at)}</small><div>${esc(e.message)}${e.kind === "occupancy" ? contested(e.snapshot?.occupied) : ""}${e.snapshot ? `<details><summary>查看当时的证据</summary>${jsonBlock(e.snapshot)}</details>` : ""}</div></li>`).join("")}</ol>
+ <ol class="events">${t.events.map((e) => `<li><small>${time(e.at)}</small><div>${e.kind === "probe" ? trail(e) : esc(e.message)}${e.receipt ? `<details><summary>核对采样与到达</summary>${read("采样", time(e.receipt.observed_at))}${read("到达", time(e.receipt.received_at))}${jsonBlock(e.receipt)}</details>` : ""}${e.kind === "occupancy" ? contested(e.snapshot?.occupied) : ""}${e.snapshot ? `<details><summary>查看当时的证据</summary>${jsonBlock(e.snapshot)}</details>` : ""}</div></li>`).join("")}</ol>
  ${t.notice ? `<p class="note">到期提醒已留在本地，未对外发送。</p>` : ""}
  <details><summary>查看完整任务数据</summary>${jsonBlock(t)}</details>`
 }
@@ -231,6 +245,8 @@ function workflow(s) {
   if (s.active) {
     body += `<div class="row timing"><span>${t.phase === "tracking" ? "剩余跟踪" : "有效期剩余"}</span><b>${Math.floor(remain / 60)} 分 ${remain % 60} 秒</b></div>
    <progress max="${t.deadline - (t.command?.sent_at || t.planned_at || t.started_at)}" value="${remain}"></progress>`
+    if (t.phase === "tracking" && t.profile === "manual")
+      body += `<button class="link probeJump" data-detail="probe">${icon("wave", 17)}模拟回报与冲突 ${icon("down", 16)}</button>`
     if (choices[t.phase]) body += `<div class="choices">${choices[t.phase]}</div>`
     body += `<div class="quick">${button("cancel", "这次不用")}${button("takeover", "手动接管", "danger")}</div>
    <div class="row"><button class="link" data-detail="change">${icon("tune", 17)}改变现场</button>${info("log", "判断依据")}</div>`
@@ -292,6 +308,7 @@ export async function mount(root, initial, send) {
   const model = await request("model")
   root.innerHTML = `<div class="title"><div><h1>洗澡时准备卧室</h1><p>开启洗澡模式后，按主卧的温度、占用和授权决定是否制热。</p></div>
  <button class="outline" data-global="objects">${icon("graph", 18)}空间对象</button></div>
+ <div id="probeGuide"></div>
  <div class="split">
  <div class="card viewport">
  <div id="scene" data-scene="loading">
@@ -305,8 +322,15 @@ export async function mount(root, initial, send) {
  <div class="card control" id="control"></div>
  </div>
  <div class="card proofBox" id="proof"></div>
+ <div id="probes"></div>
  <div class="facts"></div>`
-  let s = initial
+  let s = initial,
+    selectedSource
+  const jumpToProbe = () => {
+    const title = $("#probeTitle")
+    title?.focus({ preventScroll: true })
+    title?.closest(".probePanel")?.scrollIntoView({ block: "center" })
+  }
   const scene = mountScene($("#scene"), model, s)
   const render = (v) => {
     const previous = s
@@ -316,11 +340,14 @@ export async function mount(root, initial, send) {
     const cmd = focus?.dataset.command
     const name = focus?.name
     const p = $("#control")
-    const preserve = focus?.closest("#dock") || focus?.closest("#control")
+    const preserve = focus?.closest("#dock, #control, #probes, #proof")
     const currentSpeed = $('[name="speed"]')?.value
     const currentName = focus?.dataset.permission
     p.innerHTML = s.task ? workflow(s) : settings(s)
     $("#proof").innerHTML = proof(s)
+    $("#probeGuide").innerHTML = guide(s)
+    if (!s.task) selectedSource = undefined
+    $("#probes").innerHTML = probePanel(s, selectedSource)
     $("#dock").innerHTML = dock(s)
     if (currentSpeed && !s.speed && same && s.active) $('[name="speed"]').value = currentSpeed
     $("#sceneState").innerHTML = s.task ? status(s.task, s.active) : "未启动"
@@ -335,13 +362,21 @@ export async function mount(root, initial, send) {
     if (preserve) {
       const controls = $$("button, input, select", preserve)
       const sameBtn = controls.find((el) =>
-        cmd
-          ? el.dataset.command === cmd && focus.dataset.seconds === el.dataset.seconds
-          : currentName
-            ? el.dataset.permission === currentName
-            : name && name === el.name,
+        focus.dataset.arrival
+          ? el.dataset.arrival === focus.dataset.arrival
+          : focus.dataset.fresh
+            ? el.dataset.fresh === focus.dataset.fresh
+            : focus.dataset.proof
+              ? el.dataset.proof === focus.dataset.proof
+              : cmd
+                ? el.dataset.command === cmd && focus.dataset.seconds === el.dataset.seconds
+                : currentName
+                  ? el.dataset.permission === currentName
+                  : name && name === el.name,
       )
-      sameBtn?.focus({ preventScroll: true })
+      if (sameBtn) sameBtn.focus({ preventScroll: true })
+      else if (preserve.id === "probes" && !s.active)
+        ($("#probeTitle") || $('[data-command="next"]'))?.focus({ preventScroll: true })
     }
     scene.update(s)
   }
@@ -357,12 +392,31 @@ export async function mount(root, initial, send) {
     if (key === "advance") payload.seconds = Number(el.dataset.seconds)
     if (["start", "confirm", "choose", "select", "execute"].includes(key)) payload.autoplay = true
     close()
-    return send(key, payload)
+    const ok = await send(key, payload)
+    if (
+      ok &&
+      location.hash === "#bedroom/probe" &&
+      s.task?.profile === "manual" &&
+      s.task.phase === "tracking" &&
+      ["start", "confirm", "choose", "select", "execute"].includes(key)
+    )
+      jumpToProbe()
+    return ok
   }
   const listener = async (el) => {
     const d = el.dataset,
       c = s.scenario,
       t = s.task
+    if (d.probeSetup !== undefined) {
+      if (await configure({ response: "manual" })) $('[data-permission][aria-pressed="true"]')?.focus()
+      return
+    }
+    if (d.arrival) return send("probe", { task: t.id, channel: $("#pairSource").value, pattern: d.arrival })
+    if (d.fresh) {
+      if (d.fresh === "meter") return send("meter", { task: t.id, value: 26 })
+      if (d.fresh === "age") return send("advance", { task: t.id, seconds: 120 })
+      return send(d.fresh, { task: t.id })
+    }
     if (d.command) return command(el)
     if (d.permission) return configure({ permission: d.permission })
     if (d.temperature)
@@ -379,10 +433,12 @@ export async function mount(root, initial, send) {
       ]
       return sheet(
         k,
-        `<h3>${v} ${at ? time(at) : ""}</h3><p>${details[+d.proof]}</p>${d.proof === "3" ? environmentDetail(s) : ""}${d.proof === "2" && t?.device ? read("当前模式读数", errors[s.evidence.mode.validity] || s.evidence.mode.validity) : ""}${raw ? `<details><summary>${d.proof === "3" && s.environment?.status === "unknown" ? "历史测量记录" : "原始记录"}</summary>${jsonBlock(raw)}</details>` : ""}${info("log", "任务记录")}`,
+        `<h3>${v} ${at ? time(at) : ""}</h3><p>${details[+d.proof]}</p>${d.proof === "3" ? environmentDetail(s) : ""}${d.proof === "2" ? deviceDetail(s, read) : ""}${raw ? `<details><summary>${d.proof === "3" && s.environment?.status === "unknown" ? "历史测量记录" : d.proof === "2" && s.device_state?.status === "unknown" ? "历史设备回报" : "原始记录"}</summary>${jsonBlock(raw)}</details>` : ""}${info("log", "任务记录")}`,
       )
     }
     switch (d.detail) {
+      case "probe":
+        return jumpToProbe()
       case "settings":
         return sheet("更多条件", advanced(c))
       case "change":
@@ -397,6 +453,10 @@ export async function mount(root, initial, send) {
     }
   }
   const change = (el) => {
+    if (el.name === "pairSource") {
+      selectedSource = el.value
+      return
+    }
     if (el.name === "speed")
       return s.speed ? send("speed", { task: s.task.id, value: Number(el.value) }) : undefined
     if (el.closest("#control") && ["occupancy", "response", "temperature"].includes(el.name)) {

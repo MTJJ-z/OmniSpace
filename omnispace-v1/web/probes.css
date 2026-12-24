@@ -1,0 +1,302 @@
+.proofLinks,
+.probeGuide,
+.probeFacts,
+.probeFresh,
+.probeFact,
+.probePanel > .row > span,
+.pairPick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.proofLinks {
+  margin-top: 19px;
+  gap: 10px 30px;
+  justify-content: center;
+}
+.probeGuide {
+  margin-bottom: 20px;
+  background: var(--mint);
+  border: 1px solid #cadecf;
+  border-radius: 16px;
+  padding: 15px 22px;
+  color: var(--green);
+}
+.probeGuide p,
+.probePanel p,
+.probeTrail p {
+  font-size: 14px;
+  color: #47625a;
+  line-height: 1.66;
+}
+.probeGuide > div {
+  flex: 1 1 220px;
+}
+.probeGuide button {
+  color: var(--green);
+  flex-shrink: 0;
+}
+button.probeJump {
+  margin-top: 12px;
+}
+.probePanel {
+  padding: 22px 26px;
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.probePanel > .row > span {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 6px;
+}
+.pairGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.24fr);
+  gap: 26px;
+  margin: 19px 0 16px;
+}
+.pairGrid.ended {
+  grid-template-columns: 1fr;
+}
+.pairPick {
+  justify-content: space-between;
+  font-weight: 550;
+}
+.pairPick select {
+  max-width: 100%;
+  min-width: 48%;
+  font-size: 14px;
+  background-color: white;
+}
+.pairButtons,
+.probeFresh {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+.pairButtons button,
+.probeFresh button {
+  padding: 9px 12px;
+  min-height: 43px;
+}
+.pairButtons button {
+  background: #f2f7f3;
+  justify-content: space-between;
+  color: var(--green);
+}
+.pairButtons button:hover:not(:disabled) {
+  background: var(--mint);
+  box-shadow: inset 0 0 0 1px #afcfc2;
+}
+.pairLast {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  background: #f6f8f6;
+  padding: 17px 22px;
+  border-radius: 15px;
+}
+.pairBlank {
+  text-align: center;
+  max-width: 23em;
+  margin: auto;
+  padding: 9px;
+}
+.pairBlank svg {
+  display: block;
+  margin: 0 auto 9px;
+  color: var(--green);
+}
+.pairBlank p {
+  margin-top: 6px;
+}
+.probeTrail {
+  min-width: 0;
+}
+.probeTrail b {
+  font-size: 15px;
+  color: var(--ink);
+}
+.arrivals {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-spacing: 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0;
+}
+.arrivals th,
+.arrivals td {
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0;
+  line-height: 1.5;
+}
+.arrivals th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.arrivals tr > :first-child {
+  width: 10%;
+}
+.arrivals tr > :nth-child(n + 3) {
+  text-align: right;
+  white-space: nowrap;
+}
+.arrivals tr > :nth-child(2) {
+  padding: 0 4px;
+}
+.events .probeTrail {
+  margin-top: 2px;
+}
+.events .arrivals {
+  font-size: 12px;
+}
+.events .probeTrail p {
+  font-size: 13px;
+}
+.probeFacts {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  gap: 8px;
+}
+.probeFact {
+  font-size: 14px;
+  gap: 6px;
+  background: var(--quiet);
+  color: #425750;
+  padding: 7px 11px;
+  border-radius: 9px;
+}
+.probeFact.known {
+  background: var(--mint);
+  color: var(--green);
+}
+.probeFact small {
+  color: inherit;
+  font-size: 13px;
+}
+.probeNext {
+  margin: 10px 0;
+}
+.probeFresh {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.probeFresh button {
+  background: white;
+  color: var(--green);
+  border: 1px solid #a7cbbf;
+}
+.probeFresh button:hover:not(:disabled) {
+  background: var(--mint);
+}
+.probePanel .coreLink {
+  margin: 18px auto 0;
+}
+@media (max-width: 860px) {
+  .pairGrid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .pairGrid > section {
+    min-width: 0;
+  }
+  .pairButtons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pairButtons button {
+    justify-content: center;
+  }
+  .pairButtons button svg {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .probeGuide {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .probePanel {
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .probePanel h2 {
+    font-size: 17px;
+  }
+  .pairGrid {
+    margin: 13px 0;
+  }
+  .probeGuide > svg {
+    display: none;
+  }
+  .probeGuide button {
+    width: 100%;
+  }
+  .pairButtons,
+  .probeFresh {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .pairButtons button,
+  .probeFresh button {
+    padding: 9px 5px;
+  }
+  .pairLast {
+    padding: 13px;
+  }
+  .probeFact {
+    width: 100%;
+    padding: 7px 9px;
+  }
+  .probeFact small {
+    margin-left: auto;
+  }
+  .events .probeTrail {
+    grid-column: 1/-1;
+  }
+  .events li:has(.probeTrail) {
+    display: block;
+  }
+  .events li:has(.probeTrail) small {
+    display: block;
+    margin: 4px 0;
+  }
+}
+@media (max-width: 410px) {
+  .probeGuide p,
+  .probePanel p,
+  .probeTrail p,
+  .probeFact {
+    font-size: 13px;
+  }
+  .probePanel {
+    padding: 14px 12px;
+  }
+  .pairLast {
+    padding: 12px 9px;
+  }
+  .arrivals,
+  .arrivals th {
+    font-size: 12px;
+  }
+  .pairButtons button,
+  .probeFresh button {
+    font-size: 13px;
+  }
+  .probePanel > .row > span {
+    font-size: 12px;
+  }
+  .probePanel > .row > span svg {
+    display: none;
+  }
+  .probeFact small {
+    font-size: 12px;
+  }
+  .probePanel .coreLink {
+    font-size: 13px;
+  }
+}
