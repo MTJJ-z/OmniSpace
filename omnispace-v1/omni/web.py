@@ -132,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/new":
                 return self.reply(201, {"session": db.create()})
             if path == "/api/asking/play":
-                db.export(self.key())
+                db.research(self.key())
                 return self.reply(200, ask_archive.play(data))
             if path == "/api/action":
                 if set(data) != {"screen", "revision", "action", "payload"} or not isinstance(
@@ -150,20 +150,20 @@ class Handler(BaseHTTPRequestHandler):
             if path in ("/api/graph", "/api/watch-graph"):
                 return self.reply(200, db.read(self.key(), path[5:]))
             if path == "/api/asking":
-                db.export(self.key())
+                db.research(self.key())
                 return self.reply(200, ask_archive.archive("study"))
             if path == "/api/lab/moves":
-                db.export(self.key())
+                db.research(self.key())
                 return self.reply(200, cyd_archive.moves())
             if path.startswith(ARCHIVE_PATHS):
-                db.export(self.key())
+                db.research(self.key())
                 parts = path.split("/")
                 if len(parts) != 6 or not parts[5].isascii() or not parts[5].isdecimal():
                     raise ValueError("回放位置无效")
                 source = ARCHIVES[parts[3]]
                 return self.reply(200, source.inspect(parts[4], int(parts[5])))
             if path.startswith("/api/cases/"):
-                db.export(self.key())
+                db.research(self.key())
                 parts = path.split("/")
                 if len(parts) != 5 or parts[4] not in {str(i) for i in range(len(casebook.CUTS))}:
                     raise ValueError("回放位置无效")

@@ -121,8 +121,13 @@ class Store:
             )
         return key
 
-    def _get(self, db, key, now):
-        row = db.execute("SELECT * FROM sessions WHERE key=?", (key,)).fetchone()
+    def _get(self, db, key, now, *, replay=False):
+        query = (
+            "SELECT revision,touched,json_extract(data,'$.replay') AS replay FROM sessions WHERE key=?"
+            if replay
+            else "SELECT * FROM sessions WHERE key=?"
+        )
+        row = db.execute(query, (key,)).fetchone()
         if row is None:
             raise Gone
         if row["touched"] <= now - KEEP_SECONDS:
@@ -152,7 +157,24 @@ class Store:
             for row in db.execute("SELECT * FROM sessions WHERE playing=1").fetchall():
                 self._tick(db, row, at)
 
+    def research(self, key, *, replay=False):
+        # A demo must not deserialise the bedroom or advance its clock. The
+        # background service_actions loop owns the timer when that view is closed.
+        query = "SELECT revision, json_extract(data,'$.replay')" if replay else "SELECT revision, NULL"
+        url = self.path.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(url, timeout=8, uri=True)) as db:
+            row = db.execute(
+                query + " FROM sessions WHERE key=? AND touched>?",
+                (key, self.clock() - KEEP_SECONDS),
+            ).fetchone()
+        if row is None:
+            raise Gone
+        return ({"replay": json.loads(row[1])} if row[1] else {}), row[0]
+
     def read(self, key, screen="bedroom"):
+        if screen not in ("bedroom", "graph"):
+            state, revision = self.research(key, replay=screen in ("study", "replay", "watch-graph"))
+            return render(state, screen, revision)
         with self.transaction() as db:
             row = self._get(db, key, self.clock())
             state, _ = self._tick(db, row, self.timer())
@@ -161,12 +183,21 @@ class Store:
     def perform(self, key, screen, revision, action, payload):
         with self.transaction() as db:
             now = self.clock()
-            row = self._get(db, key, now)
+            row = self._get(db, key, now, replay=screen != "bedroom")
             if type(revision) is not int or row["revision"] != revision:
                 raise StaleRequest
             if action == "wipe":
                 db.execute("DELETE FROM sessions WHERE key=?", (key,))
                 return {"removed": True}
+            if screen != "bedroom":
+                state = {"replay": json.loads(row["replay"])} if row["replay"] else {}
+                reduce_action(state, screen, action, payload)
+                result = render(state, screen, revision + 1)
+                db.execute(
+                    "UPDATE sessions SET revision=?, touched=?, data=json_set(data,'$.replay',json(?)) WHERE key=?",
+                    (revision + 1, now, encode(state["replay"]), key),
+                )
+                return result
             at = self.timer()
             state, remainder = self._tick(db, row, at)
             try:

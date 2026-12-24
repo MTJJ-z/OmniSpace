@@ -4,7 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from omni.store import KEEP_SECONDS, Gone, Store
 
@@ -55,6 +55,59 @@ class ClockTests(unittest.TestCase):
         current = self.svc.read(self.key)
         self.assertEqual(current["now"] - self.start, 1)
         self.assertEqual(set(self.svc.export(self.key)["state"]), {"bedroom", "replay"})
+
+    def test_research_never_runs_the_bedroom_clock(self):
+        before = self.persisted()
+        self.clock.return_value += 61.5
+        with patch.object(self.svc, "_tick", side_effect=AssertionError("clock via research")):
+            for screen in ("lab", "study", "replay", "watch-graph"):
+                self.assertEqual(self.svc.read(self.key, screen)["revision"], self.rev)
+            self.assertEqual(self.svc.research(self.key), ({}, self.rev))
+            self.svc.perform(self.key, "replay", self.rev, "budget", dict(limit=0))
+            self.assertEqual(self.svc.research(self.key), ({}, self.rev + 1))
+            data, rev = self.svc.research(self.key, replay=True)
+            self.assertEqual(set(data), {"replay"})
+            self.assertEqual(rev, self.rev + 1)
+            with self.assertRaises(ValueError):
+                self.svc.perform(self.key, "study", rev, "confirm", dict(task=self.tid, member="U"))
+            self.assertEqual(self.persisted(), before)
+        self.svc.tick()
+        self.assertEqual(self.persisted()["task"]["phase"], "expired")
+        self.assertEqual(self.persisted()["lock"]["sent"], [])
+
+    def test_replay_writes_preserve_fraction_and_do_not_extend_grants(self):
+        self.clock.return_value += 0.85
+        self.act("speed", task=self.tid, value=1)
+
+        def watched():
+            with self.svc.transaction() as db:
+                row = db.execute(
+                    "SELECT updated,playing,data FROM sessions WHERE key=?", (self.key,)
+                ).fetchone()
+                return row["updated"], row["playing"], json.loads(row["data"]).get("_micros")
+
+        anchor = watched()
+        self.assertEqual(anchor[-1], 850000)
+        self.clock.return_value += 59.15
+        self.rev = self.svc.perform(self.key, "replay", self.rev, "budget", dict(limit=1))["revision"]
+        self.assertEqual(watched(), anchor)
+        with self.assertRaises(ValueError):
+            self.act("confirm", task=self.tid, member="U")
+        self.assertEqual(self.persisted()["task"]["phase"], "expired")
+        self.assertIsNone(self.persisted()["task"]["command"])
+        self.assertEqual(set(self.svc.research(self.key, replay=True)[0]), {"replay"})
+
+    def test_research_read_cannot_renew_or_resurrect_dead_sessions(self):
+        self.clock.return_value += KEEP_SECONDS - 1
+        self.svc.read(self.key, "lab")
+        self.svc.research(self.key, replay=True)
+        self.clock.return_value += 1
+        with self.assertRaises(Gone):
+            self.svc.research(self.key)
+        with self.assertRaises(Gone):
+            self.svc.read(self.key, "replay")
+        self.svc.tick()
+        self.assertIsNone(self.persisted())
 
     def test_rate_changes_and_explicit_pause_keep_fraction(self):
         self.clock.return_value = self.epoch + 0.4
