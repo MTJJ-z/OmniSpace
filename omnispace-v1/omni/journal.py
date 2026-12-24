@@ -278,6 +278,7 @@ class Collector:
         self.capacity = capacity
         self.messages = deque()
         self.dropped = None
+        self._pending_loss = None
         self.guard = Lock()
         self.db = connect(path)
         self.graphs = {}
@@ -309,7 +310,8 @@ class Collector:
     def _discard(self, policy):
         with self.guard:
             self.messages.clear()
-            self.dropped = None
+            self.messages = deque()
+            self.dropped = self._pending_loss = None
             if policy is None:
                 self.graphs.clear()
             else:
@@ -427,7 +429,13 @@ class Collector:
                 clean = replace(s, value=value, unit=unit)
         if clean.event_id:
             uid(clean.event_id)
-        return clean, actor
+        return replace(clean, registry=b.registry), actor
+
+    def _overflow(self, start, end, count):
+        if self.dropped:
+            first, last, previous = self.dropped
+            start, end, count = min(start, first), max(end, last), count + previous
+        self.dropped = start, end, count
 
     def offer(self, s: Sample, *, actor="unknown"):
         """Non-blocking producer. Only the consumer touches SQLite."""
@@ -436,28 +444,44 @@ class Collector:
                 raise PermissionError("采集已停止")
             entry = self._sanitize(s, actor)
             if len(self.messages) >= self.capacity:
-                if not self.dropped:
-                    self.dropped = [s.occurred_at, s.received_at, 1]
-                else:
-                    self.dropped[0] = min(self.dropped[0], s.occurred_at)
-                    self.dropped[1] = max(self.dropped[1], s.received_at)
-                    self.dropped[2] += 1
+                self._overflow(s.occurred_at, s.received_at, 1)
                 return False
             self.messages.append(entry)
             return True
 
-    @_atomic
     def flush(self):
-        self._check()
+        if self.db.in_transaction:
+            raise RuntimeError("提交队列需要独立事务")
+        queue, size, written = self._persist_batch()
+        # A failed COMMIT leaves the whole prefix available for a later drain.
+        # Revocation can replace the queue after COMMIT but before this lock.
         with self.guard:
-            queue, self.messages = self.messages, deque()
-            missing, self.dropped = self.dropped, None
+            if self.messages is queue:
+                for _ in range(size):
+                    queue.popleft()
+                self._pending_loss = None
+        return written
+
+    @_atomic
+    def _persist_batch(self):
+        with self.guard:
+            queue = self.messages
+            batch = tuple(queue)
+            if self._pending_loss:
+                self._overflow(*self._pending_loss)
+            self._pending_loss = missing = self.dropped
+            self.dropped = None
         written = 0
-        for s, actor in queue:
+        for s, actor in batch:
+            # Another writer may have learned about a rebind since offer().
+            # Keep valid pre-change events and record only the stale interval.
+            if self._clock_version(s.occurred_at) != s.version:
+                self._note_gap("identity", s.occurred_at, s.received_at, 1)
+                continue
             written += int(self.ingest(s, actor=actor))
         if missing:
             self.gap("backlog", *missing)
-        return written
+        return queue, len(batch), written
 
     @_atomic
     def ingest(self, s: Sample, *, actor="unknown"):
