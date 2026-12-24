@@ -19,6 +19,16 @@ def frame(**changes):
 
 
 class Playback(unittest.TestCase):
+    def test_prior_choices_only_return_to_the_visible_exercise(self):
+        prior = ["paused", "quiet"]
+        pending = frame(prior=prior)
+        self.assertEqual(pending["prior"], prior)
+        self.assertIsNot(pending["prior"], prior)
+        self.assertNotEqual(frame(prior=["quiet", "quiet"])["prior"], pending["prior"])
+        self.assertNotIn("prior", frame(prior=prior, minute=-5))
+        for gate in ("known_member", "trial_consent", "same_binding"):
+            self.assertNotIn("prior", frame(prior=prior, gate=gate))
+
     def test_agreement_is_not_an_observed_control_group(self):
         opening = frame(minute=-5)
         self.assertEqual(

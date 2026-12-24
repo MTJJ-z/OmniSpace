@@ -12,6 +12,18 @@ def frame(t, item=1, arm="trees", peer="first", blocks=None, stop=None):
 
 
 class TimingDemo(unittest.TestCase):
+    def test_applied_conditions_end_at_the_cursor(self):
+        observed = ["open", "unknown", "binding"]
+        for now, count in ((0, 1), (71, 1), (72, 2), (143, 2), (144, 3), (264, 3)):
+            with self.subTest(now=now):
+                state = frame(now, blocks=observed, stop=96)
+                self.assertEqual(state["applied"]["blocks"], observed[:count])
+                self.assertEqual(state["applied"]["stop"], 96 if now >= 96 else None)
+                if now < 144:
+                    self.assertEqual(state, frame(now, blocks=observed[:2] + ["open"], stop=96))
+        self.assertEqual(frame(0, stop=0)["applied"]["stop"], 0)
+        self.assertNotEqual(frame(96)["applied"], frame(96, blocks=observed)["applied"])
+
     def test_unknown_member_hides_until_a_new_verified_contact(self):
         mask = ["open", "unknown", "no_app"]
         for t in (72, 73, 144, 180):

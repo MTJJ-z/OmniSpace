@@ -205,5 +205,11 @@ def play(data):
         member=None if paths[0]["hidden"] else sample["member"],
         paths=paths,
         mode="synthetic",
+        # Echo only the active prefix. Two views may share a cursor but
+        # differ in consent, identity or replacement history.
+        applied=dict(
+            blocks=blocks[: sum(t <= now for t in SLOTS)],
+            stop=stop if stop is not None and stop <= now else None,
+        ),
         model_seed=bundle["seed"],
     )

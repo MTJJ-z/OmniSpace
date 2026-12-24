@@ -214,6 +214,7 @@ def play(data):
     if private:
         result["selected"] = None
         return result
+    result["prior"] = history.copy()
     suggestions = [_advice(card, data[k], gates) for k in ("arm", "peer")]
     if block == "open":
         result.update(signals=dict(zip(d2.FEATURES, episode["x"], strict=True)), advice=suggestions)
