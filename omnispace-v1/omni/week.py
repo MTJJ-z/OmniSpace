@@ -109,6 +109,15 @@ def changes(s, day, cut):
     ]
 
 
+def witness(s, day, cut):
+    """Edits in the input history, scoped to this person and the saved cursor."""
+    return [
+        e["index"]
+        for i in range(max(0, day - HISTORY), day + 1)
+        for e in changes(s, i, cut if i == day else SPAN)
+    ]
+
+
 def changes_until(s, day, cut):
     version = version_at(s, day, cut)
     # A new unit does not inherit channel values, the old relay wiring or

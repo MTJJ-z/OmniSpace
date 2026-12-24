@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import asdict
 
 from . import memory, predict, week
@@ -320,8 +321,8 @@ def view(s):
     ticks = sorted(set(week.STOPS) | {q for q in (30, 90, 180, 240, 480, 3000) if 0 < q < week.SPAN})
     current = record["clock"]
     earlier = [
-        v
-        for v in s["cuts"]
+        {key: value for key, value in v.items() if key != "_path"}
+        for v in sorted(s["cuts"], key=lambda v: v["at"])
         if v["at"] <= current["at"] and v["member"] == s["member"] and v["version"] == s["version"]
     ]
     return record | {
@@ -330,7 +331,7 @@ def view(s):
         "ticks": ticks,
         "models": predict.identifiers(),
         "branches": enabled,
-        "saved": earlier,
+        "saved": deepcopy(earlier),
         "study_default": predict.defaults()[0],
         "modified": any(week.relevant_edit(s, e) for e in week.changes(s, day, cut)),
         "origin": week.HOME,
@@ -340,16 +341,22 @@ def view(s):
 
 def _prior(s):
     x = replay_summary(s)
+    # Graph edge ids must survive a JSON round trip without creating a second bookmark.
+    forecast = x["forecast"]
     stamp = cursor(s) | {
-        "forecast": x["forecast"],
+        "forecast": forecast | {"gates": {str(k): v for k, v in forecast["gates"].items()}},
+        "_path": week.witness(s, s["day"], s["now"]),
+        "head": s["head"],
         "advice": x["advice"],
         "action": x["actual"]["action"],
         "evidence": x["observed"],
         "mask": s["mask"],
         "edges": s["edges"],
     }
-    if not s["cuts"] or stamp != s["cuts"][-1]:
-        s["cuts"] = [*s["cuts"][-23:], stamp]
+    own = [v for v in s["cuts"] if v["member"] == s["member"]]
+    if stamp not in own:
+        other = [v for v in s["cuts"] if v["member"] != s["member"]]
+        s["cuts"] = other + own[-23:] + [deepcopy(stamp)]
 
 
 def _edit(s, change):
