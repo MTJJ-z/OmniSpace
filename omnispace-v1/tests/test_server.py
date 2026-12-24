@@ -153,6 +153,17 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(record["lock"]["sent"], ["S001"])
             self.assertEqual(sum(r["kind"] == "probe" for r in record["task"]["events"]), 2)
 
+    def test_equal_budget_reports_are_isolated(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        before = self.call("/api/record", sid=sid)
+        for path in ("new", "null/repeat", "busy/step/linear/5/1"):
+            url = "/api/budget/" + path
+            self.call(url, 410)
+            self.assertTrue(self.call(url, sid=sid)["synthetic"])
+        self.call("/api/budget/new/cases", 400, sid=sid)
+        self.call("/api/budget/new/step/linear/1/1", 404, {}, sid)
+        self.assertEqual(before, self.call("/api/record", sid=sid))
+
     def test_d2_is_a_separate_read_only_lab(self):
         sid = self.call("/api/new", 201, {})["session"]
         self.call("/api/d2", 410)

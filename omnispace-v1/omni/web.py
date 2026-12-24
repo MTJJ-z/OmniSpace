@@ -14,6 +14,7 @@ from . import (
     ambient,
     ask_archive,
     bed_archive,
+    budget_archive,
     casebook,
     cyd_archive,
     d2_archive,
@@ -176,6 +177,9 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/rooms" or path.startswith("/api/rooms/"):
                 db.research(self.key())
                 return self.reply(200, room_archive.ACTIVE.route(path.split("/")[3:]))
+            if path.startswith("/api/budget/"):
+                db.research(self.key())
+                return self.reply(200, budget_archive.route(path.split("/")[3:]))
             if path == "/api/d2" or path.startswith("/api/d2/"):
                 db.research(self.key())
                 return self.reply(200, d2_archive.route(path.split("/")[3:]))
