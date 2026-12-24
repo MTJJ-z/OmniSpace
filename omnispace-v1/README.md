@@ -56,6 +56,7 @@ python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
 python tools/cyd_browser.py --out runs/cyd-browser
 python tools/moves_browser.py --out runs/moves-browser
+python tools/signals_browser.py --out runs/signals-browser
 python tools/rare_browser.py --out runs/rare-browser
 python tools/asking_browser.py --out runs/asking-browser
 ```
@@ -67,6 +68,8 @@ python tools/asking_browser.py --out runs/asking-browser
 打开 [隔离实验](http://127.0.0.1:3000/#lab)。在「加湿闭环」切换场景，点「起点」后按步前进。原始值分为虚拟采样、HA 变化、采集收到和提交可见。命令只在实验台单独记录。斜纹表示状态未知，旧读数不能证明命令是否生效。切到「茶几换灯」对照第 2 和第 4 轮，查看原始记录里的区域绑定与设备位置。此处是隔离 HA 实测的回放，模拟器不持有 HA 账户。
 
 [卧室复核](http://127.0.0.1:3000/#lab/bed) 逐步显示计划、模拟发令、网关回执、空调的模式与设定值、独立室温。可在下拉框选择「空调移走再移回」或「回报迟到」，点开记录查看授权失效与时间边界。记录中的读数由虚拟设备注入，无法证明空调的实际升温能力。
+
+在[浴室信号第 21 步](http://127.0.0.1:3000/#lab/signals/21/bench)核对持续用水和湿度变化。点击左侧「水流」查看采样、HA 变更、收到、交给本地日志和提交时间。第 26 步断连，第 35 步水流通道移出授权范围，第 37 步移回，等到第 38 步才有新读数。第 48 步实验端模拟本人明确开启，第 49 步接收端收到一条命令，实际制热效果未知。切换[只读采集](http://127.0.0.1:3000/#lab/signals/49/room)，相同浴室观测看不到上述任务和命令。相邻截点时距不同。可用 `python -m tools.verify_signals data/ambient.json` 离线核对归档，单独复跑用下方 `ha_signals` 命令。撤权试验使用另一份临时授权，只保留计数。
 
 复跑采集需完整主仓、Linux、Mosquitto、libturbojpeg、FFmpeg 和独立 Python 环境。版本按 `../ha-dev/examples/first_room/requirements.txt`。本次使用 CPython 3.14.10、Core 2026.12.2 和 Mosquitto 2.0.22。建议使用一次性、无外网的测试主机。额外的 Python 限制只约束 Python 套接字，不能约束所有原生进程。HA 的可选分析和市场组件可能因禁网报错。下列命令从 `omnispace-v1` 执行。输出应指定到新路径。
 
@@ -87,6 +90,8 @@ npm install --prefix runs/lab-node --ignore-scripts --no-audit --no-fund playwri
 PYTHONPATH="$PWD/tools/offline" NODE_PATH="$PWD/runs/lab-node/node_modules" PLAYWRIGHT_EXECUTABLE_PATH="$(command -v chromium)" .venv-ha/bin/python -m tools.ha_baselines --out runs/core-first
 PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_bed --out runs/bed-core.json
 python -m tools.verify_bed runs/bed-core.json
+PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_signals --out runs/ambient-new.json
+python -m tools.verify_signals runs/ambient-new.json
 ```
 
 卧室实测约 11 分钟。只在临时 HA 目录加载测试组件，授权和执行复核相互独立，命令限于本机一次性 MQTT 主题。逐次确认和反馈窗口均为 60 秒。每次新任务单独建连，重启只保留已开始的任务标记。测试程序在临时配置中核验 HTTP 只绑定本机端口后才予以确认，以免 Core 在五分钟后自动回滚重启。只读账号尝试控制的两条拒绝属于测试内容。`--quick` 或 `--accelerated` 仅供开发排错，无法通过完整核验。用 `python -m tools.verify_bed data/bed-core.json` 可在运行包中单独验证归档。

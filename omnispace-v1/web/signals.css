@@ -1,0 +1,585 @@
+.sigPage {
+  --tone: #0b7262;
+  --paper2: #f4f7f4;
+  --quietText: #536e65;
+  font-variant-numeric: tabular-nums;
+}
+.sigPage :is(button, select, input):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.sigTop,
+.sigChooser,
+.sigTransport,
+.sigBtns,
+.sigCurrent,
+.sigPanelHeading,
+.sigLabels button span,
+.sigLabels button b,
+.sigCaption,
+.sigCaption small,
+.sigKicker,
+.sigBottom,
+.sigTimes,
+.sigChain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sigTop {
+  margin: 19px 0;
+  flex-wrap: wrap;
+}
+.sigTop .tabs {
+  width: auto;
+  margin-left: auto;
+}
+.sigTop .tabs button {
+  padding: 8px 14px;
+  gap: 6px;
+  font-size: 14px;
+}
+.sigTop .link {
+  color: var(--green);
+}
+.sigChooser {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 10px;
+}
+.sigChooser select {
+  background: white;
+  color: var(--ink);
+  font-weight: 600;
+}
+.sigTransport {
+  padding: 12px 20px;
+  gap: 24px;
+}
+.sigCurrent {
+  gap: 14px;
+}
+.sigCurrent small,
+.sigCurrent span {
+  font-size: 14px;
+  color: var(--quietText);
+}
+.sigCurrent strong {
+  font-size: 16px;
+  color: var(--green);
+}
+.sigTransport input {
+  accent-color: var(--green);
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.sigBtns {
+  gap: 7px;
+  justify-content: center;
+}
+.sigBtns button {
+  min-height: 40px;
+  padding: 7px 13px;
+}
+.sigBtns button.primary {
+  min-height: 40px;
+  width: 88px;
+  padding: 8px;
+  font-size: 14px;
+}
+.sigBody {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.75fr) minmax(335px, 1fr);
+  margin: 18px 0;
+}
+.sigPanel,
+.sigOutcome {
+  padding: clamp(18px, 1.9vw, 28px);
+}
+.sigPage .card {
+  min-width: 0;
+}
+.sigPanelHeading {
+  justify-content: space-between;
+}
+.sigPanelHeading h2,
+.sigOutcome h2 {
+  font-size: 21px;
+}
+.sigPanelHeading span {
+  font-size: 13px;
+  color: var(--quietText);
+}
+.sigGrid {
+  display: grid;
+  grid-template-columns: 91px repeat(var(--size), minmax(0, 1fr));
+  gap: 5px;
+  margin: 8px 0 16px;
+}
+.sigGrid .sigLabels,
+.sigGrid .sigColumn {
+  display: grid;
+  grid-template-rows: 26px repeat(4, 47px);
+  align-items: stretch;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 14px;
+}
+.sigGrid .sigLabels {
+  padding: 6px 0;
+}
+.sigLabels button {
+  background: transparent;
+  padding: 0;
+  align-items: start;
+  justify-content: center;
+  gap: 0;
+  flex-direction: column;
+  text-align: left;
+}
+.sigLabels button:hover {
+  background: var(--paper2);
+}
+.sigLabels button b {
+  gap: 2px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.sigLabels button b svg {
+  color: var(--green);
+}
+.sigLabels button span {
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sigGrid small {
+  display: grid;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sigGrid .sigColumn {
+  background: transparent;
+  padding: 6px 0;
+  min-width: 0;
+  border-radius: 8px;
+  position: relative;
+}
+.sigGrid .sigColumn[aria-pressed="true"] {
+  background: #dfeee7;
+  box-shadow: 0 0 0 2px var(--green);
+}
+.sigGrid .sigColumn[aria-pressed="true"] small {
+  font-weight: 700;
+  color: var(--green);
+}
+.sigGrid .sigColumn:hover {
+  box-shadow: 0 0 0 2px #89ada1;
+}
+.sigColumn i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  color: #718b80;
+  background: var(--quiet);
+  font-weight: 500;
+}
+.sigColumn .sigOn,
+.sigCaption small:first-child i {
+  color: #fff;
+  background: var(--tone);
+}
+.sigColumn .sigHum {
+  color: var(--ink);
+  background: #f3f6f4;
+}
+.sigHum b {
+  position: relative;
+  font-size: 14px;
+}
+.sigHum span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #a4d6c6;
+}
+.sigGrid .sigFuture i {
+  background: transparent;
+  border: 1px dashed #d7ded9;
+  color: #99aaa3;
+}
+.sigGrid .sigFuture small {
+  color: #6b8176;
+}
+.sigColumn .sigMissing,
+.sigCaption i.sigMissing {
+  color: #965322;
+  background: repeating-linear-gradient(-45deg, #fff4e5, #fff4e5 4px, #f8e5cc 4px, #f8e5cc 7px);
+}
+
+.sigCaption {
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+.sigCaption small {
+  color: var(--quietText);
+  font-size: 13px;
+  gap: 6px;
+}
+.sigCaption i {
+  height: 12px;
+  width: 12px;
+  background: var(--quiet);
+  border-radius: 3px;
+}
+.sigPanel p,
+.sigBottom {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.sigKicker {
+  font-size: 14px;
+  color: var(--tone);
+  gap: 6px;
+}
+.sigOutcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+}
+.sigOutcome h2 {
+  margin: 14px 0 10px;
+}
+.sigOutcome p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--quietText);
+  text-wrap: pretty;
+}
+.sigCounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 26px 0 16px;
+}
+.sigCounts div {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+.sigCounts small {
+  font-size: 13px;
+  color: var(--quietText);
+}
+.sigCounts b {
+  font-size: 19px;
+  font-weight: 650;
+  color: var(--green);
+}
+.sigCounts div + div {
+  border-left: 1px solid var(--line);
+}
+.sigPage button.link {
+  color: var(--green);
+  padding: 6px 0;
+  font-size: 14px;
+}
+.sigTimes {
+  padding: 20px 22px;
+  gap: 30px;
+  justify-content: space-between;
+}
+.sigTimes div:first-child {
+  display: grid;
+  gap: 3px;
+}
+.sigTimes span,
+.sigTimes p {
+  font-size: 13px;
+  color: var(--quietText);
+}
+.sigTimes b {
+  font-size: 14px;
+}
+.sigTimes button.link {
+  white-space: nowrap;
+}
+.sigChain {
+  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  flex: 1;
+}
+.sigChain span {
+  display: grid;
+  border-left: 1px solid var(--line);
+  gap: 3px;
+  padding: 0 12px;
+}
+.sigChain b {
+  color: var(--ink);
+}
+.sigBottom {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.sigBottom .coreLink {
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .sigGrid {
+    grid-template-columns: 75px repeat(var(--size), minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sigTimes {
+    gap: 14px;
+  }
+  .sigChain span {
+    padding: 0 7px;
+  }
+  .sigCurrent {
+    gap: 9px;
+  }
+  .sigTransport {
+    gap: 16px;
+  }
+}
+@media (max-width: 945px) {
+  .sigTimes {
+    flex-wrap: wrap;
+  }
+  .sigChain {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .sigChain span:first-child {
+    padding: 0;
+    border: 0;
+  }
+  .sigBody {
+    grid-template-columns: 1fr;
+  }
+  .sigOutcome {
+    padding: 22px;
+  }
+  .sigCounts {
+    margin: 14px 0 8px;
+    padding: 12px 0;
+  }
+  .sigOutcome h2 {
+    margin: 10px 0 6px;
+  }
+  .sigPanelHeading h2,
+  .sigOutcome h2 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 690px) {
+  .labTabs {
+    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .labTabs button {
+    gap: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    min-height: 42px;
+    padding: 4px 0 10px;
+  }
+  .labTabs svg {
+    display: none;
+  }
+  .sigTransport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 13px;
+    padding: 12px 16px;
+  }
+  .sigCurrent {
+    grid-column: 1/-1;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sigTransport input {
+    width: 100%;
+    margin: 0;
+    height: 38px;
+  }
+  .sigTop {
+    margin: 12px 0;
+    gap: 8px;
+  }
+  .sigTop .tabs button {
+    padding-inline: 9px;
+  }
+  .sigTop .tabs svg {
+    display: none;
+  }
+}
+@media (max-width: 555px) {
+  .sigChooser {
+    margin-right: auto;
+  }
+  .sigTop .tabs {
+    order: 3;
+    width: 100%;
+  }
+  .sigTop .tabs button {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .sigTop .tabs svg {
+    display: inline;
+  }
+  .sigPage .card {
+    border-radius: 16px;
+  }
+  .sigCurrent small,
+  .sigCurrent span {
+    font-size: 13px;
+  }
+  .sigCurrent strong {
+    font-size: 15px;
+  }
+  .sigBody {
+    margin: 12px 0;
+    gap: 12px;
+  }
+  .sigPanel,
+  .sigOutcome,
+  .sigTimes {
+    padding: 15px;
+  }
+  .sigGrid {
+    grid-template-columns: 61px repeat(var(--size), minmax(0, 1fr));
+    gap: 3px;
+  }
+  .sigGrid .sigLabels,
+  .sigGrid .sigColumn {
+    gap: 4px;
+    grid-template-rows: 22px repeat(4, 45px);
+  }
+  .sigGrid small,
+  .sigHum b,
+  .sigColumn i {
+    font-size: 12px;
+  }
+  .sigLabels button b {
+    font-size: 14px;
+  }
+  .sigLabels button span {
+    gap: 3px;
+  }
+  .sigColumn i {
+    border-radius: 4px;
+  }
+  .sigCaption {
+    gap: 4px 12px;
+  }
+  .sigCaption small {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .sigPanel p {
+    line-height: 1.6;
+  }
+  .sigTimes {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px 6px;
+  }
+  .sigTimes p {
+    grid-column: 1/-1;
+  }
+  .sigTimes > button.link {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .sigChain {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+  }
+  .sigChain span {
+    border: none;
+    padding: 0;
+    font-size: 12px;
+  }
+  .sigBottom {
+    gap: 6px;
+  }
+}
+@media (max-width: 421px) {
+  .sigBtns button {
+    padding-inline: 10px;
+  }
+  .sigBtns button.primary {
+    width: 72px;
+  }
+  .sigTransport {
+    padding: 10px 12px;
+    gap: 7px 12px;
+  }
+  .sigPanel {
+    padding: 14px 11px;
+  }
+  .sigGrid {
+    grid-template-columns: 53px repeat(var(--size), minmax(0, 1fr));
+    gap: 2px;
+    margin: 6px 0 9px;
+  }
+  .sigPanelHeading h2,
+  .sigOutcome h2 {
+    font-size: 18px;
+  }
+  .sigGrid .sigColumn[aria-pressed="true"] {
+    box-shadow: 0 0 0 1.5px var(--green);
+  }
+  .sigChain b {
+    font-size: 13px;
+  }
+  .sigCounts small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .labTabs button {
+    font-size: 13px;
+  }
+  .sigGrid {
+    grid-template-columns: 45px repeat(var(--size), minmax(0, 1fr));
+  }
+  .sigCaption {
+    gap: 5px 8px;
+  }
+  .sigCurrent strong {
+    font-size: 14px;
+  }
+  .sigCurrent span,
+  .sigCurrent small {
+    font-size: 12px;
+  }
+  .sigLabels button b {
+    font-size: 13px;
+    gap: 0;
+  }
+  .sigGrid small,
+  .sigHum b {
+    font-size: 11px;
+  }
+}
