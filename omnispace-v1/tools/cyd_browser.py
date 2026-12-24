@@ -156,7 +156,7 @@ class GatewayCheck(Check):
         self.sheet("[data-cyd=read]", '"led": "unavailable"')
         self.act("select", 17)
         self.shot("recovered-320")
-        self.click(".labFoot .coreLink")
+        p.get_by_role("link", name="对照卧室红外回报").click()
         expect(p.locator(".coreReport")).to_contain_text("设备响应未知")
         self.click("[data-exhibit=cyd]")
         expect(p.locator(".cydConclusion")).to_contain_text("只确认模拟发射")

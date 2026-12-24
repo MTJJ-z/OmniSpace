@@ -1,4 +1,5 @@
 import { $, $$, esc, icon, jsonBlock, request, sheet, toast } from "./common.js"
+import { mountMoves } from "./moves.js"
 
 const titles = {
   waiting: "等待房间配置",
@@ -303,6 +304,7 @@ export async function mountGateway(root, report, header) {
   const navigate = (k) => {
     location.hash = k === "air" ? "#lab" : "#lab/" + k
   }
+  if (location.hash.split("/")[2] === "moves") return mountMoves(root, header, navigate)
   if (!report?.available || report.steps !== keys.length) {
     root.innerHTML = header + '<p class="card">本地网关记录缺失或校验未通过。其他实验仍可使用。</p>'
     return {
@@ -330,6 +332,9 @@ export async function mountGateway(root, report, header) {
  <div class="cydChart"></div>
  </div>
  <div class="cydLayout"></div>
+ <div class="card labFoot"><div>${icon("history", 22)}</div>
+ <div><b>换房时，两边谁先知道？</b><p>单独复验三种时序，查看等待配置期间的指令去了哪里。</p></div>
+ <a class="coreLink" href="#lab/cyd/moves">查看换房复验 ${icon("right", 16)}</a></div>
  <div class="card labFoot"><div>${icon("signal", 22)}</div>
  <div><b>CYD 网关 · 临时 HA 与虚拟固件</b><p>只回放本地隔离实验。没有连接实物，也没有空调的独立回报。</p></div>
  <a class="coreLink" href="#lab/bed/gateway">对照卧室红外回报 ${icon("right", 16)}</a></div>`
