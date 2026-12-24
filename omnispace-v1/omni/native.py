@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .world import Binding, normalize
 
@@ -127,3 +127,28 @@ def compatible(binding: Binding, meta: Metadata) -> bool:
         return binding.feature in SWITCH_FEATURES
     # An explicitly identified flow switch is not a leak or occupancy detector.
     return domain == "binary_sensor" and binding.feature == "water"
+
+
+def checked_binding(binding: Binding, entry: dict) -> Binding:
+    """Verify a previously resolved identity against its native and displayed class."""
+    # The owner resolves registration once per binding, outside the reader.
+    # Only the verification bit is persisted in the Object projection.
+    native = entry.get("original_device_class")
+    override = entry.get("device_class")
+    classes = (native, override if override is not None else native)
+    if (
+        entry.get("entity_id") != binding.entity
+        or entry.get("platform") != binding.platform
+        or entry.get("unique_id") != binding.uid
+        or binding.node != "ha/" + str(entry.get("device_id") or "")
+        or not entry.get("device_id")
+        or "original_device_class" not in entry
+        or "device_class" not in entry
+        or any(
+            (kind is not None and type(kind) is not str)
+            or not compatible(binding, Metadata(kind, None, binding.unit))
+            for kind in classes
+        )
+    ):
+        return replace(binding, verified=False)
+    return binding

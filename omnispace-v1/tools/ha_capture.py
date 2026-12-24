@@ -13,6 +13,7 @@ from pathlib import Path
 from threading import Lock
 
 from omni.journal import Collector, Grant
+from omni.native import checked_binding
 from omni.replay import Replay
 from omni.world import LIVING, Binding, project
 
@@ -66,26 +67,27 @@ def source(broker):
 
 
 def graph_for(ha, model):
-    all_rows = ha.call("config/entity_registry/list")
-    lookup = {r["entity_id"]: r for r in all_rows if r["entity_id"] in CHANNELS}
     links = []
     for name, (feature, unit, target) in CHANNELS.items():
-        entry = lookup[name]
+        entry = ha.call("config/entity_registry/get", entity_id=name)
         assert (
             entry["platform"] == "mqtt"
             and entry["unique_id"] == name.split(".")[1]
             and entry["device_id"]
         )
         links.append(
-            Binding(
-                "ha/" + entry["device_id"],
-                feature,
-                name,
-                "mqtt",
-                entry["unique_id"],
-                "source/" + entry["unique_id"],
-                target=target,
-                unit=unit,
+            checked_binding(
+                Binding(
+                    "ha/" + entry["device_id"],
+                    feature,
+                    name,
+                    "mqtt",
+                    entry["unique_id"],
+                    "source/" + entry["unique_id"],
+                    target=target,
+                    unit=unit,
+                ),
+                entry,
             )
         )
     payload = ha.get()

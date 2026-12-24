@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from omni.h07 import START
 from omni.ingress import Ingress
-from omni.native import Metadata, compatible, describe
+from omni.native import Metadata, checked_binding, compatible, describe
 from omni.world import Binding
 from tests.test_capture import Harness
 
@@ -50,6 +50,36 @@ class MetadataTests(unittest.TestCase):
         self.assertFalse(compatible(switch, Metadata()))
         self.assertTrue(compatible(replace(switch, feature="heating"), Metadata()))
         self.assertEqual(describe("event", Metadata("button")).reason, "event")
+
+    def test_registry_origin_and_override_checked_independently(self):
+        b = Binding("ha/1", "occupied", "binary_sensor.indicator", "mqtt", "uid", "source")
+        identity = dict(
+            entity_id=b.entity,
+            device_id="1",
+            platform=b.platform,
+            unique_id=b.uid,
+            original_device_class="occupancy",
+            device_class=None,
+        )
+        self.assertTrue(checked_binding(b, identity).trusted)
+        self.assertTrue(checked_binding(b, dict(identity, device_class="occupancy")).trusted)
+        for fields in (
+            dict(device_class="door"),
+            dict(original_device_class="door", device_class="occupancy"),
+            dict(original_device_class=None),
+            dict(platform="other"),
+            dict(device_id="2"),
+            dict(entity_id="binary_sensor.alias"),
+            dict(unique_id="replacement"),
+            dict(original_device_class=[]),
+        ):
+            with self.subTest(fields=fields):
+                self.assertFalse(checked_binding(b, identity | fields).trusted)
+        for field in ("device_class", "original_device_class"):
+            other = identity.copy()
+            del other[field]
+            self.assertFalse(checked_binding(b, other).trusted)
+        self.assertFalse(checked_binding(replace(b, verified=False), identity).trusted)
 
     def test_current_and_setpoint_in_separate_channels(self):
         meta = Metadata(unit="°C")

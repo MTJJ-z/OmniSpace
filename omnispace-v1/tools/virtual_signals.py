@@ -7,6 +7,7 @@ import time
 from copy import deepcopy
 from pathlib import Path
 
+from omni.native import checked_binding
 from omni.world import BATH, Binding, project
 
 HOME = "Core-bath"
@@ -111,11 +112,7 @@ class Fixture:
         self.bed.barrier()
 
     def registry(self, ha):
-        entries = {
-            r["entity_id"]: r
-            for r in ha.call("config/entity_registry/list")
-            if r["entity_id"] in self.uid
-        }
+        entries = {k: ha.call("config/entity_registry/get", entity_id=k) for k in self.uid}
         assert len(entries) == len(self.uid)
         for key, row in entries.items():
             assert row["platform"] == "mqtt" and row["unique_id"] == self.uid[key] and row["device_id"]
@@ -139,15 +136,18 @@ class Fixture:
             parent = house["nodes"][node]["frame"]
             assert parent == (water_room if key == WATER else BATH)
             bindings.append(
-                Binding(
-                    node,
-                    feature,
-                    key,
-                    "mqtt",
-                    row["unique_id"],
-                    "source/" + row["unique_id"],
-                    target=parent,
-                    unit="%" if key == HUM else None,
+                checked_binding(
+                    Binding(
+                        node,
+                        feature,
+                        key,
+                        "mqtt",
+                        row["unique_id"],
+                        "source/" + row["unique_id"],
+                        target=parent,
+                        unit="%" if key == HUM else None,
+                    ),
+                    row,
                 )
             )
         return project(HOME, version, self.bed.model, bindings, house=house)
