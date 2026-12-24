@@ -25,6 +25,7 @@ python start.py
 3. 点成员按钮可更换身份、设置提问预算、撤销或清除个人记忆。点「H-07 证据」独立比较送达、未答和次日评价。例子中的时间、设备回报和家庭均为合成数据。
 4. 在 [模型实测](http://127.0.0.1:3000/#study) 选择候选、任务和家庭分组。可把模型或部分遮挡带回当前回放。模型不能更改事实、权限和实际分支。
 5. 打开[两小时专题](http://127.0.0.1:3000/#study/rare)，查看取暖持续或中途重开的预测。切到 0.5 门槛，看漏报怎样变化。再对照每户每七晚一个名额的离线复核。在七晚回放中改变取暖状态，再回来比较各模型当前的估计。晚些时候的改动不能倒写开播判断。专题不会发送提醒。独立划分、封存和复跑见[实验协议](experiments/rare/README.md)。
+6. 在[问一次，选哪天？](http://127.0.0.1:3000/#study/asking) 比较同一成员的两个独立分支。片段 1 从第 4 天推进到第 5 天，查看迟到的答复。点「此刻撤销」，再点「第 12 天」核对建议是否消失。点「改现场」可让某次机会身份不明。试验仅在当前片段内重算，网址保留进度和选择，未写入七晚的个人记忆。切到[同预算比较](http://127.0.0.1:3000/#study/asking/results/test_new/trees) 查看新家庭与规律逆转时的结果。抽样与口径见[选时协议](experiments/asking/README.md)。
 
 在第二周选择「对照夜」，保存开播预测，推进到本晚末尾。检查两段取暖是否都计入时长、设备定时是否与本人操作分开。对照夜不进入第一周统计。各时刻的传感器读数、连续开关变化和额外对照均为模拟。人工修改会中断后续故事，未走过的分支不打分。
 
@@ -56,6 +57,7 @@ python tools/core_browser.py --out runs/bed-browser
 python tools/cyd_browser.py --out runs/cyd-browser
 python tools/moves_browser.py --out runs/moves-browser
 python tools/rare_browser.py --out runs/rare-browser
+python tools/asking_browser.py --out runs/asking-browser
 ```
 
 房间、物品和注册设备以同一种只读方式查询。没有设备绑定的家具仍有身份。连通只能证明有通道，不能用于推断目的地或控制权限。样例中所有家庭、人员、观测和设备均为模拟数据，禁止用于无人值守或安全关键控制。

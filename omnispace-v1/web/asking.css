@@ -1,0 +1,651 @@
+.askRoot {
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.studyActions,
+.askNav,
+.askSelectRow,
+.askPick,
+.askClockRow,
+.askSteps,
+.askContext,
+.askContext b,
+.askPathTop,
+.askPath h2,
+.askForecast > div:first-child,
+.askStatHead,
+.askControls,
+.askModel > div,
+.askChange > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.studyActions {
+  gap: 18px;
+}
+.studyActions a {
+  white-space: nowrap;
+}
+.studyActions button {
+  min-height: 40px;
+}
+.askNav,
+.askClockRow,
+.askPathTop,
+.askForecast > div:first-child,
+.askStatHead,
+.askModel > div,
+.askChange > div {
+  justify-content: space-between;
+}
+.askNav {
+  margin-bottom: 18px;
+}
+.askNav > span,
+.askNote,
+.askRoot small,
+.askSelectRow,
+.askPick,
+.askExplanation,
+.askLog p,
+.askContext {
+  font-size: 14px;
+  color: var(--muted);
+}
+.askRoot .tabs {
+  width: fit-content;
+  max-width: 100%;
+  background: #e6ede8;
+}
+.askRoot .tabs button {
+  padding-inline: 17px;
+}
+.askNav .tabs button {
+  font-size: 15px;
+}
+.askSelectRow,
+.askControls {
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.askSelectRow > label {
+  margin-right: auto;
+}
+.askPick {
+  gap: 9px;
+  flex-wrap: nowrap;
+}
+.askPick select {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 550;
+}
+.askSelectRow > button {
+  min-height: 40px;
+}
+.askSelectRow > button:not(.plain) {
+  background: white;
+  border: 1px solid var(--line);
+}
+.askSelectRow > button:hover {
+  background: var(--mint);
+}
+.askClock {
+  padding: 15px 25px 10px;
+}
+.askClockRow b {
+  font-size: 19px;
+  color: var(--green);
+}
+.askClockRow small {
+  font-weight: 500;
+}
+.askSteps {
+  gap: 6px;
+}
+.askSteps button {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+.askRail {
+  margin-top: 3px;
+}
+.askRail input {
+  display: block;
+  width: 100%;
+  accent-color: var(--green);
+  min-height: 34px;
+  padding: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.askRail > div {
+  position: relative;
+  height: 53px;
+}
+.askRail button {
+  position: absolute;
+  translate: -50% 0;
+  min-height: 44px;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.askRail button:first-child {
+  translate: none;
+  margin-left: -7px;
+}
+.askRail button:last-child {
+  translate: -100% 0;
+  margin-left: 7px;
+}
+.askRail button span {
+  font-size: 12px;
+}
+.askRail button:hover,
+.askRail button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--mint);
+}
+.askRail button[aria-pressed="true"] {
+  font-weight: 650;
+}
+.askContext {
+  margin: 16px 1px;
+  gap: 7px 13px;
+}
+.askContext b {
+  font-size: 14px;
+  gap: 6px;
+  color: var(--ink);
+}
+.askCompare,
+.askStudyGrid,
+.askColumn {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.askPath,
+.askCard {
+  padding: clamp(18px, 1.8vw, 27px);
+}
+.askPath {
+  --accent: #0b6b5b;
+  --soft: #e8f5ef;
+}
+.askPath.second {
+  --accent: #885022;
+  --soft: #fcf0e3;
+}
+.askPath.dim {
+  --accent: var(--muted);
+  --soft: var(--quiet);
+}
+.askPathTop {
+  gap: 8px;
+}
+.askPathTop .askPick > span {
+  display: inline-grid;
+  background: var(--soft);
+  border-radius: 9px;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.askPathTop > b {
+  font-size: 13px;
+  color: var(--accent);
+}
+.askPath h2 {
+  margin: 19px 0 10px;
+  gap: 8px;
+  font-size: 21px;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.askExplanation {
+  min-height: 79px;
+  line-height: 1.65;
+}
+.askForecast > div:first-child {
+  gap: 4px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.askForecast b {
+  color: var(--ink);
+}
+.askMeter {
+  height: 8px;
+  margin: 8px 0 11px;
+  background: var(--quiet);
+  border-radius: 10px;
+  position: relative;
+}
+.askMeter i {
+  display: block;
+  background: var(--accent, var(--green));
+  height: 100%;
+  border-radius: inherit;
+}
+.askMeter em {
+  position: absolute;
+  display: block;
+  top: -5px;
+  height: 18px;
+  width: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.askReadings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 21px;
+  margin-top: 10px;
+}
+.askReadings .evalRow {
+  border-bottom: 1px solid var(--line);
+}
+.askPath > button.link {
+  padding: 8px 0 0;
+  font-size: 14px;
+  color: var(--green);
+}
+.askNote {
+  line-height: 1.7;
+  margin-top: 13px;
+}
+.askLog {
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.askLog > p {
+  margin-bottom: 0;
+}
+#askConditions .askPick {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+#askConditions .askPick select {
+  flex-basis: 70%;
+  font-size: 15px;
+}
+#askConditions .row {
+  margin-top: 18px;
+  justify-content: end;
+}
+
+.askStudyGrid {
+  align-items: start;
+  margin-top: 18px;
+}
+.askColumn {
+  grid-template-columns: minmax(0, 1fr);
+}
+.askControls {
+  gap: 14px 24px;
+}
+.askCard h2 {
+  font-size: 19px;
+}
+.askCard .tabs {
+  margin: 17px 0;
+}
+.askCard .askNote,
+.askCard small {
+  font-size: 13px;
+}
+.askScale {
+  margin: 0 60px 0 133px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.askBars button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 120px minmax(0, 1fr) 47px;
+  gap: 8px;
+  background: transparent;
+  font-size: 14px;
+  padding: 0 5px;
+  min-height: 46px;
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+}
+.askScale span:first-child {
+  transform: translateX(-50%);
+}
+.askScale span:last-child {
+  transform: translateX(50%);
+}
+.askBars button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 650;
+}
+.askBars button:hover {
+  background: #f2f5ef;
+}
+.askBars b {
+  text-align: right;
+  font-weight: 550;
+}
+.askBars i {
+  height: 14px;
+  background: #edf2ef;
+  border-radius: 3px;
+  position: relative;
+}
+.askBars i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  width: 1px;
+  top: 0;
+  background: #36655b20;
+}
+.askBars em {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #94bfb4;
+}
+.askBars button[aria-pressed="true"] em {
+  background: var(--green);
+}
+.askBars.burden em {
+  background: #ebc59c;
+}
+.askBars.burden button[aria-pressed="true"] em {
+  background: var(--orange);
+}
+.askStatHead {
+  gap: 5px;
+}
+.askStatHead button {
+  padding: 4px 0;
+  color: var(--green);
+}
+.askTriple {
+  margin: 16px 0 9px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px;
+  border-radius: 12px;
+  background: #f3f7f4;
+}
+.askTriple div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.askTriple div + div {
+  border-left: 1px solid var(--line);
+}
+.askTriple b {
+  font-size: clamp(17px, 2vw, 23px);
+  color: var(--green);
+}
+.askChange,
+.askModel {
+  margin-top: 12px;
+}
+.askChange + .askChange {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.askChange > div {
+  font-size: 14px;
+}
+.askChange strong,
+.askModel.picked b {
+  color: var(--green);
+}
+.askChange small {
+  display: block;
+}
+.askChange .askCross {
+  color: var(--orange);
+}
+.askModel {
+  border-left: 3px solid var(--line);
+  padding: 8px 12px;
+}
+.askModel.picked {
+  background: #f3f9f5;
+  border-left-color: var(--green);
+  border-radius: 0 10px 10px 0;
+}
+.askModel > div {
+  gap: 3px 8px;
+}
+.askModel > div:last-child {
+  margin-top: 4px;
+}
+.askCard > .askNote:not(:last-child) {
+  margin-bottom: 13px;
+}
+.askRoot[aria-busy="true"] .askCompare {
+  opacity: 0.7;
+}
+@media (max-width: 1020px) {
+  .askReadings {
+    grid-template-columns: 1fr;
+  }
+  .askStudyGrid {
+    grid-template-columns: 1fr;
+  }
+  .askColumn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .askBars button {
+    min-height: 39px;
+  }
+}
+@media (max-width: 800px) {
+  .studyRoot .title,
+  .askRoot .title {
+    flex-wrap: wrap;
+  }
+  .studyActions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .askCompare,
+  .askColumn {
+    grid-template-columns: 1fr;
+  }
+  .askReadings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .askExplanation {
+    min-height: 0;
+  }
+  .askSelectRow {
+    gap: 8px;
+  }
+  .askNav {
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+  .askNav > span {
+    font-size: 13px;
+  }
+  .askRoot .tabs {
+    width: 100%;
+  }
+  .askRoot .tabs button {
+    padding: 9px 6px;
+    min-height: 40px;
+  }
+}
+@media (max-width: 620px) {
+  .askRoot .tabs button {
+    font-size: 14px;
+  }
+  .askNav {
+    gap: 8px;
+  }
+  .askClock {
+    padding: 14px;
+  }
+  .askClockRow {
+    gap: 9px;
+  }
+  .askSteps {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .askSteps button {
+    padding: 7px 12px;
+    flex: 1;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .askSteps button.primary {
+    flex: 1.5;
+  }
+  .askSelectRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .askSelectRow .askPick {
+    grid-column: 1/-1;
+    grid-row: 1;
+    margin: 0 95px 0 0;
+  }
+  .askSelectRow .askPick select {
+    flex: 1;
+  }
+  .askSelectRow > button {
+    padding: 7px;
+    gap: 5px;
+  }
+  .askSelectRow > button.plain {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    width: fit-content;
+  }
+  .askReadings {
+    grid-template-columns: 1fr;
+  }
+  .askContext {
+    font-size: 13px;
+  }
+  .askCompare,
+  .askStudyGrid,
+  .askColumn {
+    gap: 13px;
+  }
+  .askPath,
+  .askCard {
+    padding: 16px;
+  }
+  .askPath h2 {
+    margin-top: 14px;
+    font-size: 19px;
+  }
+  .askCard h2 {
+    font-size: 18px;
+  }
+  .askControls label {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .askControls select {
+    flex: 1;
+  }
+  .askScale {
+    margin: 0 58px 0 111px;
+  }
+  .askBars button {
+    grid-template-columns: 100px minmax(0, 1fr) 47px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .askTriple {
+    padding: 11px 0;
+  }
+  .askControls {
+    gap: 8px;
+  }
+  .askTriple small {
+    font-size: 12px;
+  }
+  .askRail button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .askRail button:first-child {
+    margin-left: -6px;
+  }
+  .askRail button:last-child {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 390px) {
+  .askRoot .tabs button {
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    padding: 8px 3px;
+  }
+  .askRoot .tabs {
+    gap: 2px;
+  }
+  .askPathTop .askPick select {
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+  .askSteps button {
+    padding: 7px 5px;
+    font-size: 13px;
+  }
+  .askPathTop {
+    gap: 6px;
+  }
+  .askReadings .evalRow,
+  .askCard .evalRow,
+  .askCard .evalRow b {
+    font-size: 13px;
+  }
+  .askCard .evalRow > span {
+    flex-shrink: 1;
+  }
+  .askCard .evalRow b {
+    flex-shrink: 0;
+  }
+  .askCard .tabs button {
+    font-size: 13px;
+  }
+  .askRoot .title p {
+    font-size: 13px;
+  }
+  .askMeter {
+    margin-top: 12px;
+  }
+  .askRail button {
+    font-size: 12px;
+  }
+}

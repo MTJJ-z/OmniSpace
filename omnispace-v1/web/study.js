@@ -325,6 +325,10 @@ function policy(r, c) {
   </section>`
 }
 export async function mount(root, initial, send) {
+  if (location.hash.split("/")[1] === "asking") {
+    const { mountAsking } = await import("./asking.js")
+    return root.isConnected ? mountAsking(root) : {}
+  }
   let r = initial
   const c = {
     view: location.hash === "#study/rare" ? "rare" : "state",
@@ -359,7 +363,8 @@ export async function mount(root, initial, send) {
     const active = document.activeElement
     const focus = active instanceof HTMLElement && root.contains(active) ? active : null
     root.innerHTML = `<div class="title"><div><h1>模型实测</h1><p>${subtitle}</p></div>
-   <button class="outline" data-study="protocol">${icon("info", 16)}实验方法</button></div>
+   <div class="studyActions"><a class="coreLink" href="#study/asking">问一次，选哪天？ ${icon("right", 16)}</a>
+   <button class="outline" data-study="protocol">${icon("info", 16)}实验方法</button></div></div>
    <div class="reportBar">${choice("view", tabs, c.view)}<div><small>${partition ? integer(partition.families) + " 户 · " + integer(partition.count) + " 个时点" : ""}</small>${choice("split", splits, c.split)}</div></div>
    ${rare ? rareBoard(r.rare, c) : { state: board, mask: probe, agent: policy }[c.view](r, c)}`
     if (focus?.id) $("#" + focus.id, root)?.focus({ preventScroll: true })
