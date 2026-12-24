@@ -168,6 +168,36 @@ def verify(raw):
         )
         assert reads[i]["area"] == area
 
+    # A registry transition and reception on the MQTT worker may race. Both
+    # must happen before release, and the released frame must precede readiness.
+    paused = (("waiting", "ready"), ("reconfiguring", "moved"), ("booting", "booted"))
+    for a, b in paused:
+        cleared = [(i, x) for i, x in by["config_ack"] if where[a] < i < where[b] and x["release"]]
+        assert cleared
+        for i, ack in cleared:
+            request = next(
+                (
+                    x
+                    for j, x in reversed(by["config"])
+                    if j < i and x["boot"] == ack["boot"] and x["revision"] == ack["revision"]
+                ),
+                None,
+            )
+            assert request and request["room"] == events[where[a]]["area"]
+            assert not ack["held"] and not ack["error"]
+    for i, frame in by["config_ack"]:
+        if frame["release"]:
+            assert any(where[a] < i < where[b] for a, b in paused)
+            continue
+        request = next((x for j, x in reversed(by["config"]) if j < i), None)
+        assert request and frame["boot"] == request["boot"] and frame["revision"] == request["revision"]
+        assert not frame["error"]
+        if frame["held"]:
+            assert any(
+                j > i and x["release"] and x["boot"] == frame["boot"] and x["seq"] == frame["seq"]
+                for j, x in by["config_ack"]
+            )
+
     catalogue = events[one("inventory")]
     assert where["ready"] < one("inventory") < by["cmd"][0][0]
     assert catalogue["profiles"] == 8901 and catalogue["signals"] == 301915 and catalogue["first"] > 0
@@ -225,11 +255,15 @@ def verify(raw):
         assert reply["level"] == (
             "transmitted_only" if command["action"] == "ir.send_parsed" else "output_level_only"
         )
-        config = next(x for i, x in reversed(by["config"]) if i < start)
+        pos, config = next((i, x) for i, x in reversed(by["config"]) if i < start)
         assert config["session"] == command["session"] and config["revision"] == command["revision"]
         assert config["room"] == "主卧"
         assert any(
-            i < start and x["revision"] == command["revision"] and not x["held"] and not x["error"]
+            pos < i < start
+            and x["boot"] == command["boot"] == config["boot"]
+            and x["revision"] == command["revision"]
+            and not x["held"]
+            and not x["error"]
             for i, x in by["config_ack"]
         )
 

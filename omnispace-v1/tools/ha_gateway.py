@@ -7,7 +7,7 @@ import json
 import platform
 import time
 from concurrent.futures import ThreadPoolExecutor, wait
-from contextlib import ExitStack, closing
+from contextlib import ExitStack, closing, contextmanager
 from pathlib import Path
 
 from .cyd_host import COMPONENT_SHA, FIRMWARE_SHA, HEADERS_SHA, SOURCES, SUBMODULE, build
@@ -184,16 +184,50 @@ def count(gw, kind="cmd"):
     return sum(1 for e in gw.snapshot() if e["kind"] == kind)
 
 
+def wait_for_config(gw, since, room, *, held=False):
+    """The MQTT worker and the registry observer run on separate connections."""
+
+    def matched():
+        config = None
+        for e in gw.snapshot()[since:]:
+            if e["kind"] == "config":
+                config = e
+            elif (
+                e["kind"] == "config_ack"
+                and config
+                and config["room"] == room
+                and e["boot"] == config["boot"]
+                and e["revision"] == config["revision"]
+                and e["held"] is held
+                and not e["release"]
+                and not e["error"]
+            ):
+                return e
+        return None
+
+    try:
+        return gw.core.lab.wait(matched, 8)
+    except TimeoutError:
+        raise TimeoutError(f"未等到本次发往{room}的对应配置回执") from None
+
+
+@contextmanager
+def paused_config(gw, room):
+    with gw.withhold("config_ack"):
+        since = len(gw.snapshot())
+        yield
+        wait_for_config(gw, since, room, held=True)
+    gw.flush(release=True)
+
+
 def start_lab(gw, ha, reader):
     assert count(gw) == 0
-    with gw.withhold("config_ack"):
+    with paused_config(gw, "主卧"):
         gw.emit()
         entries = discover(gw, ha)
         obs = Observer(gw, ha, reader, entries)
-        gw.core.lab.wait(lambda: count(gw, "config_ack") >= 2)
         obs.read("waiting", online="on", ready="off", status="waiting", led="unavailable")
         assert invoke(gw, ha)[0] == "blocked" and count(gw) == 0
-    gw.flush(release=True)
     obs.read(
         "ready",
         online="on",
@@ -219,15 +253,14 @@ def start_lab(gw, ha, reader):
 
 def normal(gw, obs, area):
     study = obs.owner.call("config/area_registry/create", name="书房")
-    with gw.withhold("config_ack"):
+    with paused_config(gw, "书房"):
         obs.move(study["area_id"])
         obs.read("reconfiguring", online="on", ready="off", led="unavailable")
-    gw.flush(release=True)
     obs.read("moved", ready="on", led="green")
     assert count(gw) == 2
-    before = count(gw, "config_ack")
+    since = len(gw.snapshot())
     obs.move(area)
-    gw.core.lab.wait(lambda: count(gw, "config_ack") > before)
+    wait_for_config(gw, since, "主卧")
     obs.read("returned", ready="on", led="green")
     assert ir_info(obs.owner, "ir_gateways")["gateways"][0]["room"] == "主卧"
     assert count(gw) == 2
@@ -268,7 +301,9 @@ def boundaries(gw, obs, area):
     obs.read("invalid", ready="off", status="ROOM_TOO_LONG", led="unavailable")
     assert invoke(gw, obs.owner)[0] == "blocked"
     assert count(gw, "config") == before
+    since = len(gw.snapshot())
     obs.move(area)
+    wait_for_config(gw, since, "主卧")
     obs.read("corrected", ready="on", status="ready")
     assert count(gw, "config") > before
     assert count(gw) == 2
@@ -342,11 +377,9 @@ def broker_failure(gw, obs):
 def reboot(gw, obs):
     baseline = count(gw)
     gw.reboot()
-    with gw.withhold("config_ack"):
+    with paused_config(gw, "主卧"):
         gw.emit()
         obs.read("booting", ready="off", online="on", led="unavailable")
-        gw.core.lab.wait(lambda: bool(gw.dropped))
-    gw.flush(release=True)
     obs.read("booted", ready="on", led="off")
     assert count(gw) == baseline and gw.unit.calls == (0, 0)
 

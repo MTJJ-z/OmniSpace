@@ -36,6 +36,11 @@ class NativeGatewayEvidence(unittest.TestCase):
             "raw",
             "faked_watch",
             "sensor",
+            "wrong_move",
+            "lost_release",
+            "foreign_boot",
+            "bad_revision",
+            "released_before_check",
         ):
             with self.subTest(mutation=mutation):
                 r = json.loads(DATA.read_bytes())
@@ -70,5 +75,18 @@ class NativeGatewayEvidence(unittest.TestCase):
                     groups["observed"][0]["uptime_ms"] += 1
                 elif mutation == "sensor":
                     checks["ready"]["states"]["signal"] = "on"
+                elif mutation == "wrong_move":
+                    next(e for e in groups["config"] if e["room"] == "书房")["room"] = "主卧"
+                elif mutation == "lost_release":
+                    events.remove([x for x in groups["config_ack"] if x["release"]][1])
+                elif mutation == "foreign_boot":
+                    next(e for e in groups["config"] if e["room"] == "书房")["boot"] = 2
+                elif mutation == "bad_revision":
+                    next(e for e in groups["config"] if e["room"] == "书房")["revision"] += 1
+                elif mutation == "released_before_check":
+                    moved = [x for x in groups["config_ack"] if x["release"]][1]
+                    events.remove(moved)
+                    moved["t"] = checks["reconfiguring"]["t"]
+                    events.insert(events.index(checks["reconfiguring"]), moved)
                 with self.assertRaises((AssertionError, ValueError)):
                     verify(json.dumps(r).encode())
