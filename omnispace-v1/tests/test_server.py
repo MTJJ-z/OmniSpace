@@ -239,6 +239,33 @@ class HttpTests(unittest.TestCase):
         )
         self.assertEqual(self.call("/api/record", sid=sid), before)
 
+    def test_ha_fields_stream_and_owner_checks_are_not_interchangeable(self):
+        root = "/api/lab/types/"
+        self.call(root + "fields/0", 410)
+        sid = self.call("/api/new", 201, {})["session"]
+        before = self.call("/api/record", sid=sid)
+        for bad in ("fields/1", "stream/-1", "checks/2", "stream/5", "edit/0", "stream/1/1"):
+            self.call(root + bad, 400, sid=sid)
+        self.call(root + "checks/0", 404, {}, sid)
+        fields = self.call(root + "fields/0", sid=sid)
+        self.assertEqual(fields["role"], "system-read-only")
+        self.assertEqual(len(fields["inventory"]), 25)
+        self.assertNotIn("stream", fields)
+        self.assertNotIn("checks", fields)
+        last = self.call(root + "stream/4", sid=sid)
+        for i in range(5):
+            part = self.call(root + "stream/" + str(i), sid=sid)
+            self.assertEqual(part["stream"], last["stream"][: i + 1])
+            self.assertNotIn("command", json.dumps(part))
+            self.assertNotIn("checks", part)
+            self.assertNotIn("inventory", part)
+        checks = self.call(root + "checks/0", sid=sid)
+        self.assertEqual(checks["role"], "test_owner")
+        self.assertEqual(len(checks["checks"]), 15)
+        self.assertNotIn("stream", checks)
+        self.assertNotIn("inventory", checks)
+        self.assertEqual(self.call("/api/record", sid=sid), before)
+
     def test_bath_stream_never_runs_a_task(self):
         prefix = "/api/lab/signals/"
         self.call(prefix + "room/0", 410)

@@ -66,7 +66,9 @@ class Devices:
     def availability(self, key, online):
         self._publish(self.prefix + g.TAGS[key] + "/availability", "online" if online else "offline")
 
-    def discover(self, key):
+    def discover(self, key, *, pir_class="occupancy"):
+        if pir_class not in ("occupancy", "door", "motion", "moisture"):
+            raise ValueError("试验不允许该类型")
         tag = g.TAGS[key]
         uid = g.scoped(self.nonce, key)
         topic = self.prefix + tag
@@ -98,7 +100,7 @@ class Devices:
             if key == g.TEMP:
                 info.update(device_class="temperature", unit_of_measurement="°C")
             if key == g.PIR:
-                info.update(device_class="occupancy")
+                info.update(device_class=pir_class)
         self._publish("homeassistant/" + domain + "/" + uid + "/config", json.dumps(info))
         self.availability(key, True)
 

@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab, order_archive
+from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab, order_archive, type_archive
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -34,6 +34,7 @@ ARCHIVES = {
     "cyd": cyd_archive,
     "signals": ambient,
     "order": order_archive,
+    "types": type_archive,
 }
 ARCHIVE_PATHS = tuple("/api/lab/" + k + "/" for k in ARCHIVES)
 
