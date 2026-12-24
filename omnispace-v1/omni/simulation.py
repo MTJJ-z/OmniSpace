@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from . import executor
+from . import command_feedback, executor
 from .bedroom import (
     AC,
     ACTIVE,
@@ -48,7 +48,9 @@ def _finish(s, phase, why):
     if task["ended_at"] is not None:
         return
     if task["command"]:
-        task["environment"] = _environment(task, inspect(s["site"], s["now"]))
+        scene = inspect(s["site"], s["now"])
+        task["environment"] = _environment(task, scene)
+        task["device_state"] = command_feedback.current(task, s["site"], scene)
     task.update(phase=phase, ended_at=s["now"])
     s["speed"] = 0
     s["lock"]["stopped"].append(task["id"])
@@ -139,43 +141,6 @@ def _begin(s):
     _plan(s)
 
 
-def _accept(s, event):
-    t, now, site = s["task"], s["now"], s["site"]
-    cmd = t["command"]
-    if t["phase"] != "tracking" or not cmd or not isinstance(event, dict):
-        return False
-    plan = cmd["plan"]
-    allowed = {
-        "home",
-        "kind",
-        "source",
-        "action_id",
-        "node",
-        "version",
-        "observed_at",
-        "assumed",
-        "baseline",
-    }
-    if event.get("kind") == "gateway":
-        allowed.add("result")
-    elif event.get("kind") == "device":
-        allowed.update(("mode", "setpoint", "registry"))
-    else:
-        return False
-    return (
-        set(event) <= allowed
-        and event.get("home") == plan["home"]
-        and event.get("action_id") == cmd["action_id"]
-        and event.get("node") == site["device_id"] == plan["node"]
-        and type(event.get("observed_at")) is int
-        and cmd["sent_at"] < event["observed_at"] <= now <= t["deadline"]
-        and type(event.get("version")) is int
-        and event["version"] == site["version"] == plan["version"]
-        and event.get("baseline", False) is False
-        and event.get("assumed", False) is False
-    )
-
-
 def receive(s, event):
     """Receive one transport observation outside the timed fixture scheduler."""
     if not _record(s, event):
@@ -185,24 +150,37 @@ def receive(s, event):
 
 
 def _record(s, event):
-    """Record a transport observation, leaving the verdict to the end of the time step."""
-    t, site = s["task"], s["site"]
-    if not t or not _accept(s, event):
+    if not command_feedback.valid(s, event):
         return False
+    t, site = s["task"], s["site"]
     event = event | {"received_at": s["now"]}
-    if event["kind"] == "gateway":
-        previous = t["gateway"]
-        if (
-            event.get("source") != "virtual_gateway"
-            or event.get("result") not in ("output_level_only", "transmitted_only")
-            or previous
-            and not (
-                previous["result"] == "output_level_only"
-                and event["result"] == "transmitted_only"
-                and previous["observed_at"] < event["observed_at"]
-            )
-        ):
-            return False
+    channel, observed = event["kind"], event["observed_at"]
+    status = command_feedback.order(t, event)
+    if status == "duplicate":
+        return False
+    if channel == "device":
+        event["registry"] = list(event["registry"])
+        graph = house(site)
+        # Both mode and setpoint come from the same atomic device message.
+        for key, value in (("state", event["mode"]), ("temperature", event["setpoint"])):
+            identifier = f"{site['entity']}/{key}/{observed}/reply-{len(t['events'])}"
+            sample = reading(graph, site["entity"], value, observed, attribute=key, event_id=identifier)
+            sample.update(received_at=s["now"], available_at=s["now"])
+            site["samples"].append(sample)
+    if status != "current":
+        t[channel] = None
+        source = "空调" if channel == "device" else "红外网关"
+        issue = "同一时刻回报冲突" if status == "conflict" else "较早的采样延迟到达"
+        _log(
+            s,
+            "contested",
+            source + issue + "，保留未知，等待新采样",
+            channel=channel,
+            status=status,
+            receipt=event,
+        )
+        return False
+    if channel == "gateway":
         t["gateway"] = event
         _log(
             s,
@@ -211,48 +189,18 @@ def _record(s, event):
             if event["result"] == "transmitted_only"
             else "网关仅报告输出电平，尚未证明红外发射",
             result=event["result"],
-            observed_at=event["observed_at"],
+            observed_at=observed,
+            receipt=event,
         )
-    elif event.get("kind") == "device":
-        b = house(site).lookup(site["entity"])
-        if (
-            not b
-            or not b.trusted
-            or not b.online
-            or event.get("source") != "climate_report"
-            or not isinstance(event.get("registry"), (list, tuple))
-            or tuple(event["registry"]) != b.registry
-            or b.registry != tuple(t["command"]["plan"]["registry"])
-            or s["now"] - event["observed_at"] > b.ttl
-            or not {"mode", "setpoint"} <= set(b.verifies)
-            or (t["device"] and event["observed_at"] <= t["device"]["observed_at"])
-        ):
-            return False
-        mode, target = event.get("mode"), event.get("setpoint")
-        if (
-            mode not in ("heat", "cool", "off")
-            or type(target) not in (int, float)
-            or not 5 <= target <= 40
-        ):
-            return False
-        graph = house(site)
-        for key, value in (("state", mode), ("temperature", target)):
-            sample = reading(graph, site["entity"], value, event["observed_at"], attribute=key)
-            sample.update(received_at=s["now"], available_at=s["now"])
-            site["samples"].append(sample)
-        ok = mode == "heat" and target == t["command"]["setpoint"]
-        t["device"] = event | {"matched": ok}
-        _log(
-            s,
-            "device",
-            f"空调回报制热 {target} ℃，等待环境核验" if ok else "设备回报与计划不符，不重发",
-        )
-        if mode == "off":
-            _finish(s, "takeover", "空调已关闭，停止本次任务")
-        elif not ok:
-            _finish(s, "mismatch", "设备模式或设定值不符，停止跟踪，不重发")
-    else:
-        return False
+        return True
+    ok = event["mode"] == "heat" and event["setpoint"] == t["command"]["setpoint"]
+    t["device"] = event | {"matched": ok}
+    _log(
+        s,
+        "device",
+        f"空调回报制热 {event['setpoint']} ℃，等待环境核验" if ok else "设备回报与计划不符，不重发",
+        receipt=event,
+    )
     return True
 
 
@@ -287,9 +235,9 @@ def _environment(t, scene):
     }
 
 
-def _current_measurement(s):
+def _current_measurement(s, scene):
     t = s["task"]
-    report = _environment(t, inspect(s["site"], s["now"]))
+    report = _environment(t, scene)
     # The historical receipt remains inspectable after its TTL expires.
     if report["status"] in ("reached", "outside") and (
         not t["ambient"]
@@ -309,8 +257,18 @@ def _complete(s):
     t = s["task"]
     if t["phase"] != "tracking":
         return
-    report = _current_measurement(s)
-    if (t["device"] or {}).get("matched") and report["status"] == "reached":
+    if t["device"] and not t["device"]["matched"]:
+        if t["device"]["mode"] == "off":
+            _finish(s, "takeover", "空调已关闭，停止本次任务")
+        else:
+            _finish(s, "mismatch", "设备模式或设定值不符，停止跟踪，不重发")
+        return
+    scene = inspect(s["site"], s["now"])
+    report = _current_measurement(s, scene)
+    if (
+        report["status"] == "reached"
+        and command_feedback.current(t, s["site"], scene)["status"] == "matched"
+    ):
         _finish(s, "done", "设备已响应，独立温度计确认室温达标")
 
 
@@ -407,8 +365,12 @@ def _due(s):
     if t["phase"] in ("ask_room", "ask_target", "confirm", "ready"):
         _finish(s, "expired", "等待超时，本次退出，不补发指令")
     elif t["phase"] == "tracking":
-        result = _current_measurement(s)
-        device = "设备已响应" if (t["device"] or {}).get("matched") else "设备响应未知"
+        scene = inspect(s["site"], s["now"])
+        result = _current_measurement(s, scene)
+        observed = command_feedback.current(t, s["site"], scene)
+        device = "设备已响应" if observed["status"] == "matched" else "设备响应未知"
+        if (t["device"] or {}).get("matched") and observed["status"] != "matched":
+            device = "设备曾回报，当前模式或设定值未确认"
         environment = {"reached": "室温已达标", "outside": "室温未达标", "unknown": "室温结果未知"}[
             result["status"]
         ]
@@ -705,5 +667,6 @@ def view(s):
         "speed": s["speed"],
         "evidence": scene.evidence(),
         "environment": _environment(t, scene),
+        "device_state": command_feedback.current(t, s["site"], scene),
         "active": bool(t and t["phase"] in ACTIVE),
     }
