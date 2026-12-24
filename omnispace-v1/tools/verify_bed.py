@@ -103,6 +103,15 @@ def verify(raw):
         assert issued[0]["at"] <= cmd["received"] and cmd["qos"] == 0 and not cmd["retained"]
         assert issued[0]["units"] == [g.AC] and not issued[0]["identity_changed"]
         assert issued[0]["live_binding"] == case["grant"]["version"]
+        review = issued[0]
+        assert 0 < review["binding_since"] <= case["started"] <= review["at"] < case["grant"]["expires"]
+        assert set(review["order"]) == set(g.ORDERED)
+        for channel, value in ((g.TEMP, "22"), (g.PIR, "off"), (g.AC, "off")):
+            reading = review["readings"][channel]
+            t = reading["sampled"]
+            assert reading["state"] == value
+            assert review["binding_since"] <= t <= review["at"] <= t + g.TTL
+            assert review["order"][channel] == {"status": "current", "latest": t}
         assert case["decision"]["choice"] in ("ready", "confirm")
         if case["decision"]["choice"] == "confirm":
             [ack] = [s for s in case["controls"] if s["status"] == "confirmed"]
@@ -141,7 +150,11 @@ def verify(raw):
     )
     for key in ("move_return", "model_return"):
         entry = by_name[key]
-        assert entry["reviews"][0]["live_binding"] > entry["grant"]["version"]
+        review = entry["reviews"][0]
+        assert review["live_binding"] > entry["grant"]["version"]
+        assert entry["started"] <= review["binding_since"] <= review["at"]
+        assert set(review["order"]) == set(g.ORDERED)
+        assert all(x["status"] == "previous_binding" for x in review["order"].values())
     assert [r["result"] for r in by_name["auto"]["reviews"][:4]].count("duplicate") == 3
     assert by_name["auto"]["snapshot"]["temperature"]["value"] == 22
     assert by_name["auto"]["snapshot"]["occupied"]["value"] is False

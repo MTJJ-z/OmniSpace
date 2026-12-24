@@ -56,6 +56,9 @@ class BedArchive(unittest.TestCase):
             "misdated",
             "early_confirmation",
             "short_window",
+            "earlier_epoch",
+            "late_sample",
+            "current_after_move",
         ):
             with self.subTest(mode=mode):
                 report = json.loads(archive.DATA.read_bytes())
@@ -81,6 +84,16 @@ class BedArchive(unittest.TestCase):
                 elif mode == "misdated":
                     e = cases["late_reply"]["events"][-1]
                     e["source_at"] = e["at"]
+                elif mode == "earlier_epoch":
+                    sent = next(r for r in normal["reviews"] if r["result"] == "sent")
+                    sent["binding_since"] = sent["at"]
+                elif mode == "late_sample":
+                    sent = next(r for r in normal["reviews"] if r["result"] == "sent")
+                    sent["order"]["sensor.omni_bed_meter"]["status"] = "late"
+                elif mode == "current_after_move":
+                    cases["move_return"]["reviews"][0]["order"]["climate.omni_bed_unit"]["status"] = (
+                        "current"
+                    )
                 elif mode == "overclaim":
                     cases["temperature_only"]["result"] = "done"
                 with self.assertRaises(AssertionError):
