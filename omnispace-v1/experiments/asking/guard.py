@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from omni.ask_runtime import CANDIDATES, SLOTS
+
 from .models import Logged
-from .policy import CANDIDATES, replay
-from .population import SLOTS
+from .policy import replay
 
 BASE = "first"
 # Uniform supplies the randomized baseline. Using the logging action as that

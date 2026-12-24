@@ -6,9 +6,10 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from omni.ask_runtime import FOLLOW, FOLLOW_GATES, REPLIES, SLOTS, WEEK_END, WINDOW
 from omni.memory import Scope, advise, answer, ask, empty_memory, lookup, revoke
 
-from .population import FOLLOW, FOLLOW_GATES, REPLIES, SLOTS, WEEK_END, WINDOW, Answers, Arrays, Panel
+from .population import Answers, Arrays, Panel
 
 HOUR = 3600
 DELIVERY = ("failed", "delivered", "read")

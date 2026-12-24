@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import numpy as np
 
+from omni.ask_runtime import ARMS, CONTEXT, FOLLOW, GATES, MODELS, REPLIES, SLOTS, WINDOW
 from omni.memory import PREFERENCES
 from omni.preference import COVERAGE_MARGIN, hypothesize
 from omni.series import INTENT
 
 from ..metrics import task_score
 from .branches import STATES, derive
-from .models import MODELS, estimate
-from .policy import ARMS
-from .population import CONTEXT, FOLLOW, GATES, REPLIES, SLOTS, SURVEYS, WINDOW
+from .models import estimate
+from .population import SURVEYS
 
 VIEWS = ("uncertain", "history", "memory", "linear", "trees")
 ENDPOINTS = ("attempts", "confirmed", "complaints", "shadow", "missed", "retained")

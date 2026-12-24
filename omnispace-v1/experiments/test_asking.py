@@ -8,25 +8,18 @@ from dataclasses import replace
 
 import numpy as np
 
-from .asking import guard, measure, summary
+from omni.ask_runtime import CONTEXT, FOLLOW, FOLLOW_GATES, GATES, NEVER, REPLIES, REVIEW, SLOTS, WINDOW
+
+from .asking import guard, measure, portable, summary
 from .asking.branches import STATES, branch, derive
 from .asking.models import Logged, fit, fit_head
 from .asking.policy import ARMS, replay
 from .asking.population import (
-    CONTEXT,
     DEV,
     DEV_AUDIT,
-    FOLLOW,
-    FOLLOW_GATES,
-    GATES,
-    NEVER,
-    REPLIES,
-    REVIEW,
-    SLOTS,
     TEST,
     TEST_AUDIT,
     TRAIN,
-    WINDOW,
     Design,
     generate,
 )
@@ -230,6 +223,12 @@ class Timing(unittest.TestCase):
                 prefix.choice, np.where(full.choice < through, full.choice, -1)
             )
             self.assertTrue(np.isnan(prefix.forecast[:, through:]).all())
+
+    def test_model_reloaded_from_json_matches_individual_decisions(self):
+        p, _ = generate(self.design.split("wait"))
+        evidence = portable.inspect(self.model, p)
+        self.assertEqual(evidence["decisions"], len(p.home) * len(ARMS) * 3)
+        self.assertLess(evidence["max_error"], 1e-10)
 
     def test_gates_take_precedence_over_budget_and_score(self):
         p, _ = generate(self.design.split("dev_open"))

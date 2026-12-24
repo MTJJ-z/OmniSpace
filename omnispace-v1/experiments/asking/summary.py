@@ -5,12 +5,11 @@ from __future__ import annotations
 import numpy as np
 from scipy.stats import t
 
+from omni.ask_runtime import ARMS, MODELS, RULES, SCHEDULED
 from omni.series import INTENT
 
 from .guard import BASE, MAX_COMPLAINT_RISE, SELECTABLE, prior
 from .measure import ENDPOINTS, VIEWS, ratio
-from .models import MODELS
-from .policy import ARMS, RULES, SCHEDULED
 
 SIMPLE_MARGIN = 0.003
 MAX_MISS_RISE = 0.02

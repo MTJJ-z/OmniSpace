@@ -6,13 +6,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .models import MODELS, STOPPING, price, response_scores
-from .population import CONTEXT, SLOTS, Arrays
+from omni.ask_runtime import ARMS, CONTEXT, MODELS, SLOTS, STOPPING
+from omni.ask_runtime import CANDIDATES as CANDIDATES
 
-SCHEDULED = ("first", "middle", "last", "uniform")
-RULES = ("door", "dialogue")
-CANDIDATES = SCHEDULED + RULES + tuple(STOPPING)
-ARMS = ("observe",) + CANDIDATES
+from .models import price, response_scores
+from .population import Arrays
 
 
 @dataclass(frozen=True)

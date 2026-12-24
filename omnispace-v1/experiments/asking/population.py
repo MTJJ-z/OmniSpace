@@ -12,44 +12,10 @@ from dataclasses import dataclass, fields
 import numpy as np
 from scipy.special import expit
 
+from omni.ask_runtime import FOLLOW, FOLLOW_GATES, GATES, NEVER, SLOTS
+
 SEEDS = (2039, 3217, 4549, 5711, 6983)
 PILOT = (1109, 1259)
-SLOTS = (0, 72, 144)  # hours since first scheduled opening
-WINDOW = 72
-WEEK_END = 168
-FOLLOW = 264
-NEVER = 1000
-REPLIES = ("silent", "off", "keep15", "remind10", "quiet", "exception", "unconfirmed")
-# Zero is an opportunity. Any other state closes the gate before timing is scored.
-GATES = (
-    "open",
-    "no_app",
-    "unknown",
-    "occupied",
-    "conflict",
-    "paused",
-    "exception",
-    "no_consent",
-    "binding",
-    "revoked",
-)
-CONTEXT = (
-    "returns",
-    "early",
-    "late",
-    "reopen",
-    "door",
-    "full_minutes",
-    "dialog",
-    "single_task",
-    "interrupted",
-    "away_soon",
-    "noisy",
-    "weekend",
-    "slot",
-)
-REVIEW = CONTEXT[:-1]
-FOLLOW_GATES = ("open", "unknown", "water", "occupied", "off", "paused", "exception")
 SURVEYS = ("goal", "value", "delay10", "omission")
 TRAIN = ("fit", "cal", "wait")
 GROUPS = ("time", "new", "open", "null", "reversal")

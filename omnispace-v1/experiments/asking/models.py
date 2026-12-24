@@ -8,22 +8,14 @@ import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
+from omni.ask_runtime import CONTEXT, MODELS, SLOTS, STOPPING
 from omni.series import INTENT
 
 from ..rare.models import binary, predict_head, rescale
 from ..views import calibrate
 from .branches import derive
-from .population import CONTEXT, SLOTS, SURVEYS
+from .population import SURVEYS
 
-MODELS = ("mean", "linear", "trees")
-# (response classifier, penalty per unit risk among rated contacts, condition continuation on context)
-STOPPING = {
-    "linear": ("linear", 0.0, False),
-    "trees": ("trees", 0.0, False),
-    "conditional": ("linear", 0.0, True),
-    "considerate": ("linear", 0.4, True),
-    "tree_cost": ("trees", 0.4, True),
-}
 STEPS = 56
 
 
