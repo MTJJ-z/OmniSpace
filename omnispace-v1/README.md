@@ -16,6 +16,8 @@ python start.py
 
 卧室播放期间时钟由后端推进，关闭视图也会运行到任务结束。暂停时钟可逐步推进。演示会话索引保存在本浏览器，SQLite 数据在 `.local`。可用「数据与边界」清除当前会话。连续 48 小时没有操作的会话会过期，轮询不会延长保留时间。重启服务会中断旧任务。收集的均为虚拟数据。应用只保存最近 12 次历史任务和当前任务。
 
+在同一个浏览器的两个标签页打开此应用。在一页清除后，另一页应收起旧内容，点击「重新进入」才进入新会话。已保存到电脑的下载文件需自行清理。页面不能替用户回收已经下载、截屏或离线保存的副本。禁用本地存储时，各页面只在内存中保留会话索引，其他页面需要分别清除。支持 Web Locks 时并发首次打开只申请一个会话。缺少 Web Locks 时同时首次加载可能多申请一个未使用的空会话，它会在 48 小时后过期。
+
 在卧室和回放页点「空间对象」，用「客厅茶几」查找无设备绑定的家具，用 HA 地址或注册 ID 查找探头。观测页显示房间或用电对象的综合判断，展开可核对各来源的原始值和时间。关系与绑定页使用同一时刻的快照，刷新后才读取新状态。在回放第 600 秒模拟换机，对比第 599 秒和第 600 秒的浴霸注册身份与取暖读数。
 
 ## 七晚回放与模型实测
@@ -64,6 +66,7 @@ python tools/export_browser.py --out runs/export-browser
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
 python tools/cursor_browser.py --out runs/cursor-browser
+python tools/session_browser.py --out runs/session-browser
 python tools/clock_browser.py --out runs/clock-browser
 python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser

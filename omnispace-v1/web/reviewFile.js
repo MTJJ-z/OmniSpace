@@ -84,7 +84,7 @@ export async function reviewFile(state, button = null) {
       !["member", "at", "day", "offset", "version"].every((k) => record[k] === state.clock[k])
     )
       return changed()
-    const latest = await request("revision", null, false)
+    const latest = await request("revision")
     if (panel() !== host) return
     if (latest.revision !== revision) return changed()
     if (!button) return sheet("导出七晚回放", summary(file, state.days))

@@ -1,4 +1,17 @@
-import { $, $$, icon, esc, sheet, close, discardSheet, toast, download, request } from "./common.js"
+import {
+  $,
+  $$,
+  icon,
+  esc,
+  sheet,
+  close,
+  discardSheet,
+  toast,
+  dismissToast,
+  download,
+  request,
+} from "./common.js"
+import { enterSession, onSessionEnd } from "./session.js"
 import { reviewFile, retirePreview } from "./reviewFile.js"
 import { openObjects } from "./object-panel.js"
 import { mount as bedroom, timeline } from "./bedroom.js"
@@ -17,7 +30,7 @@ let screen,
   app,
   state,
   timer,
-  saving = false,
+  saving = 0,
   seq = 0
 $("#nav").innerHTML = Object.entries(pages)
   .map(([k, [name, ic]]) => `<a href="#${k}">${icon(ic, 19)}${name}</a>`)
@@ -69,7 +82,7 @@ function checkCursor(page, snapshot) {
 }
 async function currentCursor(snapshot) {
   const mark = invalidations
-  const latest = await request("revision", null, false)
+  const latest = await request("revision")
   return mark === invalidations && snapshot.revision === latest.revision
 }
 async function readScreen(page) {
@@ -89,11 +102,36 @@ function reschedule() {
   if (state.speed) timer = setTimeout(() => refresh().catch(display), state.speed >= 30 ? 600 : 1000)
 }
 function display(error) {
+  if (error?.sessionEnded || $("#sessionEnded")) return
   const message = error?.message || "请稍后重试"
   if (!app) {
     main.innerHTML = `<h1>暂时无法打开场景</h1><p>${esc(message)}</p><button data-global="reload">重新连接</button>`
   } else toast(message)
 }
+function access(enabled) {
+  for (const el of $$("header [data-global], footer [data-global]")) el.disabled = !enabled
+}
+
+onSessionEnd(() => {
+  generation++
+  seq++
+  clearTimeout(timer)
+  pending = Promise.resolve()
+  saving = 0
+  discardSheet()
+  dismissToast()
+  app?.dispose?.()
+  app = null
+  state = null
+  access(false)
+  main.innerHTML = `<section class="card" id="sessionEnded" aria-labelledby="endTitle">
+    <span>${icon("shield", 26)}</span>
+    <h1 id="endTitle">本页的模拟会话已结束</h1>
+    <p>其他页面清除了记录，或会话已过期。旧记录已收起，重新进入后不会继续上次的操作。</p>
+    <button class="primary" data-global="reload" aria-describedby="endTitle">重新进入 ${icon("right", 16)}</button></section>`
+  $("#sessionEnded button").focus()
+})
+
 async function mount() {
   generation++
   const run = ++seq
@@ -117,6 +155,9 @@ async function mount() {
     else el.removeAttribute("aria-current")
   })
   main.innerHTML = '<p class="loading">正在加载本地数据…</p>'
+  access(false)
+  await enterSession()
+  if (run !== seq) return
   const initial = await readScreen(screen)
   if (run !== seq) return
   state = initial
@@ -129,6 +170,7 @@ async function mount() {
     return
   }
   app = current
+  access(true)
   if (checkCursor(screen, initial) && opened !== invalidations) await refresh()
   else reschedule()
   window.scrollTo({ top: 0 })
@@ -157,7 +199,7 @@ function send(action, payload = {}, revision = null) {
 async function writeAction(action, payload) {
   if (!state) return false
   const run = ++seq
-  saving = true
+  saving = run
   clearTimeout(timer)
   try {
     const toReplay = screen === "study" && action === "options"
@@ -168,16 +210,18 @@ async function writeAction(action, payload) {
       payload,
     })
     updates?.postMessage("changed")
-    if (run !== seq) return false
-    if (toReplay) {
-      close()
-      location.hash = "#replay"
-      return true
-    }
+    // Deletion applies to the entire session, including a page opened while
+    // it was pending. Only a response from the active session reaches here.
     if (action === "wipe") {
       close()
       await mount()
       toast("本浏览器的本地模拟记录已清除")
+      return true
+    }
+    if (run !== seq) return false
+    if (toReplay) {
+      close()
+      location.hash = "#replay"
       return true
     }
     if (checkCursor(screen, changed)) {
@@ -197,6 +241,7 @@ async function writeAction(action, payload) {
     redraw(changed)
     return true
   } catch (error) {
+    if (error?.sessionEnded) return false
     generation++
     display(error)
     if (run === seq) {
@@ -205,7 +250,7 @@ async function writeAction(action, payload) {
     }
     return false
   } finally {
-    saving = false
+    if (saving === run) saving = 0
   }
 }
 
@@ -238,6 +283,7 @@ async function history(id) {
 async function click(el) {
   if (!el || el.disabled) return
   const d = el.dataset
+  if ($("#sessionEnded") && d.global !== "reload") return
   if (d.close !== undefined) return close()
   if (d.history) return history(d.history)
   if (d.roomId) return objects(d.roomId)
@@ -257,7 +303,7 @@ async function click(el) {
       if (screen === "replay" && d.global === "export") return reviewFile(state)
       const revision = state.revision
       const file = await request("export", { screen: "bedroom", revision })
-      const latest = await request("revision", null, false)
+      const latest = await request("revision")
       if (
         instance === generation &&
         latest.revision === revision &&
@@ -272,7 +318,7 @@ async function click(el) {
     case "boundary":
       return sheet(
         "数据与边界",
-        `<h3>仅限隔离演示</h3><p>房间来自 ha-dev 的 Mercado 样例。卧室与七晚场景中的成员、探头、命令和回报均为模拟。模型实测仅使用合成家庭。隔离实验回放本机 Home Assistant Core 连接虚拟设备时的记录。不会向真实设备发令，也不会给家人发送提醒。</p><h3>本地记录</h3><p>当前浏览器使用独立的演示会话。本机数据库保留最近的任务与证据，停止操作 48 小时后自动清理。服务重启将停止未结束任务，不重放旧命令。</p><p>卧室下载包含本次模拟和最近 12 次任务。七晚回放按当前成员、时刻与设备绑定单独导出。成员选择只用于演示，不具备身份认证功能。</p><p>仅用于研究与测试。未经实物验证，禁止用于无人值守或安全关键控制。</p><div class="row"><button data-global="export">${screen === "replay" ? "导出回放记录" : "导出卧室记录"}</button><button class="danger" data-global="erase">清除本地记录</button></div>`,
+        `<h3>仅限隔离演示</h3><p>房间来自 ha-dev 的 Mercado 样例。卧室与七晚场景中的成员、探头、命令和回报均为模拟。模型实测仅使用合成家庭。隔离实验回放本机 Home Assistant Core 连接虚拟设备时的记录。不会向真实设备发令，也不会给家人发送提醒。</p><h3>本地记录</h3><p>当前浏览器使用独立的演示会话。本机数据库保留最近的任务与证据，停止操作 48 小时后自动清理。清除记录时，使用同一会话的其他页面会收起原有内容，需重新进入。服务重启将停止未结束任务，不重放旧命令。</p><p>卧室下载包含本次模拟和最近 12 次任务。七晚回放按当前成员、时刻与设备绑定单独导出。成员选择只用于演示，不具备身份认证功能。</p><p>仅用于研究与测试。未经实物验证，禁止用于无人值守或安全关键控制。</p><div class="row"><button data-global="export">${screen === "replay" ? "导出回放记录" : "导出卧室记录"}</button><button class="danger" data-global="erase">清除本地记录</button></div>`,
       )
     case "erase":
       return sheet(

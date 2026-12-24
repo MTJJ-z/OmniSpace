@@ -90,43 +90,7 @@ export function toast(text) {
   clearTimeout(messageTimer)
   messageTimer = setTimeout(dismissToast, 3400)
 }
-let localKey
-const box = "omnispace:lab:v1"
-try {
-  localKey = localStorage.getItem(box)
-} catch {}
-export async function request(path, data, renew = true) {
-  if (!localKey && !data && renew) {
-    const { session } = await request("new", {})
-    localKey = session
-    try {
-      localStorage.setItem(box, session)
-    } catch {}
-  }
-  const res = await fetch("/api/" + path, {
-    method: data ? "POST" : "GET",
-    cache: "no-store",
-    headers: { "Content-Type": "application/json", ...(localKey ? { "X-Omni-Session": localKey } : {}) },
-    body: data ? JSON.stringify(data) : undefined,
-  })
-  if (res.status === 410 && renew && !data) {
-    const { session } = await request("new", {})
-    localKey = session
-    try {
-      localStorage.setItem(box, session)
-    } catch {}
-    return request(path, null, false)
-  }
-  const obj = await res.json()
-  if (!res.ok) throw Object.assign(Error(obj.error || "本地服务不可用"), { status: res.status })
-  if (path === "action" && obj.removed) {
-    localKey = null
-    try {
-      localStorage.removeItem(box)
-    } catch {}
-  }
-  return obj
-}
+export { request } from "./session.js"
 export function download(obj, name) {
   const a = document.createElement("a")
   a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }))
