@@ -7,7 +7,7 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from . import lab, object_view, predict, rare_panel, simulation, watching
+from . import lab, object_view, predict, rare_panel, replay_record, simulation, watching
 
 KEEP_SECONDS = 2 * 86400
 MICROS = 1_000_000
@@ -211,13 +211,40 @@ class Store:
             self._put(db, key, revision + 1, state, at, now, remainder)
         return result
 
-    def export(self, key):
-        with self.transaction() as db:
-            row = self._get(db, key, self.clock())
-            state, _ = self._tick(db, row, self.timer())
+    def export(self, key, *, screen=None, revision=None):
+        """A read-only snapshot. A replay download must never run a bedroom tick."""
+        if screen not in (None, "bedroom", "replay"):
+            raise ValueError("请选择受支持的记录范围")
+        if revision is not None and type(revision) is not int:
+            raise ValueError("场景版本无效")
+        # Read the cursor and its revision atomically. A focused export
+        # cannot even deserialize the other simulation.
+        source = {
+            None: "data",
+            "bedroom": "json_extract(data,'$.bedroom')",
+            "replay": "json_extract(data,'$.replay')",
+        }[screen]
+        url = self.path.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(url, timeout=8, uri=True)) as db:
+            row = db.execute(
+                f"SELECT revision, {source} FROM sessions WHERE key=? AND touched>?",
+                (key, self.clock() - KEEP_SECONDS),
+            ).fetchone()
+        if row is None:
+            raise Gone
+        if revision is not None and revision != row[0]:
+            raise StaleRequest
+        raw = json.loads(row[1]) if row[1] else None
+        data = raw if screen is None else {screen: raw}
+        result = {}
+        if "bedroom" in data:
+            result["bedroom"] = data["bedroom"]
+        if "replay" in data:
+            result["replay"] = replay_record.project(data["replay"] or watching.new_state())
         return {
-            "format": "omnispace-local/v1",
-            "revision": row["revision"],
+            "format": "omnispace-local/v2",
+            "revision": row[0],
             "simulated": True,
-            "state": state,
+            "purpose": "local_review",
+            "state": result,
         }

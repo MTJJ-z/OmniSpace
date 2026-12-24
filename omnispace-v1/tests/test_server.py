@@ -153,6 +153,44 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(record["lock"]["sent"], ["S001"])
             self.assertEqual(sum(r["kind"] == "probe" for r in record["task"]["events"]), 2)
 
+    def test_download_uses_server_cursor_and_rejects_stale_exports(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        req = {"screen": "replay", "revision": 0}
+        self.call("/api/export", 410, req)
+        base = self.call("/api/export", 200, req, sid)
+        self.assertEqual(set(base["state"]), {"replay"})
+        for changed in (
+            {"screen": None},
+            {"screen": "all"},
+            {"screen": "lab"},
+            {"member": "V"},
+            {"version": 0},
+            {"revision": False},
+            {"revision": 0.0},
+            {"revision": None},
+            {"at": 1},
+        ):
+            self.call("/api/export", 400, req | changed, sid)
+        self.call(
+            "/api/action",
+            200,
+            req | dict(action="save", payload={"explicit": True, "value": "remind10"}),
+            sid,
+        )
+        self.call("/api/export", 409, req, sid)
+        current = self.call("/api/export", 200, req | {"revision": 1}, sid)
+        self.assertEqual(current["state"]["replay"]["memory"]["preference"]["value"], "remind10")
+        self.assertEqual(set(self.call("/api/record", sid=sid)["state"]), {"bedroom"})
+        self.call(
+            "/api/action", 200, req | dict(action="focus", revision=1, payload={"member": "V"}), sid
+        )
+        self.call("/api/export", 409, req | {"revision": 1}, sid)
+        other = self.call("/api/export", 200, req | {"revision": 2}, sid)
+        self.assertNotIn("remind10", json.dumps(other))
+        self.assertEqual(other["state"]["replay"]["member"], "V")
+        self.call("/api/action", 200, req | dict(action="wipe", revision=2, payload={}), sid)
+        self.call("/api/export", 410, req | {"revision": 2}, sid)
+
     def test_isolated_state_and_path_allowlist(self):
         sid = self.call("/api/new", 201, {})["session"]
         other = self.call("/api/new", 201, {})["session"]

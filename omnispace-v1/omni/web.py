@@ -146,6 +146,14 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/asking/play":
                 db.research(self.key())
                 return self.reply(200, ask_archive.play(data))
+            if path == "/api/export":
+                if (
+                    set(data) != {"screen", "revision"}
+                    or data["screen"] not in ("bedroom", "replay")
+                    or type(data["revision"]) is not int
+                ):
+                    raise ValueError("请按当前场景和版本导出")
+                return self.reply(200, db.export(self.key(), **data), download=True)
             if path == "/api/action":
                 if set(data) != {"screen", "revision", "action", "payload"} or not isinstance(
                     data["payload"], dict
@@ -184,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("回放位置无效")
                 return self.reply(200, casebook.inspect(parts[3], int(parts[4])))
             if path == "/api/record":
-                return self.reply(200, db.export(self.key()), download=True)
+                return self.reply(200, db.export(self.key(), screen="bedroom"), download=True)
             if path.startswith("/api/") and path[5:] in PAGES:
                 return self.reply(200, db.read(self.key(), path[5:]))
             file = asset(path)
