@@ -10,7 +10,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab, order_archive, type_archive
+from . import (
+    ambient,
+    ask_archive,
+    bed_archive,
+    casebook,
+    cyd_archive,
+    lab,
+    order_archive,
+    room_archive,
+    type_archive,
+)
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -149,6 +159,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, seed())
             if path in ("/api/graph", "/api/watch-graph"):
                 return self.reply(200, db.read(self.key(), path[5:]))
+            if path == "/api/rooms" or path.startswith("/api/rooms/"):
+                db.research(self.key())
+                return self.reply(200, room_archive.ACTIVE.route(path.split("/")[3:]))
             if path == "/api/asking":
                 db.research(self.key())
                 return self.reply(200, ask_archive.archive("study"))

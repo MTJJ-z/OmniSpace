@@ -180,6 +180,44 @@ class HttpTests(unittest.TestCase):
         edit(2, "seek", day=0, offset=0)
         self.assertEqual(old | {"revision": 3}, read())
 
+    def test_two_room_console_cannot_send_actions_or_extract_other_evidence(self):
+        sid = self.call("/api/new", 201, {})["session"]
+        prior = self.call("/api/record", sid=sid)
+        self.call("/api/rooms", 410)
+        menu = self.call("/api/rooms", sid=sid)
+        self.assertNotIn("files", menu)
+        base = "/api/rooms/play/1/main/typical/entity_gate/meter/full"
+        expected = self.call(base, sid=sid)
+        self.assertIsNone(expected["rows"][0])
+        self.assertNotIn("observed", expected)
+        for name in (
+            "observed",
+            "outcomes",
+            "model-mean",
+            "manifest.json",
+            "/data",
+            "masks/fit",
+            "results/valid_new/main",
+        ):
+            self.call("/api/rooms/" + name, 400, sid=sid)
+        for path in (base, base.replace("/play/", "/check/"), "/api/rooms/results/test_new/main"):
+            self.call(path, 410)
+            self.call(path, 404, dict(action="send"), sid)
+        self.call(
+            base.replace("typical", "on2h").replace("play/1", "check/1").replace("full", "cold"),
+            400,
+            sid=sid,
+        )
+        self.call(base.replace("typical", "unverified"), 400, sid=sid)
+        self.assertEqual(prior, self.call("/api/record", sid=sid))
+        self.call(
+            "/api/action",
+            200,
+            dict(screen="study", revision=prior["revision"], action="wipe", payload={}),
+            sid,
+        )
+        self.call(base, 410, sid=sid)
+
     def test_timing_demo_cannot_change_state_or_read_other_replies(self):
         body = dict(arm="trees", peer="first", item=1, hour=95, blocks=["open"] * 3, stop=None)
         self.call("/api/asking", 410)
