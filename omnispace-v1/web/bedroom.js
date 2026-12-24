@@ -1,4 +1,17 @@
-import { $, $$, time, icon, tool, esc, sheet, close, jsonBlock, request } from "./common.js"
+import {
+  $,
+  $$,
+  time,
+  icon,
+  tool,
+  esc,
+  sheet,
+  close,
+  discardSheet,
+  toast,
+  jsonBlock,
+  request,
+} from "./common.js"
 import { mountScene, readouts } from "./scene.js"
 import { uncertain, shortReason, liveClaim, deviceDetail, guide, probePanel, trail } from "./probes.js"
 
@@ -69,9 +82,7 @@ const button = (key, label, cl = "", attrs = "") =>
   `<button class="${cl}" data-command="${key}" ${attrs}>${label}</button>`
 const options = (values, current) =>
   Object.entries(values)
-    .map(
-      ([v, label]) => `<option value="${esc(v)}" ${current === v ? "selected" : ""}>${esc(label)}</option>`,
-    )
+    .map(([v, label]) => `<option value="${esc(v)}" ${current === v ? "selected" : ""}>${esc(label)}</option>`)
     .join("")
 const select = (key, values, choice) => `<select name="${key}">${options(values, choice)}</select>`
 const read = (label, value) => `<div class="kv"><span>${label}</span><b>${esc(value)}</b></div>`
@@ -92,13 +103,13 @@ function settings(s) {
  <p>${c.member === "U" ? permissions[c.permission] : "当前成员没有此设备的控制授权。"}</p></div>
  ${button("start", icon("droplet") + "开启洗澡模式", "primary full start")}`
 }
-function advanced(c) {
+function advanced(c, revision) {
   const opt = (label, k, values) => `<label>${label}${select(k, values, c[k])}</label>`
   const numeric = (label, k, min, max) =>
     `<label>${label}<input name="${k}" value="${c[k]}" type="number" min="${min}" max="${max}" step="1" required></label>`
   const check = (label, k) =>
     `<label class="boxRow"><input type="checkbox" name="${k}" ${c[k] ? "checked" : ""}>${label}</label>`
-  return `<form id="sceneForm"><p class="note">更改模拟现场或授权范围。只有你明确开启洗澡模式后，才会创建任务。</p><div class="formGrid">
+  return `<form id="sceneForm" data-revision="${revision}"><p class="note">更改模拟现场或授权范围。只有你明确开启洗澡模式后，才会创建任务。</p><div class="formGrid">
  ${opt("当前成员", "member", { U: "成员 U", V: "成员 V", unknown: "身份未知" })}${opt("目的地", "room", { "room:master": "已保存主卧", "": "待指定" })}
  ${opt("温度来源", "quality", quality)}${opt("空调能力", "device", device)}
  ${numeric("舒适下限 / ℃", "lower", 20, 26)}${numeric("舒适上限 / ℃", "upper", 26, 32)}
@@ -325,7 +336,17 @@ export async function mount(root, initial, send) {
  <div id="probes"></div>
  <div class="facts"></div>`
   let s = initial,
-    selectedSource
+    selectedSource,
+    configuring = 0
+  // Never open another settings form or start a task on an unacknowledged
+  // grant. Leave other edits, cancel and manual takeover available.
+  const control = $("#control", root)
+  const syncSettings = () => {
+    if (!control.isConnected) return
+    for (const el of $$("[data-detail=settings],[data-command=start]", root)) el.disabled = configuring > 0
+    control.setAttribute("aria-busy", String(configuring > 0))
+    if (!s.task) $("#sceneState", root).textContent = configuring ? "保存中…" : "未启动"
+  }
   const jumpToProbe = () => {
     const title = $("#probeTitle")
     title?.focus({ preventScroll: true })
@@ -378,10 +399,22 @@ export async function mount(root, initial, send) {
       else if (preserve.id === "probes" && !s.active)
         ($("#probeTitle") || $('[data-command="next"]'))?.focus({ preventScroll: true })
     }
+    const form = $("#sheet[open] #sceneForm")
+    if (form && Number(form.dataset.revision) !== s.revision) discardSheet()
+    syncSettings()
     scene.update(s)
   }
   render(initial)
-  const configure = (d) => send("configure", d)
+  const configure = async (d, revision) => {
+    configuring++
+    syncSettings()
+    try {
+      return await send("configure", d, revision)
+    } finally {
+      configuring--
+      syncSettings()
+    }
+  }
   const command = async (el) => {
     const key = el.dataset.command
     const payload = { task: s.task?.id }
@@ -417,6 +450,8 @@ export async function mount(root, initial, send) {
       if (d.fresh === "age") return send("advance", { task: t.id, seconds: 120 })
       return send(d.fresh, { task: t.id })
     }
+    if (configuring && (d.detail === "settings" || d.command === "start"))
+      return toast("正在保存场景，请在保存完成后操作。")
     if (d.command) return command(el)
     if (d.permission) return configure({ permission: d.permission })
     if (d.temperature)
@@ -440,7 +475,7 @@ export async function mount(root, initial, send) {
       case "probe":
         return jumpToProbe()
       case "settings":
-        return sheet("更多条件", advanced(c))
+        return sheet("更多条件", advanced(c, s.revision))
       case "change":
         return sheet("改变现场", changes(s))
       case "grant":
@@ -477,7 +512,18 @@ export async function mount(root, initial, send) {
             : field.type === "number"
               ? Number(field.value)
               : field.value
-    if (form.id === "sceneForm" && (await configure(vals))) close()
+    if (form.id === "sceneForm") {
+      if (configuring || !form.closest("#sheet[open]")) return
+      const revision = Number(form.dataset.revision)
+      if (revision !== s.revision) {
+        discardSheet()
+        return toast("场景已改变，请重新核对条件。")
+      }
+      // A change to the tracking duration must not rewrite a grant or member.
+      for (const key of Object.keys(vals)) if (vals[key] === s.scenario[key]) delete vals[key]
+      if (!Object.keys(vals).length) return close()
+      if ((await configure(vals, revision)) && form.isConnected) close()
+    }
     if (form.id === "meterForm" && (await send("meter", { task: s.task.id, value: vals.value }))) close()
   }
   return { render, listener, change, submit, dispose: scene.dispose }

@@ -1040,3 +1040,7 @@
     grid-template-columns: 1fr 22px 1fr;
   }
 }
+
+.rrRoot[aria-busy="true"] :is(.rrOutcome, .rrAnswer, .rrMeters, .rrDiff, .rrDetails, .rrDiagram) {
+  visibility: hidden;
+}

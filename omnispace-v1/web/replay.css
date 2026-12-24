@@ -1389,3 +1389,20 @@ button.checkLink:hover {
     font-size: 18px;
   }
 }
+
+.watchCard:has(#seekStatus) {
+  position: relative;
+}
+#seekStatus:not([hidden]) {
+  position: absolute;
+  inset: 12px 12px auto;
+  z-index: 1;
+  color: var(--green);
+  padding: 12px;
+  background: var(--mint);
+  border-radius: 12px;
+  text-align: center;
+}
+.watchRoot[data-seeking] :is(#pairScene, #fastFacts, #consult, #future, #archive) {
+  visibility: hidden;
+}

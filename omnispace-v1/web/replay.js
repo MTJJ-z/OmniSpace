@@ -1,4 +1,17 @@
-import { $, icon, esc, tool, sheet, close, toast, dismissToast, request, time, jsonBlock } from "./common.js"
+import {
+  $,
+  icon,
+  esc,
+  tool,
+  sheet,
+  close,
+  discardSheet,
+  toast,
+  dismissToast,
+  request,
+  time,
+  jsonBlock,
+} from "./common.js"
 import { pairScene } from "./watchscene.js"
 import { edges, metric, names, prob, row, options, jump, tasks, whyStatus } from "./learning.js"
 import * as log from "./casebook.js"
@@ -52,8 +65,7 @@ const field = (name, attr, content) =>
 const toggle = (k, text, v) =>
   `<label class="watchCheck"><input type="checkbox" name="${k}" ${preset(v)}/>${text}</label>`
 const status = (word, cls = "") => `<span class="mLabel ${cls}">${word}</span>`
-const nav = (day, t, text, extra = "") =>
-  `<button data-day="${day}" data-seek="${t}" ${extra}>${text}</button>`
+const nav = (day, t, text, extra = "") => `<button data-day="${day}" data-seek="${t}" ${extra}>${text}</button>`
 
 function shell() {
   return `<div class="title"><div><h1>七晚观影回放</h1><p>开播时浴室还在取暖。家人是忘了关，还是有意留着？</p></div>
@@ -62,6 +74,7 @@ function shell() {
  <div class="watchBar" id="watchBar"></div>
  <div class="split watchGrid">
  <section class="card watchCard">
+   <span id="seekStatus" role="status" hidden></span>
    <div id="pairScene" data-scene="loading"><canvas aria-label="客厅和主卫三维示意，左右拖动调整视角" role="img" tabindex="0"></canvas><div class="fallback" hidden></div>
       <div id="readings"></div>
       <div class="watchHint">空间分开展示 · 可拖动视角</div>
@@ -150,8 +163,7 @@ function agent(s) {
     action = nav(8, 0, "暂不回答，去次日补答" + icon("next", 17), 'class="primary full"')
   else if (prompt)
     action = `<button class="primary full" data-detail="answer">回到原问题补答 ${icon("next", 17)}</button>`
-  else if (day === 8 && active)
-    action = nav(9, 0, "到周三验证偏好" + icon("next", 17), 'class="primary full"')
+  else if (day === 8 && active) action = nav(9, 0, "到周三验证偏好" + icon("next", 17), 'class="primary full"')
   else if (reason === "wait")
     action = nav(
       day,
@@ -275,12 +287,17 @@ function archive(s) {
   <div class="dialogBtns">${detailButton("saveCut", "保存当前判断", "history")}${detailButton("reset", "重置回放", "reset")}</div></section>
  </div>`
 }
+function present(s, title, body) {
+  sheet(title, body)
+  $("#sheet .sheetContent").dataset.replayRevision = String(s.revision)
+}
 function showEvidence(s, k) {
   const obj = s.facts[k]
   const [, name] = thermals[k]
   const q = obj.evidence[0]
   const header = `<div class="row"><b>${name} · ${label(s, k)}</b>${status(whyStatus[obj.validity] || "缺测")}</div>`
-  sheet(
+  present(
+    s,
     "查看观测",
     `${header}<p class="note">本晚的电表、温湿度和传感器细节使用合成读数。当前时刻 ${time(s.clock.at)}，拓扑 v${s.clock.version}。</p>
  ${q ? `<code>${esc(q.entity)}</code>${row("实际采样", time(q.observed_at))}${row("到达", time(q.received_at))}${row("可见", time(q.available_at))}${row("时效上限", q.ttl + " 秒")}${row("来源链", q.lineage)}<button class="link" data-room-id="${esc(q.object_id)}">查看空间对象 ${icon("right", 15)}</button>` : "没有通过绑定检查的读数。"}
@@ -310,7 +327,8 @@ function showEdit(s) {
       cfg.shared == null ? "unknown" : cfg.shared ? "shared" : "separate",
     ),
   )
-  sheet(
+  present(
+    s,
     "改变当前现场",
     `<p class="note">从 ${time(s.clock.at)} 分叉。之前的观测保留，之后不再沿用故事中的关停和答复。</p>
  <form id="changeNight">${fields}${wiring}
@@ -322,7 +340,8 @@ function showEdit(s) {
 }
 function showModels(s) {
   let labels = Object.fromEntries(s.models.map((k) => [k, names[k]]))
-  sheet(
+  present(
+    s,
     "调整预测",
     `<p class="note">状态模型只读观测。切换模型或关系不会修改事实、授权或偏好。确定性基线使用一次拟合，神经模型展示种子 37。</p>
  <form id="adjustModels">${field("状态预测", 'name="model"', options(labels, s.model))}
@@ -360,7 +379,8 @@ function showMemory(s, withQuestion = false) {
       : !m.editable
         ? '<p class="note">当前是历史回看。请前往最近一次修改之后再编辑。</p>'
         : (q ? answer : "") + save
-  sheet(
+  present(
+    s,
     "成员与记忆",
     `${field("当前成员", 'id="who"', options({ U: "成员 U", V: "成员 V", unknown: "身份未知" }, who))}
  ${status}
@@ -403,7 +423,8 @@ function showPolicy(s) {
         .join("")}${row("内部复核候选", data.review ? "列入" : "不列入")}</section>`
     })
     .join("")
-  sheet(
+  present(
+    s,
     "对比 Agent 判断",
     `<p>${s.clock.member === "unknown" ? "成员尚未核实，不套用个人偏好。" : `成员 ${s.clock.member} 在观影时，过去七晚可核实 ${s.history.n} 次静默关停耗时，其中 ${s.history.yes} 次在半小时内。`}</p>
  <p class="note">百分比是本地策略的估计。已确认设置用 90% 或 10% 表示评分倾向，保持原意不变。未回答不提供任何标签。</p>
@@ -417,7 +438,8 @@ function showFuture(s, branch) {
   const f = s.forecast,
     p = f.future[branch]
   if (!p) return toast("缺少可推演的观测或模型")
-  sheet(
+  present(
+    s,
     "全部预测与依据",
     `<h3>通常状态</h3>
  ${row("此时取暖通常开启", prob(f.typical, 1))}
@@ -436,7 +458,8 @@ function showFuture(s, branch) {
 }
 function branchDetail(s, k) {
   if (k === "heat_only") {
-    sheet(
+    present(
+      s,
       "推演只关取暖",
       `<p>只比较虚拟轨迹，不调用设备。观影意图、提醒偏好和关停请求互相独立。</p>
      <h3>当前校验</h3><ul>${s.control.blocked.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>
@@ -445,13 +468,15 @@ function branchDetail(s, k) {
      ${detailButton("edit", "修改现场", "tune")}`,
     )
   } else
-    sheet(
+    present(
+      s,
       "暂不推演提醒",
       `<p>${esc(s.control.risk.join("、") || "本人已保存观影时不打扰。")}</p>${detailButton("edit", "改变现场", "tune")}${detailButton("memory", " 我的偏好", "user")}`,
     )
 }
 function askDetail(s) {
-  sheet(
+  present(
+    s,
     "模拟询问",
     `<p>上周有几次你开始看电视后，又手动关了浴室取暖。洗完澡后，你通常希望取暖开到什么时候？每次不同也可以。</p>
  <p class="note">仅在应用内模拟。未回答时不催问，原问题保留 14 天。七天预算剩余 ${s.memory.remaining} 次。</p>
@@ -494,10 +519,40 @@ export async function mount(root, initial, send) {
     slider.setAttribute("aria-valuetext", time(virtual))
     set("#playclock", `<small>${s.days[d]} · ${s.modified ? "分支" : "回放"}</small><b>${time(virtual)}</b>`)
   }
+  let moving = 0,
+    preview = false,
+    switching = null,
+    declined = false
+  const notice = $("#seekStatus", root)
+  function activity() {
+    const waiting = moving > 0 || preview
+    root.toggleAttribute("data-seeking", waiting)
+    root.setAttribute("aria-busy", String(waiting || !!switching))
+    notice.hidden = !waiting
+    notice.textContent = waiting ? (preview ? "松开后读取这个时刻" : "正在读取所选时刻…") : ""
+  }
+  function stale(el) {
+    const source = el.closest("[data-replay-revision]")
+    if (source && (+source.dataset.replayRevision !== s.revision || !$("#sheet").open)) {
+      discardSheet()
+      toast("记录已变化，请重新打开。")
+      return true
+    }
+    if (moving || preview || switching) {
+      if (switching) declined = true
+      toast("场景或成员正在切换，本次操作没有提交。")
+      return true
+    }
+    return false
+  }
   function display(state) {
     if (disposed) return
     if (s.clock.at !== state.clock.at || s.clock.member !== state.clock.member) dismissToast()
-    if (s.revision !== state.revision && $("#sheet[open] .verification") && !reviewingStep) close()
+    if (s.revision !== state.revision) {
+      const source = $("#sheet [data-replay-revision]")
+      if ((source && !source.contains(switching)) || ($("#sheet .verification") && !reviewingStep))
+        discardSheet()
+    }
     s = state
     if (!s.branches.includes(branch)) branch = "quiet"
     scene.update(s)
@@ -515,7 +570,17 @@ export async function mount(root, initial, send) {
     set("#future", forecast(s, branch))
     set("#archive", archive(s))
   }
-  const seek = (day, offset) => send("seek", { day, offset })
+  async function seek(day, offset) {
+    preview = false
+    moving++
+    activity()
+    try {
+      return await send("seek", { day, offset })
+    } finally {
+      moving--
+      if (!disposed) activity()
+    }
+  }
   const next = (direction) => {
     const { offset } = s.clock,
       marks = direction > 0 ? s.ticks : s.ticks.slice().reverse()
@@ -534,7 +599,21 @@ export async function mount(root, initial, send) {
     () => {
       stop()
       dismissToast()
+      preview = +slider.value !== s.clock.offset
+      activity()
       showTime(+slider.value)
+    },
+    { signal: abort.signal },
+  )
+  slider.addEventListener(
+    "pointercancel",
+    () => {
+      if (preview) {
+        preview = false
+        slider.value = s.clock.offset
+        showTime(s.clock.offset)
+        activity()
+      }
     },
     { signal: abort.signal },
   )
@@ -548,6 +627,7 @@ export async function mount(root, initial, send) {
   }
   async function listener(el) {
     const d = el.dataset
+    if (d.day == null && !d.move && stale(el)) return
     if (d.review != null) {
       stop()
       if (reviewingStep) return
@@ -651,12 +731,14 @@ export async function mount(root, initial, send) {
       case "bookmarks":
         return review(s, failures, policies)
       case "forget":
-        return sheet(
+        return present(
+          s,
           "清除本人记忆",
           '<p>删除该成员在本次回放中所有绑定的提问、确认偏好和保存的判断。已导出的副本不受影响。</p><div class="dialogBtns"><button data-close>返回</button><button class="danger" data-run="forget">确认清除</button></div>',
         )
       case "reset":
-        return sheet(
+        return present(
+          s,
           "重置七晚回放",
           '<p>将删除这次回放的修改、问题和个人偏好。卧室任务不受影响。</p><div class="dialogBtns"><button data-close>返回</button><button class="danger" data-run="reset">重置回放</button></div>',
         )
@@ -665,12 +747,27 @@ export async function mount(root, initial, send) {
   async function change(el) {
     stop()
     if (el === slider) return seek(s.clock.day, +slider.value)
+    if (stale(el)) return
     if (el.id === "reviewChoice") return review(s, failures, policies, +el.value, "one", "#reviewChoice")
     if (el.id === "caseChoice") return log.inspect(el.value, +el.dataset.index)
     if (el.id === "who" || el.id === "questionLimit") {
       const switched = el.id === "who"
-      if (await send(switched ? "focus" : "budget", switched ? { member: el.value } : { limit: +el.value }))
-        showMemory(s)
+      const change = switched ? { member: el.value } : { limit: +el.value }
+      switching = el
+      // Keep the displayed owner aligned with the still-visible form until acknowledged.
+      el.value = switched ? s.clock.member : String(s.memory.budget)
+      el.disabled = true
+      activity()
+      try {
+        const ok = await send(switched ? "focus" : "budget", change)
+        if (ok && !disposed && el.isConnected && $("#sheet").open) showMemory(s)
+      } finally {
+        switching = null
+        if (declined && !disposed) toast("场景或成员已改变，本次操作没有提交。")
+        declined = false
+        el.disabled = false
+        if (!disposed) activity()
+      }
     }
     if (el.name === "model") {
       $("#relations")
@@ -688,6 +785,7 @@ export async function mount(root, initial, send) {
     }
   }
   async function submit(form) {
+    if (stale(form)) return
     const data = new FormData(form),
       values = Object.fromEntries(data)
     switch (form.getAttribute("id")) {

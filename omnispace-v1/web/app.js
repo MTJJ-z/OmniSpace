@@ -1,4 +1,4 @@
-import { $, $$, icon, esc, sheet, close, toast, download, request } from "./common.js"
+import { $, $$, icon, esc, sheet, close, discardSheet, toast, download, request } from "./common.js"
 import { reviewFile, retirePreview } from "./reviewFile.js"
 import { openObjects } from "./object-panel.js"
 import { mount as bedroom, timeline } from "./bedroom.js"
@@ -25,27 +25,28 @@ $("#nav").innerHTML = Object.entries(pages)
 $('[data-global="history"]').innerHTML = icon("history", 21)
 $("#sheet").addEventListener("close", () => {
   const dlg = $("#sheet")
-  if (!dlg.open) $(".fileReview", dlg)?.remove()
+  if (!dlg.open) discardSheet()
 })
 function retireDialog() {
   const dialog = $("#sheet[open]")
   if (!dialog) return
   if ($(".fileReview", dialog)) return retirePreview(null)
-  close()
-  if (dialog.contains($("#toast"))) document.body.append($("#toast"))
-  dialog.replaceChildren()
+  discardSheet()
   toast("其他页面已更新，原窗口已关闭。请核对最新记录。")
 }
 // No session key, identity or replay content goes on the local channel.
 // The server revision remains authoritative in browsers without it.
 let updates
+let invalidations = 0
 try {
   updates = new BroadcastChannel("omnispace:local-change")
   updates.onmessage = (event) => {
-    if (event.data !== "changed" || saving || !app || !state) return
-    if (screen === "replay" || $("#sheet[open]")) {
+    if (event.data !== "changed") return
+    invalidations++
+    if (!app || !state) return
+    if (screen === "replay" || screen === "bedroom" || $("#sheet[open]")) {
       retireDialog()
-      if (!document.hidden) refresh().catch(display)
+      if (!saving && !document.hidden) refresh().catch(display)
     }
   }
 } catch {}
@@ -59,9 +60,28 @@ function redraw(s, external = false) {
   app.render(s)
   reschedule()
 }
+// A successful write may already have been superseded while its response
+// was waiting. Test the server revision even without a broadcast channel.
+// Check bedroom settings before opening a task. Keep the active task's
+// cancel and takeover path free of an extra network round trip.
+function checkCursor(page, snapshot) {
+  return page === "replay" || (page === "bedroom" && !snapshot.task)
+}
+async function currentCursor(snapshot) {
+  const mark = invalidations
+  const latest = await request("revision", null, false)
+  return mark === invalidations && snapshot.revision === latest.revision
+}
+async function readScreen(page) {
+  for (let i = 0; i < 3; i++) {
+    const s = await request(page)
+    if (!checkCursor(page, s) || (await currentCursor(s))) return s
+  }
+  throw Error("场景正在其他页面连续更新，请稍后重新核对。")
+}
 async function refresh() {
   const run = ++seq
-  const latest = await request(screen)
+  const latest = await readScreen(screen)
   if (!saving && seq === run) redraw(latest, true)
 }
 function reschedule() {
@@ -78,7 +98,7 @@ async function mount() {
   generation++
   const run = ++seq
   clearTimeout(timer)
-  close()
+  discardSheet()
   app?.dispose?.()
   app = null
   state = null
@@ -97,30 +117,32 @@ async function mount() {
     else el.removeAttribute("aria-current")
   })
   main.innerHTML = '<p class="loading">正在加载本地数据…</p>'
-  const initial = await request(screen)
+  const initial = await readScreen(screen)
   if (run !== seq) return
   state = initial
   const host = document.createElement("div")
   main.replaceChildren(host)
+  const opened = invalidations
   const current = await build(host, initial, send)
   if (run !== seq) {
     current.dispose?.()
     return
   }
   app = current
-  reschedule()
+  if (checkCursor(screen, initial) && opened !== invalidations) await refresh()
+  else reschedule()
   window.scrollTo({ top: 0 })
 }
 // Serialize local edits. A second change while the first is in flight must not
 // be lost or applied to a different page after a conflict.
 let pending = Promise.resolve(),
   generation = 0
-function send(action, payload = {}) {
+function send(action, payload = {}, revision = null) {
   const token = generation
   // A personal decision belongs to the scene at the click, even if an
   // earlier identity switch has not finished. Bedroom takeover remains
   // queued against the original task id so it can follow a pending confirmation.
-  const expected = screen === "replay" && action !== "seek" ? state?.revision : null
+  const expected = screen === "replay" && action !== "seek" ? state?.revision : revision
   const result = pending.then(() => {
     if (token !== generation) return false
     if (expected !== null && expected !== state?.revision) {
@@ -158,13 +180,27 @@ async function writeAction(action, payload) {
       toast("本浏览器的本地模拟记录已清除")
       return true
     }
+    if (checkCursor(screen, changed)) {
+      const fresh = await currentCursor(changed)
+      if (run !== seq) return false
+      if (!fresh) {
+        generation++
+        retireDialog()
+        const newest = await readScreen(screen)
+        if (run === seq) {
+          redraw(newest, true)
+          toast("其他页面更新了场景，已切到最新记录。")
+        }
+        return false
+      }
+    }
     redraw(changed)
     return true
   } catch (error) {
     generation++
     display(error)
     if (run === seq) {
-      const current = await request(screen)
+      const current = await readScreen(screen)
       if (run === seq) redraw(current, true)
     }
     return false
@@ -176,7 +212,18 @@ async function writeAction(action, payload) {
 const objects = (id) => openObjects(screen, id, pending)
 
 async function history(id) {
-  const record = await request("record")
+  sheet("卧室任务记录", `<p data-opening-history role="status">正在读取任务…</p>`)
+  const placeholder = $("#sheet [data-opening-history]")
+  const activeRequest = () => placeholder.isConnected && $("#sheet").open
+  let record
+  try {
+    record = await request("record")
+  } catch (e) {
+    if (activeRequest())
+      sheet("卧室任务记录", `<p>${esc(e.message)}</p><button data-global="history">重试</button>`)
+    return
+  }
+  if (!activeRequest()) return
   const r = record.state.bedroom
   const tasks = [r.task, ...r.history].filter(Boolean)
   const active = tasks.find((t) => t.id === id) || tasks[0]

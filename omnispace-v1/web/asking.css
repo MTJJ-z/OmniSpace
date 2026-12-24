@@ -649,3 +649,7 @@
     font-size: 12px;
   }
 }
+
+.askRoot[aria-busy="true"] :is(.askContext, .askCompare) {
+  visibility: hidden;
+}

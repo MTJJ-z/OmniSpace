@@ -1,4 +1,4 @@
-import { $, close, esc, icon, request, sheet, toast } from "./common.js"
+import { $, close, esc, icon, request, sheet } from "./common.js"
 import { method, groups, end, gates, modes, names } from "./d2Labels.js"
 import { play, evidence, conditions, signals } from "./d2Play.js"
 import { results, reportHelp } from "./d2Results.js"
@@ -150,8 +150,7 @@ export async function mountTrial(root) {
   }
   async function show(c, focus = null) {
     const run = ++seq
-    const previous = state,
-      oldFrame = frame
+    const previous = state
     const url = location.hash
     const same =
       previous &&
@@ -187,6 +186,9 @@ export async function mountTrial(root) {
         response = await request("d2/play", { item, minute, prior, gate, choice, compare, arm, peer })
         if (!alive(run) || url !== location.hash) return
         if (
+          (minute !== -5 &&
+            !["known_member", "trial_consent", "same_binding"].includes(gate) &&
+            JSON.stringify(response.prior) !== JSON.stringify(prior)) ||
           response.simulated !== true ||
           response.commands !== 0 ||
           response.sent !== 0 ||
@@ -213,20 +215,15 @@ export async function mountTrial(root) {
       draw(focus)
     } catch (e) {
       if (!alive(run) || url !== location.hash) return
-      if (!previous) throw e
-      if (clear || root.querySelector("[data-trial=retry]")) {
-        root.innerHTML =
-          header(c) +
-          `<section class="card"><h2>这次切换未完成</h2>
+      state = null
+      frame = null
+      cached.delete(c.group)
+      remember(c)
+      root.innerHTML =
+        header(c) +
+        `<section class="card"><h2>这次切换未完成</h2>
         <p>${esc(e.message)}。没有沿用上个画面的记录。</p>
         <div class="trialActions"><button class="primary" data-trial="retry">重试</button><button data-trial="reset">重新开始</button></div></section>`
-        return
-      }
-      state = previous
-      frame = oldFrame
-      wanted = state
-      draw()
-      toast(e.message)
     } finally {
       if (alive(run)) root.setAttribute("aria-busy", "false")
     }
@@ -242,7 +239,7 @@ export async function mountTrial(root) {
   const update = (changes, anchor) => show({ ...wanted, ...changes }, anchor)
   const start = (changes = {}) =>
     update({ choice: null, compare: false, minute: -1, ...changes }, "#trialQuestion")
-  const reset = (item) => start({ item, prior: [], gate: "open", hint: false })
+  const reset = (item) => start({ view: "play", item, prior: [], gate: "open", hint: false })
   function go(minute) {
     return update({ minute, compare: false })
   }

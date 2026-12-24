@@ -1,5 +1,5 @@
-import { $, close, icon, request, sheet, toast, esc } from "./common.js"
-import { playBoard, pathLog, conditions, steps } from "./askPlay.js"
+import { $, close, discardSheet, icon, request, sheet, esc } from "./common.js"
+import { playBoard, pathLog, conditions, slots, steps } from "./askPlay.js"
 import { results, heads, protocol, metrics, measures, tasks } from "./askResults.js"
 import { groups, modes, names, gates, radio } from "./askLabels.js"
 
@@ -79,6 +79,8 @@ export async function mountAsking(root) {
   }
   async function show(c) {
     const id = ++seq
+    const address = location.hash
+    if ($("#sheet .askLog, #sheet #askConditions")) discardSheet()
     wanted = c
     root.setAttribute("aria-busy", "true")
     try {
@@ -86,8 +88,20 @@ export async function mountAsking(root) {
       if (c.view === "play") {
         const { item, arm, peer, hour, blocks, stop } = c
         latest = await request("asking/play", { item, arm, peer, hour, blocks, stop })
-        if (!alive(id)) return
+        if (!alive(id) || location.hash !== address) return
         if (
+          latest.mode !== "synthetic" ||
+          JSON.stringify(latest.applied?.blocks) !==
+            JSON.stringify(blocks.slice(0, slots.filter((t) => t <= hour).length)) ||
+          latest.applied.stop !== (stop !== null && stop <= hour ? stop : null) ||
+          latest.paths.length !== 2 ||
+          latest.paths.some(
+            (path) =>
+              path.question?.response?.at > hour ||
+              path.memory?.at > hour ||
+              path.openings.some((slot) => slot.at > hour) ||
+              (path.hidden && (path.question || path.memory)),
+          ) ||
           latest.item !== item ||
           latest.hour !== hour ||
           latest.paths[0].arm !== arm ||
@@ -95,17 +109,22 @@ export async function mountAsking(root) {
         )
           throw Error("回放时段或策略与请求不一致")
       }
-      if (!alive(id)) return
+      if (!alive(id) || location.hash !== address) return
       state = c
       frame = latest
+      draw()
       replace(c)
-      draw()
     } catch (e) {
-      if (!alive(id)) return
-      if (!state) throw e
-      wanted = state
-      draw()
-      toast(e.message)
+      if (!alive(id) || location.hash !== address) return
+      frame = null
+      state = null
+      replace(c)
+      root.innerHTML =
+        head +
+        `<section class="card studyCard">
+          <h2>这次选择无法核对</h2><p class="note">${esc(e.message)}。旧的答复和预测已经收起。</p>
+          <button class="primary" data-ask="retry">重试当前选择</button>
+        </section>`
     } finally {
       if (alive(id)) root.setAttribute("aria-busy", "false")
     }
@@ -115,6 +134,7 @@ export async function mountAsking(root) {
   }
   function listener(el) {
     const d = el.dataset
+    if (d.ask === "retry") return show(wanted)
     if (d.askView) return update({ view: d.askView })
     if (d.t !== undefined) return update({ hour: Number(d.t) })
     if (d.tick !== undefined) {
@@ -126,6 +146,7 @@ export async function mountAsking(root) {
             : Math.max(0, Math.min(264, t + Number(d.tick))),
       })
     }
+    if (wanted !== state && (d.askLog != null || d.ask === "conditions")) return
     if (d.askLog !== undefined)
       return sheet(names[frame.paths[+d.askLog].arm] + " · 分支依据", pathLog(frame, +d.askLog))
     if (d.askMetric) return update({ metric: d.askMetric })

@@ -63,6 +63,7 @@ python tools/probe_browser.py --out runs/probe-browser
 python tools/export_browser.py --out runs/export-browser
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
+python tools/cursor_browser.py --out runs/cursor-browser
 python tools/clock_browser.py --out runs/clock-browser
 python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser
@@ -174,6 +175,8 @@ PYTHONPATH="$PWD/tools/offline" .venv-ha/bin/python -m tools.ha_moves --headers 
 本次只读取离线红外码库的搜索结果及首项详情。红外指令只使用一组固定合成输入，未测试具体品牌或空调制热码。收到发射回执后仍无法判断空调状态。断开时发出的命令即使后来读到对应状态，也只保留结果未知。后续测试操作有独立请求，程序不会补发上一条命令。
 
 ## 洗澡时准备卧室
+
+可以先选择「授权自动」，再切回「仅观察」，打开「更多条件」只改跟踪时限。保存期间，启动和更多条件暂时不可用。等当前授权显示「仅观察」后，开启洗澡模式应跳过控制。场景表单只提交改过的字段。若在另一页改了授权，旧版本提交会被服务端拒绝。进行中的任务仍可取消或手动接管。
 
 `python -m omni.demo` 表示明确开启一次洗澡模式。默认仅观察。以下命令都只在各自的模拟家庭中运行，省略 `--json` 可读简要时间线。
 

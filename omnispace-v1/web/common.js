@@ -69,6 +69,12 @@ export function sheet(title, markup) {
   $(".sheetContent", dlg).scrollTop = 0
 }
 export const close = () => $("#sheet").close()
+export function discardSheet() {
+  const dlg = $("#sheet")
+  if (dlg.open) dlg.close()
+  if (dlg.contains($("#toast"))) document.body.append($("#toast"))
+  dlg.replaceChildren()
+}
 let messageTimer
 export function dismissToast() {
   clearTimeout(messageTimer)

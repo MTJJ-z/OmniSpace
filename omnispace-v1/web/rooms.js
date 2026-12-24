@@ -1,4 +1,4 @@
-import { $, close, esc, icon, request, sheet, toast } from "./common.js"
+import { $, close, esc, icon, request, sheet } from "./common.js"
 import { pages, split, horizons, tabs, loads, cuts, title, number } from "./roomWords.js"
 import { play } from "./roomPlay.js"
 import { sourceInfo, weights, channelHistory } from "./roomFlow.js"
@@ -144,10 +144,12 @@ export async function mountRooms(root) {
       return true
     } catch (e) {
       if (!live(id)) return
-      if (!state) throw e
-      wanted = state
-      draw()
-      toast(e.message)
+      state = null
+      frame = null
+      sync(s)
+      root.innerHTML = `<div class="title"><h1>无法核对这个片段</h1><a href="#study" class="coreLink">返回模型实测</a></div>
+       <p>${esc(e.message)}。未保留上一片段的读数、预测或核验结果。</p>
+       <button class="primary" data-r-act="retry">重试当前选择</button>`
     } finally {
       if (live(id)) root.setAttribute("aria-busy", "false")
     }
@@ -190,6 +192,7 @@ export async function mountRooms(root) {
   }
   async function listener(el) {
     const d = el.dataset
+    if (d.rAct === "retry") return show(wanted)
     if (d.rPage) return update({ page: d.rPage })
     if (d.rStep) return update({ item: wanted.item + Number(d.rStep), edit: "full" })
     if (d.rTask) return update({ task: d.rTask })

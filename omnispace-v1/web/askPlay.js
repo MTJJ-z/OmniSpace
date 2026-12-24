@@ -2,7 +2,7 @@ import { esc, icon, jsonBlock } from "./common.js"
 import { prob, row } from "./learning.js"
 import { names, gates, replies, receipt, memories, pick, hour, day } from "./askLabels.js"
 
-const slots = [0, 72, 144]
+export const slots = [0, 72, 144]
 const reasons = {
   first: "在本周第一次条件允许时询问。",
   middle: "从第 4 天起，等到一次可用机会。",
@@ -121,8 +121,7 @@ function branch(p, index, t) {
   const q = p.question
   const tone = p.blocked || p.hidden ? "dim" : index ? "second" : "first"
   const quota = p.used == null ? "已隐藏" : p.used ? "已问 1 次" : "尚未询问"
-  const diagnosis =
-    q?.confirmed72 == null ? (q ? "尚未到期" : "—") : q.confirmed72 ? "当时有效" : "无有效确认"
+  const diagnosis = q?.confirmed72 == null ? (q ? "尚未到期" : "—") : q.confirmed72 ? "当时有效" : "无有效确认"
   return `<section class="card askPath ${tone}" data-path="${index}">
     <div class="askPathTop">${pick(id, index ? "B" : "A", names, p.arm)}<b>${quota}</b></div>
     <h2>${icon(symbol, 23)}${title}</h2>
