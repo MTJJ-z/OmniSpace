@@ -44,7 +44,10 @@ NIGHTS = (
     Night("下周二", 21, 0, False),
     Night("下周三", 20, 56, True, end_age=6),
     Night("下周四", 21, 0, True, end_age=2),
+    Night("对照夜", 21, 0, True, 30),
 )
+CONTROL_DAY = len(NIGHTS) - 1
+MODE_CHANGES = {"self": False, "requested_off": False, "reopen": True, "timer": False}
 
 # The published story only supplies the sequence on Friday. The exact offsets
 # for dialogue and synthetic sensor values are illustration, not claims about the source.
@@ -52,7 +55,7 @@ FRIDAY_ASK = 30
 FRIDAY_REPLY = 60
 FRIDAY_OFF = 90
 SUNDAY_NOTE = "睡前曾自行关闭，具体时刻不详。"
-STOPS = (0, 10, 60, 300, 600, 1200, 1800, 3600, SPAN)
+STOPS = (0, 10, 60, 300, 600, 1200, 1800, 2400, 3600, SPAN)
 FACTS = {
     "playing": (TV, "playing"),
     "living": (LIVING, "occupied"),
@@ -154,7 +157,10 @@ def trace(s, day, cut):
     else:
         event(0, "play", "电视开播，取暖" + ("仍开。" if night.heating else "已关闭。"))
     if night.off_after is not None:
-        event(night.off_after * 60, "self", "U 回到浴室，手动关闭取暖。")
+        event(night.off_after * 60, "self", "U 回到浴室，手动关闭取暖。", day == CONTROL_DAY)
+    if day == CONTROL_DAY:
+        event(2400, "reopen", "另一位家人重新开启取暖。", True)
+        event(3600, "timer", "设备按定时设置关闭取暖。", True)
     if day == 4:
         event(FRIDAY_ASK, "remind", "合成提示已送达，安静观察窗口到此结束。", True)
         event(FRIDAY_REPLY, "request", "U 说忘了关，感谢提醒并请求只关取暖。本次有效。", True)
@@ -228,8 +234,10 @@ def controls(s, day, cut):
     values = changes_until(s, day, cut)
     heat = NIGHTS[day].heating
     for e in trace(s, day, cut):
-        if e["kind"] in ("self", "requested_off", "untimed"):
+        if e["kind"] == "untimed":
             heat = False
+        elif e["kind"] in MODE_CHANGES:
+            heat = MODE_CHANGES[e["kind"]]
     return {
         "heating": "on" if heat else "off",
         "occupied": "off",
