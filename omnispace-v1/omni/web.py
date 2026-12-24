@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab
+from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab, order_archive
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -28,7 +28,13 @@ LIBRARY = {
     "THREE-LICENSE.txt",
 }
 PAGES = {"bedroom", "replay", "study", "lab"}
-ARCHIVES = {"air": lab, "bed": bed_archive, "cyd": cyd_archive, "signals": ambient}
+ARCHIVES = {
+    "air": lab,
+    "bed": bed_archive,
+    "cyd": cyd_archive,
+    "signals": ambient,
+    "order": order_archive,
+}
 ARCHIVE_PATHS = tuple("/api/lab/" + k + "/" for k in ARCHIVES)
 
 

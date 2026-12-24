@@ -211,6 +211,34 @@ class HttpTests(unittest.TestCase):
                 self.call("/api/asking/play", 400, body | update, sid)
         self.assertEqual(self.call("/api/record", sid=sid), record)
 
+    def test_order_exercise_no_commands_no_grading_data_leakage(self):
+        prefix = "/api/lab/order/"
+        self.call(prefix + "B001/0", 410)
+        sid = self.call("/api/new", 201, {})["session"]
+        before = self.call("/api/record", sid=sid)
+        info = self.call("/api/lab", sid=sid)["order"]
+        self.assertTrue(info["available"])
+        self.assertEqual(info["trials"], 120)
+        for key in ("cases", "commands", "seed"):
+            self.assertNotIn(key, info)
+        for path in ("B000/0", "B001/-1", "B003/4", "B121/1", "motion-echo-0/0", "meter-fresh-6/0"):
+            self.call(prefix + path, 400, sid=sid)
+        self.call(prefix + "B002/2", 404, {}, sid)
+        current = self.call(prefix + "motion-same-1/0", sid=sid)
+        task = current["task"]
+        self.assertNotIn("key", current)
+        prior = self.call(prefix + task + "/1", sid=sid)
+        self.assertEqual(current["readings"], prior["readings"])
+        self.assertNotIn("commands", prior)
+        self.assertNotIn("profile", prior)
+        after = self.call(prefix + task + "/2", sid=sid)
+        self.assertEqual(after["first"]["result"], "sample_conflict")
+        self.assertNotIn("follow", after)
+        self.assertEqual(
+            self.call(prefix + "unit-restored-5/3", sid=sid)["follow"]["result"], "duplicate"
+        )
+        self.assertEqual(self.call("/api/record", sid=sid), before)
+
     def test_bath_stream_never_runs_a_task(self):
         prefix = "/api/lab/signals/"
         self.call(prefix + "room/0", 410)
