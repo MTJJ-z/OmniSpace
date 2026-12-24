@@ -8,12 +8,14 @@ from dataclasses import replace
 
 import numpy as np
 
+from .asking import guard
 from .asking.branches import STATES, branch, derive
 from .asking.models import Logged, fit, fit_head
 from .asking.policy import ARMS, replay
 from .asking.population import (
     CONTEXT,
     DEV,
+    DEV_AUDIT,
     FOLLOW,
     FOLLOW_GATES,
     GATES,
@@ -22,6 +24,7 @@ from .asking.population import (
     REVIEW,
     SLOTS,
     TEST,
+    TEST_AUDIT,
     TRAIN,
     WINDOW,
     Design,
@@ -254,3 +257,44 @@ class Timing(unittest.TestCase):
         p.home[:] = -1
         p.member[:] = 1
         np.testing.assert_array_equal(replay(p, self.model).choice, all_members.choice)
+
+    def test_guard_sees_only_past_members_and_pre_question_context(self):
+        prior = []
+        for name in DEV_AUDIT + TEST_AUDIT:
+            spec = self.design.split(name)
+            later = self.design.split("dev_new" if name.startswith("dev_") else "test_new")
+            self.assertLess(spec.day + FOLLOW / 24, later.day)
+            p, a = generate(spec)
+            self.assertFalse(np.isin(p.home, prior).any())
+            prior.extend(p.home)
+            masked = np.arange(3) > p.randomized[:, None]
+            self.assertTrue((p.x[masked] == -1).all())
+            self.assertTrue((p.gate[masked] != 0).all())
+            r = guard.audit(p, a, self.model)
+            self.assertNotIn("uniform", r)
+            self.assertEqual(r["first"]["yield_difference"]["delta"], 0.0)
+            self.assertEqual({v["selected"] for v in r.values()}, {"first"})
+            poison = replace(p, x=p.x.astype(float))
+            poison.x[masked] = np.nan
+            self.assertEqual(guard.audit(poison, a, self.model), r)
+            with self.assertRaises(ValueError):
+                guard.audit(replace(p, gate=np.zeros_like(p.gate)), a, self.model)
+        self.assertEqual(guard.prior("dev_reversal", sudden=True), "dev_log_base")
+        self.assertEqual(guard.prior("test_reversal"), "test_log_reversal")
+        with self.assertRaises(ValueError):
+            guard.prior("test_null", sudden=True)
+
+    def test_clusters_and_randomized_propensity(self):
+        # Two households with perfectly correlated member-level differences.
+        ci = guard.paired(np.array([1.0, 1.0, -1.0, -1.0]), np.array([3, 3, 4, 4]))
+        self.assertEqual(ci["se"], 1)
+        self.assertEqual(ci["delta"], 0.0)
+        with self.assertRaises(ValueError):
+            guard.paired(np.array([1.0, -1.0]), np.array([3, 4]))
+        p, a = generate(self.design.split("dev_log_base"))
+        observed = Logged.join(p, a)
+        r = guard.audit(p, a, self.model)
+        first = p.randomized == 0
+        last = p.randomized == 2
+        difference = 3 * (observed.event[last].sum() - observed.event[first].sum()) / len(first)
+        self.assertAlmostEqual(r["last"]["yield_difference"]["delta"], difference)

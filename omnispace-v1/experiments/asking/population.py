@@ -56,7 +56,11 @@ GROUPS = ("time", "new", "open", "null", "reversal")
 DEV = tuple("dev_" + g for g in GROUPS)
 TEST = tuple("test_" + g for g in GROUPS)
 # Distinct streams prevent a later revision of one partition changing another.
-PARTS = TRAIN + DEV + TEST
+REGIMES = ("base", "null", "reversal")
+DEV_AUDIT = tuple("dev_log_" + g for g in REGIMES)
+TEST_AUDIT = tuple("test_log_" + g for g in REGIMES)
+AUDIT = DEV_AUDIT + TEST_AUDIT
+PARTS = TRAIN + DEV + TEST + AUDIT
 
 
 @dataclass(frozen=True)
@@ -70,6 +74,9 @@ class Design:
         index = PARTS.index(part)
         family = 0 if part == "fit" or part.endswith("_time") else index
         day = (14, 56, 84)[index] if part in TRAIN else 154 if part in DEV else 294
+        if part in AUDIT:
+            day = 112 if part in DEV_AUDIT else 252
+            return Population(part, self.seed, index, family, day, 128 if self.small else 1536)
         n = (256, 128, 128, 96) if self.small else (2560, 1024, 768, 768)
         size = n[0] if family == 0 else n[index] if part in TRAIN else n[-1]
         return Population(part, self.seed, index, family, day, size)
@@ -326,9 +333,15 @@ def generate(spec):
     ] = -1
     fields_by_slot = np.stack(outcomes, axis=-1)
     retained = gate == 0
-    if spec.part in TRAIN:
+    if spec.part in TRAIN + AUDIT:
         # Policy fitting can use only one randomized, logged response per member.
         retained &= randomized[:, None] == np.arange(3)
+    if spec.part in AUDIT:
+        # No post-contact behavior is available to the retrospective policy check.
+        stop = np.arange(3) > randomized[:, None]
+        gate[stop] = GATES.index("no_app")
+        for j, current in enumerate(contexts):
+            current[stop[:, j]] = -1
     fields_by_slot[:, ~retained] = -1
     panel = Panel(
         home,
