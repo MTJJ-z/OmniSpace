@@ -156,6 +156,8 @@ class HttpTests(unittest.TestCase):
     def test_download_uses_server_cursor_and_rejects_stale_exports(self):
         sid = self.call("/api/new", 201, {})["session"]
         req = {"screen": "replay", "revision": 0}
+        self.call("/api/revision", 410)
+        self.assertEqual(self.call("/api/revision", sid=sid), {"revision": 0})
         self.call("/api/export", 410, req)
         base = self.call("/api/export", 200, req, sid)
         self.assertEqual(set(base["state"]), {"replay"})
@@ -184,12 +186,14 @@ class HttpTests(unittest.TestCase):
         self.call(
             "/api/action", 200, req | dict(action="focus", revision=1, payload={"member": "V"}), sid
         )
+        self.assertEqual(self.call("/api/revision", sid=sid), {"revision": 2})
         self.call("/api/export", 409, req | {"revision": 1}, sid)
         other = self.call("/api/export", 200, req | {"revision": 2}, sid)
         self.assertNotIn("remind10", json.dumps(other))
         self.assertEqual(other["state"]["replay"]["member"], "V")
         self.call("/api/action", 200, req | dict(action="wipe", revision=2, payload={}), sid)
         self.call("/api/export", 410, req | {"revision": 2}, sid)
+        self.call("/api/revision", 410, sid=sid)
 
     def test_isolated_state_and_path_allowlist(self):
         sid = self.call("/api/new", 201, {})["session"]

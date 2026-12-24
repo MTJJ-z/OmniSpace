@@ -191,6 +191,11 @@ class Handler(BaseHTTPRequestHandler):
                 if len(parts) != 5 or parts[4] not in {str(i) for i in range(len(casebook.CUTS))}:
                     raise ValueError("回放位置无效")
                 return self.reply(200, casebook.inspect(parts[3], int(parts[4])))
+            if path == "/api/revision":
+                # A delayed download may have left the server before the
+                # selected member changed. Recheck without re-reading content.
+                _, revision = db.research(self.key())
+                return self.reply(200, {"revision": revision})
             if path == "/api/record":
                 return self.reply(200, db.export(self.key(), screen="bedroom"), download=True)
             if path.startswith("/api/") and path[5:] in PAGES:
