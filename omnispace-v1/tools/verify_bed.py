@@ -106,6 +106,8 @@ def verify(raw):
         review = issued[0]
         assert 0 < review["binding_since"] <= case["started"] <= review["at"] < case["grant"]["expires"]
         assert set(review["order"]) == set(g.ORDERED)
+        assert set(review["types"]) == set(g.SENSOR_TYPES)
+        assert all(x is True for x in review["types"].values())
         for channel, value in ((g.TEMP, "22"), (g.PIR, "off"), (g.AC, "off")):
             reading = review["readings"][channel]
             t = reading["sampled"]

@@ -77,6 +77,7 @@ def check(ha, bed, trial):
         identity_changed=answer["identity_changed"],
         targets=answer["units"],
         order=answer["order"],
+        types=answer["types"],
         readings={k: answer["readings"][k] for k in g.ORDERED},
         count=len(bed.commands) - trial.offset,
     )

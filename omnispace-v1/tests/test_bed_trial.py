@@ -16,7 +16,15 @@ def reading(key, value, **fields):
         state=value,
         device=g.TAGS[key],
         verified=True,
-        attributes=dict(sampled=100, reported=101, cause="B001") | fields,
+        native_class={g.TEMP: "temperature", g.PIR: "occupancy"}.get(key),
+        class_override=None,
+        attributes=dict(
+            sampled=100,
+            reported=101,
+            cause="B001",
+            device_class={g.TEMP: "temperature", g.PIR: "occupancy"}.get(key),
+        )
+        | fields,
     )
 
 
@@ -120,6 +128,40 @@ class Gate(unittest.TestCase):
                 tracker = g.SampleOrder()
                 tracker.observe(key, row["attributes"], 101)
                 self.assertEqual(tracker.inspect(key, row)["status"], "inconsistent")
+
+    def test_reject_wrong_effective_or_native_signal_even_with_confirmed_plan(self):
+        for key, invalid in ((g.PIR, "motion"), (g.TEMP, "humidity")):
+            for source, field, value in (
+                ("attributes", "device_class", invalid),
+                ("attributes", "device_class", None),
+                ("attributes", "state_class", "total_increasing"),
+                ("entry", "native_class", invalid),
+                ("entry", "native_class", None),
+                ("entry", "class_override", invalid),
+            ):
+                with self.subTest(key=key, field=field, value=value):
+                    scene = deepcopy(self.scene)
+                    row = scene["values"][key]
+                    target = row["attributes"] if source == "attributes" else row
+                    target[field] = value
+                    self.assertEqual(
+                        g.decide(self.grant, self.plan, "test", scene, 110), "signal_type_changed"
+                    )
+        self.values[g.PIR]["class_override"] = "occupancy"
+        self.values[g.TEMP]["attributes"]["state_class"] = "measurement"
+        self.assertEqual(self.result(), "accepted")
+
+    def test_cumulative_or_wrong_quantity_is_not_independent_temperature(self):
+        sensor = self.values[g.TEMP]
+        sensor["state"] = "26"
+        sensor["attributes"]["state_class"] = "total"
+        self.assertIsNone(self.observe()["reached"])
+        sensor["attributes"]["state_class"] = None
+        sensor["native_class"] = "humidity"
+        self.assertIsNone(self.observe()["temperature"])
+        sensor["native_class"] = "temperature"
+        sensor["attributes"].pop("device_class")
+        self.assertIsNone(self.observe()["temperature"])
 
     def test_only_new_acquisitions_after_registration_epoch(self):
         self.order.rebind(106)

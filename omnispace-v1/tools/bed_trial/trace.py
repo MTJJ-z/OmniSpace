@@ -70,7 +70,11 @@ def classify(states, ids, task, sent, now):
                 "manual": a["cause"] == "manual",
             }
             status["matched"] = ac["state"] == "heat" and target == 26 and a["cause"] == task
-    if observed(g.TEMP) and states[g.TEMP]["attributes"].get("unit_of_measurement") == "°C":
+    if (
+        observed(g.TEMP)
+        and g.matches_sensor(g.TEMP, states[g.TEMP])
+        and states[g.TEMP]["attributes"].get("unit_of_measurement") == "°C"
+    ):
         try:
             t = float(states[g.TEMP]["state"])
         except (TypeError, ValueError, OverflowError):

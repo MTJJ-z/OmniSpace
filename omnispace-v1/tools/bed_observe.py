@@ -23,16 +23,17 @@ META = (
     "assumed_state",
     "restored",
     "unit_of_measurement",
+    "device_class",
+    "state_class",
 )
 
 
 def read_states(ha, bed):
-    entries = {
-        i["entity_id"]: i for i in ha.call("config/entity_registry/list") if i["entity_id"] in g.TAGS
-    }
     states = {}
     for name, row in bed.states(ha).items():
-        e = entries[name]
+        if name not in g.TAGS:
+            continue
+        e = ha.call("config/entity_registry/get", entity_id=name)
         attrs = {k: v for k, v in row["attributes"].items() if k in META}
         attrs["reported"] = datetime.fromisoformat(row["last_updated"]).timestamp()
         verified = (
@@ -44,6 +45,8 @@ def read_states(ha, bed):
             state=row["state"],
             device=e["device_id"],
             verified=verified,
+            native_class=e.get("original_device_class"),
+            class_override=e.get("device_class"),
             registry=[name.split(".")[0], e["platform"], e["unique_id"]],
             attributes=attrs,
         )
@@ -92,6 +95,9 @@ def arm(ha, bed, case, mode, *, room=MASTER, member="U"):
         value = row["state"] if b.attribute == "state" else attrs.get(b.attribute)
         unit = attrs.get("unit_of_measurement") if b.entity == g.TEMP else b.unit
         observed = attrs.get("sampled")
+        quality = "assumed" if attrs.get("assumed_state") or attrs.get("restored") else "valid"
+        if b.entity in g.SENSOR_TYPES and not g.matches_sensor(b.entity, row):
+            quality = "invalid"
         samples.append(
             Sample(
                 f"{b.uid}/{attrs.get('serial')}/{b.attribute}",
@@ -105,7 +111,7 @@ def arm(ha, bed, case, mode, *, room=MASTER, member="U"):
                 read_at,
                 observed,
                 unit,
-                quality="assumed" if attrs.get("assumed_state") or attrs.get("restored") else "valid",
+                quality=quality,
                 attribute=b.attribute,
                 baseline=True,
             )

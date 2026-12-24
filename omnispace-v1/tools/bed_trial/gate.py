@@ -23,6 +23,20 @@ MODES = ("auto", "confirm", "observe", "ir")
 
 # Only these three instruments can establish the conditions for heating.
 ORDERED = (TEMP, PIR, AC)
+SENSOR_TYPES = {TEMP: "temperature", PIR: "occupancy"}
+
+
+def matches_sensor(key, row):
+    """A door, a motion detector and an occupancy sensor can all report off."""
+    attrs = row.get("attributes") or {}
+    expected = SENSOR_TYPES[key]
+    return (
+        row.get("native_class") == expected
+        and row.get("class_override") in (None, expected)
+        and attrs.get("device_class") == expected
+        and attrs.get("state_class") in ((None, "measurement") if key == TEMP else (None,))
+        and (key != PIR or attrs.get("unit_of_measurement") is None)
+    )
 
 
 def _number(v):
@@ -180,6 +194,8 @@ def decide(grant, plan, nonce, scene, now):
     values = scene["values"]
     if not trusted_state(values.get(TEMP), now):
         return "temperature_unknown"
+    if not matches_sensor(TEMP, values[TEMP]):
+        return "signal_type_changed"
     if values[TEMP]["attributes"].get("unit_of_measurement") != "°C":
         return "temperature_unknown"
     try:
@@ -190,6 +206,8 @@ def decide(grant, plan, nonce, scene, now):
         return "not_cold"
     if not trusted_state(values.get(PIR), now) or values[PIR]["state"] != "off":
         return "not_empty"
+    if not matches_sensor(PIR, values[PIR]):
+        return "signal_type_changed"
     if not trusted_state(values.get(AC), now) or values[AC]["state"] != "off":
         return "unit_not_off"
     attr = values[AC]["attributes"]

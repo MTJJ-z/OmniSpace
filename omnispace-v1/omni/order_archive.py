@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data/order.json"
-DIGEST = "6353fd53ddc14d790a79150bfc7139f94f0670df3059f6e7ba5cb6f9fc25565e"
+DIGEST = "3553af48a01c1968d645edfe98e5fe7244915457805f20a95818b04b22de810f"
 TAGS = {
     "sensor.omni_bed_meter": "meter",
     "binary_sensor.omni_bed_motion": "motion",

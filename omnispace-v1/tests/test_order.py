@@ -92,6 +92,7 @@ class TrialEvidence(unittest.TestCase):
     def test_wire_oracle(self):
         self.reject(("commands",), 0)
         self.tamper("same", "first.result", "sent")
+        self.reject(("cases", 0, "first", "types", "sensor.omni_bed_meter"), 1)
         self.tamper("before", "follow.count", 1)
         self.tamper("late", "commands", self.trial("echo")["commands"])
         self.tamper("restored", "follow.result", "sent")

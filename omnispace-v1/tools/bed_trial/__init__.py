@@ -131,6 +131,8 @@ async def async_setup(hass, config):
             if state:
                 values[key] = dict(
                     state=state.state,
+                    native_class=entry.original_device_class,
+                    class_override=entry.device_class,
                     attributes=dict(state.attributes) | {"reported": state.last_updated.timestamp()},
                 )
         if len(set(ids.values())) != len(g.REQUIRED):
@@ -236,6 +238,7 @@ async def async_setup(hass, config):
                 identity_changed=scene["model_changed"],
                 live_binding=scene["epoch"],
                 order=scene["order"],
+                types={k: g.matches_sensor(k, scene["values"].get(k, {})) for k in g.SENSOR_TYPES},
                 binding_since=order.since,
                 units=scene["targets"],
                 readings={
@@ -250,6 +253,7 @@ async def async_setup(hass, config):
                         "binding_changed",
                         "ambiguous_target",
                         "temperature_unknown",
+                        "signal_type_changed",
                         "not_cold",
                         "not_empty",
                         "unit_not_off",

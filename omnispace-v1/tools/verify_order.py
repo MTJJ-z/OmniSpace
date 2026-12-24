@@ -111,7 +111,7 @@ def check_review(r, row, repeated):
             "moved": "previous_binding",
         }.get(p, "current")
     )
-    keys(r, "result at verified version since identity_changed targets order readings count")
+    keys(r, "result at verified version since identity_changed targets order readings count types")
     exact(
         r,
         result="duplicate" if repeated and sends else expected,
@@ -120,6 +120,8 @@ def check_review(r, row, repeated):
         identity_changed=False,
         targets=[g.AC],
     )
+    assert set(r["types"]) == set(g.SENSOR_TYPES)
+    assert all(v is True for v in r["types"].values())
     assert stamp(r["since"]) <= row["armed"]
     assert row["confirmed"] <= stamp(r["at"]) <= stamp(r["verified"]) < row["expires"]
     assert set(r["order"]) == set(r["readings"]) == set(g.ORDERED)
