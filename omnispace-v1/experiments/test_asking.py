@@ -8,7 +8,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from .asking import guard
+from .asking import guard, measure, summary
 from .asking.branches import STATES, branch, derive
 from .asking.models import Logged, fit, fit_head
 from .asking.policy import ARMS, replay
@@ -298,3 +298,86 @@ class Timing(unittest.TestCase):
         last = p.randomized == 2
         difference = 3 * (observed.event[last].sum() - observed.event[first].sum()) / len(first)
         self.assertAlmostEqual(r["last"]["yield_difference"]["delta"], difference)
+
+
+class Measures(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = []
+        for seed in (1109, 1259):
+            d = Design(seed, True)
+
+            def fetch(part, design=d):
+                return generate(design.split(part))
+
+            m = fit(Logged.join(*fetch("fit")), Logged.join(*fetch("cal")), fetch("wait")[0], seed)
+            p, y = fetch("dev_new")
+            plan = replay(p, m)
+            r, c = measure.evaluate(p, y, plan, m)
+            cls.rows.append((r, c, {}))
+            cls.model, cls.p, cls.answers, cls.plans = m, p, y, plan
+        cls.report = summary.summarize("dev_new", cls.rows)
+
+    def test_denominators_and_authority(self):
+        arms = self.report["arms"]
+        for name, r in arms.items():
+            n = r["counts"]
+            self.assertEqual(sum(r["disposition"].values()), n["attempts"])
+            self.assertEqual(sum(r["slots"].values()), n["attempts"])
+            self.assertEqual(n["attempts"], 0 if name == "observe" else n["members"])
+            self.assertEqual(n["contact_rated"] + n["unrated"], n["delivered"])
+            self.assertLessEqual(n["complaints"], n["contact_rated"])
+            self.assertEqual(n["unsafe_shadow"] + n["device_writes"] + n["sent"], 0)
+            self.assertEqual(r["views"]["history"], arms["observe"]["views"]["history"])
+            for v in measure.VIEWS:
+                self.assertEqual(
+                    r["views"][v]["goal"]["n"], arms["first"]["views"]["linear"]["goal"]["n"]
+                )
+        self.assertIsNone(arms["observe"]["rates"]["usable"])
+        self.assertEqual(arms["observe"]["counts"]["shadow"], 0)
+        self.assertEqual(arms["observe"]["views"]["history"], arms["observe"]["views"]["memory"])
+
+    def test_common_ratings_are_not_evidence_before_contact(self):
+        a = replace(self.answers, ratings=np.full_like(self.answers.ratings, -1))
+        report, cube = measure.evaluate(self.p, a, self.plans, self.model)
+        for r in report["arms"].values():
+            self.assertIsNone(r["views"]["trees"]["delay10"]["loss"])
+        # Whether a shadow was recorded is independent of its subsequent survey.
+        k = measure.ENDPOINTS.index("shadow")
+        np.testing.assert_array_equal(cube[:, :, k], self.rows[-1][1][:, :, k])
+        p = replace(self.p, home=self.p.home[::-1].copy())
+        p.home[0] = p.home[2]
+        with self.assertRaises(ValueError):
+            measure.evaluate(p, a, self.plans, self.model)
+
+    def test_calibration_pooling_and_omissions(self):
+        def score(truth, prob):
+            return measure.scored(np.array(truth), np.array(prob), detailed=True)
+
+        a = score([0, 1, -1], [0.1, 0.6, 0.99])
+        b = score([1, 1, 0], [0.1, 0.4, 0.8])
+        all_rows = score([0, 1, -1, 1, 1, 0], [0.1, 0.6, 0.99, 0.1, 0.4, 0.8])
+        r = summary.pooled([a, b])
+        for k in ("n", "missing", "brier", "ece", "fp", "fn", "decided", "correct"):
+            self.assertAlmostEqual(r[k], all_rows[k])
+        self.assertEqual(r["fp"], 1)
+        self.assertEqual(r["fn"], 2)
+
+    def test_selection_requires_validation_groups_preserves_baseline(self):
+        with self.assertRaises(ValueError):
+            summary.select({"dev_new": self.report, "test_time": self.report})
+        pick = summary.select({"dev_time": self.report, "dev_new": self.report})
+        self.assertEqual(pick["ranking"]["first"]["rejected"], [])
+        self.assertNotIn("uniform", pick["ranking"])
+        self.assertIn(pick["winner"], ARMS)
+        self.assertEqual(pick["ranking"][pick["winner"]]["rejected"], [])
+
+    def test_paired_differences_keep_two_members_together(self):
+        cube = np.zeros((10, len(ARMS), len(measure.ENDPOINTS)), bool)
+        k = measure.ENDPOINTS.index("confirmed")
+        cube[::2, ARMS.index("last"), k] = True
+        cube[1::2, ARMS.index("first"), k] = True
+        delta = summary.paired_delta([cube, cube], ["last"] * 2, ["first"] * 2, "confirmed")
+        self.assertEqual(delta["delta"], 0.0)
+        self.assertEqual(delta["household_95"], [0.0, 0.0])
+        self.assertEqual(delta["seed_t_95"], [0.0, 0.0])
