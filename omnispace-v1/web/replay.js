@@ -372,6 +372,8 @@ function showMemory(s, withQuestion = false) {
  }</div>
  ${field("七天询问预算", `id="questionLimit" ${who === "unknown" ? "disabled" : ""}`, options({ 0: "不主动询问", 1: "每人一次" }, m.budget))}
  ${row("剩余次数", m.remaining)}
+ ${m.budget_from != null ? row("预算生效", new Date((m.budget_from + 8 * 3600) * 1000).toISOString().slice(5, 10) + " " + time(m.budget_from)) : ""}
+ <button class="link" data-global="export">${icon("download", 16)}核对并导出回放</button>
  ${m.questions.map((v) => row(v.id + " · " + time(v.at, false), v.answered ? "已回答" : v.open ? "未回复，可补答" : "已失效")).join("")}
  ${permissions}
  ${who !== "unknown" ? '<button class="danger" data-detail="forget">清除本人的记忆与判断</button>' : ""}`,

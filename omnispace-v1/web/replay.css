@@ -1336,3 +1336,56 @@ button.checkLink:hover {
     font-size: 11px;
   }
 }
+
+.fileScope {
+  display: grid;
+  gap: 5px;
+  background: var(--mint);
+  padding: 16px 18px;
+  border-radius: 14px;
+  margin-bottom: 13px;
+}
+.fileScope b {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fileScope strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.fileScope span,
+.fileReview small {
+  color: #456259;
+  font-size: 13px;
+}
+.fileReview small {
+  display: block;
+  line-height: 1.65;
+  margin-top: 10px;
+}
+.fileReview .evalRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+.fileReview .evalRow b {
+  margin-left: auto;
+  text-align: right;
+}
+.fileReview pre {
+  max-height: 42vh;
+  overflow: auto;
+}
+@media (max-width: 380px) {
+  .fileScope {
+    padding: 12px;
+  }
+  .fileScope strong {
+    font-size: 18px;
+  }
+}

@@ -112,7 +112,7 @@ export async function request(path, data, renew = true) {
     return request(path, null, false)
   }
   const obj = await res.json()
-  if (!res.ok) throw Error(obj.error || "本地服务不可用")
+  if (!res.ok) throw Object.assign(Error(obj.error || "本地服务不可用"), { status: res.status })
   if (path === "action" && obj.removed) {
     localKey = null
     try {
@@ -121,11 +121,10 @@ export async function request(path, data, renew = true) {
   }
   return obj
 }
-export async function download() {
-  const obj = await request("record")
+export function download(obj, name) {
   const a = document.createElement("a")
   a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }))
-  a.download = "OmniSpace-" + new Date().toISOString().slice(0, 10) + ".json"
+  a.download = "OmniSpace-" + name + "-" + new Date().toISOString().slice(0, 10) + ".json"
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)
 }
