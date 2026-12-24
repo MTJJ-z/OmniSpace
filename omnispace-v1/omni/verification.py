@@ -21,6 +21,7 @@ POINTS = {
 TARGETS = TYPICAL + FUTURE
 BREAKS = {
     "remind": "intervention",
+    "ask": "intervention",
     "edit": "fork",
     "replace": "binding",
     "untimed": "untimed",
@@ -50,9 +51,9 @@ def _visible(s, row):
 
 
 def _breaks(s, day, cut, events):
-    stops = [(e["time"], BREAKS[e["kind"]]) for e in events if e["kind"] in BREAKS]
+    stops = [(e["time"], e["kind"]) for e in events if e["kind"] in BREAKS]
     stops.extend(
-        (choice["offset"], "intervention")
+        (choice["offset"], "ask")
         for choice in s["choices"]
         if choice["day"] == day
         and choice["offset"] <= cut
@@ -60,7 +61,10 @@ def _breaks(s, day, cut, events):
         and choice["version"] == s["version"]
         and choice["action"] == "ask"
     )
-    return min(stops, default=(week.SPAN + 1, None))
+    if not stops:
+        return None
+    at, kind = min(stops)
+    return Outcome(BREAKS[kind], at, source=kind)
 
 
 def _heating(day, when, snap):
@@ -106,12 +110,12 @@ def _integrate(day, anchor, end, events, snap):
     return verified(reopened, end, "cycle"), verified(used / 60, end, "cycle")
 
 
-def _manual(s, day, anchor, cut, stop, reason, events, snap):
+def _manual(s, day, anchor, cut, stop, events, snap):
     if s["member"] != "U":
         return (Outcome("actor"),) * 2
     for e in events:
         t, kind = e["time"], e["kind"]
-        if not anchor < t < stop or kind not in ("self", "timer"):
+        if t <= anchor or (stop and t >= stop.time) or kind not in ("self", "timer"):
             continue
         if _heating(day, t, snap) is not False:
             return (Outcome("invalid", t),) * 2
@@ -121,8 +125,8 @@ def _manual(s, day, anchor, cut, stop, reason, events, snap):
             return verified(False, t, kind), Outcome("timer", t)
         dt = t - anchor
         return verified(dt <= 1800, t, kind), verified(dt / 60, t, kind)
-    if reason:
-        return (Outcome(reason, stop),) * 2
+    if stop:
+        return (stop,) * 2
     if cut == week.SPAN:
         return (Outcome("unconfirmed", cut),) * 2
     # Passing 30 minutes alone cannot label a personal negative. Wait for
@@ -138,11 +142,11 @@ def _manual(s, day, anchor, cut, stop, reason, events, snap):
 def _outcomes(s, day, anchor, snap):
     cut = week.at_day(s, day)
     events = week.trace(s, day, cut)
-    stop, reason = _breaks(s, day, cut, events)
+    stop = _breaks(s, day, cut, events)
 
     def unavailable(due):
-        if stop <= due and reason:
-            return Outcome(reason, stop)
+        if stop and stop.time <= due:
+            return stop
         if due > week.SPAN:
             return Outcome("short")
         if cut < due:
@@ -158,9 +162,7 @@ def _outcomes(s, day, anchor, snap):
     results["reopen2h"], results["duration2h"] = (
         (blocked, blocked) if blocked else _integrate(day, anchor, anchor + week.SPAN, events, snap)
     )
-    results["self30m"], results["self_minutes"] = _manual(
-        s, day, anchor, cut, stop, reason, events, snap
-    )
+    results["self30m"], results["self_minutes"] = _manual(s, day, anchor, cut, stop, events, snap)
     return results
 
 

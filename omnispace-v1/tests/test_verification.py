@@ -99,9 +99,11 @@ class Verification(unittest.TestCase):
             for name in ("play5m", "self30m", "self_minutes", "on2h"):
                 self.assertEqual(checks[name]["status"], "intervention")
                 self.assertEqual(checks[name]["offset"], 30)
+                self.assertEqual(checks[name]["source"], "remind")
         self.save(day=week.ASK_DAY)
         self.do("ask")
         self.assertEqual(self.checks(0)["on10s"]["status"], "intervention")
+        self.assertEqual(self.checks(0)["on10s"]["source"], "ask")
         self.go(0, week.REPLY_DAY)
         self.do("answer", id="Q1", value="remind10", save=True)
         self.save(day=week.CHECK_DAY)
