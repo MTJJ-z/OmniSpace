@@ -991,8 +991,7 @@ summary {
   gap: 12px;
 }
 .formGrid label,
-.sheetContent form label:not(.boxRow),
-.objectSearch {
+.sheetContent form label:not(.boxRow) {
   display: grid;
   gap: 5px;
   min-width: 0;
@@ -1030,17 +1029,6 @@ summary {
 .miniNav [aria-pressed="true"] {
   background: var(--green);
   color: #fff;
-}
-.objects .row {
-  border-bottom: 1px solid var(--line);
-  padding: 7px 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.node {
-  color: var(--green);
-  font-size: 13px;
-  padding: 6px 10px;
 }
 pre,
 code {

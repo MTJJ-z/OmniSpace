@@ -70,6 +70,11 @@ export function sheet(title, markup) {
 }
 export const close = () => $("#sheet").close()
 let messageTimer
+export function dismissToast() {
+  clearTimeout(messageTimer)
+  $("#toast").hidden = true
+  $("#toast").textContent = ""
+}
 export function toast(text) {
   const el = $("#toast")
   const host = $("#sheet").open ? $("#sheet") : document.body
@@ -77,9 +82,7 @@ export function toast(text) {
   el.textContent = text
   el.hidden = false
   clearTimeout(messageTimer)
-  messageTimer = setTimeout(() => {
-    el.hidden = true
-  }, 3400)
+  messageTimer = setTimeout(dismissToast, 3400)
 }
 let localKey
 const box = "omnispace:lab:v1"

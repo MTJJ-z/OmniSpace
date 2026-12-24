@@ -14,6 +14,8 @@ python start.py
 
 卧室播放期间时钟由后端推进，关闭视图也会运行到任务结束。暂停时钟可逐步推进。演示会话索引保存在本浏览器，SQLite 数据在 `.local`。可用「数据与边界」清除当前会话。连续 48 小时没有操作的会话会过期，轮询不会延长保留时间。重启服务会中断旧任务。收集的均为虚拟数据。应用只保存最近 12 次历史任务和当前任务。
 
+在卧室和回放页点「空间对象」，用「客厅茶几」查找无设备绑定的家具，用 HA 地址或注册 ID 查找探头。观测页显示房间或用电对象的综合判断，展开可核对各来源的原始值和时间。关系与绑定页使用同一时刻的快照，刷新后才读取新状态。在回放第 600 秒模拟换机，对比第 599 秒和第 600 秒的浴霸注册身份与取暖读数。
+
 ## 七晚回放与模型实测
 
 打开 [七晚回放](http://127.0.0.1:3000/#replay)。拖动时间，或按前后按钮逐点查看。点「改变现场」可制造缺测、读数冲突、有人用水或接管。修改后的本晚不再接续故事里的关停。可用「还原本段修改」撤掉本晚当前绑定下的编辑。模拟换机从当前时刻生效，回看之前的时刻仍能查到旧设备。新绑定的当晚取暖、换气和干燥均待回报，取暖分路须重新核实。重置回放才会清除换机记录。
@@ -33,6 +35,9 @@ python start.py
 ```sh
 python -m omni.inspect_world room:master
 python -m omni.inspect_world furniture:living-table
+python -m omni.inspect_world --scene bedroom room:master
+python -m omni.inspect_world --scene replay --offset 599 --replaced-at 600
+python -m omni.inspect_world --scene replay --offset 600 --replaced-at 600
 python -m unittest discover -s tests -v
 python tools/browser.py --out runs/browser
 python tools/race_browser.py --out runs/fast-click
@@ -40,6 +45,7 @@ python tools/clock_browser.py --out runs/clock-browser
 python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser
 python tools/binding_browser.py --out runs/binding-browser
+python tools/objects_browser.py --out runs/objects-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
 python tools/cyd_browser.py --out runs/cyd-browser

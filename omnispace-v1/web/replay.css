@@ -899,9 +899,6 @@ button.historyNight:hover {
   .dialogBtns {
     margin-bottom: 0;
   }
-  .watchRoot .title h1 {
-    padding-right: 110px;
-  }
 }
 @media (max-width: 520px) {
   .bar nav {
@@ -921,11 +918,6 @@ button.historyNight:hover {
   }
   .watchRoot .title h1 {
     font-size: 22px;
-    padding-right: 94px;
-  }
-  .watchRoot .title > button.outline {
-    padding: 6px 9px;
-    font-size: 11px;
   }
   .dateTabs {
     gap: 1px;

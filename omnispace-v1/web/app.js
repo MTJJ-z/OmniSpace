@@ -1,4 +1,5 @@
-import { $, $$, icon, esc, sheet, close, toast, download, request, jsonBlock } from "./common.js"
+import { $, $$, icon, esc, sheet, close, toast, download, request } from "./common.js"
+import { openObjects } from "./object-panel.js"
 import { mount as bedroom, timeline } from "./bedroom.js"
 
 import { mount as replay } from "./replay.js"
@@ -123,40 +124,8 @@ async function writeAction(action, payload) {
   }
 }
 
-async function objects(id = "room:master") {
-  const graph = await request(screen === "replay" ? "watch-graph" : "graph")
-  const node = (k) => graph.nodes.find((r) => r.id === k)
-  const current = node(id)
-  if (!current) return toast("本次视图中没有该对象")
-  const btn = (n) =>
-    `<button class="node" data-room-id="${esc(n.id)}">${esc(n.name)} ${icon("right", 14)}</button>`
-  const links = graph.edges.filter((e) => e.source === id || e.target === id)
-  const labels = { in: "位于", on: "放在", connected: "连通", adjacent: "相邻", measures: "观测" }
-  const kinds = {
-    home: "住宅",
-    floor: "楼层",
-    room: "房间",
-    item: "家具",
-    ha_device: "设备",
-    window: "窗",
-    door: "门",
-    wall: "墙体",
-  }
-  const bindings = graph.bindings.filter((b) => b.node === id || b.target === id)
-  sheet(
-    "空间对象",
-    `<label class="objectSearch">查找对象<select id="objects">${graph.nodes.map((n) => `<option value="${esc(n.id)}" ${n.id === id ? "selected" : ""}>${esc(kinds[n.kind] || n.kind)} · ${esc(n.name)}</option>`).join("")}</select></label>
- <h3>${esc(current.name)}</h3><code>${esc(id)}</code>
- <p class="note">${esc(kinds[current.kind] || current.kind)} · 拓扑 v${graph.version} · ${bindings.length ? "已绑定观测或能力" : "无观测绑定"}</p>
- <h3>空间关系</h3>
- <div class="objects">${links.map((e) => `<div class="row"><span>${e.source === id ? esc(labels[e.relation] || e.relation) : esc({ in: "包含", on: "承载", measures: "观测来自" }[e.relation] || labels[e.relation] || e.relation)}</span>${btn(node(e.source === id ? e.target : e.source))}</div>`).join("") || "暂无明确关系"}</div>
- ${bindings.length ? `<h3>能力与来源</h3>${jsonBlock(bindings)}` : ""}
- <h3>其他房间</h3><div class="gridBtns">${graph.nodes
-   .filter((n) => n.kind === "room")
-   .map(btn)
-   .join("")}</div>`,
-  )
-}
+const objects = (id) => openObjects(screen, id, pending)
+
 async function history(id) {
   const record = await request("record")
   const r = record.state.bedroom
@@ -207,7 +176,7 @@ document.addEventListener("click", (ev) => {
 })
 document.addEventListener("change", (ev) => {
   const el = ev.target
-  Promise.resolve(el.id === "objects" ? objects(el.value) : app?.change?.(el)).catch(display)
+  Promise.resolve(app?.change?.(el)).catch(display)
 })
 document.addEventListener("submit", (ev) => {
   ev.preventDefault()

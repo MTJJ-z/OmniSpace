@@ -1,4 +1,4 @@
-import { $, icon, esc, tool, sheet, close, toast, request, time, jsonBlock } from "./common.js"
+import { $, icon, esc, tool, sheet, close, toast, dismissToast, request, time, jsonBlock } from "./common.js"
 import { pairScene } from "./watchscene.js"
 import { edges, metric, names, prob, row, options, jump, tasks, whyStatus } from "./learning.js"
 import * as log from "./casebook.js"
@@ -56,7 +56,8 @@ const nav = (day, t, text, extra = "") =>
 
 function shell() {
   return `<div class="title"><div><h1>七晚观影回放</h1><p>开播时浴室还在取暖。家人是忘了关，还是有意留着？</p></div>
- <button data-caseid="helpful" data-cut="0" class="outline">${icon("history", 17)}H-07 证据</button></div>
+ <div class="objTools"><button class="outline" data-global="objects" title="空间对象" aria-label="空间对象">${icon("graph", 17)}<span>空间对象</span></button>
+ <button data-caseid="helpful" data-cut="0" class="outline">${icon("history", 17)}H-07 证据</button></div></div>
  <div class="watchBar" id="watchBar"></div>
  <div class="split watchGrid">
  <section class="card watchCard">
@@ -487,6 +488,7 @@ export async function mount(root, initial, send) {
   }
   function display(state) {
     if (disposed) return
+    if (s.clock.at !== state.clock.at || s.clock.member !== state.clock.member) dismissToast()
     s = state
     if (!s.branches.includes(branch)) branch = "quiet"
     scene.update(s)
@@ -522,6 +524,7 @@ export async function mount(root, initial, send) {
     "input",
     () => {
       stop()
+      dismissToast()
       showTime(+slider.value)
     },
     { signal: abort.signal },
@@ -703,6 +706,7 @@ export async function mount(root, initial, send) {
     submit,
     dispose() {
       disposed = true
+      dismissToast()
       stop()
       scene.dispose()
       log.stop()

@@ -1,0 +1,338 @@
+.objTools,
+.objSnapshot,
+.objTitle,
+.objPair,
+.objPair > span,
+.objOrigin,
+.objSample > div:first-child,
+.objLinks > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.objTools {
+  flex: none;
+}
+.objSnapshot,
+.objLinks > div,
+.objSample > div:first-child,
+.objPair {
+  justify-content: space-between;
+}
+[data-object-view] {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.objSnapshot {
+  font-size: 13px;
+  color: var(--muted);
+  margin: -6px 0 10px;
+}
+.objSnapshot button {
+  min-height: 36px;
+  flex-shrink: 0;
+}
+.objChooser {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10px;
+  font-size: 13px;
+}
+.objChooser label {
+  min-width: 0;
+  color: var(--muted);
+}
+.objChooser input,
+.objChooser select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.objChooser input::placeholder {
+  color: #647970;
+}
+.objResults {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.objMatches,
+.objRooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 6px;
+}
+.objMatches:empty {
+  display: none;
+}
+.objRooms .objLink,
+.objMatches .objLink {
+  justify-content: space-between;
+}
+.objBack:has(button) {
+  margin-top: 10px;
+  margin-bottom: -10px;
+}
+.objTitle {
+  margin: 22px 0 9px;
+  gap: 11px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.objTitle > i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--mint);
+  border-radius: 14px;
+  color: var(--green);
+  flex: none;
+  font-style: normal;
+}
+.objTitle .objLink {
+  margin-left: auto;
+  max-width: 44%;
+  background: transparent;
+}
+.objTitle .objLink:hover {
+  background: var(--mint);
+}
+.sheetContent .objTitle h3 {
+  font-size: 19px;
+  color: var(--ink);
+  margin: 0 0 3px;
+}
+.objBody > code {
+  display: inline-block;
+  padding: 3px 8px;
+  background: #f4f6f4;
+  color: #466159;
+}
+.objSections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--quiet);
+  border-radius: 13px;
+  padding: 4px;
+  margin: 19px 0 15px;
+}
+.objSections button {
+  padding: 8px 4px;
+  gap: 6px;
+  min-height: 38px;
+  color: var(--muted);
+}
+.objSections button small {
+  font: inherit;
+  font-size: 12px;
+}
+.objSections [aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #21392f17;
+  color: var(--green);
+  font-weight: 650;
+}
+.objFact,
+.objBinding {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 0 0 12px;
+}
+.objPair > span:first-child {
+  font-size: 15px;
+  font-weight: 600;
+}
+.objTone {
+  background: #fbf0e4;
+  color: var(--orange);
+  padding: 3px 9px;
+  border-radius: 16px;
+  font-size: 12px;
+  flex: none;
+}
+.objTone.good {
+  background: var(--mint);
+  color: var(--green);
+}
+.objFact > strong {
+  display: block;
+  font-size: 24px;
+  margin: 6px 0 3px;
+}
+.objOrigin {
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 5px;
+}
+.objOrigin .objLink {
+  padding: 5px 8px;
+}
+.objBinding .objOrigin {
+  margin: 10px 0;
+}
+.objKV {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 13px;
+}
+.objKV span,
+.objLinks > div > span,
+.objPair small {
+  color: var(--muted);
+}
+.objKV b {
+  text-align: right;
+  font-weight: 500;
+}
+.objLinks > div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.objLink {
+  font-size: 13px;
+  color: var(--green);
+  padding: 9px 11px;
+  min-height: 36px;
+  text-align: left;
+}
+[data-object-view] details {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+}
+[data-object-view] details details {
+  padding: 5px 0;
+  background: none;
+  margin-top: 0;
+}
+[data-object-view] summary {
+  line-height: 1.6;
+  min-height: 21px;
+}
+[data-object-view] pre {
+  margin: 8px 0;
+  padding: 8px;
+  background: #fff;
+}
+.objSample {
+  margin-top: 10px;
+}
+.objSample > div:first-child {
+  padding-bottom: 9px;
+}
+.objSample > div:first-child .objLink {
+  padding-left: 0;
+  background: transparent;
+}
+.objSample .objTone {
+  border: 1px solid var(--line);
+}
+.objEmpty {
+  border: 1px dashed #c9d8ce;
+  text-align: center;
+  padding: 30px 22px;
+  color: var(--green);
+  border-radius: 16px;
+}
+.sheetContent .objEmpty h3 {
+  margin-top: 10px;
+}
+.objEmpty p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.objChange h4 {
+  margin: 15px 0 8px;
+  font-size: 13px;
+}
+[data-object-view] .objHint {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 10px 0;
+}
+[data-object-view] > .objHint {
+  margin-top: 20px;
+}
+@media (max-width: 780px) {
+  .watchRoot .title {
+    position: relative;
+    display: block;
+  }
+  .watchRoot .title h1 {
+    padding-right: 134px;
+  }
+  .objTools {
+    position: absolute;
+    top: 0;
+    right: 0;
+    gap: 5px;
+  }
+  .objTools button.outline {
+    font-size: 12px;
+    min-height: 34px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .objTools button span {
+    display: none;
+  }
+}
+@media (max-width: 419px) {
+  .objChooser {
+    grid-template-columns: 1.16fr 1fr;
+    gap: 7px;
+  }
+  .objChooser input,
+  .objChooser select {
+    padding-inline: 7px;
+  }
+  .objChooser input::placeholder {
+    font-size: 13px;
+  }
+  .objSnapshot {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .objTitle {
+    gap: 8px;
+  }
+  .objFact,
+  .objBinding {
+    padding: 12px;
+  }
+  .objFact > strong {
+    font-size: 22px;
+  }
+  .objKV {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .objTitle .objLink {
+    max-width: 38%;
+    padding-inline: 3px;
+  }
+  .objOrigin {
+    font-size: 12px;
+  }
+  .objOrigin .objLink {
+    font-size: 12px;
+  }
+}
+@media (max-width: 354px) {
+  .objTools button:last-child svg {
+    display: none;
+  }
+  .watchRoot .title h1 {
+    padding-right: 110px;
+  }
+}
