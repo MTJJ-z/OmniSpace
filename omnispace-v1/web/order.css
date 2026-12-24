@@ -1,0 +1,350 @@
+.ordPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ordTop,
+.ordNote,
+.ordFacts span,
+.ordChoices,
+.ordVerdict div,
+.ordBlind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ordTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ordNav {
+  margin: 17px 0;
+}
+.ordTop > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ordStory,
+.ordMenu,
+.ordBlind,
+.ordProblem {
+  padding: clamp(16px, 2vw, 26px);
+}
+.ordStory > p,
+.ordTrace p,
+.ordNote,
+.ordMenu label,
+.ordBlind p,
+.ordAnswer p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.ordTabs,
+.ordFacts,
+.ordPicks {
+  display: grid;
+  gap: 8px;
+}
+.ordTabs {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0;
+  gap: 3px;
+  background: var(--quiet);
+  padding: 4px;
+  border-radius: 13px;
+}
+.ordTabs button {
+  padding: 9px 4px;
+  gap: 5px;
+  background: transparent;
+  color: #4a655d;
+}
+.ordTabs button:hover {
+  background: #fbfcfa;
+}
+.ordTabs button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+}
+.ordTabs span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+.ordFacts {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 10px 0;
+}
+.ordFacts > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 15px;
+}
+.ordFacts span {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+}
+.ordFacts b {
+  display: block;
+  font-size: 21px;
+  margin-top: 4px;
+}
+.ordTrace {
+  margin: 20px 0;
+}
+.ordTrace table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+}
+.ordTrace th,
+.ordTrace td {
+  font-size: 14px;
+  text-align: right;
+  padding: 8px 1px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.ordTrace thead th {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ordTrace th:first-child {
+  text-align: left;
+}
+.ordTrace .ordAxis {
+  width: 46%;
+  padding-inline: 24px 10px;
+}
+.ordAxis div {
+  position: relative;
+  height: 2px;
+  background: #e9efeb;
+}
+.ordAxis i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--green);
+  color: var(--green);
+}
+.ordAxis i:before,
+.ordAxis i:after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.ordAxis i:after {
+  left: 100%;
+  border: 2px solid currentColor;
+  box-sizing: border-box;
+  background: white;
+}
+.ordMove,
+.ordMove i {
+  color: var(--orange);
+}
+.ordMove i {
+  background: currentColor;
+}
+.ordAnswer {
+  background: #f3f7f4;
+  padding: 17px 19px;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+.ordAnswer > button,
+.ordChoices,
+.ordVerdict div {
+  margin-top: 13px;
+}
+.ordVerdict small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.ordVerdict h3 {
+  color: var(--orange);
+}
+.ordVerdict[data-reason="sent"] h3,
+.ordVerdict div {
+  color: var(--green);
+}
+.ordVerdict p:last-child {
+  font-size: 13px;
+}
+.ordMenu .labCases {
+  margin: 14px 0;
+  gap: 7px;
+}
+.ordMenu .labCases button {
+  flex: 1;
+  padding: 9px 4px;
+  white-space: nowrap;
+  gap: 3px;
+}
+.ordPicks {
+  grid-template-columns: repeat(2, 1fr);
+}
+.ordPicks button {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 12px 5px;
+}
+.ordPicks button:hover {
+  background: #f6faf7;
+}
+.ordPicks button[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+.ordNote {
+  padding: 12px 9px;
+  align-items: flex-start;
+  gap: 9px;
+}
+.ordNote svg {
+  margin-top: 2px;
+}
+.ordNote p {
+  margin: 0;
+}
+.ordBlind {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 15px;
+}
+.ordBlind > div {
+  flex: 1;
+  min-width: 170px;
+}
+.ordBlind > svg {
+  color: var(--green);
+}
+.ordBlind button {
+  margin-left: auto;
+}
+@media (max-width: 940px) {
+  .ordPanel {
+    grid-template-columns: 1fr;
+  }
+  .ordPicks {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ordMenu .labCases button {
+    flex: 0 auto;
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 560px) {
+  .ordPanel {
+    gap: 14px;
+  }
+  .ordTabs span {
+    display: none;
+  }
+  .ordTabs button {
+    font-size: 13px;
+    padding: 11px 0;
+    min-height: 42px;
+  }
+  .ordFacts span {
+    display: block;
+  }
+  .ordFacts span svg {
+    display: none;
+  }
+  .ordFacts b {
+    font-size: 18px;
+  }
+  .ordFacts > div {
+    padding: 8px 10px;
+  }
+  .ordTop h2 {
+    font-size: 17px;
+  }
+  .ordTrace .ordAxis {
+    width: 35%;
+    padding-inline: 16px 4px;
+  }
+  .ordAnswer {
+    padding: 14px;
+  }
+  .ordChoices button {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .ordPicks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ordMenu .labCases button {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .ordNote {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 370px) {
+  .ordMenu .labCases svg {
+    display: none;
+  }
+  .ordTrace .ordAxis {
+    width: 27%;
+  }
+  .ordTabs {
+    gap: 1px;
+    margin: 13px 0;
+  }
+  .ordTabs button {
+    font-size: 12px;
+  }
+  .ordFacts > div {
+    padding-inline: 7px;
+  }
+  .ordTop h2 {
+    font-size: 16px;
+  }
+  .ordTop h3 {
+    font-size: 14px;
+  }
+  .ordNav .outline {
+    padding: 9px;
+  }
+}
+button.ordJump {
+  display: none;
+}
+@media (max-width: 940px) {
+  button.ordJump {
+    display: flex;
+    margin: 10px auto 0;
+    min-height: 42px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  aside .ordMenu {
+    padding-bottom: 0;
+  }
+  .ordPanel aside > .card {
+    padding-bottom: 8px;
+  }
+  .ordPanel select,
+  .ordTabs button {
+    scroll-margin-top: 20px;
+  }
+}

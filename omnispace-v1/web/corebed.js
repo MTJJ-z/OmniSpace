@@ -368,6 +368,7 @@ export async function mountBed(root, report, header) {
    .filter((k) => k in counts)
    .map((k) => `<button data-condition="${k}">${names[k]}</button>`)
    .join("")}</div>
+ <a href="#lab/bed/order" class="coreLink">对照采样顺序 ${icon("right", 15)}</a>
  <label class="coreSelector">全部 ${size} 组<select name="coreCase" aria-label="选择卧室实验">${select}</select></label>
  </div>
  <div class="labLayout coreLayout"></div>

@@ -195,6 +195,7 @@ function contested(f) {
     <table><thead><tr><th scope="col">回报</th><th scope="col">采样</th><th scope="col">到达</th></tr></thead>
     <tbody>${reports.map((r) => `<tr><th scope="row">${r.value ? "有人" : "无人"}</th><td>${time(r.observed_at)}</td><td>${time(r.received_at)}</td></tr>`).join("")}</tbody></table>
     <p>${reason}需要新的有效读数。</p>
+    ${same ? `<a class="coreLink" href="#lab/bed/order">查看隔离 HA 同刻冲突 ${icon("right", 15)}</a>` : ""}
   </section>`
 }
 
