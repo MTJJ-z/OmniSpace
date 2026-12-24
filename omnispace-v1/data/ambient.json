@@ -1,0 +1,3991 @@
+{
+  "epochs": [
+    {
+      "version": 1,
+      "since": 1798078180.08549,
+      "bound": [
+        {
+          "entity": "binary_sensor.omni_bath_pir",
+          "feature": "occupied",
+          "room": "room:bath2",
+          "node": "d82c01e39b3520b7ef0708f9a756c9d8803adbe8a918720622b88dbeaca7bd9b",
+          "registry": "ad54a53b3f9fbc35f508768dab84db2e230312ed184e572fd4efc1550b650113",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_lamp",
+          "feature": "light",
+          "room": "room:bath2",
+          "node": "902084a727d3a03eefc30f9f059b582bd424987a4bf8f47a13faa7e674748e77",
+          "registry": "80166f09ec08de35ef767f91b8f46daa426031a0cee5aba08744ccbf4f115754",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_water",
+          "feature": "water",
+          "room": "room:bath2",
+          "node": "234d015b6c74293d89331cca03d26499bcc6cbce48ebd9a42abf642f03ffe4b4",
+          "registry": "63bd0f8d722ccf04e3822a97e3a9fcdeb66509801a84d9c669810e9642aba3d8",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "sensor.omni_bath_rh",
+          "feature": "humidity",
+          "room": "room:bath2",
+          "node": "b1d80fa490e83d9aa6435a5a668dcc6fdaf423527ba214f1b3c692303c3419cf",
+          "registry": "64a9e9eb07e3a126d93408e88847f208087d16975ed5e31e0907cfd9538bd0ac",
+          "platform": "mqtt",
+          "unit": "%",
+          "ttl": 120
+        }
+      ],
+      "requested": [
+        "binary_sensor.omni_bath_lamp",
+        "binary_sensor.omni_bath_pir",
+        "binary_sensor.omni_bath_water",
+        "sensor.omni_bath_rh"
+      ],
+      "pings": 38,
+      "end": 1798078245.517784,
+      "outdated": 0,
+      "extra": 0,
+      "duplicate_checks": 22,
+      "repeated": 0
+    },
+    {
+      "version": 2,
+      "since": 1798078245.574778,
+      "bound": [
+        {
+          "entity": "binary_sensor.omni_bath_pir",
+          "feature": "occupied",
+          "room": "room:bath2",
+          "node": "d82c01e39b3520b7ef0708f9a756c9d8803adbe8a918720622b88dbeaca7bd9b",
+          "registry": "ad54a53b3f9fbc35f508768dab84db2e230312ed184e572fd4efc1550b650113",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_lamp",
+          "feature": "light",
+          "room": "room:bath2",
+          "node": "902084a727d3a03eefc30f9f059b582bd424987a4bf8f47a13faa7e674748e77",
+          "registry": "80166f09ec08de35ef767f91b8f46daa426031a0cee5aba08744ccbf4f115754",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_water",
+          "feature": "water",
+          "room": "room:bath2",
+          "node": "234d015b6c74293d89331cca03d26499bcc6cbce48ebd9a42abf642f03ffe4b4",
+          "registry": "63bd0f8d722ccf04e3822a97e3a9fcdeb66509801a84d9c669810e9642aba3d8",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "sensor.omni_bath_rh",
+          "feature": "humidity",
+          "room": "room:bath2",
+          "node": "b1d80fa490e83d9aa6435a5a668dcc6fdaf423527ba214f1b3c692303c3419cf",
+          "registry": "64a9e9eb07e3a126d93408e88847f208087d16975ed5e31e0907cfd9538bd0ac",
+          "platform": "mqtt",
+          "unit": "%",
+          "ttl": 120
+        }
+      ],
+      "requested": [
+        "binary_sensor.omni_bath_lamp",
+        "binary_sensor.omni_bath_pir",
+        "binary_sensor.omni_bath_water",
+        "sensor.omni_bath_rh"
+      ],
+      "pings": 0,
+      "end": 1798078245.739908,
+      "outdated": 4,
+      "extra": 0,
+      "duplicate_checks": 6,
+      "repeated": 0
+    },
+    {
+      "version": 3,
+      "since": 1798078245.7850156,
+      "bound": [
+        {
+          "entity": "binary_sensor.omni_bath_pir",
+          "feature": "occupied",
+          "room": "room:bath2",
+          "node": "d82c01e39b3520b7ef0708f9a756c9d8803adbe8a918720622b88dbeaca7bd9b",
+          "registry": "ad54a53b3f9fbc35f508768dab84db2e230312ed184e572fd4efc1550b650113",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_lamp",
+          "feature": "light",
+          "room": "room:bath2",
+          "node": "902084a727d3a03eefc30f9f059b582bd424987a4bf8f47a13faa7e674748e77",
+          "registry": "80166f09ec08de35ef767f91b8f46daa426031a0cee5aba08744ccbf4f115754",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "sensor.omni_bath_rh",
+          "feature": "humidity",
+          "room": "room:bath2",
+          "node": "b1d80fa490e83d9aa6435a5a668dcc6fdaf423527ba214f1b3c692303c3419cf",
+          "registry": "64a9e9eb07e3a126d93408e88847f208087d16975ed5e31e0907cfd9538bd0ac",
+          "platform": "mqtt",
+          "unit": "%",
+          "ttl": 120
+        }
+      ],
+      "requested": [
+        "binary_sensor.omni_bath_lamp",
+        "binary_sensor.omni_bath_pir",
+        "sensor.omni_bath_rh"
+      ],
+      "pings": 1,
+      "end": 1798078245.855789,
+      "outdated": 3,
+      "extra": 0,
+      "duplicate_checks": 0,
+      "repeated": 0
+    },
+    {
+      "version": 4,
+      "since": 1798078245.8999338,
+      "bound": [
+        {
+          "entity": "binary_sensor.omni_bath_pir",
+          "feature": "occupied",
+          "room": "room:bath2",
+          "node": "d82c01e39b3520b7ef0708f9a756c9d8803adbe8a918720622b88dbeaca7bd9b",
+          "registry": "ad54a53b3f9fbc35f508768dab84db2e230312ed184e572fd4efc1550b650113",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_lamp",
+          "feature": "light",
+          "room": "room:bath2",
+          "node": "902084a727d3a03eefc30f9f059b582bd424987a4bf8f47a13faa7e674748e77",
+          "registry": "80166f09ec08de35ef767f91b8f46daa426031a0cee5aba08744ccbf4f115754",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "binary_sensor.omni_bath_water",
+          "feature": "water",
+          "room": "room:bath2",
+          "node": "234d015b6c74293d89331cca03d26499bcc6cbce48ebd9a42abf642f03ffe4b4",
+          "registry": "63bd0f8d722ccf04e3822a97e3a9fcdeb66509801a84d9c669810e9642aba3d8",
+          "platform": "mqtt",
+          "unit": null,
+          "ttl": 120
+        },
+        {
+          "entity": "sensor.omni_bath_rh",
+          "feature": "humidity",
+          "room": "room:bath2",
+          "node": "b1d80fa490e83d9aa6435a5a668dcc6fdaf423527ba214f1b3c692303c3419cf",
+          "registry": "64a9e9eb07e3a126d93408e88847f208087d16975ed5e31e0907cfd9538bd0ac",
+          "platform": "mqtt",
+          "unit": "%",
+          "ttl": 120
+        }
+      ],
+      "requested": [
+        "binary_sensor.omni_bath_lamp",
+        "binary_sensor.omni_bath_pir",
+        "binary_sensor.omni_bath_water",
+        "sensor.omni_bath_rh"
+      ],
+      "pings": 1,
+      "end": 1798078246.3534162,
+      "outdated": 4,
+      "extra": 0,
+      "duplicate_checks": 14,
+      "repeated": 0
+    }
+  ],
+  "cuts": [
+    {
+      "group": "hands",
+      "action": "baseline",
+      "id": "cut0",
+      "at": 1798078180.1366477,
+      "mark": 5,
+      "version": 1,
+      "count": 4,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "62f1c400b320da0a29edb62b763430b16673ec2a47085af8a9af0947fba0c4df"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e798e8bb8b90156fddf089f62585c5a4803b301691e043726552b18c150aa374"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "f5add7f186f25a997024a6561cd44e17f74cbecbd279fe55c17e2eff2e3b5345"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.1500552
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "occupied",
+      "id": "cut1",
+      "at": 1798078180.1989486,
+      "mark": 7,
+      "version": 1,
+      "count": 5,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b00bfdd671b8d788e30373836276531f57e3b98103c44b8147387256dab1bdca"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e798e8bb8b90156fddf089f62585c5a4803b301691e043726552b18c150aa374"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "f5add7f186f25a997024a6561cd44e17f74cbecbd279fe55c17e2eff2e3b5345"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2061594
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "water",
+      "id": "cut2",
+      "at": 1798078180.2153773,
+      "mark": 9,
+      "version": 1,
+      "count": 6,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b00bfdd671b8d788e30373836276531f57e3b98103c44b8147387256dab1bdca"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "eeb6add881679a5fd27a1a895c074c0e97ae3b2e9face5bcb7bb7f7714cba5f1"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "f5add7f186f25a997024a6561cd44e17f74cbecbd279fe55c17e2eff2e3b5345"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2217252
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "humidity",
+      "id": "cut3",
+      "at": 1798078180.2275996,
+      "mark": 11,
+      "version": 1,
+      "count": 7,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b00bfdd671b8d788e30373836276531f57e3b98103c44b8147387256dab1bdca"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "eeb6add881679a5fd27a1a895c074c0e97ae3b2e9face5bcb7bb7f7714cba5f1"
+          ]
+        },
+        "humidity": {
+          "value": 49.0,
+          "validity": "valid",
+          "events": [
+            "14dbf6b56a8560940abe2be8e3b91e04d08e04da9de295d80f9fe20cc978f735"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2338674
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "water",
+      "id": "cut4",
+      "at": 1798078180.239519,
+      "mark": 13,
+      "version": 1,
+      "count": 8,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b00bfdd671b8d788e30373836276531f57e3b98103c44b8147387256dab1bdca"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 49.0,
+          "validity": "valid",
+          "events": [
+            "14dbf6b56a8560940abe2be8e3b91e04d08e04da9de295d80f9fe20cc978f735"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2438478
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "occupied",
+      "id": "cut5",
+      "at": 1798078180.2536128,
+      "mark": 15,
+      "version": 1,
+      "count": 9,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 49.0,
+          "validity": "valid",
+          "events": [
+            "14dbf6b56a8560940abe2be8e3b91e04d08e04da9de295d80f9fe20cc978f735"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2600098
+      },
+      "proof": null
+    },
+    {
+      "group": "hands",
+      "action": "humidity",
+      "id": "cut6",
+      "at": 1798078180.2698863,
+      "mark": 17,
+      "version": 1,
+      "count": 10,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.275945
+      },
+      "proof": null
+    },
+    {
+      "group": "lamp",
+      "action": "check",
+      "id": "cut7",
+      "at": 1798078180.2760954,
+      "mark": 18,
+      "version": 1,
+      "count": 10,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2835903
+      },
+      "proof": null
+    },
+    {
+      "group": "lamp",
+      "action": "light",
+      "id": "cut8",
+      "at": 1798078180.2888844,
+      "mark": 20,
+      "version": 1,
+      "count": 11,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "a4f10d4c1f47269cd49092bf345bc110a8299c71a5020cb352d6de93770fc080"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.2928655
+      },
+      "proof": null
+    },
+    {
+      "group": "lamp",
+      "action": "light",
+      "id": "cut9",
+      "at": 1798078180.2979357,
+      "mark": 22,
+      "version": 1,
+      "count": 12,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.3058043
+      },
+      "proof": null
+    },
+    {
+      "group": "kitchen",
+      "action": "check",
+      "id": "cut10",
+      "at": 1798078180.306093,
+      "mark": 23,
+      "version": 1,
+      "count": 12,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.312076
+      },
+      "proof": null
+    },
+    {
+      "group": "kitchen",
+      "action": "excluded",
+      "id": "cut11",
+      "at": 1798078180.3148415,
+      "mark": 24,
+      "version": 1,
+      "count": 12,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.3205402
+      },
+      "proof": {
+        "fixture_verified": true,
+        "reader_pong": true
+      }
+    },
+    {
+      "group": "kitchen",
+      "action": "excluded",
+      "id": "cut12",
+      "at": 1798078180.325875,
+      "mark": 25,
+      "version": 1,
+      "count": 12,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.335528
+      },
+      "proof": {
+        "fixture_verified": true,
+        "reader_pong": true
+      }
+    },
+    {
+      "group": "steam",
+      "action": "check",
+      "id": "cut13",
+      "at": 1798078180.335947,
+      "mark": 26,
+      "version": 1,
+      "count": 12,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.343201
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "occupied",
+      "id": "cut14",
+      "at": 1798078180.3516498,
+      "mark": 28,
+      "version": 1,
+      "count": 13,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.3558562
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "water",
+      "id": "cut15",
+      "at": 1798078180.3617563,
+      "mark": 30,
+      "version": 1,
+      "count": 14,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 48.0,
+          "validity": "valid",
+          "events": [
+            "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078180.3684843
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut16",
+      "at": 1798078193.3779392,
+      "mark": 32,
+      "version": 1,
+      "count": 15,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 55.0,
+          "validity": "valid",
+          "events": [
+            "37dfc61d1ec1db19e1bdb04a621c6b8612b13032342b8e67d74400cef1dd8c98"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078193.387421
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut17",
+      "at": 1798078206.4047182,
+      "mark": 34,
+      "version": 1,
+      "count": 16,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 61.0,
+          "validity": "valid",
+          "events": [
+            "54e434caea4d4ab6e1bd0e3ffaf7fbb2627a37781d37f5f57cf0217d8d9f7c22"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078206.4118512
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut18",
+      "at": 1798078219.4220834,
+      "mark": 36,
+      "version": 1,
+      "count": 17,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 72.0,
+          "validity": "valid",
+          "events": [
+            "2eecd2b40e68dc142eae2b199e4e19fd4b0983c97711176293dffab4a4c37535"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078219.4281433
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut19",
+      "at": 1798078232.4404812,
+      "mark": 38,
+      "version": 1,
+      "count": 18,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 78.0,
+          "validity": "valid",
+          "events": [
+            "3cb0b99a9f96757795d3d54043a38a26dcfe4fec017cfc1e870520a7dc533d20"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078232.44575
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut20",
+      "at": 1798078245.4572153,
+      "mark": 40,
+      "version": 1,
+      "count": 19,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d"
+          ]
+        },
+        "humidity": {
+          "value": 84.0,
+          "validity": "valid",
+          "events": [
+            "8f7fc0796ffee4af7882cd53a2507f985c965e11c3324e7835e3282392d8b6ae"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.4648318
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "water",
+      "id": "cut21",
+      "at": 1798078245.472092,
+      "mark": 42,
+      "version": 1,
+      "count": 20,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560"
+          ]
+        },
+        "humidity": {
+          "value": 84.0,
+          "validity": "valid",
+          "events": [
+            "8f7fc0796ffee4af7882cd53a2507f985c965e11c3324e7835e3282392d8b6ae"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.4834912
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "occupied",
+      "id": "cut22",
+      "at": 1798078245.4888494,
+      "mark": 44,
+      "version": 1,
+      "count": 21,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "66baf7091500d4d18b3cc90556837f4f5ea599cac4637775c2b70acf3be4ad73"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560"
+          ]
+        },
+        "humidity": {
+          "value": 84.0,
+          "validity": "valid",
+          "events": [
+            "8f7fc0796ffee4af7882cd53a2507f985c965e11c3324e7835e3282392d8b6ae"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.4951363
+      },
+      "proof": null
+    },
+    {
+      "group": "steam",
+      "action": "humidity",
+      "id": "cut23",
+      "at": 1798078245.501928,
+      "mark": 46,
+      "version": 1,
+      "count": 22,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "66baf7091500d4d18b3cc90556837f4f5ea599cac4637775c2b70acf3be4ad73"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560"
+          ]
+        },
+        "humidity": {
+          "value": 70.0,
+          "validity": "valid",
+          "events": [
+            "afd4f62fcece4ed8761a83f3bb6339c9c055cae7c3ae358bfec3194c1974f408"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.5105941
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "check",
+      "id": "cut24",
+      "at": 1798078245.5113714,
+      "mark": 47,
+      "version": 1,
+      "count": 22,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "66baf7091500d4d18b3cc90556837f4f5ea599cac4637775c2b70acf3be4ad73"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560"
+          ]
+        },
+        "humidity": {
+          "value": 70.0,
+          "validity": "valid",
+          "events": [
+            "afd4f62fcece4ed8761a83f3bb6339c9c055cae7c3ae358bfec3194c1974f408"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.5170434
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "disconnected",
+      "id": "cut25",
+      "at": 1798078245.5262945,
+      "mark": 49,
+      "version": 1,
+      "count": 22,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "gap",
+          "events": [
+            "66baf7091500d4d18b3cc90556837f4f5ea599cac4637775c2b70acf3be4ad73"
+          ]
+        },
+        "light": {
+          "value": null,
+          "validity": "gap",
+          "events": [
+            "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba"
+          ]
+        },
+        "water": {
+          "value": null,
+          "validity": "gap",
+          "events": [
+            "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "gap",
+          "events": [
+            "afd4f62fcece4ed8761a83f3bb6339c9c055cae7c3ae358bfec3194c1974f408"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.536859
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "resync",
+      "id": "cut26",
+      "at": 1798078245.5867786,
+      "mark": 51,
+      "version": 2,
+      "count": 22,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.5935268
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "water",
+      "id": "cut27",
+      "at": 1798078245.6424198,
+      "mark": 53,
+      "version": 2,
+      "count": 23,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.6519854
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "humidity",
+      "id": "cut28",
+      "at": 1798078245.6607544,
+      "mark": 55,
+      "version": 2,
+      "count": 24,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.665741
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "occupied",
+      "id": "cut29",
+      "at": 1798078245.6733115,
+      "mark": 57,
+      "version": 2,
+      "count": 25,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "8f7d7002b4aa14b4e491d7c37971cb6ccf37bb8fdc4263931169e07abee2df7b"
+          ]
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.6843634
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "occupied",
+      "id": "cut30",
+      "at": 1798078245.691404,
+      "mark": 59,
+      "version": 2,
+      "count": 26,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "4cfe216ffc7ecd13fb74d6fe614798486ba00dbc5d50cb2c38844bf106ff5b53"
+          ]
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.698558
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "light",
+      "id": "cut31",
+      "at": 1798078245.7071357,
+      "mark": 61,
+      "version": 2,
+      "count": 27,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "4cfe216ffc7ecd13fb74d6fe614798486ba00dbc5d50cb2c38844bf106ff5b53"
+          ]
+        },
+        "light": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "d872037f63d576783917d6f41d128d7e2605e6a47ab4bfffbccbc2553fe4d5b3"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.7136981
+      },
+      "proof": null
+    },
+    {
+      "group": "gap",
+      "action": "light",
+      "id": "cut32",
+      "at": 1798078245.7206979,
+      "mark": 63,
+      "version": 2,
+      "count": 28,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "4cfe216ffc7ecd13fb74d6fe614798486ba00dbc5d50cb2c38844bf106ff5b53"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "0a4de11975f12c7de1b04af8b864628f00fdebe7dcf87f8350cdea17ab707e6f"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.7277956
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "check",
+      "id": "cut33",
+      "at": 1798078245.7302895,
+      "mark": 64,
+      "version": 2,
+      "count": 28,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "4cfe216ffc7ecd13fb74d6fe614798486ba00dbc5d50cb2c38844bf106ff5b53"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "0a4de11975f12c7de1b04af8b864628f00fdebe7dcf87f8350cdea17ab707e6f"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf"
+          ]
+        },
+        "humidity": {
+          "value": 56.0,
+          "validity": "valid",
+          "events": [
+            "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.7384236
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "moved",
+      "id": "cut34",
+      "at": 1798078245.796045,
+      "mark": 67,
+      "version": 3,
+      "count": 28,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.802835
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "excluded",
+      "id": "cut35",
+      "at": 1798078245.8480558,
+      "mark": 68,
+      "version": 3,
+      "count": 28,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.8544102
+      },
+      "proof": {
+        "fixture_verified": true,
+        "reader_pong": true
+      }
+    },
+    {
+      "group": "moved",
+      "action": "returned",
+      "id": "cut36",
+      "at": 1798078245.9090552,
+      "mark": 71,
+      "version": 4,
+      "count": 28,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.9192104
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "water",
+      "id": "cut37",
+      "at": 1798078245.9662957,
+      "mark": 73,
+      "version": 4,
+      "count": 29,
+      "facts": {
+        "occupied": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.9715028
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "occupied",
+      "id": "cut38",
+      "at": 1798078245.9817142,
+      "mark": 75,
+      "version": 4,
+      "count": 30,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "1d251e8776a38978bde40bf0dfb7bcd8af6b9eca6c1c1dae1791fc6cd11dd021"
+          ]
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.9863346
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "occupied",
+      "id": "cut39",
+      "at": 1798078245.992864,
+      "mark": 77,
+      "version": 4,
+      "count": 31,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f"
+          ]
+        },
+        "light": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078245.9984376
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "light",
+      "id": "cut40",
+      "at": 1798078246.0087278,
+      "mark": 79,
+      "version": 4,
+      "count": 32,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f"
+          ]
+        },
+        "light": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "9e575427a560be80e1860dcabfcf515155a18f7ea3c67ebc820e4d2c52a2a24f"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.0155609
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "light",
+      "id": "cut41",
+      "at": 1798078246.021932,
+      "mark": 81,
+      "version": 4,
+      "count": 33,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": null,
+          "validity": "missing",
+          "events": []
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.0322835
+      },
+      "proof": null
+    },
+    {
+      "group": "moved",
+      "action": "humidity",
+      "id": "cut42",
+      "at": 1798078246.0377188,
+      "mark": 83,
+      "version": 4,
+      "count": 34,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": 53.0,
+          "validity": "valid",
+          "events": [
+            "2c4e9766331ce569c2cc461ba7c1602877db90c63085f0faff6ed01a9424c810"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.046876
+      },
+      "proof": null
+    },
+    {
+      "group": "explicit",
+      "action": "check",
+      "id": "cut43",
+      "at": 1798078246.0661576,
+      "mark": 84,
+      "version": 4,
+      "count": 34,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": 53.0,
+          "validity": "valid",
+          "events": [
+            "2c4e9766331ce569c2cc461ba7c1602877db90c63085f0faff6ed01a9424c810"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.074572
+      },
+      "proof": null
+    },
+    {
+      "group": "explicit",
+      "action": "occupied",
+      "id": "cut44",
+      "at": 1798078246.0810452,
+      "mark": 86,
+      "version": 4,
+      "count": 35,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9"
+          ]
+        },
+        "humidity": {
+          "value": 53.0,
+          "validity": "valid",
+          "events": [
+            "2c4e9766331ce569c2cc461ba7c1602877db90c63085f0faff6ed01a9424c810"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.0868418
+      },
+      "proof": null
+    },
+    {
+      "group": "explicit",
+      "action": "water",
+      "id": "cut45",
+      "at": 1798078246.0932486,
+      "mark": 88,
+      "version": 4,
+      "count": 36,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 53.0,
+          "validity": "valid",
+          "events": [
+            "2c4e9766331ce569c2cc461ba7c1602877db90c63085f0faff6ed01a9424c810"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.101518
+      },
+      "proof": null
+    },
+    {
+      "group": "explicit",
+      "action": "humidity",
+      "id": "cut46",
+      "at": 1798078246.111883,
+      "mark": 90,
+      "version": 4,
+      "count": 37,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 0,
+        "commands": 0,
+        "at": 1798078246.1169066
+      },
+      "proof": null
+    },
+    {
+      "group": "explicit",
+      "action": "explicit",
+      "id": "cut47",
+      "at": 1798078246.1746671,
+      "mark": 91,
+      "version": 4,
+      "count": 37,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 0,
+        "at": 1798078246.1857436
+      },
+      "proof": {
+        "task": "B001",
+        "action": "set_heat",
+        "permission": "auto",
+        "temperature": 22.0,
+        "occupied": false,
+        "mode": "off",
+        "planned_at": 1798078246.1712794,
+        "setpoint": 26,
+        "version": 67
+      }
+    },
+    {
+      "group": "explicit",
+      "action": "sent",
+      "id": "cut48",
+      "at": 1798078246.1934235,
+      "mark": 92,
+      "version": 4,
+      "count": 37,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.2062109
+      },
+      "proof": {
+        "reviewed": 1798078246.1905537,
+        "command": {
+          "task": "B001",
+          "mode": "heat",
+          "setpoint": 26
+        },
+        "received": 1798078246.1912906,
+        "retained": false,
+        "qos": 0
+      }
+    },
+    {
+      "group": "explicit",
+      "action": "duplicate",
+      "id": "cut49",
+      "at": 1798078246.209323,
+      "mark": 93,
+      "version": 4,
+      "count": 37,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.218052
+      },
+      "proof": {
+        "result": "duplicate"
+      }
+    },
+    {
+      "group": "takeover",
+      "action": "takeover",
+      "id": "cut50",
+      "at": 1798078246.2270718,
+      "mark": 94,
+      "version": 4,
+      "count": 37,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.2353044
+      },
+      "proof": {
+        "mode": "off",
+        "cause": "manual",
+        "sampled": 1798078246.2181222,
+        "result": "takeover"
+      }
+    },
+    {
+      "group": "takeover",
+      "action": "water",
+      "id": "cut51",
+      "at": 1798078246.2464223,
+      "mark": 96,
+      "version": 4,
+      "count": 38,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "7594b812f70fc5140cdbe759de796d4e22fc8f8f91c50d202ef59b41dcdb14f6"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.256493
+      },
+      "proof": null
+    },
+    {
+      "group": "takeover",
+      "action": "water",
+      "id": "cut52",
+      "at": 1798078246.2671347,
+      "mark": 98,
+      "version": 4,
+      "count": 39,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c9ee5742b997145d0252e6a7b8c3c640be0ef39169f716f1e7c983ad1e6ee89f"
+          ]
+        },
+        "humidity": {
+          "value": 65.0,
+          "validity": "valid",
+          "events": [
+            "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.2734232
+      },
+      "proof": null
+    },
+    {
+      "group": "takeover",
+      "action": "humidity",
+      "id": "cut53",
+      "at": 1798078246.2882812,
+      "mark": 100,
+      "version": 4,
+      "count": 40,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c9ee5742b997145d0252e6a7b8c3c640be0ef39169f716f1e7c983ad1e6ee89f"
+          ]
+        },
+        "humidity": {
+          "value": 69.0,
+          "validity": "valid",
+          "events": [
+            "1e7a17ebba6bd40f4bc27c3c686a0dc9ff5dbc9a726b662babaac6fa4290f717"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.2989671
+      },
+      "proof": null
+    },
+    {
+      "group": "takeover",
+      "action": "repeat",
+      "id": "cut54",
+      "at": 1798078246.3056579,
+      "mark": 101,
+      "version": 4,
+      "count": 40,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "c9ee5742b997145d0252e6a7b8c3c640be0ef39169f716f1e7c983ad1e6ee89f"
+          ]
+        },
+        "humidity": {
+          "value": 69.0,
+          "validity": "valid",
+          "events": [
+            "1e7a17ebba6bd40f4bc27c3c686a0dc9ff5dbc9a726b662babaac6fa4290f717"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.3136163
+      },
+      "proof": {
+        "begin": "already_started",
+        "review": "takeover"
+      }
+    },
+    {
+      "group": "takeover",
+      "action": "water",
+      "id": "cut55",
+      "at": 1798078246.325487,
+      "mark": 103,
+      "version": 4,
+      "count": 41,
+      "facts": {
+        "occupied": {
+          "value": true,
+          "validity": "valid",
+          "events": [
+            "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "321a5b00e0a375aeb17b6fe76ae63063485a674ed7ee8f1d1737c89e69860558"
+          ]
+        },
+        "humidity": {
+          "value": 69.0,
+          "validity": "valid",
+          "events": [
+            "1e7a17ebba6bd40f4bc27c3c686a0dc9ff5dbc9a726b662babaac6fa4290f717"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.3356657
+      },
+      "proof": null
+    },
+    {
+      "group": "takeover",
+      "action": "occupied",
+      "id": "cut56",
+      "at": 1798078246.3425782,
+      "mark": 105,
+      "version": 4,
+      "count": 42,
+      "facts": {
+        "occupied": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "e61a4739dbec83a0157451a95b5bf7ec6ec92ca4c796b7decd5b9a17018e9b52"
+          ]
+        },
+        "light": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa"
+          ]
+        },
+        "water": {
+          "value": false,
+          "validity": "valid",
+          "events": [
+            "321a5b00e0a375aeb17b6fe76ae63063485a674ed7ee8f1d1737c89e69860558"
+          ]
+        },
+        "humidity": {
+          "value": 69.0,
+          "validity": "valid",
+          "events": [
+            "1e7a17ebba6bd40f4bc27c3c686a0dc9ff5dbc9a726b662babaac6fa4290f717"
+          ]
+        }
+      },
+      "branch": "not_run",
+      "gaps": [
+        {
+          "from": 1798078245.5178196,
+          "count": 1,
+          "reason": "disconnect",
+          "until": 1798078245.522542
+        },
+        {
+          "from": 1798078245.7399142,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.7819395
+        },
+        {
+          "from": 1798078245.8557925,
+          "count": 1,
+          "reason": "identity",
+          "until": 1798078245.8959
+        }
+      ],
+      "audit": {
+        "tasks": 1,
+        "commands": 1,
+        "at": 1798078246.352598
+      },
+      "proof": null
+    }
+  ],
+  "events": [
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.0948834,
+      "occurred": 1798078180.0955658,
+      "received": 1798078180.1113775,
+      "accepted": 1798078180.1116722,
+      "available": 1798078180.1320999,
+      "event": "e20f41e30205841d79e32e14b1763b5fed003ccfaa65f0a56f092dbb4925f6d2",
+      "baseline": true
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.0923445,
+      "occurred": 1798078180.0932856,
+      "received": 1798078180.1113775,
+      "accepted": 1798078180.1116722,
+      "available": 1798078180.1320999,
+      "event": "62f1c400b320da0a29edb62b763430b16673ec2a47085af8a9af0947fba0c4df",
+      "baseline": true
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.0974734,
+      "occurred": 1798078180.0995653,
+      "received": 1798078180.1113775,
+      "accepted": 1798078180.1116722,
+      "available": 1798078180.1320999,
+      "event": "e798e8bb8b90156fddf089f62585c5a4803b301691e043726552b18c150aa374",
+      "baseline": true
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "48.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078180.1012757,
+      "occurred": 1798078180.1025476,
+      "received": 1798078180.1113775,
+      "accepted": 1798078180.1116722,
+      "available": 1798078180.1320999,
+      "event": "f5add7f186f25a997024a6561cd44e17f74cbecbd279fe55c17e2eff2e3b5345",
+      "baseline": true
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.150129,
+      "occurred": 1798078180.1936717,
+      "received": 1798078180.1942163,
+      "accepted": 1798078180.194895,
+      "available": 1798078180.1979003,
+      "event": "b00bfdd671b8d788e30373836276531f57e3b98103c44b8147387256dab1bdca",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.2067606,
+      "occurred": 1798078180.2073894,
+      "received": 1798078180.2096353,
+      "accepted": 1798078180.2099214,
+      "available": 1798078180.214275,
+      "event": "eeb6add881679a5fd27a1a895c074c0e97ae3b2e9face5bcb7bb7f7714cba5f1",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "49.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078180.2217803,
+      "occurred": 1798078180.2225704,
+      "received": 1798078180.2229192,
+      "accepted": 1798078180.2231605,
+      "available": 1798078180.2254863,
+      "event": "14dbf6b56a8560940abe2be8e3b91e04d08e04da9de295d80f9fe20cc978f735",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.233918,
+      "occurred": 1798078180.2344513,
+      "received": 1798078180.2349272,
+      "accepted": 1798078180.2352052,
+      "available": 1798078180.2383966,
+      "event": "31c29b46c6048a1c2668be74df283859d09a1033e2781abe09f5c321c5162a38",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.2438984,
+      "occurred": 1798078180.2443953,
+      "received": 1798078180.2469401,
+      "accepted": 1798078180.2472484,
+      "available": 1798078180.2522151,
+      "event": "874f4b69d7d85e7af367f53397e2a418a80582036c396e818451e10e9ffa87f3",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "48.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078180.2600756,
+      "occurred": 1798078180.2606773,
+      "received": 1798078180.263767,
+      "accepted": 1798078180.2640445,
+      "available": 1798078180.2685788,
+      "event": "37ddfe5b62a1676d4cf7843c8df732856ca168c313926e3f2e290b0f6ddcdd59",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.2836494,
+      "occurred": 1798078180.284279,
+      "received": 1798078180.284568,
+      "accepted": 1798078180.2847803,
+      "available": 1798078180.2880347,
+      "event": "a4f10d4c1f47269cd49092bf345bc110a8299c71a5020cb352d6de93770fc080",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.2929373,
+      "occurred": 1798078180.2935946,
+      "received": 1798078180.2938535,
+      "accepted": 1798078180.2940605,
+      "available": 1798078180.2971008,
+      "event": "df73997e4e0ab962c3ff0b477146e2a57551f76e00c2dced3fec8da0d954d0ba",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.3432722,
+      "occurred": 1798078180.3438234,
+      "received": 1798078180.3441534,
+      "accepted": 1798078180.3465576,
+      "available": 1798078180.3507597,
+      "event": "c0a7a2efb938e5611b887da084c89da7b4459683c3d1cf304f66179c2768a7b9",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078180.3559132,
+      "occurred": 1798078180.357402,
+      "received": 1798078180.3578258,
+      "accepted": 1798078180.358099,
+      "available": 1798078180.360894,
+      "event": "b91adb3f65be010a901eec40bcccb6bb22c7f4483c1efd67f93d5b0e28952c7d",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "55.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078193.3708148,
+      "occurred": 1798078193.3719106,
+      "received": 1798078193.3723075,
+      "accepted": 1798078193.3725274,
+      "available": 1798078193.3766487,
+      "event": "37dfc61d1ec1db19e1bdb04a621c6b8612b13032342b8e67d74400cef1dd8c98",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "61.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078206.3889847,
+      "occurred": 1798078206.3934753,
+      "received": 1798078206.3939936,
+      "accepted": 1798078206.3944778,
+      "available": 1798078206.401869,
+      "event": "54e434caea4d4ab6e1bd0e3ffaf7fbb2627a37781d37f5f57cf0217d8d9f7c22",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "72.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078219.4155774,
+      "occurred": 1798078219.4163766,
+      "received": 1798078219.4167066,
+      "accepted": 1798078219.4169161,
+      "available": 1798078219.4209337,
+      "event": "2eecd2b40e68dc142eae2b199e4e19fd4b0983c97711176293dffab4a4c37535",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "78.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078232.4305236,
+      "occurred": 1798078232.431435,
+      "received": 1798078232.4334924,
+      "accepted": 1798078232.4337218,
+      "available": 1798078232.4369156,
+      "event": "3cb0b99a9f96757795d3d54043a38a26dcfe4fec017cfc1e870520a7dc533d20",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "84.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078245.448559,
+      "occurred": 1798078245.4497228,
+      "received": 1798078245.4520855,
+      "accepted": 1798078245.4524193,
+      "available": 1798078245.4560246,
+      "event": "8f7fc0796ffee4af7882cd53a2507f985c965e11c3324e7835e3282392d8b6ae",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.4649892,
+      "occurred": 1798078245.4655192,
+      "received": 1798078245.4660578,
+      "accepted": 1798078245.4665475,
+      "available": 1798078245.4709184,
+      "event": "b179d8f78c3b4578fb2bc1317b9e33c7c40aeed3131e75a5645aa215a12eb560",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.483667,
+      "occurred": 1798078245.4843085,
+      "received": 1798078245.4849582,
+      "accepted": 1798078245.485155,
+      "available": 1798078245.4877405,
+      "event": "66baf7091500d4d18b3cc90556837f4f5ea599cac4637775c2b70acf3be4ad73",
+      "baseline": false
+    },
+    {
+      "version": 1,
+      "entity": "sensor.omni_bath_rh",
+      "state": "70.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078245.4953725,
+      "occurred": 1798078245.4966304,
+      "received": 1798078245.497213,
+      "accepted": 1798078245.4974256,
+      "available": 1798078245.500973,
+      "event": "afd4f62fcece4ed8761a83f3bb6339c9c055cae7c3ae358bfec3194c1974f408",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.5936136,
+      "occurred": 1798078245.6366835,
+      "received": 1798078245.637391,
+      "accepted": 1798078245.637645,
+      "available": 1798078245.640971,
+      "event": "377eeab9d994f3a6880d487228cc1c97b26492f01bea1f1a7d3d2ed487ee8ddf",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "sensor.omni_bath_rh",
+      "state": "56.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078245.6521502,
+      "occurred": 1798078245.6527896,
+      "received": 1798078245.6531036,
+      "accepted": 1798078245.6534302,
+      "available": 1798078245.6595657,
+      "event": "28504a14bcec9f7b98dd724258ca8ed47527113fdf41a8e649970c5cd7190035",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.6658409,
+      "occurred": 1798078245.6668472,
+      "received": 1798078245.6678767,
+      "accepted": 1798078245.6681576,
+      "available": 1798078245.6722748,
+      "event": "8f7d7002b4aa14b4e491d7c37971cb6ccf37bb8fdc4263931169e07abee2df7b",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.6845233,
+      "occurred": 1798078245.6850998,
+      "received": 1798078245.6855273,
+      "accepted": 1798078245.6857948,
+      "available": 1798078245.6899986,
+      "event": "4cfe216ffc7ecd13fb74d6fe614798486ba00dbc5d50cb2c38844bf106ff5b53",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.6987393,
+      "occurred": 1798078245.6994338,
+      "received": 1798078245.7013688,
+      "accepted": 1798078245.7016394,
+      "available": 1798078245.7060654,
+      "event": "d872037f63d576783917d6f41d128d7e2605e6a47ab4bfffbccbc2553fe4d5b3",
+      "baseline": false
+    },
+    {
+      "version": 2,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.7158206,
+      "occurred": 1798078245.7164137,
+      "received": 1798078245.7167153,
+      "accepted": 1798078245.7169476,
+      "available": 1798078245.7195957,
+      "event": "0a4de11975f12c7de1b04af8b864628f00fdebe7dcf87f8350cdea17ab707e6f",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.9193716,
+      "occurred": 1798078245.960423,
+      "received": 1798078245.9609842,
+      "accepted": 1798078245.961248,
+      "available": 1798078245.9643624,
+      "event": "27dc431d205e700d8c957e12d296646f82bb42e0f38b29a6413e8757152349f9",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.971649,
+      "occurred": 1798078245.9744992,
+      "received": 1798078245.9748273,
+      "accepted": 1798078245.9750454,
+      "available": 1798078245.9805467,
+      "event": "1d251e8776a38978bde40bf0dfb7bcd8af6b9eca6c1c1dae1791fc6cd11dd021",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.9865978,
+      "occurred": 1798078245.9872088,
+      "received": 1798078245.9875417,
+      "accepted": 1798078245.987882,
+      "available": 1798078245.9917545,
+      "event": "24897c4880f863c2a5228e336987350896c5b540003b070a9496a390f8c4878f",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078245.9986086,
+      "occurred": 1798078245.9992754,
+      "received": 1798078245.9996133,
+      "accepted": 1798078246.0001228,
+      "available": 1798078246.0075383,
+      "event": "9e575427a560be80e1860dcabfcf515155a18f7ea3c67ebc820e4d2c52a2a24f",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_lamp",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.0158048,
+      "occurred": 1798078246.0163543,
+      "received": 1798078246.0166614,
+      "accepted": 1798078246.0170908,
+      "available": 1798078246.0208032,
+      "event": "45498a37e9375bdd6719f3ffc8258daa5b4f6c5fccb25082543e4f2afc6df7aa",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "sensor.omni_bath_rh",
+      "state": "53.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078246.0324035,
+      "occurred": 1798078246.0331242,
+      "received": 1798078246.0334876,
+      "accepted": 1798078246.0337725,
+      "available": 1798078246.0363007,
+      "event": "2c4e9766331ce569c2cc461ba7c1602877db90c63085f0faff6ed01a9424c810",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.074823,
+      "occurred": 1798078246.0752804,
+      "received": 1798078246.0754893,
+      "accepted": 1798078246.075754,
+      "available": 1798078246.0798483,
+      "event": "e5db3aba30d15887688154e1cfa21bc8c8f63d63088f3630569d9f92604f3d00",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.0870183,
+      "occurred": 1798078246.0879707,
+      "received": 1798078246.088991,
+      "accepted": 1798078246.0892434,
+      "available": 1798078246.092082,
+      "event": "2a6f8d2b1c1b33ee2d2f4936858c76160706c89c1de5f73b6c35bbd2d77c45b0",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "sensor.omni_bath_rh",
+      "state": "65.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078246.1016357,
+      "occurred": 1798078246.1033318,
+      "received": 1798078246.1038673,
+      "accepted": 1798078246.1043234,
+      "available": 1798078246.1083918,
+      "event": "8c6d7a8ad88d775366247ab390875dcb96465a80a6406eadca544323ac5ab026",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.2355049,
+      "occurred": 1798078246.2362335,
+      "received": 1798078246.2375784,
+      "accepted": 1798078246.2378278,
+      "available": 1798078246.2431183,
+      "event": "7594b812f70fc5140cdbe759de796d4e22fc8f8f91c50d202ef59b41dcdb14f6",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "on",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.2567677,
+      "occurred": 1798078246.2583728,
+      "received": 1798078246.2593014,
+      "accepted": 1798078246.259763,
+      "available": 1798078246.2658157,
+      "event": "c9ee5742b997145d0252e6a7b8c3c640be0ef39169f716f1e7c983ad1e6ee89f",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "sensor.omni_bath_rh",
+      "state": "69.0",
+      "quality": "valid",
+      "unit": "%",
+      "observed": 1798078246.2743406,
+      "occurred": 1798078246.2750096,
+      "received": 1798078246.2776499,
+      "accepted": 1798078246.2779148,
+      "available": 1798078246.2841697,
+      "event": "1e7a17ebba6bd40f4bc27c3c686a0dc9ff5dbc9a726b662babaac6fa4290f717",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_water",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.31373,
+      "occurred": 1798078246.3175778,
+      "received": 1798078246.3200753,
+      "accepted": 1798078246.3204203,
+      "available": 1798078246.3239384,
+      "event": "321a5b00e0a375aeb17b6fe76ae63063485a674ed7ee8f1d1737c89e69860558",
+      "baseline": false
+    },
+    {
+      "version": 4,
+      "entity": "binary_sensor.omni_bath_pir",
+      "state": "off",
+      "quality": "valid",
+      "unit": null,
+      "observed": 1798078246.335769,
+      "occurred": 1798078246.3363934,
+      "received": 1798078246.336806,
+      "accepted": 1798078246.337354,
+      "available": 1798078246.3413377,
+      "event": "e61a4739dbec83a0157451a95b5bf7ec6ec92ca4c796b7decd5b9a17018e9b52",
+      "baseline": false
+    }
+  ],
+  "training_denied": true,
+  "origin": "isolated_ha",
+  "core": "2026.12.2",
+  "python": "3.14.10",
+  "schema": 1,
+  "hold_seconds": 65,
+  "real_devices": 0,
+  "external_messages": 0,
+  "loopback": [
+    "pending"
+  ],
+  "role": "system-read-only",
+  "client_methods": {
+    "subscribe_entities": 4,
+    "ping": 40
+  },
+  "deletion": {
+    "initial": 1,
+    "training_denied": true,
+    "remaining": 0,
+    "recheck": 1,
+    "reader_closed": true
+  },
+  "final": {
+    "tasks": 1,
+    "commands": 1,
+    "at": 1798078246.5579135
+  },
+  "optional_errors": [
+    "homeassistant.components.analytics",
+    "homeassistant.components.marketplace"
+  ]
+}
