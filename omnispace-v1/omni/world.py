@@ -272,11 +272,9 @@ class Graph:
                 or not s.visible(cutoff)
             ):
                 continue
-            stamp = (
-                s.observed_at if s.observed_at is not None else s.occurred_at,
-                s.occurred_at,
-                s.received_at,
-            )
+            # Relay and transport clocks determine visibility. Two reports of the
+            # same physical instant cannot settle a disagreement by arriving later.
+            stamp = s.observed_at if s.observed_at is not None else s.occurred_at
             if b not in latest or stamp > latest[b][0]:
                 latest[b] = (stamp, [s])
             elif stamp == latest[b][0]:
@@ -285,13 +283,19 @@ class Graph:
         evidence = []
         readings = {}
         reasons = []
+        ambiguous = False
         for b in sorted(
             bindings.values(), key=lambda item: (item.derived, item.entity, item.attribute)
         ):
             if b not in latest:
                 reasons.append("missing")
                 continue
-            for s in latest[b][1]:
+            tied = sorted(
+                latest[b][1],
+                key=lambda s: (s.received_at, s.available_at, s.occurred_at, str(s.event_id)),
+            )
+            valid = 0
+            for s in tied:
                 quality = s.quality
                 if type(s.baseline) is not bool or not (
                     (s.observed_at is None or s.observed_at <= s.occurred_at)
@@ -327,10 +331,13 @@ class Graph:
                 evidence.append(row)
                 if quality == "valid":
                     readings.setdefault(b.lineage, set()).add((value, unit))
+                    valid += 1
                 else:
                     reasons.append(quality)
+            # A validity disagreement on one binding also needs a fresh sample.
+            ambiguous |= 0 < valid < len(tied)
         values = set().union(*readings.values())
-        if len(values) == 1:
+        if len(values) == 1 and not ambiguous:
             value, unit = next(iter(values))
             return Fact(value, "valid", tuple(evidence), unit)
         return Fact(
