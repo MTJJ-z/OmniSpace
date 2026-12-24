@@ -314,6 +314,7 @@ class Collector:
             self.dropped = self._pending_loss = None
             if policy is None:
                 self.graphs.clear()
+                self.graphs = {}
             else:
                 self.policy = policy
 
@@ -351,20 +352,36 @@ class Collector:
         )
         return cursor.lastrowid
 
-    @_atomic
     def bind(self, graph, effective, received=None, visible=None):
+        if self.db.in_transaction:
+            raise RuntimeError("发布绑定需要独立事务")
+        seq, projection, cache = self._store_binding(graph, effective, received, visible)
+        with self.guard:
+            if self.graphs is cache:
+                cache[graph.version] = effective, projection
+        return seq
+
+    @_atomic
+    def _store_binding(self, graph, effective, received, visible):
         self._check()
         projection = restrict(graph, self.policy)
         received = effective if received is None else received
         visible = received if visible is None else visible
         if self.graphs:
             latest = max(self.graphs)
-            previous, old = self.graphs[latest]
+            previous, _ = self.graphs[latest]
             if graph.version <= latest or effective <= previous:
                 raise ValueError("版本或生效区间倒退")
-            old_ids = {(b.node, b.feature): b.registry for b in old.bindings if b.trusted}
+            # Leaving the observed rooms does not free a physical source ID.
+            # Keep all identities if the device has multiple channels of one type.
+            known = {}
+            for _, old in self.graphs.values():
+                for b in old.bindings:
+                    if b.trusted:
+                        known.setdefault((b.node, b.feature), set()).add(b.registry)
             for b in projection.bindings:
-                if b.trusted and old_ids.get((b.node, b.feature), b.registry) != b.registry:
+                prior = known.get((b.node, b.feature))
+                if b.trusted and prior and b.registry not in prior:
                     raise ValueError("替换设备须建立新来源身份")
         seq = self._append(
             "topology",
@@ -375,9 +392,7 @@ class Collector:
             received=received,
             available=visible,
         )
-        with self.guard:
-            self.graphs[graph.version] = effective, projection
-        return seq
+        return seq, projection, self.graphs
 
     def _clock_version(self, at):
         return max((v for v, (start, _) in self.graphs.items() if start <= at), default=0)
