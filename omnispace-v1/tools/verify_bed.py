@@ -7,7 +7,9 @@ import hashlib
 import json
 from pathlib import Path
 
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
+from .bed_trial.receipt import ReceiptOrder, boundary
 from .bed_trial.trace import finish, status_at
 
 # Outcomes are test oracles. Displayed values and the four pieces of evidence
@@ -52,6 +54,7 @@ def verify(raw):
     if not __debug__:
         raise RuntimeError("必须启用断言核验实测")
     report = json.loads(raw)
+    assert report["sources"] == source_digest(feedback=True)
     assert report["origin"] == "isolated_ha" and report["scope"] == "virtual_mqtt"
     assert not report["real_devices"] and not report["external_messages"] and not report["quick"]
     assert report["loopback_checks"] == ["pending", "stable"]
@@ -126,9 +129,13 @@ def verify(raw):
         for event in case["events"]:
             assert cursor <= event["at"] <= case["ended"]
             cursor = event["at"]
-            assert set(event["states"]) == set(g.REQUIRED)
+            assert event["proof"]["at"] <= cursor
+            stopped = boundary(event["proof"], case["grant"], task, cmd, cursor)
+            assert stopped == ("takeover" if event["kind"] == "manual" else None)
+            assert set(event["states"]) == ({g.AC} if stopped else set(ReceiptOrder.keys))
+            assert set(event["proof"]["order"]) == set(event["states"])
             seen.append(event)
-            state, source_at = status_at(seen, case["grant"]["ids"], task, cmd, case["deadline"])
+            state, source_at = status_at(seen, case["grant"], task, cmd, case["deadline"])
             assert event["source_at"] == source_at
             assert state == event["status"], (task, event["kind"])
             terminal = finish(state, cursor, case["deadline"], terminal)

@@ -11,11 +11,12 @@ from contextlib import closing
 from pathlib import Path
 
 from . import bed_cases
-from .bed_observe import arm, read_states
+from .bed_observe import arm
+from .bed_protocol import source_digest
 from .bed_trial import gate as g
 from .bed_trial.trace import finish, status_at
 from .isolated import disposable
-from .virtual_bed import Devices, control, review
+from .virtual_bed import Devices, control, review, service
 
 
 class Trial:
@@ -83,14 +84,14 @@ class Trial:
                 self.log["health_reads"] += 1
 
     def observe(self, kind):
-        states = read_states(self.ha, self.bed)
-        now = time.time()
-        evidence = {k: states[k] for k in g.REQUIRED}
-        event = dict(kind=kind, at=now, states=evidence)
+        response = service(self.ha, "evidence", task=self.case)
+        if response.get("result") != "observed":
+            raise RuntimeError("无法确认任务和回报的对应关系")
+        event = dict(kind=kind, at=time.time(), states=response["states"], proof=response["proof"])
         events = self.log["events"]
         events.append(event)
         status, source_at = status_at(
-            events, self.log["grant"]["ids"], self.case, self.log["commands"][0], self.log["deadline"]
+            events, self.log["grant"], self.case, self.log["commands"][0], self.log["deadline"]
         )
         event.update(status=status, source_at=source_at)
         return status
@@ -213,6 +214,7 @@ def run(quick, accelerated):
             print("Core", ha.version, flush=True)
             report = dict(
                 core=ha.version,
+                sources=source_digest(feedback=True),
                 python=sys.version.split()[0],
                 origin="isolated_ha",
                 scope="virtual_mqtt",

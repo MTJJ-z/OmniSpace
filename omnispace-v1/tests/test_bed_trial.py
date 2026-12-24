@@ -7,6 +7,7 @@ from unittest.mock import Mock, call
 
 from tools.bed_trial import _runtime
 from tools.bed_trial import gate as g
+from tools.bed_trial.receipt import ReceiptOrder, snapshot
 from tools.bed_trial.trace import classify, finish, status_at
 from tools.isolated import confirm_loopback
 
@@ -352,6 +353,18 @@ class Gate(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.observe()
 
+    def event(self, states, at):
+        self.grant.update(
+            at=98,
+            consumed=True,
+            registry={k: [k.split(".")[0], "mqtt", g.scoped("test", k)] for k in g.REQUIRED},
+        )
+        book = ReceiptOrder(90)
+        for key, row in states.items():
+            book.observe(key, row["attributes"], row["attributes"]["reported"])
+        frame = snapshot(self.grant, False, self.scene | {"values": states}, book, "test", at)
+        return dict(at=at, **frame)
+
     def test_receipt_after_deadline_is_audit_only(self):
         early = deepcopy(self.values)
         early[g.AC]["attributes"]["cause"] = "initial"
@@ -360,18 +373,20 @@ class Gate(unittest.TestCase):
             g.AC, "heat", mode="heat", temperature=26, setpoint=26, temperature_unit="°C"
         )
         self.values[g.TEMP] = reading(g.TEMP, "26", unit_of_measurement="°C")
+        self.values[g.TEMP]["attributes"].update(value=26, serial=5, cause="independent")
+        self.values[g.AC]["attributes"].update(serial=6)
         # The late message even claims an early timestamp. Only its receipt counts.
         for at in (120.0001, 121):
-            events = [dict(states=early, at=105), dict(states=self.values, at=at)]
-            status, source = status_at(events, self.ids, "B001", self.cmd, 120)
+            events = [self.event(early, 105), self.event(self.values, at)]
+            status, source = status_at(events, self.grant, "B001", self.cmd, 120)
             self.assertEqual(source, 105)
             self.assertIsNone(status["matched"])
             self.assertIsNone(status["reached"])
             self.assertEqual(finish(status, at, 120)["result"], "response_unknown")
-        status, source = status_at([dict(states=self.values, at=120)], self.ids, "B001", self.cmd, 120)
+        status, source = status_at([self.event(self.values, 120)], self.grant, "B001", self.cmd, 120)
         self.assertEqual(source, 120)
         self.assertEqual(finish(status, 120, 120)["result"], "done")
-        status, source = status_at([dict(states=self.values, at=121)], self.ids, "B001", self.cmd, 120)
+        status, source = status_at([self.event(self.values, 121)], self.grant, "B001", self.cmd, 120)
         self.assertIsNone(source)
         self.assertIsNone(status["matched"])
 

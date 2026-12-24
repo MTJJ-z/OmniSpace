@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from . import gate as g
+from . import receipt
 
 
-def status_at(events, ids, task, sent, deadline):
+def status_at(events, grant, task, sent, deadline):
     """Only observations seen by the cutoff are eligible, even if backdated.
 
     Keep raw late receipts for inspection. Age the last visible values up
@@ -13,7 +14,24 @@ def status_at(events, ids, task, sent, deadline):
     """
     cutoff = min(events[-1]["at"], deadline)
     source = next((e for e in reversed(events) if e["at"] <= cutoff), None)
-    status = classify(source["states"] if source else {}, ids, task, sent, cutoff)
+    states, reason = {}, None
+    if source:
+        proof = source.get("proof")
+        reason = receipt.boundary(proof, grant, task, sent, source["at"])
+        # A manual stop remains final if a later frame displays heat again.
+        # It can carry a manual report, never a new positive result.
+        if reason in (None, "takeover"):
+            for key in receipt.ReceiptOrder.keys:
+                row = source["states"].get(key)
+                if reason and (
+                    key != g.AC or (row or {}).get("attributes", {}).get("cause") != "manual"
+                ):
+                    continue
+                if row and receipt.eligible(key, row, proof, grant):
+                    states[key] = row
+    status = classify(states, grant["ids"], task, sent, cutoff)
+    if reason is not None:
+        status["stopped"] = reason
     return status, source["at"] if source else None
 
 
@@ -91,7 +109,9 @@ def finish(status, at, deadline, previous=None):
         return previous
     unit = status["device"]
     note = None
-    if unit and unit["manual"]:
+    if status.get("stopped") is not None:
+        result = status["stopped"]
+    elif unit and unit["manual"]:
         result = "takeover"
     elif status["matched"] is False:
         result = "mismatch"

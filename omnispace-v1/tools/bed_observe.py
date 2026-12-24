@@ -60,6 +60,7 @@ def arm(ha, bed, case, mode, *, room=MASTER, member="U"):
     grant = control(ha, case, mode=mode)
     assert grant["result"] == "armed", grant
     assert grant["at"] >= read_at
+    grant["registry"] = {k: source[k]["registry"] for k in g.REQUIRED}
     bindings = []
     snapshot = base["ha_snapshot"]["house"]
     for key, kind in ((g.TEMP, "temperature"), (g.PIR, "occupied"), (g.AC, "mode"), (g.SPARE, "mode")):
