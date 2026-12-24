@@ -88,6 +88,12 @@ def check_event(graph, bindings, rows, i, j, t, stats):
     contradiction = value + 1 if b.unit != "%" else (100 if value != 100 else 25)
     if b.unit is None:
         contradiction = not raw
+    unit = b.unit
+    if unit == "W" and i % 2 == 1:
+        stats["kilowatt_packets"] += 1
+        raw = raw / 1000
+        contradiction = contradiction / 1000
+        unit = "kW"
     if q == s.OFFLINE:
         raw = "unavailable"
     sample = Sample(
@@ -101,7 +107,7 @@ def check_event(graph, bindings, rows, i, j, t, stats):
         seen + lag // 2,
         visible,
         seen,
-        unit=b.unit,
+        unit=unit,
         quality="invalid" if q == s.INVALID else "valid",
     )
     # Replayed, foreign and future messages all contain material that would

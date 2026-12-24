@@ -18,6 +18,7 @@ VALID = ("valid_time", "valid_new")
 TEST = ("test_time", "test_new")
 ALL = TRAIN + VALID + TEST
 SEASONS = ("winter", "spring", "summer", "autumn")
+HEATING_W, DRY_W = 1580, 492
 
 
 @dataclass(frozen=True)
@@ -241,7 +242,7 @@ def environment(seed, design, part, age):
         fan = rng.random((n, 2)) < (0.085 + 0.45 * steam + 0.16 * active)
         dry = rng.random((n, 2)) < (0.055 + 0.28 * steam * ~active)
         lamp = rng.random((n, 2)) < (0.14 + 0.81 * active)
-        watts = heat * 1580 + fan * 31 + dry * 492 + lamp * 8 + rng.uniform(0, 6, (n, 2))
+        watts = heat * HEATING_W + fan * 31 + dry * DRY_W + lamp * 8 + rng.uniform(0, 6, (n, 2))
         fields = {
             "heating": heat,
             "vent": fan,

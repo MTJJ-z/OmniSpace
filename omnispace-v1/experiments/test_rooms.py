@@ -181,3 +181,47 @@ class Households(unittest.TestCase):
         y = o.labels().copy()
         o.actual[~o.verified] = 1 - o.actual[~o.verified]
         np.testing.assert_array_equal(y, o.labels())
+
+
+class Electricity(unittest.TestCase):
+    def test_meter_comparison_is_paired_and_typical_is_unchanged(self):
+        from experiments.rooms import meter
+
+        d = f.Design.pilot()
+        args = (f.PILOT[0], d, "valid_new")
+        fixed, baseline, lone = meter.panel(*args, "fixed")
+        mixed, target, shared = meter.panel(*args, "mixed")
+        shifted, other, stress = meter.panel(*args, "shifted")
+        self.assertFalse(lone.any())
+        self.assertTrue((stress >= shared).all())
+        self.assertGreater(shared.sum(), 0)
+        off = shifted.values[:, 0, -1] == 0
+        watts = shifted.values[:, s.BATH.index("power"), -1]
+        self.assertGreater(watts[off].max(), watts[~off].min())
+        for case, labels in ((mixed, target), (shifted, other)):
+            for k, v in baseline.arrays().items():
+                np.testing.assert_array_equal(v, labels.arrays()[k])
+            for k, v in fixed.arrays().items():
+                if k != "values":
+                    np.testing.assert_array_equal(v, case.arrays()[k])
+            delta = (fixed.values != case.values).any(axis=(0, 2))
+            self.assertEqual(tuple(np.flatnonzero(delta)), (4, 4 + s.WIDTH))
+            self.assertTrue((case.values[:, delta, :] >= 0).all())
+            np.testing.assert_array_equal(
+                inputs.mask(inputs.resolve(fixed).encode(), True),
+                inputs.mask(inputs.resolve(case).encode(), True),
+            )
+        stats = reference.verify(shifted.take(np.arange(10)))
+        self.assertEqual(stats["kilowatt_packets"], 5 * 2 * s.FRAMES)
+
+    def test_meter_profile_persists_across_years(self):
+        from experiments.rooms.meter import circuits
+
+        d = f.Design()
+        early = circuits(f.PILOT[0], d.cohort("fit"), "mixed")
+        ids = d.cohort("test_time")
+        late = circuits(f.PILOT[0], ids, "mixed")
+        for k in ("watts", "dry", "shared"):
+            np.testing.assert_array_equal(getattr(early, k)[ids], getattr(late, k))
+        with self.assertRaises(ValueError):
+            circuits(f.PILOT[0], ids, "test_truth")
