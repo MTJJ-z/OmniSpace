@@ -11,7 +11,6 @@ patch = source / "patches" / "ha-demo.patch"
 workspace = source.parent
 
 # Support repeat builds and older checkouts that already contain the demo hooks.
-# Check each file's patch before applying any changes.
 text = patch.read_text(encoding="utf-8")
 patches = re.split(r"(?=^diff --git )", text, flags=re.MULTILINE)[1:]
 

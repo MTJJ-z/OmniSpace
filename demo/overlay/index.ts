@@ -18,8 +18,6 @@ export const demoQuanyu: DemoConfig = {
   theme: { theme: "default", dark: false },
 };
 
-// Kept available for downstream overlays that want to compose the official
-// section entities with the QYZL entities without modifying the source demo.
 export const demoEntitiesQuanyuWithOfficial = (localize: Parameters<typeof demoEntitiesSections>[0]) => [
   ...demoEntitiesSections(localize),
   ...demoEntitiesQuanyu(),

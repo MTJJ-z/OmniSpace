@@ -140,7 +140,6 @@ data: 9000 4500 560
                 self.assertEqual(len(records), count)
                 total += count
             self.assertEqual(total, 301915)
-            # Every compressed record must remain valid JSON.
             for (blob,) in db.execute("SELECT data FROM signals"):
                 self.assertIsInstance(json.loads(zlib.decompress(blob)), dict)
 

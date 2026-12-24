@@ -241,8 +241,6 @@ def build(fixture_path, blend_path, glb_path):
         obj["quanyu_demo_furniture"] = True
         return obj
 
-    # Living room: layered sectional, cushions, feet, a legged coffee table and
-    # a television on a slatted media console.
     room = "room:living"
     room_piece(room, "sofa:seat", [2.65, 0.30, 0.88], [-1.2, 0.38, 1.35], palette["fabric"], 0.10)
     room_piece(room, "sofa:back", [2.65, 0.76, 0.22], [-1.2, 0.82, 1.68], palette["fabric"], 0.09)
@@ -270,7 +268,6 @@ def build(fixture_path, blend_path, glb_path):
     room_piece(room, "floor-lamp:shade", [0.38, 0.26, 0.38], [-3.08, 1.53, 0.90], palette["linen"], 0.10)
     room_piece(room, "rug", [3.7, 0.025, 2.2], [-0.95, 0.015, 0.10], palette["linen"], 0.04)
 
-    # Study: desk with frame, monitor and chair; shelf bays have visible books.
     room = "room:study"
     room_piece(room, "desk:top", [2.0, 0.12, 0.82], [-1.35, 0.98, -0.82], palette["oak"], 0.04)
     room_piece(room, "desk:apron", [1.72, 0.16, 0.58], [-1.35, 0.83, -0.82], palette["wood"])
@@ -299,7 +296,6 @@ def build(fixture_path, blend_path, glb_path):
         a = angle * (2 * math.pi / 5)
         room_piece(room, f"desk-chair:base:{angle}", [0.36, 0.045, 0.07], [-1.35 + math.cos(a) * 0.17, 0.08, 0.18 + math.sin(a) * 0.17], palette["metal"], 0.02)
 
-    # Bedroom: framed bed, mattress, duvet, pillows, headboard and two nightstands.
     room = "room:bedroom"
     room_piece(room, "bed:frame", [2.1, 0.34, 2.28], [-0.10, 0.24, 0.56], palette["wood"], 0.045)
     room_piece(room, "bed:mattress", [1.98, 0.28, 2.12], [-0.10, 0.53, 0.56], palette["linen"], 0.09)
@@ -319,7 +315,6 @@ def build(fixture_path, blend_path, glb_path):
         room_piece(room, f"wardrobe:door:{z}", [0.035, 1.78, 0.77], [2.99, 1.02, z], palette["oak"], 0.02)
         room_cylinder(room, f"wardrobe:handle:{z}", 0.022, 0.16, [2.95, 1.03, z + 0.28], palette["metal"], 12)
 
-    # Entrance: recognizable door, low shoe storage, bench and potted plant.
     room = "room:entrance"
     room_piece(room, "entry:door", [0.11, 2.05, 0.96], [-1.52, 1.02, 0.38], palette["wood"], 0.035)
     room_piece(room, "entry:door-inlay", [0.018, 1.25, 0.58], [-1.45, 1.12, 0.38], palette["oak"], 0.025)
@@ -339,8 +334,6 @@ def build(fixture_path, blend_path, glb_path):
     ):
         room_sphere(room, f"entry:plant-leaf:{dx}", dims, [1.18 + dx, dy, 1.60 + dz], palette["green"])
 
-    # Kitchen: continuous cabinets, stone worktops, island, sink, faucet,
-    # cooktop, refrigerator and readable stools.
     room = "room:kitchen"
     room_piece(room, "kitchen:base-cabinets", [2.72, 0.78, 0.61], [-0.12, 0.39, 1.49], palette["wood"], 0.035)
     room_piece(room, "kitchen:countertop", [2.86, 0.10, 0.72], [-0.12, 0.83, 1.49], palette["linen"], 0.035)
@@ -365,9 +358,6 @@ def build(fixture_path, blend_path, glb_path):
         room_cylinder(room, f"kitchen:stool-seat:{x}", 0.24, 0.10, [x, 0.67, -0.94], palette["fabric"])
         room_cylinder(room, f"kitchen:stool-post:{x}", 0.035, 0.58, [x, 0.37, -0.94], palette["metal"], 16)
         room_cylinder(room, f"kitchen:stool-foot:{x}", 0.20, 0.04, [x, 0.07, -0.94], palette["metal"])
-
-    # Every furniture mesh is demonstrative, generated from this fixture, and
-    # carries the space identity for future browsing and selection.
 
     for device in model["objects"]:
         room_anchor = room_anchors[device["space_id"]]

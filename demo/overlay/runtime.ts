@@ -19,8 +19,6 @@ const TRACE = "sensor.qyzl_dispatch_trace";
 type Step = { label: string; detail: string; status: "running" | "done" | "blocked"; gateway?: string; entity?: string };
 const showStep = () => new Promise<void>((resolve) => setTimeout(resolve, 400));
 
-// Extend only the marked demo entities. The upstream service dispatcher and its
-// existing entities, including original automations, keep their own handlers.
 export const wireQuanyu = (hass: MockHomeAssistant) => {
   const entities = hass.mockEntities as Record<string, MockBaseEntity>;
   const report = (state: string) => {
@@ -79,8 +77,6 @@ export const wireQuanyu = (hass: MockHomeAssistant) => {
       const definition = demoAutomations(selectedDemo, await selectedDemoConfig)
         .find((item) => item.entityId === id);
       if (!definition) return false;
-      // Deliberately scope execution to the entity actions advertised here.
-      // The demo does not implement the full Home Assistant automation engine.
       const allowed = ["light.turn_on", "light.turn_off", "light.toggle", "climate.set_temperature", "cover.close_cover"];
       if (activeRun) throw new Error("已有联动正在执行");
       const title = definition.config.alias;
