@@ -190,13 +190,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "runs/notebooks")
     parser.add_argument("--execute", action="store_true")
-    parser.add_argument("--name", choices=["twins", "study", "rare"], default="twins")
+    parser.add_argument("--name", choices=["twins", "study", "rare", "asking"], default="twins")
     args = parser.parse_args()
     DEST.mkdir(exist_ok=True)
     if args.name == "twins":
         notebook = twins()
     else:
-        if args.name == "rare":
+        if args.name == "asking":
+            from askbook import build
+        elif args.name == "rare":
             from rarebook import build
         else:
             from studybook import build
