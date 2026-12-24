@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import ask_archive, bed_archive, casebook, cyd_archive, lab
+from . import ambient, ask_archive, bed_archive, casebook, cyd_archive, lab
 from .store import Gone, StaleRequest, Store, encode
 from .world import COMPONENT, seed
 
@@ -28,6 +28,8 @@ LIBRARY = {
     "THREE-LICENSE.txt",
 }
 PAGES = {"bedroom", "replay", "study", "lab"}
+ARCHIVES = {"air": lab, "bed": bed_archive, "cyd": cyd_archive, "signals": ambient}
+ARCHIVE_PATHS = tuple("/api/lab/" + k + "/" for k in ARCHIVES)
 
 
 class Simulator(ThreadingHTTPServer):
@@ -146,12 +148,12 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/lab/moves":
                 db.export(self.key())
                 return self.reply(200, cyd_archive.moves())
-            if path.startswith(("/api/lab/air/", "/api/lab/bed/", "/api/lab/cyd/")):
+            if path.startswith(ARCHIVE_PATHS):
                 db.export(self.key())
                 parts = path.split("/")
                 if len(parts) != 6 or not parts[5].isascii() or not parts[5].isdecimal():
                     raise ValueError("回放位置无效")
-                source = {"air": lab, "bed": bed_archive, "cyd": cyd_archive}[parts[3]]
+                source = ARCHIVES[parts[3]]
                 return self.reply(200, source.inspect(parts[4], int(parts[5])))
             if path.startswith("/api/cases/"):
                 db.export(self.key())

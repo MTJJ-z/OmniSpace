@@ -211,6 +211,26 @@ class HttpTests(unittest.TestCase):
                 self.call("/api/asking/play", 400, body | update, sid)
         self.assertEqual(self.call("/api/record", sid=sid), record)
 
+    def test_bath_stream_never_runs_a_task(self):
+        prefix = "/api/lab/signals/"
+        self.call(prefix + "room/0", 410)
+        sid = self.call("/api/new", 201, {})["session"]
+        before = self.call("/api/record", sid=sid)
+        bio = self.call("/api/lab", sid=sid)["signals"]
+        self.assertEqual(bio["steps"], 57)
+        self.assertNotIn("events", bio)
+        for path in ("controls/0", "bench/-1", "room/57", "room/0/extra", "room/false", "withdrawal/5"):
+            self.call(prefix + path, 400, sid=sid)
+        self.call(prefix + "bench/47", 404, {}, sid)
+        room = self.call(prefix + "room/48", sid=sid)
+        bench = self.call(prefix + "bench/48", sid=sid)
+        self.assertNotIn("command", json.dumps(room))
+        self.assertEqual(bench["events"], room["events"])
+        self.assertEqual(bench["rows"][-1]["proof"]["command"]["setpoint"], 26)
+        withdrawal = self.call(prefix + "withdrawal/0", sid=sid)
+        self.assertEqual(withdrawal["counts"]["remaining"], 0)
+        self.assertEqual(self.call("/api/record", sid=sid), before)
+
     def test_room_changes_are_a_separate_read_only_experiment(self):
         self.call("/api/lab/moves", 410)
         sid = self.call("/api/new", 201, {})["session"]

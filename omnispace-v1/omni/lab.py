@@ -6,7 +6,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from . import bed_archive, cyd_archive
+from . import ambient, bed_archive, cyd_archive
 
 SCENARIOS = ("dry", "delay", "silent", "offline", "missing")
 DATA = Path(__file__).resolve().parents[1] / "data/lab.json"
@@ -35,6 +35,7 @@ def overview():
         core=source["core"],
         bed=bed_archive.overview(),
         cyd=cyd_archive.overview(),
+        signals=ambient.overview(),
         sources=source["sources"],
         table=source["table"],
         air=source["air"],
