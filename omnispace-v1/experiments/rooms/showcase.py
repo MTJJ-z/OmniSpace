@@ -207,11 +207,16 @@ def audit(examples, selected, models, special):
     )
 
 
-def export(root, folder, pilot):
+def export(root, folder, pilot, timings=None):
     fit.setup()
     lab = ledger.Study(root, pilot)
     holdout.verify(lab)
     report = read(root / "final.json.gz")
+    supplement = []
+    if timings is not None:
+        from .serving import snapshot
+
+        supplement.append(("timings", snapshot(lab, timings)))
     seed = lab.seeds[0]
     models = {a: bench.load(lab, seed, a)["model"] for a in design.ARMS}
     observed, labels, selected = gallery()
@@ -222,6 +227,7 @@ def export(root, folder, pilot):
         ("outcomes", labels),
         ("report", report),
         ("parity", parity),
+        *supplement,
         *(("model-" + k, v) for k, v in models.items()),
     ):
         digests[name] = write(folder / (name + ".json.gz"), doc)
@@ -238,6 +244,7 @@ def export(root, folder, pilot):
         cuts=list(g.CUTS),
         arms=list(design.ARMS),
         source=fingerprint(root / "complete.json"),
+        selection=fingerprint(root / "selection.json"),
         scores=fingerprint(root / "final.json.gz"),
     )
     if digests["report"] != meta["scores"]:
@@ -255,10 +262,11 @@ def main():
     p.add_argument("--root", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--timings", type=Path)
     args = p.parse_args()
     if args.output.exists() and any(args.output.iterdir()):
         raise ValueError("导出要求新目录")
-    export(args.root, args.output, args.pilot)
+    export(args.root, args.output, args.pilot, args.timings)
 
 
 if __name__ == "__main__":
