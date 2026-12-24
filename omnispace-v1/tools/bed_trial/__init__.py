@@ -56,7 +56,7 @@ async def async_setup(hass, config):
     paused = False
 
     epoch = 1
-    order = g.SampleOrder()
+    order = g.SampleOrder(time.time())
 
     @callback
     def changed_binding(event):
@@ -64,6 +64,7 @@ async def async_setup(hass, config):
         # This disposable home contains only trial devices. Treat every
         # registry edit as a new binding, even if an old value is restored.
         epoch += 1
+        order.rebind(time.time())
 
     for event in (
         "entity_registry_updated",
@@ -235,6 +236,7 @@ async def async_setup(hass, config):
                 identity_changed=scene["model_changed"],
                 live_binding=scene["epoch"],
                 order=scene["order"],
+                binding_since=order.since,
                 units=scene["targets"],
                 readings={
                     k: {"state": v["state"], "sampled": v["attributes"].get("sampled")}

@@ -121,6 +121,32 @@ class Gate(unittest.TestCase):
                 tracker.observe(key, row["attributes"], 101)
                 self.assertEqual(tracker.inspect(key, row)["status"], "inconsistent")
 
+    def test_only_new_acquisitions_after_registration_epoch(self):
+        self.order.rebind(106)
+        for key in g.ORDERED:
+            row = self.values[key]
+            self.order.observe(key, row["attributes"], 107)
+            self.assertEqual(self.order.inspect(key, row)["status"], "previous_binding")
+            fresh = dict(row, attributes=row["attributes"] | {"sampled": 106.0001, "reported": 109})
+            self.order.observe(key, fresh["attributes"], 109)
+            self.assertEqual(self.order.inspect(key, fresh)["status"], "current")
+            self.values[key] = fresh
+            self.scene["order"] = self.order.check(self.values)
+            self.assertEqual(
+                self.result(), "accepted" if key == g.ORDERED[-1] else "unconfirmed_sample"
+            )
+        self.order.rebind(110)
+        self.scene["order"] = self.order.check(self.values)
+        self.assertEqual(self.result(), "unconfirmed_sample")
+
+    def test_invalid_clocks_do_not_poison_current_sample(self):
+        row = self.values[g.TEMP]
+        for t in (True, float("inf"), float("nan"), 10**500, None, -1, 110, "110"):
+            attrs = row["attributes"] | {"sampled": t}
+            self.order.observe(g.TEMP, attrs, 104)
+            self.assertFalse(g.trusted_state(dict(row, attributes=attrs), 110))
+        self.assertEqual(self.order.inspect(g.TEMP, row)["status"], "current")
+
     def test_only_confirm_checked_loopback_config(self):
         current = {"server_host": ["127.0.0.1"], "server_port": 4510, "error": None}
         pending = dict(pending=current, active_config_type="pending")

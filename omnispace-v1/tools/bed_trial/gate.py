@@ -26,7 +26,7 @@ ORDERED = (TEMP, PIR, AC)
 
 
 def _number(v):
-    return type(v) in (float, int) and math.isfinite(v)
+    return (type(v) is float and math.isfinite(v)) or (type(v) is int and abs(v) < 2**53)
 
 
 def _channel(key, attrs):
@@ -63,14 +63,19 @@ def _matches(key, row, claim):
 class SampleOrder:
     """Cache only the most recent measurement per fixture, never command intent."""
 
-    def __init__(self):
+    def __init__(self, since=0):
         self.latest = {}
+        self.since = since
+
+    def rebind(self, since):
+        self.since = max(since, self.since)
+        self.latest.clear()
 
     def observe(self, key, attrs, reported):
         if key not in ORDERED:
             return
         instant = attrs.get("sampled")
-        if not (_number(instant) and _number(reported) and 0 <= instant <= reported):
+        if not (_number(instant) and _number(reported) and self.since <= instant <= reported):
             return
         if attrs.get("assumed_state") or attrs.get("restored"):
             return
@@ -85,7 +90,9 @@ class SampleOrder:
         instant, claim, conflict = self.latest.get(key, (None, None, False))
         attrs = (row or {}).get("attributes", {})
         t = attrs.get("sampled")
-        if instant is None or not _number(t) or t > instant:
+        if _number(t) and t < self.since:
+            status = "previous_binding"
+        elif instant is None or not _number(t) or t > instant:
             status = "unseen"
         elif t < instant:
             status = "late"
@@ -111,7 +118,7 @@ def trusted_state(state, now):
     attrs = state["attributes"]
     for key in ("reported", "sampled"):
         stamp = attrs.get(key)
-        if type(stamp) not in (int, float) or not math.isfinite(stamp) or not 0 <= now - stamp <= TTL:
+        if not _number(stamp) or stamp < 0 or not 0 <= now - stamp <= TTL:
             return False
     return (
         not attrs.get("restored")
