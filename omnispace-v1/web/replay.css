@@ -508,6 +508,12 @@ button.historyNight:hover {
   margin-left: 7px;
   font-size: 11px;
 }
+.chosenState .evalRow:first-child > span {
+  flex-shrink: 1;
+}
+.chosenState .evalRow:first-child b {
+  white-space: nowrap;
+}
 .chosenState {
   background: #f5f7f5;
   padding: 7px 13px;
@@ -1134,5 +1140,199 @@ button.historyNight:hover {
   .consultActions button {
     padding-inline: 9px;
     font-size: 13px;
+  }
+}
+
+/* Saved predictions and their later outcomes */
+button.checkLink {
+  display: block;
+  text-align: start;
+  margin-top: 14px;
+  background: #f7faf8;
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 12px 14px;
+}
+button.checkLink:hover {
+  background: var(--mint);
+}
+.checkLink > span:first-child,
+.vNow > span,
+.vCount,
+.vJourney {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.checkLink > span:first-child {
+  color: var(--green);
+  font-size: 14px;
+}
+.checkLink > span svg:last-child {
+  margin-left: auto;
+}
+.vCount {
+  justify-content: space-between;
+  color: #4c685f;
+  font-size: 12px;
+  flex-wrap: wrap;
+  margin: 7px 0;
+}
+.vCount b {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 650;
+}
+.vProgress {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+.vProgress i {
+  height: 5px;
+  border-radius: 3px;
+  background: #d8e0db;
+}
+.vProgress .wait {
+  background: #e0ad65;
+}
+.vProgress .done {
+  background: var(--green);
+}
+.vCurrent label,
+.vScope {
+  font-size: 13px;
+  color: var(--muted);
+}
+.vTabs.tabs {
+  display: flex;
+  margin-bottom: 16px;
+  padding: 4px;
+  width: 100%;
+}
+.vTabs.tabs button {
+  flex: 1;
+  min-height: 34px;
+}
+.vCurrent select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 4px 0 6px;
+  text-overflow: ellipsis;
+}
+.vScope {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.vNow {
+  background: #eff6f2;
+  color: #35594e;
+  border-radius: 12px;
+  padding: 10px 14px 13px;
+  margin: 14px 0 10px;
+}
+.vNow > span {
+  font-size: 13px;
+}
+.vJourney {
+  flex-wrap: wrap;
+}
+.vJourney button,
+.vJourney .primary {
+  font-size: 13px;
+  padding: 8px 11px;
+  min-height: 37px;
+  flex: 1 1 auto;
+}
+.vGroup h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.vTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 16px 0 19px;
+  font-variant-numeric: tabular-nums;
+}
+.vTable th,
+.vTable td {
+  padding: 9px 3px;
+  font-weight: 550;
+  border-bottom: 1px solid #e4ebe5;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.vTable td {
+  color: var(--ink);
+  font-weight: 500;
+}
+.vTable th:first-child {
+  width: 46%;
+}
+.vTable :is(td, th):nth-child(2) {
+  width: 23%;
+  text-align: right;
+}
+.vTable :is(td, th):last-child {
+  text-align: right;
+}
+.vTable thead th {
+  color: #5e756c;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 3px;
+  border-bottom: 1px solid #bdcfc5;
+}
+.vTable tr[data-status] td:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.vTable tr:is([data-status="pending"], [data-status="await_actor"]) td:last-child {
+  color: var(--orange);
+}
+.vTable tr[data-status="verified"] td:last-child {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+.vTable small {
+  display: block;
+  font-size: 11.5px;
+  color: #64766e;
+  margin-top: 2px;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .vTable {
+    font-size: 12px;
+  }
+  .vTable tr[data-status="verified"] td:last-child {
+    font-size: 12px;
+  }
+  .vTable small {
+    font-size: 11px;
+  }
+  .vTable th:first-child {
+    width: 44%;
+  }
+  .vTable :is(td, th):nth-child(2) {
+    width: 24%;
+  }
+  .vTable td,
+  .vTable th {
+    padding: 8px 1px;
+  }
+  .vJourney button,
+  .vJourney .primary {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .vScope {
+    font-size: 11px;
   }
 }

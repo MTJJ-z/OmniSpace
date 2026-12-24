@@ -2,6 +2,7 @@ import { $, icon, esc, tool, sheet, close, toast, dismissToast, request, time, j
 import { pairScene } from "./watchscene.js"
 import { edges, metric, names, prob, row, options, jump, tasks, whyStatus } from "./learning.js"
 import * as log from "./casebook.js"
+import { recap, review } from "./checks.js"
 
 const thermals = {
   playing: ["tv", "电视", "播放中", "未播放"],
@@ -83,9 +84,9 @@ function shell() {
 function days(s) {
   const current = s.clock.day
   const later = current >= 7
-  const seq = later ? [7, 8, 9, 10] : [0, 1, 2, 3, 4, 5, 6]
+  const seq = later ? [7, 8, 9, 10, 11] : [0, 1, 2, 3, 4, 5, 6]
   return `<div class="tabs" aria-label="切换周">${nav(0, 0, "第一周", `aria-pressed="${!later}"`)}${nav(7, 0, "第二周", `aria-pressed="${later}"`)}</div>
- <div class="dateTabs" aria-label="选择回放日">${seq.map((n) => nav(n, 0, s.days[n].replace("下", "") + (later ? `<small>${["打开应用", "补答", "等四分钟", "换个时间"][n - 7]}</small>` : ""), `aria-pressed="${n === current}"`)).join("")}</div>
+ <div class="dateTabs" aria-label="选择回放日">${seq.map((n) => nav(n, 0, s.days[n].replace("下", "") + (later ? `<small>${["打开应用", "补答", "等四分钟", "换个时间", "合成测试"][n - 7]}</small>` : ""), `aria-pressed="${n === current}"`)).join("")}</div>
  ${later ? nav(6, 7200, icon("left", 15) + "回看一周", 'class="link reviewWeek"') : nav(6, 7200, "看完七晚" + icon("right", 15), 'class="link reviewWeek"')}`
 }
 
@@ -119,7 +120,8 @@ function agent(s) {
       ? { remind10: "十分钟后提醒", quiet: "不打扰", keep15: "多留十五分钟", off: "洗完希望关" }[active.value]
       : "尚未确认",
   ])
-  if (day > 6) cues.push(["上周自行关闭", counts.self + " 次"])
+  if (day === 11) cues.push(["额外对照夜", "仅测试，不计入七晚小结"])
+  else if (day > 6) cues.push(["上周自行关闭", counts.self + " 次"])
   else cues.push(["本周开播时取暖", counts.on + " / " + counts.known + " 晚"])
   const hint =
     actual.action === "request"
@@ -140,6 +142,7 @@ function agent(s) {
                 ? "浴室暂时无人。仅凭开着的取暖，无法分辨家人是忘关还是想多暖一会儿。"
                 : s.advice.why
   const heading = prompt ? "等待本人回答" : day === 8 && active ? "已保存偏好" : policies[reason]
+  const nextCheckpoint = (offset) => [10, 300, 1800, 2400, 3600, 7200].find((t) => t > offset)
   let action
   if (reason === "clarify")
     action = `<button class="primary full" data-detail="ask">${icon("user", 17)}模拟询问一次</button>`
@@ -160,13 +163,27 @@ function agent(s) {
     action = nav(7, 0, "下一周，了解意图" + icon("next", 17), 'class="primary full"')
   else if (day >= 7 && day < 9)
     action = `<button class="primary full" data-detail="memory">查看和设置偏好 ${icon("right", 17)}</button>`
-  else if (day >= 9 && !active)
+  else if (day === 11) {
+    if (offset === 0 && !s.saved.some((v) => v.day === 11 && v.offset === 0))
+      action = `<button data-detail="saveCut" class="primary full">保存对照夜的开播预测</button>`
+    else if (offset < 7200)
+      action = nav(day, nextCheckpoint(offset), "继续对照回放" + icon("next", 18), 'class="primary full"')
+    else if (s.saved.some((v) => v.day === day))
+      action = `<button class="primary full" data-detail="bookmarks">核对本晚预测</button>`
+    else action = nav(day, 0, "回到开播，先保存判断", 'class="primary full"')
+  } else if (day >= 9 && !active)
     action = `<button class="primary full" data-detail="memory">设置本人的偏好</button>`
   else if (day < 7 && offset < 1800)
     action = nav(day, 1800, "回放到开播后 30 分钟" + icon("next", 18), 'class="primary full"')
   else if (day < 7 && offset < 7200)
     action = nav(day, 7200, "查看本晚结果" + icon("next", 18), 'class="primary full"')
-  else if (day < 10) action = nav(day + 1, 0, "去下一晚" + icon("next", 18), 'class="primary full"')
+  else if (day < 11)
+    action = nav(
+      day + 1,
+      0,
+      (day === 10 ? "试试对照夜" : "去下一晚") + icon("next", 18),
+      'class="primary full"',
+    )
   else action = nav(0, 0, "返回第一晚", 'class="primary full"')
   return `<div class="row"><h2>Agent 判断</h2><button class="scopeSwitch" data-detail="memory">${icon("user", 15)}${member === "unknown" ? "身份未知" : "成员 " + member} ${icon("down", 13)}</button></div>
  <div class="choiceReport ${reason}"><div>${icon(reason === "wait" ? "clock" : reason === "quiet" ? "moon" : "eye", 23)}<strong>${heading}</strong>${status("仅观察")}</div><p>${esc(hint || s.advice.why)}</p></div>
@@ -211,6 +228,15 @@ function forecast(s, branch) {
 }
 function archive(s) {
   const a = s.diary
+  const halfHour = () => {
+    if (s.clock.member !== "U") return "不能代入其他成员"
+    if (s.actual.within != null) return s.actual.within ? "半小时内自行关闭" : "超过半小时才自行关"
+    if (s.actual.prompted || s.actual.action === "remind") return "提示已介入"
+    if (s.actual.self) return "缺少关停时刻"
+    if (s.actual.action === "fork") return "现场已改变"
+    if (s.actual.on !== true) return s.actual.on == null ? "开播读数未知" : "开播时已关"
+    return s.clock.offset === 7200 ? "缺少可核对的操作" : "待确认"
+  }
   const results = [
     ["开播仍在取暖", a.on, a.known],
     ["自行关闭", a.self, a.on],
@@ -239,12 +265,13 @@ function archive(s) {
   <section class="card watchBox"><div class="row"><h2>七晚小结</h2>${nav(6, 7200, "看完整周" + icon("right", 14), 'class="link"')}</div>
   <div class="countGrid">${results.map(([text, n, total]) => `<div><b>${total ? n : "—"} <span>/ ${total || "—"}</span></b><small>${text}</small></div>`).join("")}</div>
   ${a.rows.map(rowHistory).join("")}
-  <p class="note">只统计已到达的记录。第三项仅含可核实耗时的自行关闭，含第 30 分钟。${a.prompted ? "提示后请求不计入自行关闭。" : ""}</p></section>
+  <p class="note">只统计已到达的记录。${s.clock.member === "U" ? "" : "故事中的操作人是 U，不用于当前成员的个人判断。"}第三项仅含可核实耗时的自行关闭，含第 30 分钟。${a.prompted ? "提示后请求不计入自行关闭。" : ""}</p></section>
   <section class="card watchBox"><div class="row"><h2>当晚记录</h2>${jump("保存的判断", "data-detail=bookmarks")}</div>
   <ol class="nightEvents">${s.events.map((v) => `<li><b>${v.kind === "untimed" ? "事后补记" : time(s.start + v.time)}</b><span>${esc(v.text)}${v.version ? `<small>绑定 v${v.version}</small>` : ""}${v.illustration && !v.version ? "<small>演示补充</small>" : ""}</span></li>`).join("")}
   ${s.recommendations.map((v) => `<li><b>${time(v.at)}</b>记录一次影子建议，未对外发送。</li>`).join("")}</ol>
-  <div class="chosenState">${row("开播时对 30 分钟的预测", metric("self30m", s.opening.future.quiet?.self30m))}
-  ${row("可核对的结果", s.actual.within == null ? (s.actual.prompted ? "有提示，无法核对安静分支" : "待确认") : s.actual.within ? "半小时内自行关闭" : "超过半小时才自行关")}</div>
+  ${recap(s)}
+  <div class="chosenState">${row("开播重算 · 半小时内自行关", metric("self30m", s.opening.future.quiet?.self30m))}
+  ${row("可核对的结果", halfHour())}</div>
   <div class="dialogBtns">${detailButton("saveCut", "保存当前判断", "history")}${detailButton("reset", "重置回放", "reset")}</div></section>
  </div>`
 }
@@ -429,28 +456,6 @@ function askDetail(s) {
  <div class="dialogBtns"><button data-close>暂时不问</button><button class="primary" data-run="ask">向虚拟成员询问一次</button></div>`,
   )
 }
-function bookmarks(s) {
-  sheet(
-    "保存的判断",
-    `<p class="note">包括修改现场或预测器前的观测。只显示此成员、此绑定且在当前时刻之前保存的判断，最近保留 24 条。</p>
- ${
-   s.saved.length
-     ? s.saved
-         .slice()
-         .reverse()
-         .map(
-           (v) => `<section class="caseEvent"><h3>${s.days[v.day]} ${time(v.at)}</h3>
- ${row("当时模型", names[v.forecast.model])}${row("当时判断", policies[v.advice.choice])}
- ${row("半小时自行关闭", prob(v.forecast.future.quiet?.self30m))}
- <details><summary>当时的输入与预测</summary>${jsonBlock(v)}</details></section>`,
-         )
-         .join("")
-     : "还没有保存的判断。"
- }
- <button data-detail="saveCut" class="primary full">保存当前判断</button>`,
-  )
-}
-
 export async function mount(root, initial, send) {
   root.classList.add("watchRoot")
   root.innerHTML = shell()
@@ -459,7 +464,8 @@ export async function mount(root, initial, send) {
     timer,
     playing = false,
     disposed = false,
-    clockToken = 0
+    clockToken = 0,
+    reviewingStep = false
   const scene = pairScene($("#pairScene", root), await request("model"), s)
   const abort = new AbortController()
   const slider = $("#cursor", root)
@@ -489,6 +495,7 @@ export async function mount(root, initial, send) {
   function display(state) {
     if (disposed) return
     if (s.clock.at !== state.clock.at || s.clock.member !== state.clock.member) dismissToast()
+    if (s.revision !== state.revision && $("#sheet[open] .verification") && !reviewingStep) close()
     s = state
     if (!s.branches.includes(branch)) branch = "quiet"
     scene.update(s)
@@ -539,6 +546,39 @@ export async function mount(root, initial, send) {
   }
   async function listener(el) {
     const d = el.dataset
+    if (d.review != null) {
+      stop()
+      if (reviewingStep) return
+      const i = Number(d.review),
+        previous = s.saved[i]
+      const panel = el.closest(".verification")
+      if (!previous || +panel.dataset.view !== s.revision) {
+        close()
+        toast("回放已更新，请重新打开判断")
+        return
+      }
+      if (d.tab) return review(s, failures, policies, i, d.tab, `[data-tab="${d.tab}"]`)
+      const offset = Number(d.step)
+      const wanted = previous.at + offset - previous.offset
+      reviewingStep = true
+      const chooser = $("#reviewChoice")
+      chooser.disabled = true
+      let ok
+      try {
+        ok = await seek(previous.day, offset)
+      } finally {
+        reviewingStep = false
+        chooser.disabled = false
+      }
+      if (!ok && panel.isConnected && +panel.dataset.view !== s.revision) close()
+      if (ok && panel.isConnected && $("#sheet").open) {
+        if (s.clock.at !== wanted || s.saved[i]?.at !== previous.at || s.clock.version !== previous.version) {
+          close()
+          toast("当前绑定无法查看原判断")
+        } else review(s, failures, policies, i, "one", "#reviewChoice")
+      }
+      return
+    }
     if (d.move === "toggle") {
       if (playing) return stop()
       playing = true
@@ -607,7 +647,7 @@ export async function mount(root, initial, send) {
       case "saveCut":
         return update("bookmark", {}, "已保存，可在当晚记录中查看")
       case "bookmarks":
-        return bookmarks(s)
+        return review(s, failures, policies)
       case "forget":
         return sheet(
           "清除本人记忆",
@@ -623,6 +663,7 @@ export async function mount(root, initial, send) {
   async function change(el) {
     stop()
     if (el === slider) return seek(s.clock.day, +slider.value)
+    if (el.id === "reviewChoice") return review(s, failures, policies, +el.value, "one", "#reviewChoice")
     if (el.id === "caseChoice") return log.inspect(el.value, +el.dataset.index)
     if (el.id === "who" || el.id === "questionLimit") {
       const switched = el.id === "who"

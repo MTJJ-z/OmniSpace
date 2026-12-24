@@ -20,11 +20,15 @@ python start.py
 
 打开 [七晚回放](http://127.0.0.1:3000/#replay)。拖动时间，或按前后按钮逐点查看。点「改变现场」可制造缺测、读数冲突、有人用水或接管。修改后的本晚不再接续故事里的关停。可用「还原本段修改」撤掉本晚当前绑定下的编辑。模拟换机从当前时刻生效，回看之前的时刻仍能查到旧设备。新绑定的当晚取暖、换气和干燥均待回报，取暖分路须重新核实。重置回放才会清除换机记录。
 
-1. 周一先点「保存当前判断」。回放到 21:30 才能核对自行关闭。周五的合成提示会截断静默观察，周日没有准确关停时刻。
+1. 周一点「保存当前判断」，再点「核对预测」。逐步走到 21:30 才能核对这次自行关闭。周五的合成提示截断静默观察，周日只有睡前补记，无法核实关停时刻。
 2. 点「看完七晚」，进入第二周。模拟询问一次，次日补答并勾选本人确认。周三开播时距洗完已 6 分钟，周四为 2 分钟。可选择「这次不用」，或到点复查。影子建议只留在界面，不对外发送。
 3. 点成员按钮可更换身份、设置提问预算、撤销或清除个人记忆。点「H-07 证据」独立比较送达、未答和次日评价。例子中的时间、设备回报和家庭均为合成数据。
 4. 在 [模型实测](http://127.0.0.1:3000/#study) 选择候选、任务和家庭分组。可把模型或部分遮挡带回当前回放。模型不能更改事实、权限和实际分支。
 5. 打开[两小时专题](http://127.0.0.1:3000/#study/rare)，查看取暖持续或中途重开的预测。切到 0.5 门槛，看漏报怎样变化。再对照每户每七晚一个名额的离线复核。在七晚回放中改变取暖状态，再回来比较各模型当前的估计。晚些时候的改动不能倒写开播判断。专题不会发送提醒。独立划分、封存和复跑见[实验协议](experiments/rare/README.md)。
+
+在第二周选择「对照夜」，保存开播预测，推进到本晚末尾。检查两段取暖是否都计入时长、设备定时是否与本人操作分开。对照夜不进入第一周统计。各时刻的传感器读数、连续开关变化和额外对照均为模拟。人工修改会中断后续故事，未走过的分支不打分。
+
+「保存的判断」每位成员最多保留 24 条，含改现场和换模型前的判断。核对只使用当前回放时刻已可见的结果，按原预测计算概率平方误差和时长绝对误差。若在后来的时点才保存，超过本晚覆盖范围的目标会跳过。个人选择的判断可重复回看，不能用来比较模型泛化能力。
 
 可直接使用随包参数和最终评估摘要，无需训练。完整复验见 [合成时序协议](experiments/README.md) 和 [自包含训练笔记本](notebooks/OmniSpace-study.ipynb)。开封后的分数只用于报告，后续新实验须另留新的测试家庭和时间。
 
@@ -45,6 +49,7 @@ python tools/clock_browser.py --out runs/clock-browser
 python tools/proof_browser.py --out runs/proof-browser
 python tools/replay_browser.py --out runs/replay-browser
 python tools/binding_browser.py --out runs/binding-browser
+python tools/verification_browser.py --out runs/verification-browser
 python tools/objects_browser.py --out runs/objects-browser
 python tools/lab_browser.py --out runs/lab-browser
 python tools/core_browser.py --out runs/bed-browser
