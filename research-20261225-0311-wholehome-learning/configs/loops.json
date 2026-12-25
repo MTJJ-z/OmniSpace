@@ -1,0 +1,42 @@
+{
+  "statistics": {
+    "algorithm": "statistics",
+    "limit": 1000
+  },
+  "linear": {
+    "algorithm": "linear",
+    "book": "checked",
+    "limit": 1000
+  },
+  "novel": {
+    "algorithm": "linear",
+    "book": "checked_novel",
+    "limit": 1000
+  },
+  "core": {
+    "algorithm": "linear",
+    "book": "core",
+    "limit": 1000
+  },
+  "strict": {
+    "algorithm": "linear",
+    "book": "checked",
+    "limit": 1000,
+    "gate": {
+      "min_precision": 0.9,
+      "minimum_predictions": 10,
+      "validation_days": 14,
+      "min_effective": 6
+    }
+  },
+  "forest": {
+    "algorithm": "forest",
+    "book": "checked",
+    "limit": 96
+  },
+  "tabpfn": {
+    "algorithm": "tabpfn",
+    "book": "checked",
+    "limit": 96
+  }
+}
