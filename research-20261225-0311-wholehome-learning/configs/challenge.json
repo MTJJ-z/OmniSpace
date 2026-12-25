@@ -1,0 +1,22 @@
+{
+  "mode_homes": 512,
+  "stress_homes": 128,
+  "support": 15,
+  "horizon": 14,
+  "models": [
+    "mean",
+    "median",
+    "linear",
+    "forest",
+    "tabpfn"
+  ],
+  "missing": [
+    0.1,
+    0.3
+  ],
+  "nuisance": [
+    5,
+    10,
+    20
+  ]
+}

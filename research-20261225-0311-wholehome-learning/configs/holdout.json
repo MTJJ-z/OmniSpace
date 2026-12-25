@@ -1,0 +1,36 @@
+{
+  "cohort": "blind",
+  "primary": "main",
+  "statistical_control": {
+    "start": "mean",
+    "setpoint": "median"
+  },
+  "primary_predictor": "tabpfn",
+  "classification_loss": "Brier",
+  "setpoint_loss": "MAE before device rounding",
+  "unit": "household",
+  "bootstrap_resamples": 2000,
+  "uncertainty": "paired percentile 95%, secondary comparisons exploratory",
+  "secondary": [
+    "curves",
+    "matched",
+    "width"
+  ],
+  "other": [
+    "features",
+    "challenge"
+  ],
+  "service": [
+    "statistics",
+    "linear",
+    "novel",
+    "core",
+    "strict",
+    "forest",
+    "tabpfn"
+  ],
+  "service_outcome": "Correct mode and within 1 C of hidden desired setpoint, among actual automatic starts",
+  "service_coverage": "Successful automatic starts divided by all natural starts",
+  "correction_scope": "Only setpoint evidence for the same trigger and same mode",
+  "risk": "Simplified simulator, alternate generator shares the same home components, no real residents or physical devices"
+}
