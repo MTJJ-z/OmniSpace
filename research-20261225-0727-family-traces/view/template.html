@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+  <title>门开了，谁回家了？ · 全屋合成采样回放</title>
+  <style>/*style*/</style>
+</head>
+<body>
+<main>
+  <header><strong>全屋采样回放</strong><span>合成家庭 · 分钟级模拟</span><span id="case"></span></header>
+  <noscript>此离线回放需要 JavaScript。各场景的统计和限制可在研究目录的 RESULTS.md 查阅。</noscript>
+  <nav aria-label="查看其他生活片段" id="scenes"></nav>
+  <section class="heading">
+    <div><h1 id="headline"></h1><p id="intro"></p></div>
+    <div class="modes" aria-label="对照方式" role="group">
+      <button id="both" aria-pressed="true">对照真值</button>
+      <button id="only" aria-pressed="false">仅看网关</button>
+    </div>
+  </section>
+  <div class="layout">
+    <section class="chart" aria-label="按时间查看设备信号">
+      <div class="key"><span id="series">模拟状态</span><span>网关已收消息</span><small>各行独立刻度</small></div>
+      <svg id="plot" role="img" aria-labelledby="headline description"></svg>
+      <p id="description" class="sr"></p>
+      <div class="scrubber">
+        <button id="prev" aria-label="前一分钟">−</button>
+        <input id="seek" type="range" step="1" aria-label="逐分钟查看">
+        <button id="next" aria-label="后一分钟">+</button>
+        <button id="reset">回到现场</button>
+      </div>
+      <p class="note">点图或用方向键选分钟。圆点按收件时刻标注，空白表示没有收到新消息。</p>
+    </section>
+    <section class="side" aria-label="选中分钟的状态">
+      <div class="clock"><output id="stamp" for="seek"></output><span id="day"></span></div>
+      <div id="house"><h2>模拟中的住户</h2><ul id="people"></ul></div>
+      <div id="inbox"><h2>这一分钟网关看到了什么</h2><ul id="now"></ul></div>
+    </section>
+  </div>
+  <section class="ledger">
+    <h2>截至所选分钟末，网关最后收到的值</h2>
+    <p class="note">旧值保留收件时间。设备时钟可能有偏差，不能用它判断消息何时可用。</p>
+    <table aria-label="选定通道的模拟值与最近一次收件"><thead><tr>
+      <th scope="col">设备</th><th scope="col" id="truthcol">模拟值</th><th scope="col">最后读数</th><th scope="col">网关收件</th><th scope="col" class="device">设备时钟</th>
+    </tr></thead><tbody id="latest"></tbody></table>
+  </section>
+  <details><summary>展开这段时间已收到的消息</summary>
+    <table aria-label="已收消息明细"><thead><tr><th>网关收件</th><th>设备时钟</th><th>设备</th><th>读数</th></tr></thead><tbody id="log"></tbody></table>
+  </details>
+  <footer>研究用合成片段，按固定顺序选取首个符合条件的例子。页面只展示所列通道。环境、动作和功率按分钟变化，消息传输另加秒级延迟。片段未使用真实家庭记录。</footer>
+</main>
+<script>/*script*/</script>
+</body>
+</html>

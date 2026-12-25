@@ -1,0 +1,17 @@
+panel,interval,n,p10,median,p90,mean,minimum,maximum
+paired,other_person_shower,54799,3,85,273,114.8886841,1,517
+paired,wait_before_shower,33952,4,12,33,16.18649859,1,84
+paired,ring_then_pickup_7,14959,1,2,2,1.56066582,1,7
+paired,arrival_pickup_10,1085,2,6,10,5.955760369,2,10
+paired,door_to_door,304781,17,170,897,397.0925779,2,23574
+paired,wash_duration,33570,59,75,94,75.72445636,48,118
+paired,shower_duration,153099,7,11,17,11.35137395,5,31
+paired,hob_pause,6724,4,5,6,5.015913147,4,6
+replication,other_person_shower,28429,3,85,264,112.7196525,1,515
+replication,wait_before_shower,18698,4,12,31,15.65825222,1,83
+replication,ring_then_pickup_7,8287,1,2,2,1.569084108,1,7
+replication,arrival_pickup_10,596,2,6,10,5.795302013,2,10
+replication,door_to_door,164809,18,179,899,407.2435183,2,22070
+replication,wash_duration,17976,58,75,94,75.75011126,48,118
+replication,shower_duration,81744,7,11,17,11.3329908,5,31
+replication,hob_pause,3861,4,5,6,4.981092981,4,6
