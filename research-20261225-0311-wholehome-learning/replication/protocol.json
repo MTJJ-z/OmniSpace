@@ -1,0 +1,21 @@
+{
+  "cohorts": [
+    {"name":"repeat-standard","seed":78051539,"homes":1000,"days":365,"generator":"standard","partition":"blind"},
+    {"name":"repeat-alternate","seed":29617433,"homes":1000,"days":365,"generator":"alternate","partition":"blind"}
+  ],
+  "experiment": {
+    "name":"replicate","tasks":["start","setpoint"],"limit":1000,"inputs":["core"],
+    "predictors":["mean","median","forest","tabpfn"],"sizes":[15],"horizon":14
+  },
+  "evaluation": {
+    "comparison":"indoor5 minus tabpfn",
+    "primary":"MAE on personal setpoint before rounding",
+    "secondary":"start Brier, mode_median, routed model, subgroups and tolerance",
+    "indoor5":"Five nearest historical indoor temperatures, most recent first for ties. Median target or mean start.",
+    "mode_median":"Use the training mode with nearest median indoor temperature, then median of its setpoints. One mode falls back to the personal median.",
+    "routed":"Use TabPFN when both modes are in the training history, otherwise use personal median.",
+    "subgroup":"Historical modes known before forecasting, future modes only for retrospective diagnosis",
+    "uncertainty":"Paired percentiles over 2000 bootstrap samples of households. Report each simulator separately.",
+    "batch_check_homes":32
+  }
+}
