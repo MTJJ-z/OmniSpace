@@ -1,0 +1,13 @@
+cohort,group,total,homes,reached,same_day,never
+repeat-standard,first_five,1000,5,4,4,0
+repeat-standard,any_five,1000,136,121,5,3
+repeat-standard,counter_at15,1000,119,33,0,40
+repeat-standard,clean_at15,1000,343,198,7,59
+repeat-alternate,first_five,1000,0,0,0,0
+repeat-alternate,any_five,1000,4,3,0,1
+repeat-alternate,counter_at15,1000,50,6,0,28
+repeat-alternate,clean_at15,1000,343,177,9,80
+bridge,first_five,512,0,0,0,0
+bridge,any_five,512,0,0,0,0
+bridge,counter_at15,512,10,1,0,9
+bridge,clean_at15,512,8,1,0,7

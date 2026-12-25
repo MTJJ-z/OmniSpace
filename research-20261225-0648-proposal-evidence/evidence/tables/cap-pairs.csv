@@ -1,0 +1,17 @@
+cohort,origin,method,ref,metric,delta,lo,hi
+repeat-standard,1,logit,legacy15,median,-20.00000000,-21.00000000,-19.00000000
+repeat-standard,1,logit,legacy15,rate,0.00907897,-0.01561477,0.03088594
+repeat-standard,1,logit,legacy15,coverage,0.01311213,0.00777183,0.01837902
+repeat-standard,1,logit,legacy15,quiet,0.00241723,-0.00974410,0.01362389
+repeat-standard,181,logit,legacy15,median,-21.00000000,-22.00000000,-19.00000000
+repeat-standard,181,logit,legacy15,rate,-0.00010893,-0.02694605,0.02698573
+repeat-standard,181,logit,legacy15,coverage,0.00401913,-0.00145207,0.01098630
+repeat-standard,181,logit,legacy15,quiet,0.00658961,-0.00414343,0.01688100
+repeat-alternate,1,logit,legacy15,median,-34.00000000,-37.00000000,-33.00000000
+repeat-alternate,1,logit,legacy15,rate,0.01642972,-0.00776574,0.03921348
+repeat-alternate,1,logit,legacy15,coverage,0.00729247,0.00076883,0.01441997
+repeat-alternate,1,logit,legacy15,quiet,0.01446568,-0.00159189,0.03064936
+repeat-alternate,181,logit,legacy15,median,-34.00000000,-35.50000000,-30.50000000
+repeat-alternate,181,logit,legacy15,rate,0.00280709,-0.02063200,0.02676554
+repeat-alternate,181,logit,legacy15,coverage,0.00499838,-0.00193264,0.01142888
+repeat-alternate,181,logit,legacy15,quiet,-0.00031870,-0.01791735,0.01501310

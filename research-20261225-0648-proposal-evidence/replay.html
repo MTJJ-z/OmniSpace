@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'">
+<title>哪一天值得问？ · 卧室空调证据回放</title>
+<style>
+:root{color-scheme:light;--ink:#142824;--muted:#52635d;--line:#cfd9d3;--yes:#006952;--no:#a53816;--tint:#e4f2ea;--paper:#f8faf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:27px 4vw}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.07em;padding-bottom:14px}
+header strong{letter-spacing:.12em;color:var(--yes)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.25;letter-spacing:-.03em;margin:25px 0 10px}
+p{margin:0 0 12px}
+small,.muted,footer{color:var(--muted);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+button,input{font:inherit;cursor:pointer;accent-color:var(--yes)}
+button{color:var(--ink);background:white;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px}
+nav button{text-align:left;font-weight:600;padding:12px 15px}
+nav small{display:block;letter-spacing:.04em;font-weight:400}
+nav [aria-pressed=true]{background:#153d35;color:white;border-color:#153d35}
+nav [aria-pressed=true] small{color:#c3e8d9}
+button:disabled{color:#74807a;opacity:.6;cursor:default}
+button:hover:not(:disabled){border-color:var(--yes)}
+:focus-visible{outline:3px solid #c46f09;outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:30px;align-items:start}
+h2{font-size:20px;line-height:1.4;margin:0 0 8px}
+aside{padding-top:8px}
+aside strong{font-size:clamp(30px,3vw,41px);display:block;line-height:1.3;color:var(--yes);margin:6px 0}
+dl{display:grid;grid-template-columns:auto auto;gap:8px 6px;font-size:14px;margin:16px 0}
+dd{margin:0;text-align:right;font-weight:600}
+dt{color:var(--muted)}
+.box{border-block:1px solid var(--line);padding:14px 0;margin-top:16px}
+.box p:last-child{margin:0}
+.controls{display:grid;grid-template-columns:48px minmax(30px,1fr) 48px auto;gap:10px;align-items:center}
+.controls output{min-width:75px;text-align:right}
+input{width:100%;height:42px;margin:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;background:#fff;margin:8px 0}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{font-size:13px;color:var(--muted);background:var(--paper)}
+th:first-child,td:first-child{width:10%;text-align:center}
+th:nth-child(2){width:15%}
+th:nth-child(3){width:23%}
+th:nth-child(4){width:24%}
+tr[aria-current]{background:#edf3ff;box-shadow:inset 4px 0 #365ca3;font-weight:600}
+tr[aria-current] td{font-weight:650}
+.yes,.hit{color:var(--yes)}
+.no,.miss{color:var(--no)}
+.missing,.outside{color:var(--muted)}
+.hit,.miss{border-left:2px dashed var(--line);padding-left:8px}
+td:last-child{position:relative;white-space:nowrap}
+.bar{display:block;background:#dae7df;height:4px;border-radius:1px;position:relative;margin-top:3px}
+.bar i{background:var(--yes);display:block;height:100%}
+.bar b{position:absolute;height:9px;top:-3px;width:2px;background:var(--ink)}
+footer{border-top:1px solid var(--line);padding:15px 0 0;margin-top:24px}
+summary{cursor:pointer;font-weight:600;min-height:40px}
+details p{max-width:75ch}
+noscript{color:var(--no)}
+@media(max-width:800px){
+ main{padding:18px 16px}
+ header{font-size:12px;letter-spacing:0;gap:8px}
+ h1{margin:18px 0 8px}
+ nav{grid-template-columns:1fr 1fr;margin:16px 0}
+ nav button{padding:8px 10px;font-size:15px}
+ nav small{font-size:12px}
+ section{grid-template-columns:1fr;gap:10px}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:0}
+ dl{margin:0;font-size:13px;align-self:center}
+ .box{grid-column:1/-1;font-size:14px;margin:8px 0 0;padding:9px 0}
+ aside strong{font-size:26px}
+ h2{font-size:17px} table{font-size:13px}
+ th,td{padding:8px 2px}th{font-size:12px}
+ .hit,.miss{padding-left:4px}
+ th:nth-child(2){width:14%} th:nth-child(3){width:24%} th:nth-child(4){width:26%}
+ .muted,footer,small{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>OMNISPACE</strong><span>合成家庭 / 卧室空调 / 离线研究</span></header>
+<h1>哪一天值得问？</h1>
+<p class="muted">从一次自然操作提出候选，再用以后的机会检验。以下四户按结果选取，用来解释成功和失误，不能代表总体比例。</p>
+<noscript>请启用本地 JavaScript 查看逐日记录，或打开 RESULTS.md 中的案例与结果表。</noscript>
+<nav id="homes" aria-label="切换家庭"></nav>
+<section>
+<aside aria-live="polite">
+<div>
+<small id="badge"></small>
+<strong id="state"></strong>
+<h2 id="plan"></h2>
+<small id="status"></small>
+</div>
+<dl id="evidence"></dl>
+<div class="box"><p id="outcome"></p><p id="old" class="muted"></p></div>
+</aside>
+<div>
+<div class="controls">
+<button id="prev" aria-label="前一天">←</button>
+<input type="range" min="1" step="1" id="day" aria-label="回放日期">
+<button id="next" aria-label="后一天">→</button>
+<output id="date" for="day"></output>
+</div>
+<table aria-label="所选日期前后的证据及后续同情境结果">
+<thead><tr><th>天</th><th>室温</th><th>自然选择</th><th>证据</th><th>预测命中率</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="muted" id="note"></p>
+</div>
+</section>
+<footer>
+<details><summary>如何解读这些数字</summary>
+<p>每户每天至多一次机会。仅使用傍晚首次入卧室、能确认空调关闭且传感器可用的快照。未来 30 分钟内没有开机且日志完整，才算未开机。未知记录跳过。</p>
+<p>得分估计同一条规则在未来 60 天内、最多 6 次可评分触发上的命中比例。当天结束才计入证据。短竖线标出开发组门槛，仍要满足最近反例和权重限制。连续相近天气会降权。更换候选后重新计数，历史反例仍提供约束。</p>
+<p>提案后固定规则，只展示自然选择。用户开机、模式相同且设温差不超过 1°C 才算命中。所有日期从 1 开始。这里没有询问真人、授权或控制设备。总体统计与不确定性见同目录 RESULTS.md。</p>
+</details>
+</footer>
+</main>
+<script src="evidence/traces.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const stages={yes:"支持",no:"反例",missing:"无标签",outside:"未触发",train:"生成规则",hit:"后续命中",miss:"后续失误"}
+const mode=m=>m==="cool"?"制冷":"制热"
+const percent=p=>(100*p).toFixed(1)+"%"
+const when=d=>d?"第 "+d+" 天":"120 天未提"
+const buttons=study.cases.map((item,i)=>{
+  const btn=document.createElement("button")
+  btn.innerHTML="<small>"+item.home+" · "+(item.group==="bridge"?"外部组":"标准组")+"</small>"+item.title
+  btn.onclick=()=>{location.hash=item.home+"/"+item.focus}
+  el("homes").append(btn)
+  return btn
+})
+let active
+function draw(d){
+  const item=study.cases[active],list=item.rows
+  d=Math.max(1,Math.min(d,list.length))
+  const r=list[d-1],ev=r.evidence,a=item.ask,future=a&&d>a
+  el("day").max=list.length
+  el("day").value=d
+  el("day").setAttribute("aria-valuetext","第 "+d+" 天")
+  el("prev").disabled=d===1
+  el("next").disabled=d===list.length
+  el("date").textContent=d+" / "+list.length+" 天"
+  el("badge").textContent=item.home+"　·　第 "+d+" 天结束"
+  el("state").textContent=future?"事后复核":d===a?"可以询问":"继续观察"
+  const p=r.plan
+  el("plan").textContent=p?"室温 "+(p[0]==="cool"?"≥ ":"≤ ")+p[1]+"°C，"+mode(p[0])+"到 "+p[2]+"°C":"尚无候选"
+  el("status").textContent=future?"固定提案，停止更新得分":ev?r.reason:r.stage==="train"?"生成日不参与验证":"当天没有新增验证证据"
+  const metrics=future?[["提案日",when(a)],["提案时分数",percent(list[a-1].evidence[4])],["后续命中",item.hit+" / "+item.n]]:[
+  ["已手动开机",r.manual+" 次"],["验证命中",ev?ev[0]+" / "+ev[1]:"—"],["衰减后权重",ev?ev[2].toFixed(2):"—"],["35 天内反例",ev?ev[3]:"—"]]
+  el("evidence").innerHTML=metrics.map(([k,v])=>"<dt>"+k+"</dt><dd>"+v+"</dd>").join("")
+  el("outcome").textContent=a?"首次提案在第 "+a+" 天，后续 "+item.n+" 次同情境中命中 "+item.hit+" 次。":"前 120 天没有发出提案。"
+  el("old").textContent="原 15 条方案　"+when(item.legacy)
+  const start=Math.max(0,Math.min(d-5,list.length-10))
+  el("rows").innerHTML=list.slice(start,start+10).map(row=>{
+    const action=row.action
+    const selected=row.day===d?' aria-current="date"':''
+    const score=row.evidence?.[4]
+    const s=score==null?"—":percent(score)+'<span class="bar" aria-hidden="true"><i style="width:'+percent(score)+'"></i><b style="left:'+percent(study.threshold)+'"></b></span>'
+    const activity=action?(action[0]==="off"?"未开机":mode(action[0])+" "+action[1]+"°"):"未知"
+    return "<tr"+selected+"><td>"+row.day+"</td><td>"+(row.temp==null?"—":row.temp.toFixed(1)+"°")+"</td><td>"+activity+'</td><td class="'+row.stage+'">'+(row.day===a?"支持 · 提案":stages[row.stage])+"</td><td>"+s+"</td></tr>"
+  }).join("")
+  el("note").textContent="表中温度单位为 °C。短竖线为 "+percent(study.threshold)+" 的实验门槛。拖动日期或用方向键查看前后记录。"
+}
+function load(){
+  const [home,day]=location.hash.slice(1).split("/")
+  active=Math.max(0,study.cases.findIndex(c=>c.home===home))
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===active)))
+  draw(/^[1-9]\d*$/.test(day)?Number(day):study.cases[active].focus)
+}
+function shift(d){
+  draw(d)
+  history.replaceState(null,"","#"+study.cases[active].home+"/"+el("day").value)
+}
+el("prev").onclick=()=>shift(Number(el("day").value)-1)
+el("next").onclick=()=>shift(Number(el("day").value)+1)
+el("day").oninput=e=>shift(Number(e.target.value))
+window.addEventListener("hashchange",load)
+load()
+</script>
+</body></html>
