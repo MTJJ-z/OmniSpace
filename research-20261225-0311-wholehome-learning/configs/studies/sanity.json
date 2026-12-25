@@ -1,0 +1,33 @@
+{
+  "name": "sanity",
+  "limit": 6,
+  "tasks": [
+    "start",
+    "mode",
+    "setpoint",
+    "duration",
+    "reach"
+  ],
+  "sizes": [
+    3,
+    15
+  ],
+  "horizon": 7,
+  "predictors": [
+    "last",
+    "mean",
+    "median",
+    "mode",
+    "decay",
+    "knn",
+    "linear",
+    "tree",
+    "forest",
+    "boost",
+    "mlp",
+    "tabpfn"
+  ],
+  "inputs": [
+    "core"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "width",
+  "limit": 160,
+  "tasks": [
+    "start",
+    "setpoint"
+  ],
+  "sizes": [
+    15
+  ],
+  "horizon": 14,
+  "predictors": [
+    "mean",
+    "median",
+    "linear",
+    "forest",
+    "tabpfn"
+  ],
+  "inputs": [
+    "k1",
+    "k2",
+    "k3",
+    "k5",
+    "k8",
+    "k10",
+    "extra5",
+    "extra10",
+    "extra20",
+    "rich"
+  ]
+}

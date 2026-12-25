@@ -1,0 +1,32 @@
+{
+  "name": "main",
+  "limit": 1000,
+  "tasks": [
+    "start",
+    "mode",
+    "setpoint",
+    "duration",
+    "reach"
+  ],
+  "sizes": [
+    15
+  ],
+  "horizon": 14,
+  "predictors": [
+    "last",
+    "mean",
+    "median",
+    "mode",
+    "decay",
+    "knn",
+    "linear",
+    "tree",
+    "forest",
+    "boost",
+    "mlp",
+    "tabpfn"
+  ],
+  "inputs": [
+    "core"
+  ]
+}
