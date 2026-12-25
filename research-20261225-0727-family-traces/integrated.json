@@ -1,0 +1,17 @@
+{
+  "id": "routine-integration-1",
+  "practice": {"seed": 272211, "prefix": "J", "homes": 12, "days": 365},
+  "audit": {"seed": 272240, "prefix": "Y", "homes": 160, "days": 365},
+  "arms": ["shared", "household"],
+  "purpose": "Compare the shared follow-up world on fresh seeds with linked preparation, residual laundry, drinks, TV in company, shower interruptions and non-random plug coverage. No data from actual households. All published anchors are known. No model selection or fitting.",
+  "same": "Same household composition, weather, attendance, assignments of cooked meals, shower visits, bedroom behaviour opportunities, motion hardware and home energy storage. A meal, not a quota, creates demand for rice. A seated resident must physically visit the kitchen for a drink. Additional laundry requires available clothes, a free operator and a free machine.",
+  "check": [
+    "Reapply the October sample restrictions and household-size reweighting from the historical diary audit. Include raw, restricted and all-week proxies. Keep all deteriorations.",
+    "Measure starts, hours and days of use separately. Check meal-service order, laundry intervals, supper TV overlap, simultaneous movements, changed bell delays and shower pauses.",
+    "For installed rice meters compare ordinary receipt, habit-dependent unplugging and a matched-duration shift of the same disconnected minutes. Count missed warm and cooking time, starts and high readings held after switch-off. No extrapolation of disconnection rates.",
+    "For households with exactly three residents audit six virtual motion sensors at minute resolution, concurrently and by dwell, separately from actual installation. No stored latent labels on public channels.",
+    "Run the unchanged physics and compare paired hourly AC curves and extremes. Retain all cases with failed assumptions."
+  ],
+  "isolation": "Write only the final anonymous household arm to a separate public directory. Store the two-arm pairing, additional observer controls and checks in private. Do not use 0648 reserved data.",
+  "uncertainty": "Use matched household resampling for ratios. Omit a draw only if its denominator or a required size stratum is empty. No field-sample uncertainty is implied."
+}
