@@ -12,7 +12,7 @@ from homelearn import loop, prepare
 from homelearn.freeze import check_seal, fingerprint
 from homelearn.generate import generation_id
 from homelearn.replication.run import protocol
-from homelearn.reports import alerts, breadth, joint, personalization, shift
+from homelearn.reports import alerts, branches, breadth, joint, personalization, shift
 from homelearn.reports.startup import variants
 from homelearn.runtime import ROOT, read, save, signature, source_signature
 from homelearn.sandbox.verify import validate
@@ -348,7 +348,10 @@ def check(cohort, phase):
     if phase in ("offline", "all"):
         save(target / "offline.json", offline(cohort))
     if phase in ("joint", "all") and cohort.name in ("year", "blind"):
-        save(target / "joint.json", check_joint(cohort))
+        save(
+            target / "joint.json",
+            {**check_joint(cohort), "branches": branches.study(cohort, verify=True)},
+        )
         print(cohort.name, "shared 15-opportunity trial verified", flush=True)
     if phase in ("service", "all") and cohort.name in ("year", "blind"):
         plans = read(base / "exploratory" / "expanded.json")["sources"]

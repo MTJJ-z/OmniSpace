@@ -231,6 +231,22 @@ def loop_tables(tables, base, verified):
     require(signature(alerts) == verified["offline"]["alerts"], "prior corrections")
     tables["alerts"].extend({"cohort": cohort, **r} for r in alerts["metrics"])
     joint = read(extra / "joint" / "summary.json")
+    forks = read(extra / "branches.json")
+    require(signature(forks) == verified["joint"]["branches"], "reply demonstration")
+    for choice, arm in forks["paths"].items():
+        tables["replies"].append(
+            {
+                "cohort": cohort,
+                "home": forks["home"],
+                "day": forks["day"],
+                "choice": choice,
+                "original": choice == forks["original"],
+                "version": arm["next_version"],
+                **extract(arm, ("days", "actions", "manual", "adjusted")),
+                "next_review_day": arm["reviews"][0]["day"] if arm["reviews"] else None,
+                "next_reply": arm["reviews"][0]["reply"] if arm["reviews"] else None,
+            }
+        )
     require(joint["predictions"] == verified["joint"]["forecasts"], "joint predictions")
     tables["joint"].extend({"cohort": cohort, **r} for r in joint["metrics"])
     for i in range(16):

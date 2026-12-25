@@ -1,3 +1,55 @@
+.rule-pair {
+  display: flex;
+  gap: 6px 36px;
+  flex-wrap: wrap;
+  margin: 4px 0 18px;
+}
+.reply-strip {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0;
+}
+.reply-strip span {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 13px;
+  height: 34px;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--muted);
+}
+.reply-strip .auto {
+  background: var(--green);
+  color: white;
+}
+.reply-strip .adjust {
+  background: var(--amber);
+  color: white;
+}
+.reply-strip .manual {
+  background: var(--wash);
+  color: var(--green);
+}
+@media (max-width: 900px) {
+  .reply-strip {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .reply-strip {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  #reply-case .reply-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  #reply-case .reply-tabs button:last-child {
+    grid-column: span 2;
+  }
+}
 :root {
   --bg: #f5f5f0;
   --paper: #fff;

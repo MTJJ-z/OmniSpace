@@ -77,7 +77,7 @@ function populationView() {
   ${section("本户的记录增加了多少信息？", "先用其他 1,000 户各 15 条历史拟合室温与选择的关系，再用新住户自己的记录校正。以下是补充分析。")}
   <div class="strip">${fact("只用其他家庭", show(find("matched", 0).loss)) + fact("加本户 15 条校正", show(find("matched", 15).loss)) + fact("误用别家的校正值", show(find("matched", 15, "other_adjustment").loss))}</div>
   ${hint("三项均为" + tasks[state.task].loss + "，越低越好。参考家庭与本组采用同一种模拟机制，随机种子独立。")}
-  <details id="population"><summary>从 1 条到 15 条，以及参考人群改变后</summary>
+  <details id="personal-history"><summary>从 1 条到 15 条，以及参考人群改变后</summary>
   ${table(
     ["本户记录", "同类参考家庭", "变化 95% 区间", "换一组参考家庭", "变化 95% 区间"],
     [0, 1, 3, 5, 10, 15].map((n) => {

@@ -140,6 +140,8 @@ def contents(*, agent=False):
                 "population.json",
                 "shift.json",
                 "alerts.json",
+                "branches.json",
+                "branches.csv",
                 "expanded.json",
                 "supplement.json",
                 "startup.json",

@@ -143,6 +143,7 @@ def overview(cohort):
     personal_effect = read(extra / "population.json")
     change = read(extra / "shift.json")
     alerts = read(extra / "alerts.json")
+    branches = read(extra / "branches.json")
     inputs = read(extra / "joint" / "definition.json")
     startup = read(extra / "startup.json")["metrics"]
     if (
@@ -154,6 +155,7 @@ def overview(cohort):
         or personal_effect["id"] != signature(personal_effect["definition"])
         or change["policy"] != plans["statistics"]["id"]
         or alerts["policy"] != plans["statistics"]["id"]
+        or branches["policy"] != plans["statistics"]["id"]
         or any(row["homes"] != cohort.homes for row in startup)
         or startup[0]["actions"] != plans["statistics"]["counts"]["actions"]
     ):
@@ -184,6 +186,7 @@ def overview(cohort):
         "population": personal_effect["metrics"],
         "shift": change["metrics"],
         "alerts": alerts,
+        "branches": branches,
         "breadth": breadth,
         "startup": startup,
         "personal": personal["metrics"],

@@ -159,6 +159,46 @@ function choicesList(trace, day) {
   ${btn("回看这天的全屋状态 ↗", "tab", "home", "solid")}
  </aside>`;
 }
+function alternateReplies() {
+  const c = group().branches,
+    d = c.paths[state.reply];
+  const options = Object.fromEntries(
+    ["accept_update", "reject_update", "reject_original"].map((k) => [k, choices[k]]),
+  );
+  const selected = d.rule ? "V" + d.next_version + "　" + ruleLabel(d.rule) : "恢复手动控制";
+  const follow = d.reviews[0];
+  const cells = d.daily
+    .slice(0, d.days)
+    .map((x) => {
+      const automatic = x.action !== "off";
+      const type = automatic
+        ? ["adjust", "quick_stop"].includes(x.observed)
+          ? "adjust"
+          : "auto"
+        : x.observed === "manual"
+          ? "manual"
+          : "none";
+      const label =
+        "第 " +
+        x.day +
+        " 天 · " +
+        (automatic ? "自动" + actionLabel(x.action, x.target) + " · " : "") +
+        signs[x.observed];
+      return `<span class="${type}" title="${esc(label)}" role="img" aria-label="${esc(label)}">${{ auto: "自", manual: "手", adjust: "改", none: "·" }[type]}</span>`;
+    })
+    .join("");
+  return `<section class="panel lower" id="reply-case">
+    ${section("同一条更新，换个选择会怎样？", "固定案例　" + c.home + " · 第 " + c.day + " 天 · 简单统计。只改当天答复，随后继续由模拟住户评审。", csvButton("reply", "导出后续轨迹"))}
+    <div class="rule-pair"><p>原方案　${ruleLabel(c.prior)}</p><p>新提议　${ruleLabel(c.candidate)}</p></div>
+    ${tabs("reply", options, state.reply, "模拟对更新的三种答复", "reply-tabs")}
+    <div aria-live="polite"><h3>次日起　${selected}</h3>
+    <div class="reply-strip">${cells}</div>
+    ${hint("随后 " + d.days + " 天，从第 " + (c.day + 1) + " 天开始，每格一天。自为自动开机，改为自动开机后用户调节或关机，手为记录到的手动开机，圆点表示无已知开机记录。")}
+    <div class="strip">${fact("自动开机", '<span id="reply-count">' + d.actions + "</span> 次") + fact("观察到手动开机", d.manual + " 次") + fact("自动开机后被纠正", d.adjusted + " 次")}</div>
+    <p>${follow ? "用户接下来的选择在第 " + follow.day + " 天，" + choices[follow.reply] + "。" : "到观察期结束，用户没有再次评审或停用方案。"}</p></div>
+    ${hint("原实验中的用户选择为“" + choices[c.original] + "”。此处为独立回放，切换选择只改变这一案例，汇总结果保持原样。")}
+  </section>`;
+}
 function serviceView() {
   const d = houseDay();
   const g = catalog.rules[state.plan].gate || {};
@@ -170,6 +210,7 @@ function serviceView() {
     ) +
     controls(d) +
     `<div class="journey">${trialView(d.plan, state.day, d.record)}${choicesList(d.plan, state.day)}</div>` +
+    alternateReplies() +
     planSummary() +
     coverageView()
   );

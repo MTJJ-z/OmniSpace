@@ -15,6 +15,7 @@ const initialState = () => {
     task: "setpoint",
     curve: "curves",
     plan: "statistics",
+    reply: g.branches.original,
     panel: g.extended.length ? "all" : "common",
     room: "bedroom",
     home: g.initial,
@@ -27,6 +28,7 @@ function sanitized(next) {
   const result = { ...initialState(), ...next };
   if (!owns(catalog.groups, result.cohort)) return initialState();
   const g = catalog.groups[result.cohort];
+  if (!owns(g.branches.paths, result.reply)) result.reply = g.branches.original;
   for (const [key, options] of Object.entries({ tab: titles, task: tasks, plan: plans, room: rooms })) {
     if (!owns(options, result[key])) result[key] = initialState()[key];
   }
@@ -102,6 +104,11 @@ async function packet(token) {
 function exportRows(which) {
   const g = group();
   if (which === "joint") return download(g.joint.metrics, which);
+  if (which === "reply")
+    return download(
+      g.branches.paths[state.reply].daily.map((r) => ({ home: g.branches.home, choice: state.reply, ...r })),
+      g.branches.home + "-" + state.reply,
+    );
   if (which === "shift") return download(g.shift, which);
   if (which === "alerts") return download(g.alerts.metrics, which);
   if (which === "population") return download(g.population, which);
@@ -154,6 +161,7 @@ function change(key, value, from) {
   if (key === "cohort" && value !== state.cohort) {
     const g = catalog.groups[value];
     next.home = g.initial;
+    next.reply = g.branches.original;
     next.day = g.firstDay;
     next.truth = false;
   }

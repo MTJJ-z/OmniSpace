@@ -17,6 +17,9 @@ def stable(page):
     page.wait_for_function(f"{READY} && {READY} !== 'loading'", timeout=15000)
     assert page.evaluate(READY) == "ready", page.locator("#notice").inner_text()
     assert page.locator("h1").count() == 1
+    assert page.evaluate(
+        "new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size===document.querySelectorAll('[id]').length"
+    )
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), page.url
     assert not any(
         s in page.locator("body").inner_text() for s in ("NaN", "undefined", "[object Object]")
@@ -55,10 +58,10 @@ def matrix(page, cohort):
         assert abs(float(displayed) - want["tabpfn"]) <= 0.005001
         assert page.locator("#intervals .ci").count() == 2
         if task in ("setpoint", "start"):
-            page.locator("#population summary").click()
+            page.locator("#personal-history summary").click()
             personal = export(page, "population")
             assert {r["domain"] for r in personal} == {"matched", "shifted"}
-            assert page.locator("#population tbody tr").count() == 6
+            assert page.locator("#personal-history tbody tr").count() == 6
             page.locator("#joint summary").click()
             expected = read(RUNS / cohort / "exploratory" / "joint" / "summary.json")
             compare = export(page, "joint")
@@ -129,6 +132,15 @@ def playback(page, standalone, requests):
     select(page, "plan", "tabpfn")
     select(page, "plan", "statistics")
     click(page, "tab", "service")
+    branch_source = read(
+        RUNS / page.locator('select[data-pick="cohort"]').input_value() / "exploratory" / "branches.json"
+    )
+    for choice, data in branch_source["paths"].items():
+        click(page, "reply", choice)
+        assert page.locator("#reply-count").inner_text() == str(data["actions"])
+        assert page.locator(".reply-strip span").count() == data["days"]
+        rows = export(page, "reply")
+        assert len(rows) == len(data["daily"]) and int(rows[0]["day"]) == branch_source["day"] + 1
     page.locator("#startup summary").click()
     trials = export(page, "startup")
     assert len(trials) == 6 and {int(t["support"]) for t in trials} == {15, 30, 60}

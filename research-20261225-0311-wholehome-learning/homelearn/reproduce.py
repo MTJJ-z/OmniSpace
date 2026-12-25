@@ -17,6 +17,7 @@ from homelearn.replication import report
 from homelearn.replication import run as replication
 from homelearn.reports import (
     alerts,
+    branches,
     breadth,
     channels,
     contrasts,
@@ -117,6 +118,7 @@ def additional(groups, workers):
         personalization.study(cohort)
         shift.study(cohort)
         alerts.study(cohort)
+        branches.study(cohort)
 
 
 def render(groups, workers):
