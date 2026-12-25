@@ -4,5 +4,6 @@ pandas==2.2.3
 pyarrow==27.0.0
 numba==0.61.2
 llvmlite==0.44.0
-pytest>=8
-ruff
+psutil==7.2.2
+pytest==9.2.0
+ruff==0.17.8
