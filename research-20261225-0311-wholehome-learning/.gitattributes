@@ -5,3 +5,6 @@
 *.js text eol=lf
 *.md text eol=lf
 *.cmd text eol=crlf
+# Preserve the original Windows byte stream used by the holdout lock.
+configs/recipes.json text eol=crlf
+requirements-win-py313.txt text eol=crlf
