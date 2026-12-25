@@ -1,0 +1,12 @@
+{
+  "id":"bathroom-activity-v1",
+  "seed":271807,
+  "homes":128,
+  "days":365,
+  "arms":["continuous","timed","fixture"],
+  "flow_threshold_lpm":3,
+  "join_idle_minutes":[0,1,2,3,5,10,15],
+  "scope":"Change only the water profile of existing showers. Pair all worlds to the same household, schedule, shower visits, background water draws and exogenous weather. Controls are synthetic.",
+  "unit":"Complete resident shower visits. A water start matches one visit only if received in its half-open minute interval. Extra starts in the same visit count as duplicates. A merge may suppress a subsequent resident's event.",
+  "reference":"Hong Kong Water 8(7) 305, measured operation time and volume in Table 4b. Known before setting scenario priors. Compare on monthly ambient range 15.8-23.7 C as a scale check only."
+}
