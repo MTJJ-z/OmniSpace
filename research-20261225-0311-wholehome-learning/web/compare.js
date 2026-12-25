@@ -277,6 +277,7 @@ function compareView() {
     ) +
     ranking() +
     strata() +
+    jointView() +
     curves() +
     diagnostics()
   );

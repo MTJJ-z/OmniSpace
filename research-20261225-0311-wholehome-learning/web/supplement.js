@@ -39,6 +39,7 @@ function updateFields() {
     tableBody = $("#field-body");
   if (!tableBody) return;
   $("#field-size").textContent = comma(fields.length) + " 项";
+  $('[data-set="export"][data-value="fields"]').disabled = fields.length === 0;
   tableBody.innerHTML =
     fields
       .map(
@@ -120,6 +121,39 @@ function strata() {
      : ""
  }</section>`;
 }
+function jointView() {
+  if (!["start", "setpoint"].includes(state.task)) return "";
+  const trial = group().joint,
+    hist = trial.activation_histogram;
+  const rows = trial.metrics.filter((r) => r.group === "all");
+  const methods = {
+    statistics: "个人频率与中位数",
+    nearby: "室温近邻与分模式中位数",
+    forest: "随机森林",
+    tabpfn: "TabPFN",
+  };
+  return `<section class="panel lower">
+  ${section("如果总共只观察 15 次呢？", "统一使用每户前 15 次开机机会。只有开了空调的那几次，才能学到制冷、制热和设温偏好。")}
+  <div class="strip">${fact("每次都开机", comma(hist[15] || 0) + " 户") + fact("开过也没开过", comma(trial.homes - (hist[0] || 0) - (hist[15] || 0)) + " 户") + fact("一次都没开", comma(hist[0] || 0) + " 户")}</div>
+  <details id="joint"><summary>同时猜对开机、冷暖和设温，有多难？</summary>
+  <p>在接下来的 ${comma(rows[0].opportunities)} 次机会里，用户有 ${comma(rows[0].demand)} 次手动开机。这里只对照事后记录，没有向用户提出方案或执行动作。</p>
+  ${table(
+    ["方法", "开机分数门槛", "建议开机", "完整命中", "建议命中率", "需求覆盖率", "建议误开率"],
+    rows.map((r) => [
+      methods[r.method],
+      fixed(r.cut, 1),
+      comma(r.actions),
+      comma(r.hits),
+      pct(r.precision),
+      pct(r.coverage),
+      pct(r.false_start),
+    ]),
+  )}
+  ${hint("完整命中要求用户实际开机、冷暖正确、设温取整后相差不超过 1°C。命中率和误开率按建议开机次数计算，覆盖率按实际开机次数计算。分数门槛只筛选开机意愿。无开机历史时不建议设温。")}
+  ${hint("近邻法用室温最接近的 5 次机会估计开机频率，再按当前室温与历史冷暖模式各自的室温中位数选模式，取该模式的设温中位数。导出表还分列全部开机与有未开机记录的家庭。")}
+  ${csvButton("joint", "导出同一批机会的对照")}
+  </details></section>`;
+}
 function uniqueHistories() {
   const rows = group().extra.modes.filter((r) => ["median", "tabpfn"].includes(r.model));
   return `<h3>只看两种选法实际选出不同历史的家庭</h3>
@@ -157,8 +191,37 @@ function coverageView() {
    )
    .join("")}</div>
  ${hint("每次需求只计入一项。无已批准方案包括首次评审结束前 " + comma(d.no_approval.before_review) + " 次、评审后尚未首次采用 " + comma(d.no_approval.before_accept) + " 次、停用后等待重新批准 " + comma(d.no_approval.after_stop) + " 次。另有 " + comma(d.unwanted) + " 次无需求却开机，单独统计。")}
+ ${startupView()}
  ${group().outcomes ? evidenceDetails(group().outcomes) : ""}
  </section>`;
+}
+function startupView() {
+  const rows = group().startup;
+  const labels = {
+    statistics: "默认条件",
+    "statistics-n30": "至少 30 天",
+    "statistics-n60": "至少 60 天",
+    "statistics-precision90": "证据门槛 90%",
+    "statistics-checks10": "至少 10 次核验",
+    "statistics-days14": "至少验证 14 天",
+  };
+  return `<details id="startup"><summary>从 15 天延长到 30 或 60 天，会更准吗？</summary>
+    <p>针对同一批 ${comma(rows[0].homes)} 户，每次只改变简单统计方案的一项要求。前两项变动同时增加开机机会和同一冷暖模式下的有效记录天数。</p>
+    ${table(
+      ["试验条件", "年内收到过推送", "首次推送中位日", "60 天内收到", "执行次数", "执行命中率", "需求覆盖率"],
+      rows.map((r) => [
+        labels[r.method],
+        comma(r.ever_offered) + " 户",
+        r.first_day_if_offered,
+        pct(r.offered_by_60),
+        comma(r.actions),
+        pct(r.accuracy),
+        pct(r.coverage),
+      ]),
+    )}
+    ${hint("默认至少 15 个有效日，再验证至少 7 天、取得至少 6 次可评分的预测，加权支持率达到 80%。中位日只统计收到过推送的家庭，60 天内收到的比例以全部家庭为分母。各行均为事后对照。")}
+    ${csvButton("startup", "导出六组启动条件")}
+  </details>`;
 }
 function evidenceDetails(report) {
   const c = report.comparison,

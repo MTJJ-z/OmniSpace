@@ -132,6 +132,18 @@ def overview(cohort):
             raise ValueError("outdated figure")
         studies[name] = [compact(m) for m in data["metrics"]]
     main = base / "studies" / "main"
+    joint = read(extra / "joint" / "summary.json")
+    inputs = read(extra / "joint" / "definition.json")
+    startup = read(extra / "startup.json")["metrics"]
+    if (
+        joint["id"] != signature(inputs)
+        or inputs["starts"] != read(main / "finished.json")["forecasts"]
+        or inputs["examples"] != read(base / "examples.json")["content"]
+        or joint["homes"] != cohort.homes
+        or any(row["homes"] != cohort.homes for row in startup)
+        or startup[0]["actions"] != plans["statistics"]["counts"]["actions"]
+    ):
+        raise ValueError("inconsistent start and setpoint comparison")
     pairs = read(main / "summary.json")["pairs"]
     common_ids = [h for h in common["panel"] if h in bank["homes"]]
     # Select a legible update episode for replay, never for computing any aggregate.
@@ -154,6 +166,8 @@ def overview(cohort):
         "directory": channels,
         "extra": supplement,
         "outcomes": outcomes,
+        "joint": joint,
+        "startup": startup,
         "personal": personal["metrics"],
         "replication": read(replication)["metrics"] if replication.is_file() else [],
         "extended": extended["pairs"] if extended else [],

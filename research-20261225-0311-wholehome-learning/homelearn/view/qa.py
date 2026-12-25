@@ -54,6 +54,15 @@ def matrix(page, cohort):
         displayed = page.locator(".barrow.focus strong").inner_text()
         assert abs(float(displayed) - want["tabpfn"]) <= 0.005001
         assert page.locator("#intervals .ci").count() == 2
+        if task in ("setpoint", "start"):
+            page.locator("#joint summary").click()
+            expected = read(RUNS / cohort / "exploratory" / "joint" / "summary.json")
+            compare = export(page, "joint")
+            assert len(compare) == len(expected["metrics"])
+            assert [int(r["hits"]) for r in compare] == [r["hits"] for r in expected["metrics"]]
+            assert page.locator("#joint tbody tr").count() == 8
+        else:
+            assert page.locator("#joint").count() == 0
         if task == "setpoint" and page.locator('button[data-set="curve"]').count():
             click(page, "curve", "matched")
             assert page.locator('[data-plot="curve"] .curve').count() == 3
@@ -111,6 +120,10 @@ def playback(page, standalone, requests):
     select(page, "plan", "tabpfn")
     select(page, "plan", "statistics")
     click(page, "tab", "service")
+    page.locator("#startup summary").click()
+    trials = export(page, "startup")
+    assert len(trials) == 6 and {int(t["support"]) for t in trials} == {15, 30, 60}
+    assert page.locator("#startup tbody tr").count() == len(trials)
     assert page.locator("#policy-table tbody").first.locator("tr").count() == 7
     select(page, "plan", "tabpfn")
     click(page, "panel", "common")
@@ -131,6 +144,7 @@ def playback(page, standalone, requests):
     assert len(subset) > 0 and all(x["channel"].startswith("bath.heater.") for x in subset)
     search.fill("nonexistent.room")
     assert page.locator("#field-size").inner_text() == "0 项"
+    assert page.locator('[data-value="fields"]').is_disabled()
     search.fill("home.pv")
     assert int(export(page, "fields")[0]["homes"]) < 256
     page.locator("details summary").first.click()
