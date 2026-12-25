@@ -1,0 +1,13 @@
+.venv/
+.cache/
+.weights/
+.runs/
+runs/
+.local/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]

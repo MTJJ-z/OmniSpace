@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnispace-homelearn"
+version = "0.1.0"
+description = "Reproducible synthetic whole-home research with single-device proposals"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.2.6", "scipy==1.15.3", "scikit-learn==1.6.1",
+    "pandas==2.2.3", "pyarrow>=18", "duckdb>=1.2", "psutil>=6"
+]
+
+[project.optional-dependencies]
+pfn = ["torch==2.9.1", "tabpfn==2.2.1", "huggingface-hub<1"]
+dev = ["pytest>=8", "ruff", "playwright"]
+
+[tool.setuptools.packages.find]
+include = ["homelearn*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["weights: uses local pinned TabPFN v2 checkpoints"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
