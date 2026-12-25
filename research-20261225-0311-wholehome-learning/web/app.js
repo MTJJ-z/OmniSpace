@@ -102,6 +102,10 @@ async function packet(token) {
 function exportRows(which) {
   const g = group();
   if (which === "joint") return download(g.joint.metrics, which);
+  if (which === "shift") return download(g.shift, which);
+  if (which === "alerts") return download(g.alerts.metrics, which);
+  if (which === "population") return download(g.population, which);
+  if (which === "breadth") return download(g.breadth.pairs, which);
   if (which === "startup") return download(g.startup, which);
   const rows =
     which === "fields"

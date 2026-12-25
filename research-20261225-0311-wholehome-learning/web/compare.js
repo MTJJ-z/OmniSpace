@@ -200,6 +200,7 @@ function diagnostics() {
     t = tasks[state.task];
   if (!["start", "setpoint"].includes(state.task)) return "";
   const feat = (g.scores.features || []).filter((r) => r.task === state.task);
+  const whole = (g.scores.breadth || []).filter((r) => r.task === state.task && r.features === "whole");
   const width = (g.scores.width || []).filter((r) => r.task === state.task);
   const stress = (g.scores.challenge || []).filter((r) => r.task === state.task);
   const models = ["linear", "forest", "tabpfn"];
@@ -220,7 +221,8 @@ function diagnostics() {
     );
   return `<section class="panel lower">
  ${section("全屋信号该选哪些？", "每户 15 条 · " + t.loss + (t.unit ? "（" + t.unit.trim() + "）" : "") + " · 越低越好")}
- ${feat.length ? pivot(feat, armLabels) : ""}
+ ${feat.length ? pivot([...feat, ...whole], { ...armLabels, whole: "基础 + 全屋读数" }) : ""}
+ ${g.breadth ? breadthDetails(g.breadth) : ""}
  ${hint("Qwen 根据采样字段含义提出特征，在独立试验组中筛选、复核。隐藏变量参照仅用于诊断，真实助手无法获得。各臂的训练日与测试日配对。")}
  ${width.length ? `<details><summary>输入字段从 1 项增加到 25 项</summary>${pivot(width, { k1: "1 项", k2: "2 项", k3: "3 项", k5: "5 项", k8: "8 项", k10: "10 项", extra5: "5 项 + 5 个其他读数", extra10: "5 项 + 10 个其他读数", extra20: "5 项 + 20 个其他读数", rich: "人工 22 项" })}</details>` : ""}
  ${
@@ -276,6 +278,7 @@ function compareView() {
       "tasks",
     ) +
     ranking() +
+    populationView() +
     strata() +
     jointView() +
     curves() +

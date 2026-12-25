@@ -64,6 +64,33 @@ function fieldCatalog() {
   </section>`;
 }
 
+function populationView() {
+  if (!["start", "setpoint"].includes(state.task)) return "";
+  const rows = group().population.filter((r) => r.task === state.task);
+  const find = (domain, n, method) =>
+    rows.find(
+      (r) => r.domain === domain && r.n === n && r.method === (method || (n ? "adjusted" : "population")),
+    );
+  const describe = (r) => (r.n ? "[" + signed(r.lower, 3) + ", " + signed(r.upper, 3) + "]" : "参考值");
+  const show = (v) => fixed(v, 3) + (state.task === "setpoint" ? "°C" : "");
+  return `<section class="panel lower">
+  ${section("本户的记录增加了多少信息？", "先用其他 1,000 户各 15 条历史拟合室温与选择的关系，再用新住户自己的记录校正。以下是补充分析。")}
+  <div class="strip">${fact("只用其他家庭", show(find("matched", 0).loss)) + fact("加本户 15 条校正", show(find("matched", 15).loss)) + fact("误用别家的校正值", show(find("matched", 15, "other_adjustment").loss))}</div>
+  ${hint("三项均为" + tasks[state.task].loss + "，越低越好。参考家庭与本组采用同一种模拟机制，随机种子独立。")}
+  <details id="population"><summary>从 1 条到 15 条，以及参考人群改变后</summary>
+  ${table(
+    ["本户记录", "同类参考家庭", "变化 95% 区间", "换一组参考家庭", "变化 95% 区间"],
+    [0, 1, 3, 5, 10, 15].map((n) => {
+      const a = find("matched", n),
+        b = find("shifted", n);
+      return [n + " 条", fixed(a.loss, 3), describe(a), fixed(b.loss, 3), describe(b)];
+    }),
+  )}
+  <p>参考人群提供 15,000 条历史。按当前室温找最接近的 100 条记录，同距离全部保留。开机取平均频率，设温取中位数。再根据本户过去的预测偏差调整，校正幅度乘以 n / (n + 5)。</p>
+  ${hint("只改变前 15 条中可用的最近 n 条，测试日期始终为第 16 至 29 条。区间为相对同列 0 条参考值的误差变化，按目标家庭重采样。更换参考家庭只改变数据生成机制及参考样本。错误配对只用来检查个人信息是否有用。")}
+  ${csvButton("population", "导出个人校正对照")}
+  </details></section>`;
+}
 function strata() {
   const g = group();
   if (state.task !== "setpoint") return "";
@@ -121,11 +148,34 @@ function strata() {
      : ""
  }</section>`;
 }
+function breadthDetails(data) {
+  const rows = data.pairs.filter((v) => v.task === state.task && v.features === "whole");
+  const [lo, hi] = data.installed;
+  return `<details id="breadth"><summary>把全屋读数都交给模型，误差会怎样？</summary>
+  <p>每户安装或可见的字段有 ${lo} 至 ${hi} 项。在基础 5 项上加入其他可见字段，保留决策当时已经收到且未过期的最近一次读数。缺失值和常量列只根据训练期处理。</p>
+  ${table(
+    ["模型", "基础 5 项", "加全屋读数", "误差变化", "配对 95% 区间", "加入后更准的户数占比"],
+    rows.map((v) => [
+      names[v.model],
+      fixed(v.core, 3),
+      fixed(v.loss, 3),
+      signed(v.delta, 3),
+      "[" + signed(v.lower, 3) + ", " + signed(v.upper, 3) + "]",
+      pct(v.win),
+    ]),
+  )}
+  ${hint("与上表同户、同日配对。变化为全屋输入减去基础 5 项，正值表示误差变大。此项为补充实验，未利用模拟器的隐藏偏好。")}
+  ${csvButton("breadth", "导出全屋输入对照")}
+  </details>`;
+}
 function jointView() {
   if (!["start", "setpoint"].includes(state.task)) return "";
   const trial = group().joint,
     hist = trial.activation_histogram;
   const rows = trial.metrics.filter((r) => r.group === "all");
+  const always = trial.metrics.find(
+    (r) => r.group === "always_start" && r.method === "tabpfn" && r.cut === 0.8,
+  );
   const methods = {
     statistics: "个人频率与中位数",
     nearby: "室温近邻与分模式中位数",
@@ -136,6 +186,7 @@ function jointView() {
   ${section("如果总共只观察 15 次呢？", "统一使用每户前 15 次开机机会。只有开了空调的那几次，才能学到制冷、制热和设温偏好。")}
   <div class="strip">${fact("每次都开机", comma(hist[15] || 0) + " 户") + fact("开过也没开过", comma(trial.homes - (hist[0] || 0) - (hist[15] || 0)) + " 户") + fact("一次都没开", comma(hist[0] || 0) + " 户")}</div>
   <details id="joint"><summary>同时猜对开机、冷暖和设温，有多难？</summary>
+  ${always?.actions ? hint("前 15 次全都开机的家庭，开机分数固定为 1。随后 " + comma(always.opportunities) + " 次中，实际开机占 " + pct(always.demand / always.opportunities) + "，TabPFN 组合指令完整命中占 " + pct(always.precision) + "。") : ""}
   <p>在接下来的 ${comma(rows[0].opportunities)} 次机会里，用户有 ${comma(rows[0].demand)} 次手动开机。这里只对照事后记录，没有向用户提出方案或执行动作。</p>
   ${table(
     ["方法", "开机分数门槛", "建议开机", "完整命中", "建议命中率", "需求覆盖率", "建议误开率"],
@@ -192,8 +243,47 @@ function coverageView() {
    .join("")}</div>
  ${hint("每次需求只计入一项。无已批准方案包括首次评审结束前 " + comma(d.no_approval.before_review) + " 次、评审后尚未首次采用 " + comma(d.no_approval.before_accept) + " 次、停用后等待重新批准 " + comma(d.no_approval.after_stop) + " 次。另有 " + comma(d.unwanted) + " 次无需求却开机，单独统计。")}
  ${startupView()}
+ ${changeView()}
  ${group().outcomes ? evidenceDetails(group().outcomes) : ""}
  </section>`;
+}
+function changeView() {
+  const shift = group().shift,
+    alarms = group().alerts,
+    first = shift[0];
+  return `<details id="shift"><summary>住户悄悄改变偏好后，旧方案去了哪里？</summary>
+    <p>本组有 ${comma(first.changed)} 户被设定为中途改变温度偏好，其中 ${comma(first.active_at_shift)} 户在变化时已有生效方案。下表只跟踪这些家庭当时的版本，记录首次更新或停用。</p>
+    ${table(
+      ["变化后", "接受更新", "停用原版", "仍保留原版", "原版执行", "原版失误", "没有可见纠正"],
+      shift.map((r) => [
+        r.days + " 天",
+        r.updated + " 户",
+        r.stopped + " 户",
+        r.retained + " 户",
+        comma(r.actions),
+        comma(r.misses),
+        comma(r.silent_misses),
+      ]),
+    )}
+    ${hint("首日为偏好改变当天。停用后即使重新接受也只计入停用。失误按模拟意愿核对，末列包括仅有系统动作或未收到用户操作记录的失误。用户未解释原因，不能将每次停用都归因于偏好改变。")}
+    ${csvButton("shift", "导出偏好变化对照")}
+    </details>
+    <details id="alerts"><summary>能凭过去的手动纠正，提前发现失误吗？</summary>
+    <p>只看同一版本过去 ${alarms.age} 天内最近 ${alarms.depth} 次自动开机。调温或快速关机算一次可见纠正。统计本次开机前就满足条件的执行记录。</p>
+    ${table(
+      ["过去的纠正", "执行次数", "本次失误率", "95% 区间", "覆盖全部失误的比例", "本次又有纠正"],
+      alarms.metrics.map((r) => [
+        r.minimum_prior_corrections ? "至少 " + r.minimum_prior_corrections + " 次" : "全部执行",
+        comma(r.actions),
+        pct(r.risk),
+        "[" + pct(r.lower) + ", " + pct(r.upper) + "]",
+        pct(r.miss_recall),
+        pct(r.visible_rate),
+      ]),
+    )}
+    ${hint("各行从上到下逐步收紧条件，记录会重叠。分母包括首次执行。失误标签来自模拟器，只用于回看。此项没有改变任何方案，也没有向用户发出提醒。")}
+    ${csvButton("alerts", "导出纠正与失误统计")}
+    </details>`;
 }
 function startupView() {
   const rows = group().startup;

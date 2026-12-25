@@ -55,12 +55,21 @@ def matrix(page, cohort):
         assert abs(float(displayed) - want["tabpfn"]) <= 0.005001
         assert page.locator("#intervals .ci").count() == 2
         if task in ("setpoint", "start"):
+            page.locator("#population summary").click()
+            personal = export(page, "population")
+            assert {r["domain"] for r in personal} == {"matched", "shifted"}
+            assert page.locator("#population tbody tr").count() == 6
             page.locator("#joint summary").click()
             expected = read(RUNS / cohort / "exploratory" / "joint" / "summary.json")
             compare = export(page, "joint")
             assert len(compare) == len(expected["metrics"])
             assert [int(r["hits"]) for r in compare] == [r["hits"] for r in expected["metrics"]]
             assert page.locator("#joint tbody tr").count() == 8
+            full = RUNS / cohort / "studies" / "breadth" / "contrasts.json"
+            if full.exists():
+                page.locator("#breadth summary").click()
+                assert page.locator("#breadth tbody tr").count() == 3
+                assert len(export(page, "breadth")) == len(read(full)["contrasts"])
         else:
             assert page.locator("#joint").count() == 0
         if task == "setpoint" and page.locator('button[data-set="curve"]').count():
@@ -124,6 +133,9 @@ def playback(page, standalone, requests):
     trials = export(page, "startup")
     assert len(trials) == 6 and {int(t["support"]) for t in trials} == {15, 30, 60}
     assert page.locator("#startup tbody tr").count() == len(trials)
+    for detail in ("shift", "alerts"):
+        page.locator(f"#{detail} summary").click()
+        assert len(export(page, detail)) == page.locator(f"#{detail} tbody tr").count() == 4
     assert page.locator("#policy-table tbody").first.locator("tr").count() == 7
     select(page, "plan", "tabpfn")
     click(page, "panel", "common")

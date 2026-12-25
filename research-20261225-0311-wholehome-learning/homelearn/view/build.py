@@ -14,7 +14,7 @@ from homelearn.storage import settings
 from homelearn.view.pack import SITE, TRACE_FIELDS, one, packet_identity
 
 WEB = ROOT / "web"
-ARM_NAMES = ("main", "curves", "matched", "width", "features", "challenge")
+ARM_NAMES = ("main", "curves", "matched", "width", "features", "challenge", "breadth")
 
 
 def plans_for(cohort):
@@ -123,6 +123,7 @@ def overview(cohort):
         raise ValueError("stale paired outcome report")
     replication = RUNS / ("repeat-" + cohort.generator) / "exploratory" / "personal.json"
     studies = {}
+    breadth = None
     for name in ARM_NAMES:
         folder = base / "studies" / name
         if not (folder / "summary.json").is_file():
@@ -131,8 +132,17 @@ def overview(cohort):
         if read(folder / "finished.json")["id"] != data["id"]:
             raise ValueError("outdated figure")
         studies[name] = [compact(m) for m in data["metrics"]]
+        if name == "breadth":
+            effects = read(folder / "contrasts.json")
+            details = read(folder / "finished.json")
+            if effects["id"] != data["id"] or sorted(dataset["channels"]) != details["observables"]:
+                raise ValueError("inconsistent whole-home study")
+            breadth = {"installed": details["installed"], "pairs": effects["contrasts"]}
     main = base / "studies" / "main"
     joint = read(extra / "joint" / "summary.json")
+    personal_effect = read(extra / "population.json")
+    change = read(extra / "shift.json")
+    alerts = read(extra / "alerts.json")
     inputs = read(extra / "joint" / "definition.json")
     startup = read(extra / "startup.json")["metrics"]
     if (
@@ -140,6 +150,10 @@ def overview(cohort):
         or inputs["starts"] != read(main / "finished.json")["forecasts"]
         or inputs["examples"] != read(base / "examples.json")["content"]
         or joint["homes"] != cohort.homes
+        or personal_effect["definition"]["scores"] != read(main / "finished.json")["id"]
+        or personal_effect["id"] != signature(personal_effect["definition"])
+        or change["policy"] != plans["statistics"]["id"]
+        or alerts["policy"] != plans["statistics"]["id"]
         or any(row["homes"] != cohort.homes for row in startup)
         or startup[0]["actions"] != plans["statistics"]["counts"]["actions"]
     ):
@@ -167,6 +181,10 @@ def overview(cohort):
         "extra": supplement,
         "outcomes": outcomes,
         "joint": joint,
+        "population": personal_effect["metrics"],
+        "shift": change["metrics"],
+        "alerts": alerts,
+        "breadth": breadth,
         "startup": startup,
         "personal": personal["metrics"],
         "replication": read(replication)["metrics"] if replication.is_file() else [],
