@@ -1,0 +1,18 @@
+{
+  "id":"household-followup-1",
+  "pilot":{"seed":271209,"households":32,"prefix":"K","days":365},
+  "check":{"seed":271303,"households":192,"prefix":"X","days":365},
+  "purpose":"Exploratory changes after reviewing the original 359 annual worlds. Public aggregate anchors were already known. No private household data or learning.",
+  "arms":["base","routine","shared"],
+  "base":"Frozen minute generator on new household seeds.",
+  "routine":"Same calendar, weather, residents and background appliance schedules. Add non-cooked meals and leftover inventory, ordinary hob power changes, variable reactions to interruptions and flexible bedtime on free nights.",
+  "shared":"Same routine arm. Replace only the private bedroom AC intention stream with a household-level tradeoff between thermal comfort and expense.",
+  "checks":[
+    "No changes to attendance, travel, scheduled cooking, existing meals, washing, showers or guest identities. No surplus precedes its source. No household identity appears in gateway reports.",
+    "Count meal gaps within full days at home, shared meals, timing of pickups, non-unique stove/door sequences and same-person matches before and after delivery.",
+    "Compare work/free sleep midpoints, bedroom AC use tails, hourly curves under both denominators, winter temperature, heating and extremes. Preserve regressions.",
+    "Observe the common cooking-related channels for baseline and revised lives and publish the full anonymous packet schema only for the shared arm of the check group."
+  ],
+  "uncertainty":"Resample homes in matched sets using the original bootstrap configuration. No out-of-sample claims for already known external references.",
+  "isolation":"Pilot results may inform parameters. Lock sources before first check case. No changes to the original study or access to its reserved homes."
+}
