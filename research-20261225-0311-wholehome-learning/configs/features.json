@@ -1,0 +1,28 @@
+{
+  "name": "features",
+  "limit": 160,
+  "tasks": [
+    "start",
+    "setpoint"
+  ],
+  "sizes": [
+    15
+  ],
+  "horizon": 14,
+  "predictors": [
+    "linear",
+    "tabpfn",
+    "forest"
+  ],
+  "inputs": [
+    "minimal",
+    "core",
+    "rich",
+    "select",
+    "create",
+    "checked",
+    "novel",
+    "checked_novel",
+    "oracle"
+  ]
+}
