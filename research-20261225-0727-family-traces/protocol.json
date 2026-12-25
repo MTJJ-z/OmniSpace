@@ -1,0 +1,21 @@
+{
+  "id": "family-traces-1",
+  "upstream": "ce4340f6109319f8997beb976617787e39b42f11",
+  "baseline": "0648 revised, same 231 mixed-climate household IDs, seed, profiles and 10 min exterior forcing",
+  "development": {"households": 12, "seed": 270135, "days": 56},
+  "paired": {"households": 231, "days": 365},
+  "replication": {"households": 128, "seed": 270163, "days": 365},
+  "minute_step": 1,
+  "paired_bootstrap": {"draws": 2000, "seed": 2512250727},
+  "packet_export": "all installed channels, anonymized event times and receipt times. No latent labels or member identifiers.",
+  "isolation": "Do not open, rewrite, fit to, or reuse any 0648 test examples H7001-H7512. No control, authorization, learning or model fitting. New cohort generated only after code freeze.",
+  "checks": [
+    "Graph-valid moves, no double booked bath, member time and midnight continuity, concurrent occupants under sleep",
+    "Doorbell, hob interruption, entry, return and resumption against shifted-event control",
+    "Shower sequences, heater overrun, appliance stages and phase synchronization",
+    "Matched multi-room interventions for exchange, air conditioning, windows, moisture and fine particles",
+    "Installation, packet attempts, lost and delayed packets, silence during occupancy, false firing, outages and recovery",
+    "Hourly AC mode share, evening first-entry vs all-day starts and consecutive days with the clocks and sources identified"
+  ],
+  "external": "Previously visible reference tables from 0648 and published aggregate comparisons only. No real household traces. No fitted overall realism score."
+}
