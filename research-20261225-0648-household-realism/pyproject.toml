@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["../research-20261225-0311-wholehome-learning"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 105
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

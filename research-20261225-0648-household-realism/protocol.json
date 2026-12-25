@@ -1,0 +1,14 @@
+{
+  "version": "household-realism-v1",
+  "upstream": "4893e8167ceac785038554791f2cc55037a4b576",
+  "pilot": {"name": "pilot", "homes": 32, "days": 365, "seed": 19375},
+  "evaluation": "configs/year.json, original climate=mixed, excluding index zero (smoke test)",
+  "test": {"name": "reserved", "homes": 512, "days": 365, "seed": 2512064821, "partition": "blind"},
+  "test_first_id": 7001,
+  "bootstrap": {"seed": 709511, "replicates": 2000},
+  "streak": {"days": 5, "follow_days": 30},
+  "future": {"first_day": 180, "max_history_days": 180, "temperature_radius": 2, "minutes_radius": 90},
+  "calibration": ["JMA 57494/58362/57516 monthly normals", "Chongqing summer 26 C mode", "JMIR e13482 work/free onset and wake means"],
+  "comparators": ["Buildings 12 1415 annual runtime tails", "Energy and Buildings S0378778823000865 summer setpoint band", "Wei main bedroom monthly summer/winter endpoints", "Lin bedroom winter temperature and heating duration", "JMIR e13482 signed social jetlag tails"],
+  "outcome": "Manual starts after first live P1 bedroom entry. No automatic service. Test partition excluded from calibration, model comparison and realism statistics."
+}
