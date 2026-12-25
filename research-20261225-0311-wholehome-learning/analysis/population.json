@@ -1,0 +1,16 @@
+{
+  "name": "Independent household temperature reference",
+  "type": "post-hoc diagnostic, no model selection on target households",
+  "target_to_reference": {"year":"repeat-standard","blind":"repeat-alternate"},
+  "transfer_check": "Also switch the two donor banks while fixing target dates and all methods. This is an additional post-hoc sensitivity check.",
+  "reference_homes": 1000,
+  "reference_records_per_home": 15,
+  "tasks": ["start","setpoint"],
+  "reference": "Use all ties at the 100th nearest reading in tenths of a degree. Mean for start and median for setpoint.",
+  "reference_neighbors": 100,
+  "personal_history": [1,3,5,10,15],
+  "evaluation": "Keep the same next 14 outcomes after 15 observations in the target home, using the most recent n of these 15.",
+  "adjustment": "Add a shrunken history residual (mean for starts, median for setpoints) to the reference and clip. Compare to the same correction from the next household in the pre-existing randomized panel.",
+  "prior_weight": 5,
+  "uncertainty": "Paired bootstrap over target homes, conditional on this fixed donor bank. The permuted adjustment is a descriptive negative control only."
+}

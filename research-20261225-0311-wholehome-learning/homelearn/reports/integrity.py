@@ -12,7 +12,7 @@ from homelearn import loop, prepare
 from homelearn.freeze import check_seal, fingerprint
 from homelearn.generate import generation_id
 from homelearn.replication.run import protocol
-from homelearn.reports import joint
+from homelearn.reports import alerts, breadth, joint, personalization, shift
 from homelearn.reports.startup import variants
 from homelearn.runtime import ROOT, read, save, signature, source_signature
 from homelearn.sandbox.verify import validate
@@ -123,10 +123,19 @@ def study(cohort, name):
     finished = read(base / "finished.json")
     report = read(base / "summary.json")
     ensure(signature(meta) == finished["id"] == report["id"], "inconsistent experiment")
-    code = {"challenge": challenge.AREAS, "features": feature_test.EVAL_SOURCES}.get(
-        name, runner.SOURCES
-    )
+    code = {
+        "challenge": challenge.AREAS,
+        "features": feature_test.EVAL_SOURCES,
+        "breadth": breadth.SOURCES,
+    }.get(name, runner.SOURCES)
     ensure(meta["source"] == source_signature(*code), "experiment code changed")
+    if name == "breadth":
+        reference = read(base.parent / "features" / "finished.json")
+        ensure(meta["reference"] == reference["forecasts"], "wrong reference panel")
+        ensure(
+            set(finished["observables"]) == set(read(cohort.path / "dataset.json")["channels"]),
+            "whole-home panel missed channels",
+        )
     expected = meta.get("examples", meta.get("data"))
     ensure(expected == read(cohort.path / "examples.json")["content"], "wrong task partition")
     hashes = []
@@ -310,8 +319,12 @@ def explorer(cohort):
 
 def offline(cohort):
     results = {"inputs": inputs(cohort), "studies": {}}
+    if cohort.name in ("year", "blind"):
+        results["population"] = personalization.study(cohort, verify=True)
+        results["preference_change"] = shift.study(cohort, verify=True)
+        results["alerts"] = alerts.study(cohort, verify=True)
     names = (
-        ("main", "curves", "matched", "width", "features", "challenge")
+        ("main", "curves", "matched", "width", "features", "challenge", "breadth")
         if cohort.name in ("year", "blind")
         else ("replicate",)
     )

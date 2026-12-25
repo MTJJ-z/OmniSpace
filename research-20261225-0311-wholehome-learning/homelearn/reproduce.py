@@ -16,13 +16,17 @@ from homelearn.prepare import prepare
 from homelearn.replication import report
 from homelearn.replication import run as replication
 from homelearn.reports import (
+    alerts,
+    breadth,
     channels,
     contrasts,
     expand,
     integrity,
     joint,
     outcomes,
+    personalization,
     service,
+    shift,
     startup,
     supplement,
 )
@@ -109,6 +113,10 @@ def additional(groups, workers):
         outcomes.analyze(cohort)
         startup.experiment(cohort, workers)
         joint.study(cohort, workers)
+        breadth.study(cohort, workers)
+        personalization.study(cohort)
+        shift.study(cohort)
+        alerts.study(cohort)
 
 
 def render(groups, workers):
