@@ -5,9 +5,10 @@ from dataclasses import replace
 import numpy as np
 from homelearn.world.house import stream
 
-from .bathing import Visits, water_patterns
+from .bathing import water_patterns
 from .devices import WASH_PROGRAM, _presence, machine
 from .dining import duplicate
+from .handover import by_person
 from .layout import (
     BALCONY,
     CLEAN,
@@ -312,5 +313,5 @@ def routines(d, servings):
         heat=heat,
         light=light,
     )
-    result = water_patterns(enriched, Visits.from_life(life))["fixture"]
+    result = water_patterns(enriched, by_person(life))["fixture"]
     return result, plans

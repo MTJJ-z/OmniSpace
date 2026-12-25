@@ -1,7 +1,9 @@
 """Matched end-to-end worlds for the combined routines and partial reporting study."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from functools import cache
+from itertools import repeat
 
 import numpy as np
 from homelearn.runtime import digest, read, save, seed_for, signature
@@ -17,6 +19,7 @@ from .experiment import FROZEN as FOLLOWUP_FREEZE
 from .experiment import evaluate, inputs, jobs, validate_isolation
 from .exposure import disconnect, six_room_motion
 from .fieldcheck import links, weeks
+from .handover import by_person
 from .housework import FRIDGE, INLET, RICE, TV_W, WASHER, routines
 from .layout import DAY, EAT, KITCHEN, LIVING, SHOWER, Case, edges, rises
 from .life import check_life, lives
@@ -28,8 +31,8 @@ from .waterstudy import FREEZE as WATER_FREEZE
 from .waterstudy import homes, version
 
 PLAN = read(ROOT / "integrated.json")
-FROZEN = EVIDENCE / "integrated_freeze.json"
-BASE = RUNS / "integrated"
+FROZEN = EVIDENCE / "integrated_handover_freeze.json"
+BASE = RUNS / "integrated_by_person"
 
 
 def identity():
@@ -41,7 +44,7 @@ def identity():
         parent=signature(parent),
         water=signature(water),
         protocol=signature(PLAN),
-        source=files(("integrated", "housework", "exposure", "fieldcheck")),
+        source=files(("integrated", "housework", "exposure", "fieldcheck", "handover")),
     )
 
 
@@ -116,7 +119,7 @@ def activity(b):
         washes=len(rises(d[WASHER] > 0)),
         openings=len(rises(d[FRIDGE])),
         fridge_alone=int((d.awake[rises(d[FRIDGE]), KITCHEN] == 0).sum()),
-        shower_visits=len(rises(showers)),
+        shower_visits=len(by_person(d.life).start),
         water_draws=len(rises(water)),
         water_min=int(water.sum()),
         litres=float(d[SHOWER_METER].sum(dtype=float)),
@@ -177,18 +180,30 @@ def inspect(c, tag, full=False):
     return result
 
 
-def run(panel, verify):
+def generate_case(c, tag):
+    path, _ = targets(c)
+    if not path.is_file():
+        data = simulate(c)
+        save(path, dict(home=c.key, tag=tag, data=data, checksum=signature(data)))
+    return c.key
+
+
+def run(panel, verify, workers=1):
     stamp = identity()
     if panel == "audit" and (not FROZEN.is_file() or read(FROZEN) != stamp):
         raise ValueError("freeze before audit")
     tag = signature(stamp)
     hashes = {}
     packets = channels = 0
+    if workers > 1 and not verify:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for i, home in enumerate(pool.map(generate_case, cases(panel), repeat(tag)), 1):
+                if i == 1 or i % 10 == 0:
+                    print(panel, "generated", i, home, flush=True)
     for i, c in enumerate(cases(panel), 1):
         path, _ = targets(c)
-        if not path.is_file() and not verify:
-            data = simulate(c)
-            save(path, dict(home=c.key, tag=tag, data=data, checksum=signature(data)))
+        if not verify and workers == 1:
+            generate_case(c, tag)
         row = inspect(c, tag, verify)
         hashes[c.key] = digest(path)
         packets += row["transmission"].get("packets", 0)
@@ -211,6 +226,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("practice", "freeze", "audit"))
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--workers", type=int, choices=range(1, 5), default=1)
     args = parser.parse_args()
     if args.action == "freeze":
         cfg = identity()
@@ -219,4 +235,4 @@ if __name__ == "__main__":
         save(FROZEN, cfg)
         print(signature(cfg))
     else:
-        run(args.action, args.verify)
+        run(args.action, args.verify, args.workers)
