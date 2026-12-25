@@ -1,0 +1,12 @@
+{
+  "scope": "Synthetic, single bedroom AC, H*.parquet with the 4893e81 label contract. No product thresholds.",
+  "fit": "year H0001-H0500 days 1-180, complete subsequent triggers only, separate logit per generator",
+  "select": "year H0501-H1000 days 1-180, maximize eligible reach subject to empirical pooled error <=15% and >=100 scorable homes. See train.select for tie and infeasible cases.",
+  "locked_tests": ["repeat-standard", "repeat-alternate"],
+  "external": "Score each ready untouched synthetic examples group separately without selection or adaptation. Record any unavailable fields, horizons or subsets.",
+  "clock": "Independent cold starts on day 1 and day 181. 120 days to ask once then score up to six complete same-plan triggers in the next 60 days. Also score all 60 days of exposure.",
+  "primary_comparison": "logit minus legacy15. Time to first proposal capped at 121 (including never proposed). Joint hit / complete triggers and matched 60d hits / all complete starts over 180d. Paired household bootstrap, 2000 draws.",
+  "secondary": "40% maximum cohort notification budget, chronological with household ID ties. Full six-opportunity failure <4 hits. Conditional mode accuracy and setpoint MAE. ECE fixed bins of width .1. Partial outcomes and silent interventions are not successes.",
+  "closed": "First 500 homes of each repeat group, simulated days 1-365, three offers maximum including updates. Compare adoption, stop and outcome against hidden wishes, not exposed to learners.",
+  "stress": "Seed 251225. 1000 stationary and 1000 correlated histories with the same marginal start probability, null feature scan, deterministic counterexamples, late preference change. Secondary analyses are exploratory. No multiplicity-adjusted claims."
+}
