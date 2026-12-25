@@ -1,0 +1,7 @@
+﻿cohort,home,day,choice,original,version,days,actions,manual,adjusted,next_review_day,next_reply
+year,H0484,244,accept_update,True,2,30,10,7,1,,
+year,H0484,244,reject_original,False,,30,0,16,0,,
+year,H0484,244,reject_update,False,1,30,0,16,0,276,accept_update
+blind,H0005,188,accept_update,True,2,30,16,0,2,233,disable
+blind,H0005,188,reject_original,False,,30,0,15,0,243,accept
+blind,H0005,188,reject_update,False,1,30,0,15,0,252,accept_update

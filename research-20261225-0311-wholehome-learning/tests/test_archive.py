@@ -3,7 +3,7 @@ from zipfile import ZipFile
 import pytest
 
 from homelearn.reports.archive import check, csv_bytes, package, record, validate_zip
-from homelearn.reports.tables import crosscheck
+from homelearn.reports.tables import crosscheck, paired_without_warnings
 from homelearn.runtime import ROOT, digest, read, signature
 
 
@@ -39,6 +39,24 @@ def test_tables_cannot_silently_turn_nested_or_nonfinite_values_into_strings():
     for rows in ([{"a": [1, 2]}], [{"b": float("nan")}], []):
         with pytest.raises(ValueError):
             csv_bytes(rows)
+
+
+def test_warnings_remove_the_pair_and_keep_demand_from_silent_homes():
+    def row(key, warning=0, **events):
+        return {"key": key, "counts": {"natural": 5, "warning_homes": warning, **events}}
+
+    tab = [row("a", actions=2, successful=1), row("b"), row("c", 1), row("d", actions=5)]
+    simple = [row("a", actions=3, successful=3), row("b", actions=1), row("c"), row("d", 1)]
+    first, second = paired_without_warnings("x", tab, simple)
+    assert first["homes"] == second["homes"] == 2 and first["excluded"] == 2
+    assert (first["accuracy"], first["coverage"]) == (0.5, 0.1)
+    assert (second["accuracy"], second["coverage"]) == (0.75, 0.3)
+    with pytest.raises(ValueError, match="panel"):
+        list(paired_without_warnings("x", tab, simple[::-1]))
+    with pytest.raises(ValueError, match="demand"):
+        list(paired_without_warnings("x", tab[:1], [row("a", natural=8)]))
+    with pytest.raises(ValueError, match="rates"):
+        list(paired_without_warnings("x", [row("b")], [row("b")]))
 
 
 def test_policy_effect_uses_the_same_panel_and_does_not_mix_counts_and_rates():

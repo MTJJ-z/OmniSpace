@@ -76,6 +76,16 @@ def crosscheck(tables):
         k = r["cohort"], r["task"], r["model"]
         if r["group"] == "all" and k in predictions:
             same(r["loss"], predictions[k]["loss"], "household result")
+    original = {
+        (r["cohort"], r["task"], r["model"], r["alternative"]): r
+        for r in tables.get("feature-pairs", [])
+        if r["baseline"] == "core"
+    }
+    for r in tables.get("features", []):
+        if r["features"] not in ("core", "whole"):
+            prior = original[r["cohort"], r["task"], r["model"], r["features"]]
+            same(r["delta"], prior["delta"], "same predictions across feature comparisons")
+            require(r["homes"] == prior["homes"], "feature panel size")
     service = lookup("service", ("cohort", "panel", "plan"))
     for r in tables["service-pairs"]:
         k = r["cohort"], r["panel"]
@@ -212,10 +222,42 @@ def study_tables(tables, base, validation):
             for r in read(folder / "contrasts.json")["contrasts"]:
                 if r["group"] in ("all", "constant", "varied", "without_warning"):
                     tables["prediction-pairs"].append({"cohort": cohort, **r})
+        if name == "features":
+            # Keep the original bootstrap draws distinct from the later whole-home comparison.
+            pairs = read(folder / "contrasts.json")["contrasts"]
+            tables["feature-pairs"].extend({"cohort": cohort, **r} for r in pairs)
         if name == "breadth":
             result = read(folder / "contrasts.json")
             require(result["id"] == summary["id"], "whole-home inputs")
             tables["features"].extend({"cohort": cohort, **r} for r in result["contrasts"])
+
+
+def paired_without_warnings(cohort, tabpfn, statistics):
+    """Drop a household on both sides, retaining households with no automated starts."""
+    remaining = []
+    seen = set()
+    for tab, simple in zip(tabpfn, statistics, strict=True):
+        key = tab["key"]
+        require(key == simple["key"] and key not in seen, "warning exclusion panel")
+        seen.add(key)
+        pair = tab["counts"], simple["counts"]
+        require(pair[0]["natural"] == pair[1]["natural"], "same underlying demand")
+        if not any(row["warning_homes"] for row in pair):
+            remaining.append(pair)
+    for i, plan in enumerate(("tabpfn", "statistics")):
+        counts = {
+            k: sum(row[i].get(k, 0) for row in remaining) for k in ("successful", "actions", "natural")
+        }
+        require(counts["natural"] > 0 and counts["actions"] > 0, "no comparable execution rates")
+        yield {
+            "cohort": cohort,
+            "plan": plan,
+            "homes": len(remaining),
+            "excluded": len(seen) - len(remaining),
+            **counts,
+            "accuracy": counts["successful"] / counts["actions"],
+            "coverage": counts["successful"] / counts["natural"],
+        }
 
 
 def loop_tables(tables, base, verified):
@@ -260,6 +302,11 @@ def loop_tables(tables, base, verified):
     shared = read(base / "loops" / "common.json")
     supplement = read(extra / "supplement.json")
     expanded = read(extra / "expanded.json")
+    by_home = {
+        k: read(base / "loops" / expanded["sources"][k] / "households.json")
+        for k in ("tabpfn", "statistics")
+    }
+    tables["service-without-warnings"].extend(paired_without_warnings(cohort, **by_home))
     outcome = read(extra / "outcomes.json")
     require(
         expanded["dataset"]

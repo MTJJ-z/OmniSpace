@@ -1,0 +1,593 @@
+{
+  "cohorts": {
+    "blind": {
+      "joint": {
+        "branches": "18c12bfba600bb7fae3837df7993a1edad1ab7e10bf865847605b44432012765",
+        "forecasts": "23461ba6fe598dd69368ad2114eb28bc74651cf922950fb30712432d1d966183",
+        "homes": 256,
+        "id": "1898f2a740c1b6038b3b39e85cc3bfaa1f6aea3537cadac1b88fc79dcb4f1e55"
+      },
+      "offline": {
+        "alerts": "025bb49edfacaf94a6a85b774a96de2825d53cd0ef5e68e0cffd82c4696d82d5",
+        "inputs": {
+          "dataset": "915e33b9f62cff31e4f634cad11f933b02d0dba2feac43c94e6c240e4554a99e",
+          "days": 93440,
+          "examples": "b3a7613b4d97f43d8f66f3da85fdee8dd6285bf8cea5e37f29c1ca573a899c4e",
+          "files": 1536
+        },
+        "population": "8470191a4aaedb92d5660e73e76de9d38c5c4c55d72284530d08ec61c21b1ad2",
+        "preference_change": "0fb1d551bfa4d7dd802b1ee85d2fb3cbf2b465fe49dcd71475a2543d93dbef8d",
+        "studies": {
+          "breadth": {
+            "forecasts": 80640,
+            "id": "da37f65d7ba597da588025036161ca697acf4e0af3a36b2050418f3dff09dd6a",
+            "rows": 5760,
+            "tabpfn_outputs_without_fallback": 1794,
+            "warning_rows": {}
+          },
+          "challenge": {
+            "forecasts": 170100,
+            "id": "7efb2f8a4c2580f97c89c6c6c0ac74eb6a7b42257a8db623e79c256ced0b75ff",
+            "rows": 12150,
+            "tabpfn_outputs_without_fallback": 2326,
+            "warning_rows": {}
+          },
+          "curves": {
+            "forecasts": 1866984,
+            "id": "149a62129cab2f99d69b37a90b0502676434a7104b77f2efececa99a1d95f295",
+            "rows": 133356,
+            "tabpfn_outputs_without_fallback": 8126,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 13
+            }
+          },
+          "features": {
+            "forecasts": 120960,
+            "id": "90538135a2f9a8a6815dbc75003f9893968fce0f270cf9fda0ce2c97dece8947",
+            "rows": 8640,
+            "tabpfn_outputs_without_fallback": 2691,
+            "warning_rows": {}
+          },
+          "main": {
+            "forecasts": 215040,
+            "id": "b88652d493c87e2f0a1cf192cdbacfd31cb9365c634d733a23a3d47b688f5e15",
+            "rows": 15360,
+            "tabpfn_outputs_without_fallback": 1063,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 1
+            }
+          },
+          "matched": {
+            "forecasts": 309582,
+            "id": "6aa903135e0c9afe81d800e4d9c5b55a961a8dc517633134ae3dc607c394834f",
+            "rows": 22113,
+            "tabpfn_outputs_without_fallback": 2477,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 4
+            }
+          },
+          "width": {
+            "forecasts": 224000,
+            "id": "fa259a39f0dc4adf779ed208011ede4d967226e66319e2a27d636cd2040c9d57",
+            "rows": 16000,
+            "tabpfn_outputs_without_fallback": 2990,
+            "warning_rows": {}
+          }
+        }
+      },
+      "service": {
+        "core": {
+          "actions": 7896,
+          "days": 93440,
+          "households": 256,
+          "id": "f8e70b46be901bd9d771c3e2b965422423fef794ef80ef2865b063369448224d",
+          "offers": 680,
+          "warnings": {}
+        },
+        "forest": {
+          "actions": 3023,
+          "days": 35040,
+          "households": 96,
+          "id": "535116545072fb31024ae21e7a57552688dcf6b4688eda61e9dfaf865338cbf2",
+          "offers": 242,
+          "warnings": {}
+        },
+        "forest-expanded": {
+          "actions": 7859,
+          "days": 93440,
+          "households": 256,
+          "id": "7cccd554264d05dc4faaccae3220f06a0f52c4c44c9a37f09195c1025ae1dbaa",
+          "offers": 652,
+          "warnings": {}
+        },
+        "linear": {
+          "actions": 7619,
+          "days": 93440,
+          "households": 256,
+          "id": "486aa161eab7f1ddcac656406fd9e04ae84ba6b2cdad886434847b52b78bf36d",
+          "offers": 673,
+          "warnings": {}
+        },
+        "novel": {
+          "actions": 7360,
+          "days": 93440,
+          "households": 256,
+          "id": "261203b927eb34b9db0ef130eb2997a63e64b1e46a0d2ca6219fcaa35708a9bd",
+          "offers": 651,
+          "warnings": {}
+        },
+        "statistics": {
+          "actions": 7407,
+          "days": 93440,
+          "households": 256,
+          "id": "a6cc245ca1c644cb4d54e266b2a733d500c3c42d248125904a44697b9a9919d5",
+          "offers": 676,
+          "warnings": {}
+        },
+        "statistics-checks10": {
+          "actions": 5925,
+          "days": 93440,
+          "households": 256,
+          "id": "79c92854540e7df806db49dceb553753393533ac52af00a91d1d1f23f5334f4f",
+          "offers": 470,
+          "warnings": {}
+        },
+        "statistics-days14": {
+          "actions": 6990,
+          "days": 93440,
+          "households": 256,
+          "id": "90a44b55cbf1407038c4345cb24bedb89d19cc16e371d816717e0ec1f886f591",
+          "offers": 640,
+          "warnings": {}
+        },
+        "statistics-n30": {
+          "actions": 5011,
+          "days": 93440,
+          "households": 256,
+          "id": "0c9b85492ca5de7260a204f51c46bbc0247ea3861433444c5e41b9fce93c50cb",
+          "offers": 434,
+          "warnings": {}
+        },
+        "statistics-n60": {
+          "actions": 1215,
+          "days": 93440,
+          "households": 256,
+          "id": "4ec54c115d19113d678d320a1c04919fd9f011316c73b074724ddac7e87359cc",
+          "offers": 140,
+          "warnings": {}
+        },
+        "statistics-precision90": {
+          "actions": 5921,
+          "days": 93440,
+          "households": 256,
+          "id": "9cbbe4b02e1d0fe0a52caad8f96255edd4a7d01690b475fc816dde2335891404",
+          "offers": 496,
+          "warnings": {}
+        },
+        "strict": {
+          "actions": 4771,
+          "days": 93440,
+          "households": 256,
+          "id": "9827a654280213e67b28ee87af94d52b1b1a95a408cd5e55a2d1921f4c06b6bd",
+          "offers": 353,
+          "warnings": {}
+        },
+        "tabpfn": {
+          "actions": 2935,
+          "days": 35040,
+          "households": 96,
+          "id": "519717ce6a9df85740b1cca3f05dfc8cc93f0c99677fce0805644ab49416956a",
+          "offers": 257,
+          "warnings": {}
+        },
+        "tabpfn-expanded": {
+          "actions": 7397,
+          "days": 93440,
+          "households": 256,
+          "id": "d572022f440257e22ca73003195619f554bd93200d6cde48fc3a13a057ade0d0",
+          "offers": 678,
+          "warnings": {
+            "RuntimeWarning: overflow encountered in cast": 1
+          }
+        }
+      },
+      "viewer": {
+        "digest": "3af98c2bd448d5827744ed25fa1a647264bf7c963a2d45048caeb814d066d7de",
+        "households": 256,
+        "packets": 512
+      }
+    },
+    "repeat-alternate": {
+      "offline": {
+        "inputs": {
+          "dataset": "f0f97d309508f1b3a348fbe8f188de701d2593ece1e2d90bf611cbf9039ad061",
+          "days": 365000,
+          "examples": "d32cf6fd364524d8f882a1d182f0f11cbe8011c4b5cf4883c5f9829e68ba6c99",
+          "files": 6000
+        },
+        "studies": {
+          "replicate": {
+            "forecasts": 112000,
+            "id": "381f52ba7df88e620b006a5e8fea5276db3a940c4afaeb112e33b9c1039516dc",
+            "rows": 8000,
+            "tabpfn_outputs_without_fallback": 1836,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 2
+            }
+          }
+        }
+      },
+      "per_query": {
+        "setpoint": {
+          "homes": 32,
+          "loss_change": -3.661428179006429e-07,
+          "max_abs": 3.0517578125e-05,
+          "over_1e-4": 0,
+          "queries": 448,
+          "real_calls": 448
+        },
+        "start": {
+          "homes": 32,
+          "loss_change": -1.1880279605566701e-08,
+          "max_abs": 1.2516975402832031e-06,
+          "over_1e-4": 0,
+          "queries": 448,
+          "real_calls": 364
+        }
+      }
+    },
+    "repeat-standard": {
+      "offline": {
+        "inputs": {
+          "dataset": "cb1f3d0ecaca2b8229ae416668a7e7828bf03bf86d4dab487cbb7856e86fc050",
+          "days": 365000,
+          "examples": "fa76417901f2a015e301d857c26f3c82e9ced061e8e9e7046e13d9a2077864d0",
+          "files": 6000
+        },
+        "studies": {
+          "replicate": {
+            "forecasts": 112000,
+            "id": "80fb8de09faa1082c9c664a45a253bc6d7b8b74a86688180322bb696fa056cc5",
+            "rows": 8000,
+            "tabpfn_outputs_without_fallback": 1629,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 4
+            }
+          }
+        }
+      },
+      "per_query": {
+        "setpoint": {
+          "homes": 32,
+          "loss_change": -2.2564615523128218e-07,
+          "max_abs": 1.9073486328125e-05,
+          "over_1e-4": 0,
+          "queries": 448,
+          "real_calls": 434
+        },
+        "start": {
+          "homes": 32,
+          "loss_change": 1.0380954711239256e-08,
+          "max_abs": 1.9669532775878906e-06,
+          "over_1e-4": 0,
+          "queries": 448,
+          "real_calls": 294
+        }
+      }
+    },
+    "year": {
+      "joint": {
+        "branches": "4a6d2d57bcfaa35691bc3a9e5c90cc42352ccc05cddf95935fe47806a459629d",
+        "forecasts": "08b0bcdabd2c67a655e6981cc6ff17010ac760839d4a925f1c27787d58379b28",
+        "homes": 1000,
+        "id": "55ebe315f20d95c6bae05c6038ddd5d58990a3af10b53fa7347335b0ba768a13"
+      },
+      "offline": {
+        "alerts": "d47163b471b845bd0fa725f39cc9b807432ed5324cbe9377c8484c4058d13140",
+        "inputs": {
+          "dataset": "76f62dbc89ac0806c4727fa73682b11eacb61be69d92f8735dd9a6d3a38b8477",
+          "days": 365000,
+          "examples": "27a3cc68653200fc8889b4d85106175c06c08df3648600e7924181d8f3d73503",
+          "files": 6000
+        },
+        "population": "8d33bbddea012c9563a8c3de75dbdc13bff9e6366144e730ee03b89fad90c9c8",
+        "preference_change": "efc7cd495ba6b8e1c27f9dde1bd73ba1fe24d5682c9dfe59d29addd7b92ad643",
+        "studies": {
+          "breadth": {
+            "forecasts": 80640,
+            "id": "b1583a33f0318c3d9f5fd9501eec63c565ade4e66dde727623bc88bcc8ba873f",
+            "rows": 5760,
+            "tabpfn_outputs_without_fallback": 1506,
+            "warning_rows": {}
+          },
+          "challenge": {
+            "forecasts": 235060,
+            "id": "f17f7cf70e940e8bff0acfae02370cc46082ec55c38aaf56e375f4532f7f7281",
+            "rows": 16790,
+            "tabpfn_outputs_without_fallback": 2977,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 2
+            }
+          },
+          "curves": {
+            "forecasts": 2037672,
+            "id": "c21a9d13a7c08eecd075179cbbb2d3546c0d9566d275cf2b19b04ded7332e71f",
+            "rows": 145548,
+            "tabpfn_outputs_without_fallback": 8590,
+            "warning_rows": {
+              "mlp/ConvergenceWarning": 3,
+              "tabpfn/RuntimeWarning": 19
+            }
+          },
+          "features": {
+            "forecasts": 120960,
+            "id": "c2efcbbfc7f1fc7e1741c7ba0bc4e2c5256cefca73957e9643086badbae48489",
+            "rows": 8640,
+            "tabpfn_outputs_without_fallback": 2231,
+            "warning_rows": {}
+          },
+          "main": {
+            "forecasts": 839832,
+            "id": "bc6ba3caefde19da14761a4118b07d2aa6c514c58fa2a67286dc3aa645a38a84",
+            "rows": 59988,
+            "tabpfn_outputs_without_fallback": 3859,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 8
+            }
+          },
+          "matched": {
+            "forecasts": 336042,
+            "id": "b3d2f3f3eff01904bd8456b8dcb215d6a6bd98e30a25a5a42ab4b2e8a770f862",
+            "rows": 24003,
+            "tabpfn_outputs_without_fallback": 2458,
+            "warning_rows": {
+              "tabpfn/RuntimeWarning": 2
+            }
+          },
+          "width": {
+            "forecasts": 224000,
+            "id": "9f9b65618fd0d75d4501e378234f3a97e60d5d727590d7d220f1ec5398c7407b",
+            "rows": 16000,
+            "tabpfn_outputs_without_fallback": 2510,
+            "warning_rows": {}
+          }
+        }
+      },
+      "service": {
+        "core": {
+          "actions": 57927,
+          "days": 365000,
+          "households": 1000,
+          "id": "0d2fdaa2ef176b840dc568010ad9464c5919c7130606b06472c6b99057b8f9e9",
+          "offers": 3425,
+          "warnings": {}
+        },
+        "forest": {
+          "actions": 4637,
+          "days": 35040,
+          "households": 96,
+          "id": "b6ce9f64a0f42bfd80d46c13e9f63f04cd31055b194897c9d2c34a752e598815",
+          "offers": 328,
+          "warnings": {}
+        },
+        "forest-expanded": {
+          "actions": 53834,
+          "days": 365000,
+          "households": 1000,
+          "id": "fadf1c6e484433293bcef7eb6757b1c59d135e26b9f0e5d873effce36254a6b6",
+          "offers": 3321,
+          "warnings": {}
+        },
+        "linear": {
+          "actions": 57100,
+          "days": 365000,
+          "households": 1000,
+          "id": "c25e5ee64bbd26731380b894d6d76e36f4407be692f1d6c758968a915cebf11f",
+          "offers": 3407,
+          "warnings": {}
+        },
+        "novel": {
+          "actions": 56821,
+          "days": 365000,
+          "households": 1000,
+          "id": "4640e235e6be6773efadf8c40c8aeca9c434fb9bfca58927e52cc6eab1d67de4",
+          "offers": 3305,
+          "warnings": {}
+        },
+        "statistics": {
+          "actions": 56465,
+          "days": 365000,
+          "households": 1000,
+          "id": "b1e00b067f6fc0edd2d665ac917eb91c6d515d023b7f4356228c29911018be4f",
+          "offers": 3343,
+          "warnings": {}
+        },
+        "statistics-checks10": {
+          "actions": 47783,
+          "days": 365000,
+          "households": 1000,
+          "id": "4aa66643589d4ef8033850e17e627f83cb6488a266f506a9d51fddd25c80c918",
+          "offers": 2687,
+          "warnings": {}
+        },
+        "statistics-days14": {
+          "actions": 47434,
+          "days": 365000,
+          "households": 1000,
+          "id": "d7ac809c01e47326254fe79a2888b6e3c35a363e43cad0accb2f3324d8a0819a",
+          "offers": 3036,
+          "warnings": {}
+        },
+        "statistics-n30": {
+          "actions": 46115,
+          "days": 365000,
+          "households": 1000,
+          "id": "827a7349dd7536e4324771405276ac37fdcd71d8c601212260849e2dd42a9d39",
+          "offers": 2824,
+          "warnings": {}
+        },
+        "statistics-n60": {
+          "actions": 25033,
+          "days": 365000,
+          "households": 1000,
+          "id": "95a5c10cbaf304b173b0a12aeff57041a2d82b9a6b0cede53020cb8cc65e78f9",
+          "offers": 1679,
+          "warnings": {}
+        },
+        "statistics-precision90": {
+          "actions": 44239,
+          "days": 365000,
+          "households": 1000,
+          "id": "b89d2c32d4e2778a0df6b21d0f306084b93eaacf076a178137731ec1df7c47e7",
+          "offers": 2464,
+          "warnings": {}
+        },
+        "strict": {
+          "actions": 36407,
+          "days": 365000,
+          "households": 1000,
+          "id": "69a72ed480dd5fbd0eabc4345f7449818ac0359b3c52c7b7436e73e7294f3e35",
+          "offers": 1950,
+          "warnings": {}
+        },
+        "tabpfn": {
+          "actions": 5168,
+          "days": 35040,
+          "households": 96,
+          "id": "f04a70fd1cdd101a640e8bba335e0f65469caf3dfdc0b05e32d1dfcfb328993d",
+          "offers": 330,
+          "warnings": {
+            "RuntimeWarning: overflow encountered in cast": 2
+          }
+        },
+        "tabpfn-expanded": {
+          "actions": 55732,
+          "days": 365000,
+          "households": 1000,
+          "id": "5ad99d38aea0cc96391e060774fe24f39fce4fa76987037c4bbca01da723344c",
+          "offers": 3358,
+          "warnings": {
+            "RuntimeWarning: overflow encountered in cast": 18
+          }
+        }
+      },
+      "viewer": {
+        "digest": "808d0f810671b3a3fdb99d803f37de54aa889d896fd35e3c164b8c0af9dc9bf5",
+        "households": 1000,
+        "packets": 2000
+      }
+    }
+  },
+  "environment": {
+    "git": "9931ab33e3f7ca4638fc0d0fe9f1461bd58bb61a",
+    "packages": {
+      "duckdb": "2.0.1",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "pyarrow": "27.0.0",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "tabpfn": "2.2.1",
+      "torch": "2.9.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.13"
+  },
+  "protocols": {
+    "holdout-lock.json": "0aea654787bb1a4e45784da0de599db5f25a04c02b2bb2a713da810b91d19b3b",
+    "repeat-alternate-lock.json": "1483185f9ec772a95ae7a623bf57602b0f1fd39bf982435fa9fe209c4ce41f30",
+    "repeat-standard-lock.json": "995df91076aaca6db7f4bd60a7f0260846e12e391357a47d4c7dde1908cdc0c8"
+  },
+  "recipes": "967840d721f3eb3771dfbefd57825efe160f48aea55b512ab6609c8dd6b8394c",
+  "synthetic": true,
+  "tables": {
+    "alerts.csv": {
+      "rows": 8,
+      "sha256": "51edf79f98dc95a9e6e131f03443a189dca85c44dfb670945d1fc7fab8db20b8"
+    },
+    "calibration.csv": {
+      "rows": 120,
+      "sha256": "f77e8b9ae77150583a0104689c45976654ce8e144e0060d3bb838dea63a4c7ae"
+    },
+    "channels.csv": {
+      "rows": 488,
+      "sha256": "6ce0cbffe8b7b433a4a032d9a032f9842b20e78ec62dd5d0637a87b4a249011a"
+    },
+    "cohorts.csv": {
+      "rows": 4,
+      "sha256": "cd6f8be1ba58f20c0083693d425a5f336464ea62887c93a19a3443044ec3242a"
+    },
+    "coverage.csv": {
+      "rows": 2,
+      "sha256": "801198c8d366664d0682c75114015ba53c959996ee7d7d225b3026e9f17ffd0c"
+    },
+    "feature-pairs.csv": {
+      "rows": 144,
+      "sha256": "848525f3ae45812107bdf689b1001217fae72225de5cfacefb577736e223e1dd"
+    },
+    "features.csv": {
+      "rows": 72,
+      "sha256": "e038e97a13ee973222933e4f4fbfcf90a34679b3d4b4d37538536af1a2a91ae7"
+    },
+    "history.csv": {
+      "rows": 296,
+      "sha256": "7f946022ca263bf9c251f1ff4449c321444d7a37e6d47115a8fe787514200391"
+    },
+    "households.csv": {
+      "rows": 272,
+      "sha256": "9f233ce777e1560096fc918d8eb556bed0473c57399ae9bfba502f0009845fc9"
+    },
+    "joint.csv": {
+      "rows": 48,
+      "sha256": "04eb54aa9debae148b58455ed69e7b21d8b7f097f9a5bd2fa0b7c07203eb0993"
+    },
+    "overlap.csv": {
+      "rows": 2,
+      "sha256": "1798539e65d860dce3729d3f05f3c2200a1a428f8919fca50cc25a3ec74bb6b7"
+    },
+    "population.csv": {
+      "rows": 112,
+      "sha256": "1c610aee2e15f257e5ea2a9d879e713402d60ec9effb708e4b48b036406dca42"
+    },
+    "prediction-pairs.csv": {
+      "rows": 234,
+      "sha256": "8b4fcbc7ca366c9dcb1b537c53665276e7f638609743d070f0ef0c574cab3dda"
+    },
+    "predictions.csv": {
+      "rows": 136,
+      "sha256": "e71ca42a392e3c5dc34b069af47a8b747da748303e024ab7b93ac3b2e009d500"
+    },
+    "preference-change.csv": {
+      "rows": 8,
+      "sha256": "64f1ff1198b09957a9fe8144983c086efe26d78752f452df41d096902cab7b68"
+    },
+    "replies.csv": {
+      "rows": 6,
+      "sha256": "d751e22a28fc44acf36673331257c0ff62085ed8bda16031af033422d43e9fdd"
+    },
+    "service-pairs.csv": {
+      "rows": 216,
+      "sha256": "2b607c1409b2ee7c56a637a221eaee1a18e94e8f46ea6584864c8302094faa27"
+    },
+    "service-without-warnings.csv": {
+      "rows": 4,
+      "sha256": "03f4b52320e10a08a27739ba92a0b25ec36864501f73a6535d1e1a071969d58a"
+    },
+    "service.csv": {
+      "rows": 42,
+      "sha256": "a988222a33e1366a9250407894d886a01b8ecde4d7625971abc0a290e5ae1bd4"
+    },
+    "starts.csv": {
+      "rows": 32,
+      "sha256": "82ed58f4980073055f45220c5b7b5efeae12babcbaa0e3fc07dc3e7b07894c53"
+    },
+    "startup-pairs.csv": {
+      "rows": 60,
+      "sha256": "7c4c0580f5049d42b86592741f1c0141bae7febed3b00cb13b9ba14996be4e86"
+    },
+    "startup.csv": {
+      "rows": 12,
+      "sha256": "61b93c7528cb1e19a0fcbff905dd77e2bee3d4f8aba39d230c65af7ba22de544"
+    }
+  }
+}
