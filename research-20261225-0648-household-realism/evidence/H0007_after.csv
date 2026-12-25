@@ -1,0 +1,7 @@
+day,start,mode,setpoint,duration,reach,label_status,reach_state,start_ready,end_ready
+336,1,0,20,,,start,right_censored,48507,48523
+337,1,0,18,60,,start,not_reached,48653,48669
+338,1,0,22,70,,start,not_reached,48793,48809
+339,1,0,21,40,,start,not_reached,48934,48950
+340,1,0,22,,,start,right_censored,49078,49094
+341,0,,,,,no_start,unobserved,49221,-1
