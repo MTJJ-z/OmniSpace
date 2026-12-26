@@ -1,0 +1,5 @@
+before,after,metric,unit,start,end,delta,lo,hi,draws
+scheduled,flexible,meal_start_in_30,%,100,84.17296455,-15.82703545,-16.66410757,-15.03374825,2000
+scheduled,flexible,supper_tv,%,79.81591638,48.94962176,-30.86629462,-33.19316415,-28.53692591,2000
+scheduled,flexible,tv_no_one_awake,%,6.31977605,4.497438449,-1.822337601,-2.026694238,-1.62713876,2000
+scheduled,flexible,multi_shared,%,35.56495357,32.23315252,-3.331801048,-3.695893412,-3.001279189,2000

@@ -11,7 +11,7 @@ button{color:inherit;background:none;border:none;font:inherit;font-size:15px;min
 button:hover{background:#e2ebe6}
 :focus-visible{outline:3px solid #9b5200;outline-offset:3px}
 button:disabled{color:#839394;cursor:default}
-nav{gap:20px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule)}
 nav button{padding:10px 4px 11px;position:relative;color:var(--sub)}
 nav [aria-pressed="true"]{font-weight:700;color:var(--teal)}
 nav [aria-pressed="true"]::after{content:"";background:var(--teal);position:absolute;bottom:-1px;left:0;right:0;height:3px}
@@ -70,8 +70,9 @@ th{font-weight:600}
 th:first-child,td:first-child{text-align:left}
 td{font-variant-numeric:tabular-nums}
 .age{display:block;font-size:12px;color:var(--sub);white-space:normal}
-@media(min-width:651px) and (max-width:960px){
-  nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+#command{margin-top:10px;color:var(--teal);font-size:14px;font-weight:600}
+@media(min-width:651px) and (max-width:1050px){
+  nav{grid-template-columns:repeat(6,1fr)}
 }
 thead{background:#eaf0ec;color:#405954}
 summary{font-size:15px;min-height:48px;padding:14px 0;color:var(--teal);font-weight:600;cursor:pointer}

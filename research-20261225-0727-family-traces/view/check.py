@@ -11,19 +11,23 @@ TEMP = RUNS / "browser"
 TEMP.mkdir(exist_ok=True, parents=True)
 os.environ.update(TEMP=str(TEMP), TMP=str(TEMP), TMPDIR=str(TEMP))
 DATA = json.loads((RUNS / "diagnostics" / "scenes.json").read_text("utf8"))
+extras = RUNS / "diagnostics" / "actions.json"
+if extras.exists():
+    DATA["scenes"].extend(json.loads(extras.read_text("utf8")))
 URL = (RUNS / "replay.html").as_uri()
 
 
-def check(page, width, height):
+def check(page, width, height, errors):
     page.set_viewport_size({"width": width, "height": height})
     page.goto(URL)
     page.wait_for_selector("html[data-ready=true]", timeout=5000)
     if width in (1280, 390):
         page.screenshot(path=RUNS / f"replay-{width}.png", full_page=True)
     assert page.locator("#scenes button").count() == len(DATA["scenes"])
-    assert len(DATA["scenes"]) in (6, 9)
+    assert len(DATA["scenes"]) in (6, 9, 12)
     for i, s in enumerate(DATA["scenes"]):
         page.locator("#scenes button").nth(i).click()
+        assert not errors, (s["key"], errors)
         assert page.locator("#latest tr").count() == len(s["channels"])
         assert page.locator("#plot path.truth").count() == 3
         assert page.locator("#people li").count() == len(s["person"])
@@ -42,10 +46,20 @@ def check(page, width, height):
             assert " 至 " in page.locator("#plot .bound").last.text_content()
         if s["key"] == "pause":
             assert "全为 0 W" in page.locator("#plot").text_content()
-        if width in (1280, 390) and s["key"] in ("unplug", "pause"):
+        if s["key"] == "handoff":
+            assert page.locator("#command").inner_text() == "成员 2 调至 26°C"
+            assert page.locator("#latest tr").first.locator("td.value").inner_text() == "25°C"
+            page.locator("#next").click()
+            assert page.locator("#latest tr").first.locator("td.value").inner_text() == "26°C"
+            page.locator("#reset").click()
+        if s["key"] == "missed_stop":
+            assert page.locator("#latest tr").first.locator("td.value").inner_text() == "27°C"
+            assert page.locator("#latest tr").nth(1).locator("td.value").inner_text() == "关闭"
+        if width in (1280, 390) and s["key"] in ("unplug", "pause", "handoff", "missed_stop"):
             page.screenshot(path=RUNS / f"{s['key']}-{width}.png", full_page=True)
         page.locator("#only").click()
         assert not page.locator("#people").is_visible()
+        assert page.locator("#command").text_content() == ""
         assert not page.locator("#plot path.truth").count()
         assert not page.locator("#latest td.real").count()
         assert "成员" not in page.locator("main").inner_text()
@@ -97,7 +111,7 @@ with sync_playwright() as engine:
         page.on(
             "request", lambda q, log=errors: log.append(q.url) if not q.url.startswith("file:") else None
         )
-        check(page, w, h)
+        check(page, w, h, errors)
         page.close()
         assert not errors, errors
     browser.close()

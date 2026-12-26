@@ -1,0 +1,4 @@
+arm,all_starts,another,any_change,at_60,boundary,censored_changes,changes,homes,multiple,new_person,new_repeat,over_hour,runs,same_person,same_repeat,under_15,p10,median,p90,maximum
+scheduled,42444,0,420,420,72,0,420,192,0,11552,2018,0,42372,30268,20390,0,60,60,60,60
+flexible,42434,0,421,421,72,0,421,192,0,11543,2009,0,42362,30269,20394,0,60,60,60,60
+remote,42345,6187,9002,54,72,14,10709,192,1443,11492,3045,4306,42273,30233,18606,2703,6,44,188,652

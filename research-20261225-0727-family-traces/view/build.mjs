@@ -13,6 +13,11 @@ if (!lib) throw Error('Install the optional offline figure dependencies in runs/
 const require = createRequire(import.meta.url)
 const tools = require(join(lib,'esbuild'))
 const data = JSON.parse(read('../runs/diagnostics/scenes.json'))
+const additions=join(base,'runs/diagnostics/actions.json')
+if(existsSync(additions)){
+  if(data.scenes.length!==9)throw Error('Run familytrace.extended before combining control excerpts')
+  data.scenes.push(...JSON.parse(readFileSync(additions,'utf8')))
+}
 const script = tools.buildSync({
   entryPoints:[join(here,'app.js')],nodePaths:[lib],bundle:true,write:false,
   minify:true,legalComments:'inline',define:{EXCERPTS: JSON.stringify(data)}

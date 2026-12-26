@@ -12,7 +12,10 @@ const story = {
   midnight:['跨过午夜','电视开着，运动传感器却很安静','成员 3 跨过午夜还在看电视。客厅运动传感器没有持续触发，其他成员已经休息。'],
   pause:['淋浴暂停','同样停水四分钟，这次还是同一个人','对比「轮流洗澡」。这次水流在四分钟后恢复，淋浴的人始终没换。只看两个用水起点，很容易多算一次洗澡。'],
   unplug:['拔掉插座','饭已煮好，网关还留着保温读数','住户在用完电饭锅时拔掉了计量插座，网关没有收到关机消息。表格里的读数已经过去多久了？'],
-  wash:['洗衣中途','人离开阳台后，洗衣机继续运行','程序开始时有人装衣，随后洗衣机自行加热、漂洗和脱水。观察功率和进水的先后顺序，再看同一时刻人在哪里。']
+  wash:['洗衣中途','人离开阳台后，洗衣机继续运行','程序开始时有人装衣，随后洗衣机自行加热、漂洗和脱水。观察功率和进水的先后顺序，再看同一时刻人在哪里。'],
+  handoff:['家人调温','一个人开机，另一个人调温','17:04 成员 1 开机制冷，设为 25°C。12 分钟后，成员 2 调到 26°C。网关收到调温消息还要等到下一分钟，消息里没有操作者。'],
+  missed_stop:['漏报关机','设温从 24°C 变到 27°C，中间发生了什么？','空调停了 17 分钟，再由成员 2 开机。设温通道漏掉了关机，模式通道却有记录。向后走一分钟，看看两条消息如何对齐。'],
+  late_rice:['提前用餐','已经开饭，米饭还在煮','成员 1 在 18:43 开始用餐，电饭锅要到 18:53 才进入保温。用餐可以先从其他菜开始。']
 }
 const names={
   'entry.bell.ring':['门铃','','响','静'], 'entry.contact.open':['大门','','开','关'],
@@ -22,6 +25,8 @@ const names={
   'bath.air.rh':['浴室湿度','%'],'bath.light.on':['浴室灯','','开','关'],
   'bath.exhaust.watts':['排气扇','W'],'home.water.flow':['全屋水流','L/min'],
   'bedroom.ac.mode':['卧室空调','模式'],'bedroom.ac.watts':['空调功率','W'],
+  'bedroom.air.temp':['卧室温度','°C'],'bedroom.ac.target':['设定温度','°C'],
+  'bedroom.presence.motion':['卧室运动','','触发','静默'],'bedroom.bed.occupied':['床垫感应','','有压力','无压力'],
   'kitchen.light.on':['厨房灯','','开','关'],'living.tv.watts':['电视','W'],
   'living.presence.motion':['客厅运动','','触发','静默'],'living.light.on':['客厅灯','','开','关'],
   'study.computer.watts':['电脑','W'],'kitchen.rice.watts':['电饭锅','W'],
@@ -43,6 +48,7 @@ const time=(s,now)=>{
 function format(c,x){
   const [,unit,on,off]=names[c.name]
   if(unit==='模式')return ['关闭','制冷','制热'][x]
+  if(unit==='°C')return c.name==='bedroom.ac.target'&&!x?'关机':Number(x.toFixed(1))+'°C'
   if(!unit)return x?on:off
   const z=Number(x.toFixed(unit==='L/min'||unit==='%'?1:0))
   return z+(unit==='%'?'':' ')+unit
@@ -101,7 +107,13 @@ function graph(){
     const values=[...available.map(p=>p[2]),...(model.both?c.truth:[])]
     const unit=names[c.name][1]
     const cap=unit==='%'?100:unit==='模式'?2:!unit?1:Math.max(1,...values)
-    const y=scaleLinear().domain([Math.min(0,...values),cap]).nice(4).range([y1,y0])
+    const targetTemp=c.name==='bedroom.ac.target'
+    const numeric=values.filter(v=>!targetTemp||v>0)
+    const thermal=unit==='°C'&&numeric.length
+    const bottom=thermal?Math.floor(Math.min(...numeric))-1:Math.min(0,...values)
+    const upper=thermal?Math.ceil(Math.max(...numeric))+1:cap
+    const scale=scaleLinear().domain([bottom,upper]).nice(4).range([y1-(targetTemp?10:0),y0])
+    const y=v=>targetTemp&&v===0?y1:scale(v)
     const name=label(c)
     svg('text',{class:'axisname',x:0,y:y0+14},name)
     const cur=last(c)
@@ -111,9 +123,10 @@ function graph(){
       svg('path',{class:'grid',d:'M'+side+','+y1+'H'+edge})
       svg('path',{class:'grid',d:'M'+side+','+y0+'H'+edge,'stroke-dasharray':'2 4'})
       if(unit&&unit!=='模式'&&values.length){
-        const [low,high]=y.domain()
-        const scaleLabel=values.every(v=>v===0)?(model.both?'全为 0':'已收均为 0'):(low<0?low+' 至 ':'')+high
-        svg('text',{class:'bound',x:side+4,y:y0-4},scaleLabel+(unit==='%'?'':' ')+unit)
+        const [low,high]=scale.domain()
+        const scaleLabel=values.every(v=>v===0)?(model.both?'全为 0':'已收均为 0'):(low!==0?low+' 至 ':'')+high
+        const bound=targetTemp&&!thermal?'已收均为关机':(targetTemp?'关机 / ':'')+scaleLabel+(['%','°C'].includes(unit)?'':' ')+unit
+        svg('text',{class:'bound',x:side+4,y:y0-4},bound)
         if(low<0)svg('path',{class:'grid',d:'M'+side+','+y(0)+'H'+edge,'stroke-dasharray':'3 2'})
       }
     }
@@ -159,6 +172,9 @@ function render(save=true){
     node('span',p.index<s.members?'成员 '+(p.index+1):'访客 '+(p.index+1-s.members)),
     node('b',zones[p.rooms[i]]),node('span',action[p.tasks[i]])
   ]))
+  const act=both?s.actions?.find(x=>x.at===model.minute):null
+  get('command').hidden=!act
+  get('command').textContent=act?'成员 '+act.member+(act.start?' 开机设为 ':' 调至 ')+act.value+'°C':''
   const log=[]
   for(const c of s.channels){
     const p=last(c)
