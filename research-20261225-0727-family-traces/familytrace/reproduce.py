@@ -41,6 +41,7 @@ GENERATION = (
     "receiptreport build",
     "environment --workers {workers}",
     "thermoreport build",
+    "calendarcheck run",
 )
 
 PARTITIONS = (
@@ -69,6 +70,7 @@ COMPACT = (
     "actions verify",
     "receiptreport verify",
     "thermoreport verify",
+    "calendarcheck verify",
 )
 
 
