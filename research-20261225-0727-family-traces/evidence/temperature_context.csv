@@ -1,0 +1,4 @@
+rule,installed,candidates,recent,selected,first,first_confirmed,first_confirmed_mixed,single,mixed,unclear,checkable,confirmed,over_included,missed,excluded
+clock,158,216,216,216,69,64,25,39,25,5,203,203,0,0,0
+indoor,128,191,184,94,39,36,16,22,16,1,172,87,2,0,83
+indoor_outdoor,107,177,149,29,17,15,4,12,5,0,141,26,3,2,110

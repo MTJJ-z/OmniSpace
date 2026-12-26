@@ -1,0 +1,5 @@
+rule,edits,homes,matched,reports,unmatched,unmatched_with_off
+both,8824,158,8551,8660,109,6
+latest_mode_on,8824,158,8555,8672,117,14
+no_intervening_stop,8824,158,8604,8713,109,6
+target,8824,158,8610,8732,122,19
