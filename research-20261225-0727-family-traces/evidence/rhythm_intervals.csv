@@ -1,0 +1,3 @@
+arm,pairs,min_gap,q10_gap,median_gap,q90_gap,under_6h,tv_sup,supper,supper_days,viewing_days,overlap_pct
+shared,23559,603,1153,2529,7269,0,471314,2191893,53243,15942,21.50260072
+household,35424,56,678,1688.5,4526.7,1381,1705620,2191893,53243,43782,77.81492983

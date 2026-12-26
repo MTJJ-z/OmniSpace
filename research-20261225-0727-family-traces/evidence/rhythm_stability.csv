@@ -1,0 +1,11 @@
+arm,metric,unit,control,homes,pairs,own,alternative,closer_pct,identical_pct
+household,tv_during_supper,pp,other_home,160,160,2.97181493,17.62884697,100,0
+household,rice_per_week,uses/week,other_home,160,160,0.551115227,2.24258,99.375,0
+household,washing_per_week,uses/week,other_home,160,160,0.23389029,0.7214837818,96.875,0
+shared,tv_during_supper,pp,other_home,160,160,2.724668878,6.613824076,97.5,0
+shared,rice_per_week,uses/week,other_home,160,160,0.336819567,1.000105608,98.125,0
+shared,washing_per_week,uses/week,other_home,160,160,0.2871702921,0.3315568285,60,0
+common,evening_shower_share,pp,housemate,125,372,3.959983852,15.29201566,89.78494624,0
+common,evening_shower_share,pp,other_home,160,407,3.984230282,14.57263892,97.78869779,0.2457002457
+common,supper_cook_share,pp,housemate,125,372,4.433868474,28.915502,95.43010753,0.5376344086
+common,supper_cook_share,pp,other_home,160,407,4.052577574,13.33269683,86.97788698,9.090909091
