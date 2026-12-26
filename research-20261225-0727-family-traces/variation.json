@@ -1,0 +1,13 @@
+{
+  "id": "flexible-family-1",
+  "probe": {"homes": 8, "seed": 278201, "prefix": "P", "days": 365},
+  "study": {"homes": 192, "seed": 278223, "prefix": "Z", "days": 365},
+  "arms": ["scheduled", "flexible", "remote"],
+  "purpose": "Test whether seemingly strong associations come from deterministic serving and remote-control assumptions. This is a synthetic stress test with known external comparators, no training or confidence thresholds.",
+  "scheduled": "Original integrated household world (the by-person shower correction) on a new seed panel.",
+  "flexible": "Delay some seated portions, vary cooker timing and reuse, television in the background and sorting instead of immediate laundry. Freeze all room locations, appointments, weather and every bedroom start opportunity.",
+  "remote": "Same flexible lives. Reconsider the setpoint when any awake bedroom resident attends to the remote. The same minute-level feedback updates the room and devices.",
+  "paired_controls": "For every home run the new solver with changes disabled against the frozen engine on the same flexible loads. Require exact equality for all minute climate, appliance and grid states. Public packets only for the last arm.",
+  "diagnostics": "Count complete operating spells. Setpoint changes stay strictly inside a single spell. Compare same-actor and other-actor repeats, changes at exactly 60 minutes, repeated changes and changes by another member. Match a positive-to-different-positive receipt to a true change with the new target within 120 or 600 seconds. Report missed and spurious cases. Never decode identities from messages.",
+  "sensitivity": "Stratify diary windows and appliance counts as in the prior audit. Report program-ready to next meal lags, TV overlap, clustered changes, winter duration, first-entry five-day counts and all-day vs active-hour curves. Keep adverse effects and use 2000 matched household resamples. Results do not test a real person's choices."
+}
