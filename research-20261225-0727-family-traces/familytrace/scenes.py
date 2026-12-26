@@ -49,8 +49,8 @@ SCENES = {
 }
 
 
-def excerpt(name, t, b, inventory, packets):
-    before, after, chosen, keys = SCENES[name]
+def excerpt(name, t, b, inventory, packets, *, specs=SCENES):
+    before, after, chosen, keys = specs[name]
     life = b.loads.life
     a = t - before
     z = t + after + 1

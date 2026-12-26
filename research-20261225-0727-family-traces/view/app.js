@@ -9,7 +9,10 @@ const story = {
   unmatched:['旧读数','三种设备齐全，仍漏掉一次中断','门铃响起时，上一次大火读数已超过 25 分钟。后续降火、开门和恢复都有记录，原规则仍会放弃这次匹配。'],
   baton:['轮流洗澡','水停了，热水器还在工作','两位住户先后淋浴，中间水流停了 4 分钟。第二人洗完后，热水器仍在补热，湿度也没有立即回落。'],
   both_and_light:['一起晚餐','全家在客厅，空卧室还在制热','四人开始吃饭时，卧室空调仍处于制热模式。浴室已经没有人在淋浴，热水器还在运行，厨房灯也亮着。'],
-  midnight:['跨过午夜','电视开着，运动传感器却很安静','成员 3 跨过午夜还在看电视。客厅运动传感器没有持续触发，其他成员已经休息。']
+  midnight:['跨过午夜','电视开着，运动传感器却很安静','成员 3 跨过午夜还在看电视。客厅运动传感器没有持续触发，其他成员已经休息。'],
+  pause:['淋浴暂停','同样停水四分钟，这次还是同一个人','对比「轮流洗澡」。这次水流在四分钟后恢复，淋浴的人始终没换。只看两个用水起点，很容易多算一次洗澡。'],
+  unplug:['拔掉插座','饭已煮好，网关还留着保温读数','住户在用完电饭锅时拔掉了计量插座，网关没有收到关机消息。表格里的读数已经过去多久了？'],
+  wash:['洗衣中途','人离开阳台后，洗衣机继续运行','程序开始时有人装衣，随后洗衣机自行加热、漂洗和脱水。观察功率和进水的先后顺序，再看同一时刻人在哪里。']
 }
 const names={
   'entry.bell.ring':['门铃','','响','静'], 'entry.contact.open':['大门','','开','关'],
@@ -21,7 +24,10 @@ const names={
   'bedroom.ac.mode':['卧室空调','模式'],'bedroom.ac.watts':['空调功率','W'],
   'kitchen.light.on':['厨房灯','','开','关'],'living.tv.watts':['电视','W'],
   'living.presence.motion':['客厅运动','','触发','静默'],'living.light.on':['客厅灯','','开','关'],
-  'study.computer.watts':['电脑','W']
+  'study.computer.watts':['电脑','W'],'kitchen.rice.watts':['电饭锅','W'],
+  'kitchen.fridge.open':['冰箱门','','开','关'],'balcony.washer.watts':['洗衣机','W'],
+  'balcony.washer.flow':['进水量','L/min'],'balcony.light.on':['阳台灯','','开','关'],
+  'balcony.presence.motion':['阳台运动','','触发','静默']
 }
 const zones=['客厅','主卧','浴室','厨房','书房','玄关','阳台','次卧','屋外']
 const action=['外出','停留','睡觉','用电脑','看电视','玩游戏','备餐','烹饪','用餐','收拾','淋浴','更衣','洗衣','取件','走动','休息','洗漱']
@@ -31,7 +37,8 @@ const two=n=>String(n).padStart(2,'0')
 const clock=s=>two(Math.floor(s/3600)%24)+':'+two(Math.floor(s/60)%60)
 const time=(s,now)=>{
   const diff=Math.floor(s/86400)-Math.floor(now/1440)
-  return (diff<0?'前日 ':diff>0?'次日 ':'')+clock(s)+':'+two(s%60)
+  const day=diff< -1?(-diff)+' 天前 ':diff<0?'前日 ':diff>0?'次日 ':''
+  return day+clock(s)+':'+two(s%60)
 }
 function format(c,x){
   const [,unit,on,off]=names[c.name]
@@ -70,7 +77,7 @@ function graph(){
   root.replaceChildren()
   const width=Math.floor(root.getBoundingClientRect().width)
   const narrow=width<520
-  const side=narrow?56:79, edge=width-21, band=narrow?76:84, top=36
+  const side=narrow?66:79, edge=width-21, band=narrow?76:84, top=36
   const h=top+3*band+5
   root.setAttribute('viewBox',[0,0,width,h].join(' '))
   root.style.height=h+'px'
@@ -104,7 +111,10 @@ function graph(){
       svg('path',{class:'grid',d:'M'+side+','+y1+'H'+edge})
       svg('path',{class:'grid',d:'M'+side+','+y0+'H'+edge,'stroke-dasharray':'2 4'})
       if(unit&&unit!=='模式'&&values.length){
-        svg('text',{class:'bound',x:side+4,y:y0-4},y.domain()[1]+(unit==='%'?'':' ')+unit)
+        const [low,high]=y.domain()
+        const scaleLabel=values.every(v=>v===0)?(model.both?'全为 0':'已收均为 0'):(low<0?low+' 至 ':'')+high
+        svg('text',{class:'bound',x:side+4,y:y0-4},scaleLabel+(unit==='%'?'':' ')+unit)
+        if(low<0)svg('path',{class:'grid',d:'M'+side+','+y(0)+'H'+edge,'stroke-dasharray':'3 2'})
       }
     }
     if(model.both){
@@ -157,6 +167,10 @@ function render(save=true){
     cells.push(node('td',!c.installed?'未安装':!p?'无记录':format(c,p[2]),{class:p?'value':''}),
         node('td',p?time(p[0],model.minute):'—'),
         node('td',p?time(p[1],model.minute):'—',{class:'device'}))
+    if(p) {
+      const age = model.minute - Math.floor(p[0]/60)
+      if(age>0)cells.at(-2).append(node('small',age+' 分钟前',{class:'age'}))
+    }
     row('latest','tr',cells)
     for(const [receipt,device,v] of rows(c)){
       if(receipt>=s.first*60)log.push({receipt,device,c,v})

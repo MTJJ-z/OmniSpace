@@ -20,7 +20,8 @@ def check(page, width, height):
     page.wait_for_selector("html[data-ready=true]", timeout=5000)
     if width in (1280, 390):
         page.screenshot(path=RUNS / f"replay-{width}.png", full_page=True)
-    assert page.locator("#scenes button").count() == 6
+    assert page.locator("#scenes button").count() == len(DATA["scenes"])
+    assert len(DATA["scenes"]) in (6, 9)
     for i, s in enumerate(DATA["scenes"]):
         page.locator("#scenes button").nth(i).click()
         assert page.locator("#latest tr").count() == len(s["channels"])
@@ -33,6 +34,16 @@ def check(page, width, height):
         )
         text = page.locator("main").inner_text()
         assert not any(x in text for x in ("NaN", "undefined", "null"))
+        if s["key"] == "unplug":
+            row = page.locator("#latest tr").first
+            assert row.locator("td.real").inner_text() == "0 W"
+            assert row.locator("td.value").inner_text() == "32 W"
+            assert row.locator("small.age").inner_text() == "69 分钟前"
+            assert " 至 " in page.locator("#plot .bound").last.text_content()
+        if s["key"] == "pause":
+            assert "全为 0 W" in page.locator("#plot").text_content()
+        if width in (1280, 390) and s["key"] in ("unplug", "pause"):
+            page.screenshot(path=RUNS / f"{s['key']}-{width}.png", full_page=True)
         page.locator("#only").click()
         assert not page.locator("#people").is_visible()
         assert not page.locator("#plot path.truth").count()
