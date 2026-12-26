@@ -1,20 +1,18 @@
 % !TeX program = xelatex
-% 单文件。TeX Live，使用 Fandol 和 TeX Gyre 字体。
-% 在源码目录下执行两遍
-% xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error OmniSpace.tex
+% TeX Live，Fandol 和 TeX Gyre。使用 XeLaTeX 编译两次，无需外部图片或数据文件。
 \documentclass[UTF8,a4paper,fontset=fandol,scheme=plain,zihao=-4]{ctexart}
-\usepackage[left=25mm,right=25mm,top=26mm,bottom=23mm,headheight=16pt,headsep=8mm,footskip=11.5mm]{geometry}
-\usepackage{booktabs,tabularx,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{booktabs,tabularx,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={OmniSpace 全屋主动感知阶段汇报},
-  pdfsubject={从全屋采样到卧室空调自动化方案的学习与验证},pdfkeywords={全屋采样，个性化，主动感知}}
+\hypersetup{pdftitle={OmniSpace 全屋主动感知阶段汇报}}
 \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
   ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
 \setlength{\parindent}{2em}
 \setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{1em}
-\setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.17}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\fontsize{9.5bp}{12bp}\selectfont OmniSpace\quad 全屋主动感知阶段汇报}
@@ -23,150 +21,197 @@
 \renewcommand{\headrulewidth}{.4pt}
 \fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
 \ctexset{
- section={format=\raggedright\heiti\fontsize{16bp}{22bp}\selectfont,number=\chinese{section},
- aftername=、,beforeskip=12pt,afterskip=6pt,afterindent=true},
- subsection={format=\raggedright\heiti\fontsize{13bp}{18bp}\selectfont,
- beforeskip=9pt,afterskip=3pt,afterindent=true,numbering=false}}
+  section={format=\raggedright\heiti\fontsize{15bp}{20bp}\selectfont,number=\chinese{section},
+    aftername=、,beforeskip=11pt,afterskip=5pt,afterindent=true},
+  subsection={format=\raggedright\heiti\fontsize{13bp}{18bp}\selectfont,
+    beforeskip=8pt,afterskip=3pt,afterindent=true,numbering=false}}
 \newcommand{\degc}{\ensuremath{\,^{\circ}\mathrm{C}}}
-\newcommand{\tabletext}{\fontsize{10.6bp}{15.1bp}\selectfont}
+\newcommand{\tabletext}{\fontsize{10.2bp}{14.8bp}\selectfont}
+\newcommand{\compacttable}{\fontsize{9.5bp}{14bp}\selectfont}
 \newcommand{\subhead}[1]{\subsection*{#1}}
-\newcommand{\step}[2]{\par\noindent{\heiti #1}\quad #2\par}
+\newcommand{\stepitem}[2]{\par\noindent{\heiti #1}\quad #2\par}
+\newcommand{\ArchitectureFigure}{%
+  \par\medskip
+  \begingroup\centering
+  % 设备消息、提案和住户选择跨越仿真与系统的边界，成员身份与原始意愿只供模拟和评价使用。
+\begin{tikzpicture}[x=1cm,y=1.08cm,>=Stealth,line cap=round,line join=round,
+  every node/.style={font=\fontsize{8.8bp}{12bp}\selectfont}]
+  % 外框与观测边界
+  \draw[dashed,line width=0.65pt] (0.00,0.15) rectangle (4.35,7.60);
+  \node at (2.175,7.33) {\heiti\fontsize{9.3bp}{12bp}\selectfont 家庭模拟与独立评估};
+
+  \draw[solid,line width=0.65pt] (6.55,0.15) rectangle (15.80,7.60);
+  \node at (11.175,7.33) {\heiti\fontsize{9.3bp}{12bp}\selectfont OmniSpace 主动感知与方案管理};
+
+  \draw[densely dashed,line width=0.9pt] (5.45,0.15) -- (5.45,7.60);
+  \node at (5.45,7.88) {\heiti\fontsize{8.9bp}{11bp}\selectfont 数据边界};
+
+  % 左侧模块 M1 与 M6
+  \draw[line width=0.6pt] (0.20,4.65) rectangle (4.15,7.00);
+  \node[text width=3.65cm,align=left] at (2.175,5.825) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M1 家庭与环境模拟}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 家庭成员、作息与偏好\\
+    设备运行与室温变化\\
+    模拟采样、延迟与断连}};
+
+  \draw[line width=0.6pt] (0.20,0.38) rectangle (4.15,2.88);
+  \node[text width=3.65cm,align=left] at (2.175,1.63) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M6 模拟住户与评估}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 每天查看新方案\\
+    选择是否启用或更新\\
+    核对误开和需求覆盖率}};
+
+  \draw[->,dashed,line width=0.6pt] (0.78,4.65) -- (0.78,2.88);
+  \node[anchor=west,text width=3.05cm,align=left,font=\fontsize{8.25bp}{11.6bp}\selectfont] at (0.92,3.76) {%
+    {\fontsize{8.3bp}{11bp}\selectfont 操作人、偏好和意愿\\不进入在线预测}};
+
+  % 右侧模块 M2, M3, M4, M5
+  \draw[line width=0.6pt] (6.75,4.65) rectangle (10.70,7.00);
+  \node[text width=3.65cm,align=left] at (8.725,5.825) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M2 全屋感知}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 检查装机与缺测情况\\
+    识别入卧与空调状态\\
+    记录手动操作和反例}};
+
+  \draw[line width=0.6pt] (11.65,4.65) rectangle (15.60,7.00);
+  \node[text width=3.65cm,align=left] at (13.625,5.825) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M3 习惯学习与方案生成}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 汇总近期同模式设温\\
+    比较不同室温条件\\
+    生成单设备候选规则}};
+
+  \draw[line width=0.6pt] (11.65,1.55) rectangle (15.60,3.85);
+  \node[text width=3.65cm,align=left] at (13.625,2.70) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M4 行为验证与推送判断}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 核对后续自然操作\\
+    排除系统执行和缺测\\
+    判断是否值得推送}};
+
+  \draw[line width=0.6pt] (6.75,1.55) rectangle (10.70,3.85);
+  \node[text width=3.65cm,align=left] at (8.725,2.70) {%
+    {\heiti\fontsize{9.3bp}{12bp}\selectfont M5 方案执行与更新}\\[2pt]
+    {\fontsize{8.8bp}{12.0bp}\selectfont 住户确认后再执行\\
+    记录手动调整与停用\\
+    保留、更新或停用}};
+
+  % 离线辅助框
+  \draw[dashed,line width=0.55pt] (6.75,0.32) rectangle (15.60,1.34);
+  \node[text width=8.55cm,align=center,font=\fontsize{8.4bp}{10.7bp}\selectfont] at (11.175,0.83) {%
+    {\heiti\fontsize{8.8bp}{11bp}\selectfont 离线实验}\\
+    {\fontsize{8.45bp}{10.75bp}\selectfont M2\enspace Qwen 提议特征，程序筛选\qquad M3\enspace 统计方法与 TabPFN 对照}};
+
+  % 跨边界箭头
+  \draw[->,line width=0.7pt] (4.15,6.38) -- (6.75,6.38);
+  \node[fill=white,inner sep=1pt] at (5.45,6.66) {\fontsize{8.25bp}{10bp}\selectfont 设备报文};
+  \node[fill=white,inner sep=1pt] at (5.45,6.10) {\fontsize{8bp}{9.7bp}\selectfont 延迟、缺测};
+
+  \draw[->,line width=0.7pt] (6.75,3.55) -- (6.20,3.55) -- (6.20,5.15) -- (4.15,5.15);
+  \node[fill=white,inner sep=1pt] at (5.35,5.41) {\fontsize{8.25bp}{10bp}\selectfont 控制指令};
+  \node[fill=white,inner sep=1pt] at (5.35,4.88) {\fontsize{8bp}{9.7bp}\selectfont 标记来源};
+
+  \draw[->,line width=0.7pt] (6.75,2.55) -- (4.15,2.55);
+  \node[fill=white,inner sep=1pt] at (5.45,2.81) {\fontsize{8.25bp}{10bp}\selectfont 方案与记录};
+
+  \draw[->,line width=0.7pt] (4.15,1.72) -- (6.75,1.72);
+  \node[fill=white,inner sep=1pt] at (5.45,1.44) {\fontsize{8.25bp}{10bp}\selectfont 住户选择};
+
+  % 在线系统内部流向
+  \draw[->,line width=0.7pt] (10.70,5.95) -- (11.65,5.95);
+  \node[text width=8mm,align=center,inner sep=0pt,font=\fontsize{8bp}{9.6bp}\selectfont] at (11.175,6.48) {\fontsize{8bp}{9.4bp}\selectfont 历史\\记录};
+
+  \fill (11.175,5.95) circle (1.2pt);
+  \draw[->,line width=0.65pt] (11.175,5.95) -- (11.175,3.25) -- (11.65,3.25);
+  \node[anchor=west] at (11.28,4.25) {\fontsize{8.3bp}{10bp}\selectfont 后续操作};
+
+  \draw[->,line width=0.7pt] (13.55,4.65) -- (13.55,3.85);
+  \node[anchor=west] at (13.61,4.25) {\fontsize{8.3bp}{10bp}\selectfont 候选规则};
+
+  \draw[->,line width=0.7pt] (11.65,2.39) -- (10.70,2.39);
+  \node[text width=8mm,align=center,inner sep=0pt,font=\fontsize{8bp}{9.6bp}\selectfont] at (11.175,1.92) {\fontsize{8bp}{9.4bp}\selectfont 推送\\建议};
+
+  \draw[->,line width=0.7pt] (7.08,4.65) -- (7.08,3.85);
+  \node[anchor=west] at (7.18,4.25) {\fontsize{8.3bp}{10bp}\selectfont 设备状态与手动调整};
+\end{tikzpicture}
+  \par\vspace{3pt}
+  {\fontsize{10bp}{14bp}\selectfont 图 1\quad OmniSpace 全屋主动感知系统架构\par}
+  \endgroup
+  \smallskip
+}
 \raggedbottom
 \begin{document}
-\fontsize{11.6bp}{19.2bp}\selectfont
+\fontsize{11.4bp}{18.6bp}\selectfont
 \thispagestyle{opening}
 \begin{center}
-{\heiti\fontsize{21bp}{28bp}\selectfont OmniSpace 全屋主动感知阶段汇报\par}
-\vspace{4pt}
+{\heiti\fontsize{21bp}{27bp}\selectfont OmniSpace 全屋主动感知阶段汇报\par}
+\vspace{3pt}
 {\fontsize{10.5bp}{14bp}\selectfont 2026 年 12 月\par}
 \end{center}
 
-本阶段以卧室空调为例，跑通了从全屋采样、学习开机习惯，到提出、执行和更新自动化方案的流程。实验使用模拟生成的家庭数据，实际家庭中的效果还没有验证。
+OmniSpace 通过全屋采样发现住户习惯，主动提出单台设备的自动化方案，当前以卧室空调为例。所有实验结果都来自合成数据，尚未经过真实家庭验证。
 
-实验有两个主要发现。第一，用每户过去 15 次设温做预测，按相近室温查找历史记录，效果已经接近 TabPFN。第二，根据后续操作的一致性决定何时提出方案，可以让部分家庭更早收到建议。对很少使用空调的家庭，系统容易高估习惯的稳定性。
+\section{当前的两项难点}
 
-\section{系统设计}
+{\heiti 第一，合成能反映真实家庭环境与住户偏好的数据。}一家人的作息、临时中断的家务和各自的体感都会影响空调使用。传感器还可能漏报。公开统计能帮助核对总体使用比例，却很难据此判断同一户人家连续几天的行为和偏好是否合理。
 
-\subhead{全屋采样，先做单设备方案}
-住户开空调可能同时受室温、天气、作息和家中其他人的影响。全屋采样保留这些信息，方便检查哪些因素与操作有关。现阶段每条方案只涉及一台设备，便于分别判断开机时机、冷暖模式和目标温度是否合适。
+{\heiti 第二，在合成数据上验证提案算法，找出住户愿意采纳的方案。}即使习惯反复出现，住户也未必愿意启用自动化。每户能给出的答复有限，自动开机出错时住户也未必手动纠正。算法需要同时考虑建议是否合适、询问是否打扰住户，以及启用后会不会误开。
 
-\vspace{4pt}
-{\tabletext
-\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}X@{}}
-\toprule
-环节 & 卧室空调的处理方式\\
-\midrule
-采集信息 & 按各户的装机情况接收温湿度、门窗、人员活动和设备状态。只使用当时已经收到的读数，区分设备未安装、数据缺失和设备关闭。\\[3pt]
-识别操作机会 & 早期实验每天取傍晚第一次进入卧室的时刻。确认空调关闭且室温可用后，观察接下来 30 分钟内是否手动开机。\\[3pt]
-形成候选方案 & 根据同一户近期的手动操作，确定制冷或制热、触发室温和目标温度。条件相似但没有开机的记录也参与判断。\\[3pt]
-核对后续行为 & 固定候选方案，用之后新出现的相似场景检验。数据不完整、其他自动化介入或系统自行执行时，跳过受影响的记录。\\[3pt]
-启用与更新 & 住户确认后，系统才自动执行。习惯变化时，系统在后台验证新方案。住户可以接受更新、保留原方案或停用原方案。\\
-\bottomrule
-\end{tabularx}\par}\vspace{4pt}
+\subhead{系统架构}
 
-\subhead{模型分工}
-Qwen3-1.7B 离线提出可能有用的特征，例如近一小时室温的变化。程序用单独的 100 户数据筛选和复核这些特征。统计方法和 TabPFN 负责预测每户的具体操作，逻辑回归根据已有证据估计这条规律下次还能否复现。
+\ArchitectureFigure
 
-在两组各 160 户的对照中，使用筛选后的特征预测是否开机，两组结果都比直接使用全部可见字段更准。预测设定温度时，两种做法的平均误差相差不到 0.01\degc。现阶段保留全屋采样，每项预测只选取与任务相关的字段。
+早期实验可直接读取主要住户所在的房间，已跑通学习、提案、模拟住户采纳与全年执行流程。新版多成员模拟器只向系统输出匿名设备消息，目前只做过局部检验，尚未用这些消息重新验证完整流程。
 
 \clearpage
-\section{空调习惯的学习效果}
+\section{卧室空调规则的工作过程}
 
-\subhead{用 15 次记录预测后续设温}
-一次手动设温算一条记录。同一次开机期间采到的多条温度读数，不会增加操作次数。最初两批合成家庭中，积累到第 15 次有效设温的时间中位数分别为第 23 天和第 41.5 天。第一批 1\,000 户中只有 19 户在前 15 天内达到这个数量，第二批 256 户中没有一户达到。
+\subhead{采样与习惯学习（M1 至 M3）}
+家庭模拟器生成全屋状态后，感知模块只读取当时已经收到的数据，区分设备未安装、数据缺失和设备关闭。傍晚首次入卧、空调关闭且室温可读时开始取样，观察随后 30 分钟是否手动开机。一次手动设温算一条记录，同次运行期间多次采样不重复计数。
 
-随后另取两组家庭，每组 1\,000 户。A 组主要根据当时的体感和个人偏好选择温度，B 组还考虑墙温及过去一段时间的天气。每户用前 15 次设温预测接下来的 14 次，表中为预测值与实际设温的平均绝对误差。
+程序在最近 35 天内取同模式下最近几次手动设温的中位数作为目标温度，比较不同的室温阈值。历史上条件相似但没有开机的记录也参与筛选。
 
-\vspace{4pt}
-{\tabletext
-\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-设温预测方法 & A 组 & B 组\\
-\midrule
-取本户 15 次设温的中位数 & 1.041\degc & 1.173\degc\\
-取室温最接近的 5 次设温的中位数 & 0.937\degc & 0.981\degc\\
-随机森林 & 0.941\degc & 0.995\degc\\
-\href{https://doi.org/10.1038/s41586-024-08328-6}{TabPFN} & 0.923\degc & 0.992\degc\\
-\bottomrule
-\end{tabular*}\par}\vspace{4pt}
+\subhead{验证候选方案（M4）}
+规则固定后，只用后续相似情境下的自然操作核对，跳过缺测、其他自动化介入及系统自行执行的记录。逻辑回归根据近期命中、反例和温差估计下一次复现的可能性，作为推送依据。\par
 
-按相近室温查找历史记录，两组误差都降到了 1\degc 以内。与这种方法相比，TabPFN 的平均误差在 A 组低 0.014\degc，在 B 组高 0.011\degc。目前没有观察到 TabPFN 的稳定优势。
+第 5 天，系统为模拟家庭 H0476 提出“傍晚首次进入卧室，空调处于关闭状态且室温达到 27\degc 时，开启制冷并设为 21\degc”的建议。随后 6 次符合条件时，住户的自然操作都与建议一致。同在第 5 天收到建议的另一户 H0312，随后 6 次只命中 1 次。这项实验仅核对自然行为，未询问住户是否愿意启用。
 
-\subhead{根据后续证据决定何时推送}
-固定门槛的做法要求先积累 15 次同模式设温，再验证至少 7 天。新方法从第一次有效操作就能开始学习。程序根据最近的命中次数、反例和温差估计下一次复现的可能性。连续几天气温很接近时，新增记录的权重会降低。
+\subhead{住户选择与执行（M5、M6）}
+在单独的全年模拟中，住户确认启用后，系统才自动开机。后台继续验证新规则。更新时住户可以接受更新、保留原方案或停用原方案。评估模块事后对照模拟器保留的开机意愿，检查执行效果。
 
-每种方法在每组只取最早符合条件的 400 户。推送后 60 天内，取前 6 次能核实的机会。住户确实开机、模式一致且设温相差不超过 1\degc，记为命中。
+\subhead{各模块的验证进展}
 
 \vspace{4pt}
 {\tabletext
-\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\noindent\begin{tabularx}{\linewidth}{@{}p{40mm}p{39mm}X@{}}
 \toprule
-&\multicolumn{2}{c}{A 组}&\multicolumn{2}{c}{B 组}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-推送依据 & 首次推送中位日 & 后续命中率 & 首次推送中位日 & 后续命中率\\
+模块 & 检验内容 & 进展与限制\\
 \midrule
-固定样本量 & 第 28 天 & 85.82\% & 第 46 天 & 83.80\%\\
-历史命中率（平滑后） & 第 16 天 & 90.08\% & 第 27 天 & 84.69\%\\
-逻辑回归 & 第 8 天 & 86.73\% & 第 12 天 & 85.44\%\\
-序贯检验 & 第 18 天 & 90.51\% & 第 31 天 & 87.75\%\\
+M1 家庭与环境模拟 & 调温与多人操作记录 & 能模拟多人调温和设备断连。调温比例尚未用真实遥控记录校准。\\[6pt]
+M2 全屋感知 & 特征筛选与入卧识别 & 筛选特征后开机预测更准。只靠匿名设备消息识别入卧仍待验证。\\[6pt]
+M3 习惯学习与方案生成 & 样本积累与设温预测 & 按室温找相似记录，平均误差低于 1\degc。积累 15 次设温通常需要数周。\\[6pt]
+M4 行为验证与推送判断 & 推送时间与命中率 & 相同名额下可提前推送，但低频家庭的预计命中率偏高。\\[6pt]
+M5 方案执行与更新 & 自动开机与规则更新 & 已完成全年模拟。部分策略执行命中率提高，误开占比也会上升。\\[6pt]
+M6 模拟住户与评估 & 方案采纳和执行核对 & 仅凭少量答复难以估准个人意愿。采纳率只反映设定的模拟偏好。\\
 \bottomrule
-\end{tabular*}\par}\vspace{4pt}
-
-在相同推送名额下，逻辑回归比固定门槛分别提前 20 天和 34 天，命中率高出 0.91 和 1.64 个百分点。序贯检验需要积累更多证据，提出建议较晚，两组的后续命中率都最高。现有结果还不足以说明提前推送会稳定提高命中率。
+\end{tabularx}\par}
 
 \clearpage
-\section{方案推送与执行效果}
+\section{模拟数据与全屋感知（M1、M2）}
 
-\subhead{提前推送的收益因家庭而异}
-A 组有两户都在第 5 天收到了建议，后续表现却差别很大。第一户连续五晚制冷到 21\degc。系统提出室温达到 27\degc 时制冷到 21\degc，随后 6 次都与住户的选择一致。第二户后续 6 次只命中 1 次，其中 2 次住户没有开机，3 次设温偏差超过 1\degc。
+新版模拟器先按户生成住宅、装机、成员作息、家务分工和个人偏好，再模拟活动中断、空调运行与室内环境变化，最后按采样频率、延迟和断连情况输出匿名设备消息。模拟器内部保留成员身份和开机意愿，系统只收到网关读数。新版 6 组实验共模拟 1\,031 户各一年的生活，其中 903 户产生约 6.26 亿条消息，另 128 户仅做用水检查。
 
-不同方法最早选出的 400 户不完全相同。取消名额限制后，逻辑回归在 A 组和 B 组分别向 723 户和 727 户提出方案，其中分别有 380 户和 403 户在积累到 15 次设温之前就收到了建议。
+\subhead{调温过程与逐时开机比例（M1）}
+在同一批 192 户中，保持日程和天气相同，只改变调温方式。原先 42\,362 段完整运行中仅 421 段发生调温（0.99\%），全部在开机后第 60 分钟。允许卧室内清醒的成员依据体感调节后，42\,273 段中有 9\,002 段发生调温（21.29\%），调温延迟中位数为 44 分钟。10\,709 次调整中有 6\,187 次由开机人以外的成员操作。
 
-再把 120 天内没收到建议的家庭计入，统一按第 121 天计算等待时间。与固定门槛相比，逻辑回归在 A 组平均只提前 0.67 天，在 B 组平均提前 21.65 天。
+对照\href{https://hdxbzkb.ijournals.cn/hndxzr/article/html/20260315}{陈淑琴等公开统计的卧室制冷逐时开启比例（表 1）}，两种模拟的平均绝对误差分别为 21.236 和 21.250 个百分点。仅看逐时开启比例很难区分这两种行为，调温比例本身仍缺少真实遥控记录的校验。
 
-\subhead{自动开机的准确性和覆盖范围}
-两组各取 500 户，模拟运行一年。每户全年最多收到 3 次新方案或更新。模拟住户每天查看一次建议，只作选择，不说明原因。以 A 组的逻辑回归方案为例，系统共提出 1\,122 次建议，模拟住户采纳了 731 次。\par
-
-执行命中率和误开占比都按自动开机次数计算。误开指住户原本没有开机需求，系统却开了空调。需求覆盖率表示全年需要开空调的场合中，有多少次由系统正确完成。
-
-\vspace{4pt}
-{\tabletext
-\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-\toprule
-组别 & 推送方法 & 自动开机次数 & 执行命中率 & 误开占比 & 需求覆盖率\\
-\midrule
-A 组 & 固定样本量 & 25\,311 & 83.56\% & 3.71\% & 16.30\%\\
- & 逻辑回归 & 23\,124 & 86.85\% & 3.55\% & 15.48\%\\
-\addlinespace[3pt]
-B 组 & 固定样本量 & 13\,045 & 79.66\% & 7.27\% & 8.63\%\\
- & 逻辑回归 & 14\,530 & 81.08\% & 8.17\% & 9.78\%\\
-\bottomrule
-\end{tabular*}\par}\vspace{4pt}
-
-与固定门槛相比，A 组采用逻辑回归后，自动开机次数减少了 2\,187 次，执行命中率提高了 3.29 个百分点，需求覆盖率下降了 0.82 个百分点。B 组需求覆盖率有所提高，误开占比也从 7.27\% 上升到 8.17\%。
-
-\subhead{目前容易出错的两种情况}
-开机次数少的家庭里，系统容易高估规律的稳定性。在单独测试的 512 户低频家庭中，只有 7 户收到了建议。系统预计后续约有 86\% 的机会能命中，实际 30 次只命中 10 次，其中 13 次没有开机，7 次设温偏差超过 1\degc。
-
-系统自动开机后，即使住户没有调整，也可能开错。A 组逻辑回归方案有 21\,159 次执行记录完整且没有可见反馈，对照模拟器保留的住户意愿，仍有 1\,179 次未命中。因此，系统执行过的操作不作为住户主动选择的证据。
-
-\clearpage
-\section{全屋数据的改进与局限}
-
-早期实验可以直接读取主要住户所在的房间。实际家中的门磁、人体传感器和空调通常只能报告各自的状态。家人回家和中途开门取外卖都可能触发门磁，两次开门对屋内人数的影响却不同。
-
-新版模拟器先安排同一户每个成员的作息和活动，再生成家务中断、设备运行和房间环境变化，最后按装机情况生成带有延迟和缺失的设备消息。六组实验共模拟了 1\,031 户各一年的生活，其中 903 户输出约 6.26 亿条网关消息，另外 128 户用于检查用水过程。成员身份单独保留，供事后核对。
-
-\subhead{连续五晚的开机记录可能来自不同的人}
-在 192 户多人家庭中，有 158 户能同时读到空调模式和设温。按连续五晚模式相同、开机时间相差最多 90 分钟、设温相差最多 1\degc 筛选，有 69 户符合条件。每户只看第一次出现的五晚，39 户由同一人开机，25 户涉及多名成员，5 户无法核实。
-
-下表中的家庭连续五晚都开了制冷，实际操作人在第三晚发生了变化。最后一列来自模拟器，网关收到的设备消息中没有这一项。
+\subhead{多人共用时的操作人识别（M1、M2）}
+192 户中有 158 户能读到模式与设温。69 户连续五晚模式相同，开机时间相差不超过 90 分钟，设温相差不超过 1\degc。每户只取首次符合条件的五晚，39 户由同一人开机，25 户涉及多人，5 户无法核实。下表中 Z0030 第三晚起换了操作人，网关消息中没有最后一列。
 
 \vspace{4pt}
 {\tabletext
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrc@{}}
 \toprule
-家庭 Z0030 & 开机消息到达时间 & 室温 & 室外温度 & 设定温度 & 实际操作人\\
+家庭 Z0030 & 报文时间 & 室温 & 室外温度 & 设温 & 实际操作人\\
 \midrule
 第 1 晚 & 18:29 & 27.1\degc & 28.5\degc & 27\degc & 成员 2\\
 第 2 晚 & 18:36 & 28.6\degc & 25.9\degc & 27\degc & 成员 2\\
@@ -176,15 +221,100 @@ B 组 & 固定样本量 & 13\,045 & 79.66\% & 7.27\% & 8.63\%\\
 \bottomrule
 \end{tabular*}\par}\vspace{4pt}
 
-另一项实验跟踪了 2\,048 户，发现 87 户连续五天以相同模式开机。下一次在相近时间、相近室温下进入卧室时，50 户再次开机。沿用前五天的模式和设温中位数，只有 39 户完整命中。连续五天的行为可以用来形成候选方案，后续表现仍需单独核对。
+另一项独立实验跟踪了 2\,048 户，其中 87 户连续五天以相同模式开机。下一次在相近时间和室温下入卧时，50 户再次开机。沿用前五天的模式和设温中位数，仅 39 户完整命中。
+
+\subhead{全屋覆盖与离线特征筛选（M2）}
+
+全屋感知保留温湿度、门窗和活动读数，预测时只选相关字段。Qwen3-1.7B 离线提出近一小时室温变化等候选特征，程序用 60 户筛选、40 户复核。两组各 160 户的对照中，用筛选后的特征预测是否开机，效果均优于直接使用全部可见字段。两种做法的设温平均误差相差不到 0.01\degc。
+
+\clearpage
+\section{习惯学习与推送判断（M3、M4）}
+
+\subhead{少样本设温预测（M3）}
+
+15 次设温是 M3 预测对照统一使用的样本量，系统可以更早形成候选方案。早期两批家庭积累到 15 次有效设温的时间中位数分别为第 23 天和第 41.5 天。
+
+复验另取两组家庭，各 1\,000 户。A 组按体感与个人偏好设温，B 组还考虑墙温和近期天气。每户用前 15 次设温预测后续 14 次，表中列出平均绝对误差。
+
+\vspace{4pt}
+{\tabletext
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+预测方法 & A 组误差 & B 组误差\\
+\midrule
+本户 15 次设温中位数 & 1.041\degc & 1.173\degc\\
+取室温最接近的 5 次设温的中位数 & 0.937\degc & 0.981\degc\\
+随机森林 & 0.941\degc & 0.995\degc\\
+\href{https://doi.org/10.1038/s41586-024-08328-6}{TabPFN} & 0.923\degc & 0.992\degc\\
+\bottomrule
+\end{tabular*}\par}\vspace{4pt}
+
+按相近室温查找历史记录，两组误差均低于 1\degc。与这种方法相比，TabPFN 在 A 组平均误差低 0.014\degc，在 B 组高 0.011\degc，未表现出稳定优势。
+
+\subhead{推送时机与后续命中率（M4）}
+
+这项实验检验 M4 能否在保持命中率的同时更早提出建议。固定门槛要求先积累 15 次同模式设温，再验证至少 7 天。
+
+前 120 天内，各方法每组取最早达标的 400 户，只提建议，不自动执行。随后 60 天内最多核对前 6 次同条件机会。住户自然开机、模式相同且设温差不超过 1\degc 才记为命中。
+
+\vspace{4pt}
+{\tabletext
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{A 组} & \multicolumn{2}{c}{B 组}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+推送依据 & 首次推送中位日 & 命中率 & 首次推送中位日 & 命中率\\
+\midrule
+固定样本量 & 第 28 天 & 85.82\% & 第 46 天 & 83.80\%\\
+历史命中率（平滑） & 第 16 天 & 90.08\% & 第 27 天 & 84.69\%\\
+逻辑回归 & 第 8 天 & 86.73\% & 第 12 天 & 85.44\%\\
+序贯检验 & 第 18 天 & 90.51\% & 第 31 天 & 87.75\%\\
+\bottomrule
+\end{tabular*}\par}\vspace{4pt}
+
+在相同名额下，逻辑回归比固定门槛分别提前 20 天和 34 天。各方法入选家庭不同，目前没有证据表明提前推送能稳定提高命中率。
+
+取消名额限制后，将 120 天内未收到建议的家庭按第 121 天计。逻辑回归相对固定门槛在 A 组平均只提前 0.67 天，在 B 组提前 21.65 天。
+
+\subhead{低频家庭中的预测偏差（M4）}
+在另一组 512 户中，住户较少在傍晚首次入卧后 30 分钟内开机。仅 7 户收到建议，预计命中率约为 86\%。实际 30 次机会只命中 10 次，13 次未开机，7 次设温差超过 1\degc。
+
+\clearpage
+\section{模拟住户采纳与全年执行（M5、M6）}
+
+\subhead{方案采纳与执行效果}
+两组各取前 500 户模拟 365 天，检验提出的方案有多少被采纳、启用后有多少次执行符合住户意愿。每户全年最多收到 3 次建议，含更新。模拟住户每天查看一次，依据接受倾向及建议温度与个人偏好的差距作出选择，不解释原因。采纳率只反映设定的模拟偏好。
+
+执行命中率按自动开机次数计算。误开指模拟住户原本没有开机意愿，系统却开了空调。需求覆盖率以全年全部开机需求为分母，计算其中由系统正确完成的比例。
+
+\vspace{4pt}
+{\compacttable\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+组别与策略 & 采纳/询问 & 采纳率 & 停用次数 & 执行命中率 & 误开/执行 & 需求覆盖率\\
+\midrule
+A · 固定门槛 & 862/1\,321 & 65.25\% & 548 & 83.56\% & 938/25\,311 & 16.30\%\\
+A · 逻辑回归 & 731/1\,122 & 65.15\% & 445 & 86.85\% & 822/23\,124 & 15.48\%\\
+A · 计入采纳与打扰 & 688/1\,051 & 65.46\% & 418 & 87.09\% & 759/21\,954 & 14.74\%\\
+\addlinespace[3pt]
+B · 固定门槛 & 684/1\,135 & 60.26\% & 440 & 79.66\% & 948/13\,045 & 8.63\%\\
+B · 逻辑回归 & 740/1\,115 & 66.37\% & 496 & 81.08\% & 1\,187/14\,530 & 9.78\%\\
+B · 计入采纳与打扰 & 706/1\,046 & 67.50\% & 473 & 81.14\% & 1\,135/13\,725 & 9.24\%\\
+\bottomrule
+\end{tabular*}\par}\vspace{4pt}
+
+与固定门槛相比，逻辑回归在 A 组的执行命中率提高 3.29 个百分点，采纳率却低了 0.10 个百分点。在 B 组，执行命中率提高 1.42 个百分点，误开占比也从 7.27\% 升至 8.17\%。
+
+\subhead{减少打扰的效果}
+仅凭每户几次答复很难估准采纳意愿。对逻辑回归发出的建议，两组预计采纳率分别为 54.34\% 和 53.32\%，低于模拟住户的实际采纳率 65.15\% 和 66.37\%。在推送判断中再计入采纳倾向与打扰成本后，两组分别少问 71 次和 69 次。采纳率的提升尚不明确，需求覆盖率分别下降 0.74 和 0.54 个百分点。
+
+逻辑回归方案下，两组分别有 21\,159 次和 12\,544 次执行记录完整且无可见调整，对照模拟住户的原本意愿，仍有 1\,179 次和 873 次未命中。另一项对照在 21 天内最近 3 次执行中至少有 2 次被纠正时暂停方案。两组执行命中率分别提高 1.53 和 1.66 个百分点，需求覆盖率均下降约 1.19 个百分点。
 
 \section{下一步工作}
 
-\step{1. 用匿名设备消息复测。}{早期流程依赖住户位置，尚未在新版数据上完整复测。下一步从设备消息判断入卧和空调状态，统计多人、换季和缺测时的遗漏与误开。}
+\stepitem{1. 校验合成数据并用匿名消息复测。}{补充对空调调温比例、时机和多人轮流操作的校验。取消对住户位置的直接读取，用新版设备消息识别入卧和开机机会，再复测后续模块。分别统计多人、换季和缺测时漏掉的机会与误开次数。}
 
-\step{2. 比较不同推送方法。}{固定每户可收到的建议次数，同时比较等待时间、误开率和需求覆盖率。再加入 Agent 定期更新的特征，检查是否比固定特征更有用。}
-
-\step{3. 开展真实家庭观察。}{先在自愿参与的家庭中对照预测和自然操作，观察期间不控制设备。后续再比较单台设备与多设备联动的效果和打扰次数。}
+\stepitem{2. 改进提案算法。}{在相同询问上限下，修正低频家庭中偏高的命中率估计，调整更新和暂停条件，并比较定期调用 Agent 更新特征与固定特征的效果。重点检查模拟住户采纳的方案数能否增加，同时控制误开次数和需求覆盖率的变化。}
 
 \end{document}
 
@@ -197,6 +327,6 @@ B 组 & 固定样本量 & 13\,045 & 79.66\% & 7.27\% & 8.63\%\\
 % research-20261225-0648-proposal-evidence/evidence/tables/{summary,cap-pairs,pairs,closed,closed-pairs}.csv
 % 五日随访、采样机制及公开统计参照
 % research-20261225-0648-household-realism/{RESULTS,REFERENCES}.md
-% 多人轨迹与传感器报文。示例 Z0030 来自 indoor_outdoor 条件。
+% 多人轨迹、调温与网关消息，Z0030 的记录取自 indoor_outdoor 条件。
 % research-20261225-0727-family-traces/README.md
-% research-20261225-0727-family-traces/evidence/{receipt_first,temperature_examples}.csv
+% research-20261225-0727-family-traces/evidence/{variation_episodes,variation_ac,receipt_first,temperature_context,temperature_examples}.csv
