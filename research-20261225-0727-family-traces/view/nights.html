@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>连续五晚开空调，都是同一个人吗？</title>
+<style>/*style*/</style>
+</head>
+<body>
+<main>
+  <header><b>全屋采样</b><span>合成家庭研究</span><span>卧室空调 · 制冷</span></header>
+  <noscript>查看交互对照请启用 JavaScript。研究目录 RESULTS.md 有相同的结论和原始表格。</noscript>
+  <h1>连续五晚开空调，都是同一个人吗？</h1>
+  <p class="intro">先看网关收到的开机消息，再核对模拟中谁按了遥控器。两户都通过了室内外温度筛选。</p>
+  <div class="tools">
+    <div class="choice" id="homes" role="group" aria-label="选择示例家庭"></div>
+    <div class="choice" id="modes" role="group" aria-label="查看数据层">
+      <button id="only" aria-pressed="true">只看网关</button><button id="reveal" aria-pressed="false">核对模拟真值</button>
+    </div>
+  </div>
+  <section class="top" aria-label="五晚制冷记录">
+    <div>
+      <table id="trace">
+        <caption class="sr">每晚首次收到的制冷消息、设温、此前室内外温度与模拟操作人</caption>
+        <thead><tr><th>第几天</th><th class="axis"><span id="from"></span><span id="to"></span></th><th>收件时间</th><th>设温</th><th>室内</th><th>室外</th><th class="owner">开机人</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note" id="caption"></p>
+    </div>
+    <aside aria-live="polite">
+      <p id="status"></p>
+      <h2 id="verdict"></h2>
+      <p id="explain"></p>
+      <p id="context"></p>
+    </aside>
+  </section>
+  <details>
+    <summary>怎样算五晚相似？</summary>
+    <p>每晚按网关收件顺序，取 16:30 起至 23:58 前第一次从关机到开机的模式消息。等两分钟，取前后两分钟内最后一条有效正设温。若最后一条为零或缺失，当晚作废。五个自然日晚间连续开同一模式，最早和最晚时刻相差不超过 90 分钟，设温跨度不超过 1°C。</p>
+    <p>上面的两户还要在开机消息前 45 分钟内、距消息严格超过两分钟时找到最新室内外温度。室内跨度不超过 2°C，室外不超过 4°C。核对时取模拟开机当分钟的室温和室外温度。操作人只在真值中可见。例子特意挑选了换人的两户。</p>
+  </details>
+  <section class="control">
+    <div class="row">
+      <h2>互换几个晚上的记录，还能连在一起吗？</h2>
+      <div class="choice" id="span" role="group" aria-label="连续几晚"><button>3 晚</button><button>5 晚</button><button>7 晚</button></div>
+    </div>
+    <p class="note" id="scope"></p>
+    <div class="legend"><span>原本就满足的家庭</span><span>重排后新满足的家庭</span></div>
+    <div id="bars"></div>
+    <p id="insight" aria-live="polite"></p>
+    <details>
+      <summary>三种重排怎样做？查看分布和日期重合数</summary>
+      <p>始终在同一户、相同星期几之间交换。第一组可跨全年，第二组限于从第 1 天起每 28 天一组，两组都允许交换没有合格记录的晚间。第三组在第二组基础上保留开机日期和模式，只在可以互换的晚间成对移动时刻和设温。每次重排重新统计全年至少出现过一次的家庭。三组都只处理晚间摘要。</p>
+      <table id="intervals"><caption class="sr">重排后的户数和重合窗口分布</caption><thead><tr><th>重排范围</th><th>户数中位数</th><th>中间 95% 户数</th><th>原日期重合段数均值</th></tr></thead><tbody></tbody></table>
+      <p class="note">最后一列按原家庭和每一段的起止日期同时相同来计数。相互重叠的日期段会分别计数。区间只描述重排结果。</p>
+    </details>
+  </section>
+  <footer>全程使用合成轨迹。操作人、开机时温度真值和表中对照结果仅用于检验。这里没有评估真实住户的采用率。</footer>
+</main>
+<script>/*script*/</script>
+</body>
+</html>
